@@ -63,11 +63,16 @@ export function DocumentationRoot({ docPage }: { docPage?: string }): React.Reac
     /**
      * Using setTimeout is a workaround. window.scrollTo does not work when we switch from Documentation tab to another
      * tab, then switch back.
+     *
+     * Only restore the saved scroll position when the page changes (or on
+     * mount). The parent rerenders on every mirror update; running this on
+     * every render yanked the reader back to the top while scrolling.
      */
-    setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       window.scrollTo({ top: windowTopPositionOfPages.get(history.page) ?? 0, behavior: "instant" });
     }, 0);
-  });
+    return () => clearTimeout(timeoutId);
+  }, [history.page]);
 
   return (
     <>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import { makeStyles } from "tss-react/mui";
@@ -38,6 +38,7 @@ const useStyles = makeStyles()((theme: Theme) => ({
 
 export function TerminalRoot(): React.ReactElement {
   const scrollHook = useRef<HTMLUListElement>(null);
+  const stickToBottom = useRef(true);
   const rerender = useRerender();
   const [key, setKey] = useState(0);
 
@@ -51,7 +52,10 @@ export function TerminalRoot(): React.ReactElement {
   }, [rerender]);
 
   useEffect(() => {
-    const clear = () => setKey((key) => key + 1);
+    const clear = () => {
+      stickToBottom.current = true;
+      setKey((key) => key + 1);
+    };
     const debounced = _.debounce(() => clear(), 25, { maxWait: 50 });
     const unsubscribe = TerminalClearEvents.subscribe(debounced);
     return () => {
@@ -60,30 +64,27 @@ export function TerminalRoot(): React.ReactElement {
     };
   }, []);
 
-  function doScroll(): number | undefined {
+  // Follow new output only while the user is at the bottom. The parent
+  // rerenders on every mirror update, so scroll on layout instead of relying
+  // on render-time side effects; scrolling up must keep the user's position.
+  useLayoutEffect(() => {
     const hook = scrollHook.current;
-    if (hook !== null) {
-      return window.setTimeout(() => (hook.scrollTop = hook.scrollHeight), 50);
+    if (hook !== null && stickToBottom.current) {
+      hook.scrollTop = hook.scrollHeight;
     }
+  });
+
+  function handleScroll(): void {
+    const hook = scrollHook.current;
+    if (hook === null) return;
+    const distanceToBottom = hook.scrollHeight - hook.scrollTop - hook.clientHeight;
+    stickToBottom.current = distanceToBottom <= 24;
   }
-
-  doScroll();
-
-  useEffect(() => {
-    let scrollId: number;
-    const id = setTimeout(() => {
-      scrollId = doScroll() ?? 0;
-    }, 50);
-    return () => {
-      clearTimeout(id);
-      clearTimeout(scrollId);
-    };
-  }, []);
 
   const { classes } = useStyles();
   return (
     <div className={classes.container}>
-      <ul key={key} id="terminal" className={classes.entries} ref={scrollHook}>
+      <ul key={key} id="terminal" className={classes.entries} ref={scrollHook} onScroll={handleScroll}>
         {Terminal.outputHistory.map((item, i) => (
           <li key={i}>
             {item instanceof Output && <ANSIITypography text={item.text} color={item.color} />}

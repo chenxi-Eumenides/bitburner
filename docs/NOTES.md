@@ -1,4 +1,6 @@
-# 当前工作区状态（2026-12-17）
+# 当前工作区状态（2026-12-18 更新）
+
+2026-12-18 滚动稳定性修复：`TerminalRoot` 改为仅在用户位于底部时自动跟随新输出（`useLayoutEffect` + `onScroll`，距底阈值 24px）；`DocumentationRoot` 与 `DocumentationPopUp` 的回顶 effect 仅在 `history.page` / `path` 变化时执行，避免父级 `GameRoot` 随 250ms 镜像 patch 重渲染时重置滚动。仅重建并替换 `web-client/` 静态产物（网关即时读盘生效），未修改/重启运行中服务、配置或 `data/runtime`；最近观察到的运行实例为 pid `3006478`，监听 `0.0.0.0:9990`（`config.json` 仍 `port=9990`、`fileServer.enabled=true`）。
 
 阶段 0→1→2→3 已实现并实测；玩家代理与教程代理均已实际游玩。之后完成了改动代码审计、问题修复、代码/目录结构整理、项目清理与单根 Git 仓库提交。当前磁盘上的本地 `config.json` 为 `port=9990`、`fileServer.enabled=true`（运行时本地配置，已忽略不提交），已有服务进程 **pid 2912164** 监听 `0.0.0.0:9990`；本次中文化未停止、重启或修改该运行进程及其 `data/runtime`。正式 `web-client/` 与 `source/server-build/` 已重新构建为最新原生简体中文代码（`web-client/index.html` 不再加载 `/zh` 动态注入脚本）：网关静态服务即时读取到新的 `web-client/`，服务端引擎/网关新构建在下次人工重启（`tools/bitburner.sh restart`）后生效。当前 runtime 仍是全新新档状态，已完成 `PLAY_GUIDE.md` 阶段 0+1（`first-hack.js` 3 线程，PID 1）。
 
@@ -40,6 +42,7 @@
    - 文件服务器启用后同 `8000` 端口提供，不新开端口；静态资源处理器使用安全解码 + realpath containment 检查；WS 慢客户端超过发送积压阈值被断开（`BITBURNER_WS_MAX_BUFFERED_BYTES`，默认 8MB）。
 7. **修复历史**：`HeadlessServer.runScript` 现在应用 `threads`（此前 `script.run`/`-t` 被忽略，已由教程代理 `-t 3` 验证 3 线程 7.2GB）；网关新连接/重同步始终取最新快照（修复旧快照+新版本错配、resync 循环）；审计修复详见 `docs/AUDIT.md`。
 8. **原生简体中文化（2026-12-17）**：移除 `index.html` 对 `zh/bitburner-zh-cn.user.js` 的动态注入（旧资源文件保留磁盘但不加载）；三方合并上游原生源码汉化 PR #3068（500 文件）并保留 fork 逻辑；新增 `Sidebar/ui/PageLabels.ts` 原生映射页面标签（不改路由枚举值）；补译所有残留界面/设置/开发菜单/客户端 fallback/脚本运行日志与时间格式（`convertTimeMsToTimeElapsedString` 输出“天/小时/分钟/秒”）；63 个游戏内非 changelog 文档原地译为中文并保持 Markdown 结构；`artifacts/final-ui-terminal-zh.png`、`artifacts/final-ui-settings-zh.png` 已更新为无动态浮层的原生中文界面截图。
+9. **滚动稳定性修复（2026-12-18）**：终端仅当用户处于底部（24px 阈值）时跟随新输出，上滚后保持位置，回到底部后恢复跟随，清屏时重置回底；文档主页/弹窗仅在页面变化时回到顶部/恢复保存位置，不再随镜像快照 patch 重渲染重置滚动。回归脚本 `tools/tests/verify-scroll-browser.mjs`（真实 Chromium）：新客户端 6/6 PASS，旧客户端同用例 4/6（复现两项原问题）。
 
 ## 实测记录
 
@@ -58,6 +61,7 @@
 | `node tools/tests/verify-audit-core.mjs` | 48/48 PASS（文本/gzip 导入、损坏/缺失档恢复、轮转失败、import/reset 重启屏障、settings 原子、script.run 校验、busy terminal） |
 | `node tools/tests/verify-webdav.mjs` | 104/104 PASS（隔离 mock 网关：token、WebDAV 全方法、symlink 逃逸、MOVE/COPY 保护与回滚、静态边界、慢 WS） |
 | `node tools/tests/verify-ws-slow.mjs` | PASS（慢 WS 单元检查） |
+| `BITBURNER_URL=http://127.0.0.1:18296 node tools/tests/verify-scroll-browser.mjs`（隔离临时实例，新客户端） | 6/6 PASS（终端起始滚底、上滚后新输出/镜像 patch 不弹底、回底恢复跟随；文档跨 patch 保持滚动、站内跳转回顶、切页恢复位置；旧客户端同用例 4/6 复现原问题） |
 
 ### 历史真实浏览器与交互实测（整理前）
 
@@ -103,5 +107,6 @@ BITBURNER_WEB_CLIENT_DIR=/tmp/bb-client node tools/tests/verify-client-static.mj
 # 浏览器/双客户端协议需对已启动实例运行；建议先启动临时隔离实例，避免污染正式 runtime：
 # PORT=18280 HOST=127.0.0.1 BITBURNER_DATA_DIR=/tmp/bb-data BITBURNER_NO_LEGACY_IMPORT=1 node server/index.mjs
 # BITBURNER_URL=http://127.0.0.1:18280 node tools/tests/verify-browser.mjs
+# BITBURNER_URL=http://127.0.0.1:18280 node tools/tests/verify-scroll-browser.mjs   # 会清空终端，仅用于隔离实例
 # BITBURNER_GATEWAY=http://127.0.0.1:18280 node tools/tests/test-ws-clients.mjs
 ```

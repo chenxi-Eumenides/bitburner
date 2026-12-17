@@ -18,11 +18,14 @@ export function DocumentationPopUp({ hidden }: { hidden: boolean }) {
   );
 
   useEffect(() => {
-    if (!modalWrapperRef || !modalWrapperRef.current) {
+    // Only jump to the top when a new documentation page is shown. The parent
+    // rerenders on every mirror update, and resetting on every render made the
+    // popup impossible to scroll.
+    if (!modalWrapperRef.current) {
       return;
     }
     modalWrapperRef.current.scrollTo({ top: 0, behavior: "instant" });
-  });
+  }, [path]);
 
   if (!path) {
     return <></>;

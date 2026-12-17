@@ -58,6 +58,7 @@ node tools/tests/verify-gateway.mjs             # HTTP/WS/Remote API/守护重�
 node tools/tests/verify-client-static.mjs       # 客户端产物与无本地引擎约束
 BITBURNER_GATEWAY=http://127.0.0.1:8000 node tools/tests/test-ws-clients.mjs # 双客户端协议
 node tools/tests/verify-browser.mjs             # 真实 Chromium 双页中文 UI/终端/设置/编辑器同步
+node tools/tests/verify-scroll-browser.mjs      # 真实 Chromium 滚动回归：终端上滚保持/回底跟随、文档滚动保持/跳转回顶/切页恢复
 node tools/tests/verify-audit-core.mjs          # 审计回归：存档轮转/重启屏障/文本旧档/命令校验
 node tools/tests/verify-webdav.mjs              # WebDAV/文件服务器/静态边界/符号链接/同路径保护
 node tools/tests/verify-ws-slow.mjs             # 慢 WebSocket 客户端发送保护单元检查
@@ -65,6 +66,7 @@ node tools/tests/verify-ws-slow.mjs             # 慢 WebSocket 客户端发送�
 
 - `verify-client-static.mjs` 可用 `BITBURNER_WEB_CLIENT_DIR=/tmp/bb-client` 检查临时构建（默认检查 `web-client/`）。
 - `verify-browser.mjs` 可用 `BITBURNER_URL=http://127.0.0.1:<port>` 与 `BITBURNER_ARTIFACTS=/tmp/...` 指向隔离实例。
+- `verify-scroll-browser.mjs` 会清空终端并构造输出，需指向隔离实例（`BITBURNER_URL=http://127.0.0.1:<port>`），勿对共享正式实例运行。
 - 审计记录与验收结果见 [`docs/AUDIT.md`](docs/AUDIT.md) 与 [`docs/NOTES.md`](docs/NOTES.md)。
 
 ## 目录
