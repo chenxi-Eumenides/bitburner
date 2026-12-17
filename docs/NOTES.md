@@ -9,6 +9,8 @@
 - Bladeburner 控制台：日志原先按 `entries.length` 变化强制滚底；改为与终端一致的“仅在底部时跟随新输出”，上滚阅读不被新日志打断。
 其余页面/弹窗滚动位置在镜像 patch 下保持稳定（`verify-scroll-browser.mjs` 已扩展到 8/8，覆盖主题浏览器滚动与预览关闭）。
 
+2026-12-18 终端命令提交跳转：终端输入非空命令按回车时发出 `TerminalScrollToBottomEvents`，`TerminalRoot` 立即滚动到最新输出并恢复“粘底跟随”，即使提交前处于上滚查看历史状态；命令结果返回后的新输出继续保持在底部。
+
 阶段 0→1→2→3 已实现并实测；玩家代理与教程代理均已实际游玩。之后完成了改动代码审计、问题修复、代码/目录结构整理、项目清理与单根 Git 仓库提交。当前磁盘上的本地 `config.json` 为 `port=9990`、`fileServer.enabled=true`（运行时本地配置，已忽略不提交），已有服务进程 **pid 2912164** 监听 `0.0.0.0:9990`；本次中文化未停止、重启或修改该运行进程及其 `data/runtime`。正式 `web-client/` 与 `source/server-build/` 已重新构建为最新原生简体中文代码（`web-client/index.html` 不再加载 `/zh` 动态注入脚本）：网关静态服务即时读取到新的 `web-client/`，服务端引擎/网关新构建在下次人工重启（`tools/bitburner.sh restart`）后生效。当前 runtime 仍是全新新档状态，已完成 `PLAY_GUIDE.md` 阶段 0+1（`first-hack.js` 3 线程，PID 1）。
 
 ## 当前运行实例
@@ -55,6 +57,9 @@
 11. **主题浏览器与 Bladeburner 控制台滚动修复（2026-12-18）**：`ThemeBrowser` 去掉每次渲染都执行的 `requestAnimationFrame(scrollTo(previousScrollY))`，改为仅在页面自身动作后恢复滚动；`Bladeburner/ui/Console.tsx` 日志列表改为粘底跟随（`useLayoutEffect` + `onScroll`，距底 24px），上滚保持位置。全站扫描未发现其他会重置滚动的页面代码。
 
 
+12. **终端提交命令跳到最新（2026-12-18）**：`TerminalInput` 在提交非空命令时触发 `TerminalScrollToBottomEvents`，`TerminalRoot` 立即 `scrollTop = scrollHeight` 并将 `stickToBottom` 重新置为 true；原有上滚保持/回底跟随逻辑不变，命令执行后的新输出继续跟随底部。`verify-scroll-browser.mjs` 新增该项检查（9/9）。
+
+
 ## 实测记录
 
 ### 自动化回归（2026-12-17 整理后，全部在临时目录/独立端口运行）
@@ -72,7 +77,7 @@
 | `node tools/tests/verify-audit-core.mjs` | 48/48 PASS（文本/gzip 导入、损坏/缺失档恢复、轮转失败、import/reset 重启屏障、settings 原子、script.run 校验、busy terminal） |
 | `node tools/tests/verify-webdav.mjs` | 104/104 PASS（隔离 mock 网关：token、WebDAV 全方法、symlink 逃逸、MOVE/COPY 保护与回滚、静态边界、慢 WS） |
 | `node tools/tests/verify-ws-slow.mjs` | PASS（慢 WS 单元检查） |
-| `BITBURNER_URL=http://127.0.0.1:18296 node tools/tests/verify-scroll-browser.mjs`（隔离临时实例，新客户端） | 8/8 PASS（终端起始滚底、上滚后新输出/镜像 patch 不弹底、回底恢复跟随；文档跨 patch 保持滚动、站内跳转回顶、切页恢复位置；主题浏览器跨 patch 保持滚动、关闭截图预览后恢复位置） |
+| `BITBURNER_URL=http://127.0.0.1:18296 node tools/tests/verify-scroll-browser.mjs`（隔离临时实例，新客户端） | 9/9 PASS（终端起始滚底、上滚后新输出/镜像 patch 不弹底、提交命令跳最新、回底恢复跟随；文档跨 patch 保持滚动、站内跳转回顶、切页恢复位置；主题浏览器跨 patch 保持滚动、关闭截图预览后恢复位置） |
 
 ### 历史真实浏览器与交互实测（整理前）
 

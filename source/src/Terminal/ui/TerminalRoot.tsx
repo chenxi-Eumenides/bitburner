@@ -7,7 +7,7 @@ import _ from "lodash";
 import { Output, Link, RawOutput } from "../OutputTypes";
 import { Terminal } from "../../Terminal";
 import { TerminalInput } from "./TerminalInput";
-import { TerminalEvents, TerminalClearEvents } from "../TerminalEvents";
+import { TerminalEvents, TerminalClearEvents, TerminalScrollToBottomEvents } from "../TerminalEvents";
 import { BitFlumeModal } from "../../BitNode/ui/BitFlumeModal";
 import { CodingContractModal } from "../../ui/React/CodingContractModal";
 
@@ -50,6 +50,16 @@ export function TerminalRoot(): React.ReactElement {
       unsubscribe();
     };
   }, [rerender]);
+
+  useEffect(() => {
+    return TerminalScrollToBottomEvents.subscribe(() => {
+      stickToBottom.current = true;
+      const hook = scrollHook.current;
+      if (hook !== null) {
+        hook.scrollTop = hook.scrollHeight;
+      }
+    });
+  }, []);
 
   useEffect(() => {
     const clear = () => {

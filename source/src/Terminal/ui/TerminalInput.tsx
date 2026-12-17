@@ -5,6 +5,7 @@ import { Paper, Popper, TextField, Typography } from "@mui/material";
 
 import { KEY } from "../../utils/KeyboardEventKey";
 import { Terminal } from "../../Terminal";
+import { TerminalScrollToBottomEvents } from "../TerminalEvents";
 import { Player } from "@player";
 import { extractCurrentText, getTabCompletionPossibilities } from "../getTabCompletionPossibilities";
 import { Settings } from "../../Settings/Settings";
@@ -255,6 +256,9 @@ export function TerminalInput(): React.ReactElement {
       event.preventDefault();
       const submittedCommand = searchResults.length ? searchResults[searchResultsIndex] : value;
       if (submittedCommand) {
+        // Submitting a command always jumps to the latest terminal output and
+        // resumes following new output, even if the user had scrolled up.
+        TerminalScrollToBottomEvents.emit();
         /**
          * Mirror client: the command runs on the server. The server records the
          * history entry and echoes the "[hostname /cwd]> command" prompt line,

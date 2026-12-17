@@ -6,6 +6,7 @@
  * while the user reads. This verifies:
  *  - Terminal keeps its scroll position after the user scrolls up, even while
  *    new output arrives, and follows new output again once back at the bottom.
+ *  - Submitting a terminal command jumps back to the latest output.
  *  - Documentation keeps the reader's scroll position across mirror patches,
  *    scrolls to the top on internal navigation, and restores a saved position
  *    when switching tabs and back.
@@ -89,6 +90,25 @@ async function terminalWheel(page, deltaY) {
   });
 }
 
+async function submitTerminalCommand(page, text) {
+  await page.evaluate(`document.getElementById('terminal-input').focus()`);
+  await page.send("Input.insertText", { text });
+  await page.send("Input.dispatchKeyEvent", {
+    type: "rawKeyDown",
+    key: "Enter",
+    code: "Enter",
+    windowsVirtualKeyCode: 13,
+    nativeVirtualKeyCode: 13,
+  });
+  await page.send("Input.dispatchKeyEvent", {
+    type: "keyUp",
+    key: "Enter",
+    code: "Enter",
+    windowsVirtualKeyCode: 13,
+    nativeVirtualKeyCode: 13,
+  });
+}
+
 const clickNav = (page, label) =>
   page.evaluate(`(() => {
     const li = [...document.querySelectorAll('li')].find((e) => e.innerText.trim() === ${JSON.stringify(
@@ -164,7 +184,25 @@ try {
     })
   );
 
-  // 3. Returning to the bottom resumes follow-output behavior.
+  // 3. Submitting a command jumps to the latest output and resumes follow.
+  await submitTerminalCommand(page, "ls");
+  const jumpedToLatest = await sleepUntil(async () => {
+    const info = await terminalInfo(page);
+    return Math.abs(info.top - info.bottom) <= 2;
+  }, 4000);
+  const afterCommand = await terminalInfo(page);
+  check(
+    "submitting a terminal command jumps to latest output",
+    jumpedToLatest && Math.abs(afterCommand.top - afterCommand.bottom) <= 2,
+    JSON.stringify({ afterCommand })
+  );
+
+  // 4. Returning to the bottom via wheel resumes follow-output behavior.
+  await terminalWheel(page, -300);
+  await sleepUntil(async () => {
+    const info = await terminalInfo(page);
+    return info.top < info.bottom - 100;
+  }, 3000);
   await terminalWheel(page, 99999);
   await sleepUntil(async () => {
     const info = await terminalInfo(page);
