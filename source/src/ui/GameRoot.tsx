@@ -38,6 +38,7 @@ import { ProgramsRoot } from "../Programs/ui/ProgramsRoot";
 import { ScriptEditorRoot } from "../ScriptEditor/ui/ScriptEditorRoot";
 import { MilestonesRoot } from "../Milestones/ui/MilestonesRoot";
 import { TerminalRoot } from "../Terminal/ui/TerminalRoot";
+import { FileManagerRoot } from "../FileManager/FileManagerRoot";
 import { Terminal } from "../Terminal";
 import { DocumentationRoot } from "../Documentation/ui/DocumentationRoot";
 import { ActiveScriptsRoot } from "./ActiveScripts/ActiveScriptsRoot";
@@ -319,6 +320,10 @@ export function GameRoot(): React.ReactElement {
     }
     case Page.Terminal: {
       mainPage = <TerminalRoot />;
+      break;
+    }
+    case Page.FileManager: {
+      mainPage = <FileManagerRoot />;
       break;
     }
     case Page.Sleeves: {

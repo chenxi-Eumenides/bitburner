@@ -44,6 +44,7 @@ tools/build-client.sh        # 浏览器客户端 -> web-client/（约 80 秒；
   - `POST /api/save/import`（raw `.json.gz`、文本 `.json` 或 JSON/base64；校验通过后导入并重启引擎）
   - `POST /api/save/restore` `{index:1|2|3}`（快照回退并重启引擎）
 - Remote API 兼容 WebSocket：`ws://127.0.0.1:8000/remote-api`（独立端口默认关闭，可用 `REMOTE_API_PORT` 指定），原版消息格式 `{id, method, params}`。
+- 文件管理器：侧栏“黑客”分组中位于“终端”和“脚本编辑器”之间，提供左右独立双栏（宽屏两列、窄屏上下堆叠）；默认列出拥有管理员权限的服务器，可浏览目录、新建/删除文件、跨栏拖拽（同服务器移动、跨服务器复制），点击可编辑脚本/文本文件直接进入脚本编辑器。
 
 完整协议字段见 [`docs/PROTOCOL.md`](docs/PROTOCOL.md)，接口示例与 action 清单见 [`docs/API.md`](docs/API.md)。可选外部文件服务器默认关闭；`fileServer.enabled=true`（或 `BITBURNER_FILE_SERVER=1`）后在 `http://127.0.0.1:8000/dav/` 提供 WebDAV 文件视图（根目录只读、动态显示已 root 服务器文件夹、服务器内可写，另有独立的 `workspace/` 非服务器目录），并在 `/files` 提供 REST 读写接口（详见 `docs/API.md` 第 9 节）。
 
@@ -59,6 +60,7 @@ node tools/tests/verify-client-static.mjs       # 客户端产物与无本地引
 BITBURNER_GATEWAY=http://127.0.0.1:8000 node tools/tests/test-ws-clients.mjs # 双客户端协议
 node tools/tests/verify-browser.mjs             # 真实 Chromium 双页中文 UI/终端/设置/编辑器同步
 node tools/tests/verify-scroll-browser.mjs      # 真实 Chromium 滚动回归：终端（含提交命令跳最新）、文档、主题浏览器滚动保持/跟随/恢复
+node tools/tests/verify-file-manager-browser.mjs # 真实 Chromium 双栏文件管理器：新建/删除/打开编辑器/跨栏拖拽/响应式
 node tools/tests/verify-audit-core.mjs          # 审计回归：存档轮转/重启屏障/文本旧档/命令校验
 node tools/tests/verify-webdav.mjs              # WebDAV/文件服务器/静态边界/符号链接/同路径保护
 node tools/tests/verify-ws-slow.mjs             # 慢 WebSocket 客户端发送保护单元检查
@@ -67,6 +69,7 @@ node tools/tests/verify-ws-slow.mjs             # 慢 WebSocket 客户端发送�
 - `verify-client-static.mjs` 可用 `BITBURNER_WEB_CLIENT_DIR=/tmp/bb-client` 检查临时构建（默认检查 `web-client/`）。
 - `verify-browser.mjs` 可用 `BITBURNER_URL=http://127.0.0.1:<port>` 与 `BITBURNER_ARTIFACTS=/tmp/...` 指向隔离实例。
 - `verify-scroll-browser.mjs` 会清空终端并构造输出，需指向隔离实例（`BITBURNER_URL=http://127.0.0.1:<port>`），勿对共享正式实例运行。
+- `verify-file-manager-browser.mjs` 会创建/移动/复制/删除测试文件，必须指向隔离实例（`BITBURNER_URL=http://127.0.0.1:<port>`）；跨服务器复制断言需要实例至少有 2 台拥有管理员权限的服务器，否则打印 SKIP。
 - 审计记录与验收结果见 [`docs/AUDIT.md`](docs/AUDIT.md) 与 [`docs/NOTES.md`](docs/NOTES.md)。
 
 ## 目录

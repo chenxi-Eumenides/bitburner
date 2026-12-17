@@ -14,6 +14,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 
 import ComputerIcon from "@mui/icons-material/Computer"; // Hacking
+import FolderIcon from "@mui/icons-material/Folder"; // File Manager
 import LastPageIcon from "@mui/icons-material/LastPage"; // Terminal
 import CreateIcon from "@mui/icons-material/Create"; // Create Script
 import StorageIcon from "@mui/icons-material/Storage"; // Active Scripts
@@ -358,6 +359,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
           classes={classes}
           items={[
             { key_: Page.Terminal, icon: LastPageIcon },
+            { key_: Page.FileManager, icon: FolderIcon },
             { key_: Page.ScriptEditor, icon: CreateIcon },
             {
               key_: Page.ActiveScripts,

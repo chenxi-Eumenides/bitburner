@@ -11,6 +11,8 @@
 
 2026-12-18 终端命令提交跳转：终端输入非空命令按回车时发出 `TerminalScrollToBottomEvents`，`TerminalRoot` 立即滚动到最新输出并恢复“粘底跟随”，即使提交前处于上滚查看历史状态；命令结果返回后的新输出继续保持在底部。
 
+2026-12-18 双栏文件管理器：侧栏“黑客”分组新增“文件管理器”（位于“终端”与“脚本编辑器”之间，`SimplePage.FileManager = "File Manager"`，原生中文标签“文件管理器”）。左右面板各自维护服务器列表/当前服务器/目录/面包屑路径，宽屏两列、窄屏（`md` 断点以下）上下堆叠；默认列出拥有管理员权限且非 `darkweb` 的服务器，点击进入根目录、点击文件夹继续进入。显示服务器全部文件类型（脚本/文本/程序/合约/消息/暗网缓存）；可编辑脚本/文本文件点击按 `nano` 语义进入脚本编辑器（携带 hostname/路径）。新建对话框允许 `/` 相对路径隐式生成目录、必须带合法脚本/文本扩展名（无扩展名拒绝）、不允许单独新建空文件夹；删除有确认且只操作文件，目录内最后一个文件删除后目录自然消失。跨栏拖拽只作用于可编辑脚本/文本文件，**只允许投放到另一面板当前目录区域**，所有文件/文件夹条目行带 `data-file-manager-item` 不接收 drop；同服务器调用 `file.move`（移动）、不同服务器调用 `file.copy`（复制），目标同路径忽略、目标已存在先确认覆盖。服务端新增 FIFO 命令 `file.copy`/`file.move`（校验、运行中脚本拒绝、`fileChanged` 广播、可选保存）。交付前已重建 `source/server-build/` 与 `web-client/` 并按约定重启游戏。
+
 阶段 0→1→2→3 已实现并实测；玩家代理与教程代理均已实际游玩。之后完成了改动代码审计、问题修复、代码/目录结构整理、项目清理与单根 Git 仓库提交。当前磁盘上的本地 `config.json` 为 `port=9990`、`fileServer.enabled=true`（运行时本地配置，已忽略不提交），已有服务进程 **pid 2912164** 监听 `0.0.0.0:9990`；本次中文化未停止、重启或修改该运行进程及其 `data/runtime`。正式 `web-client/` 与 `source/server-build/` 已重新构建为最新原生简体中文代码（`web-client/index.html` 不再加载 `/zh` 动态注入脚本）：网关静态服务即时读取到新的 `web-client/`，服务端引擎/网关新构建在下次人工重启（`tools/bitburner.sh restart`）后生效。当前 runtime 仍是全新新档状态，已完成 `PLAY_GUIDE.md` 阶段 0+1（`first-hack.js` 3 线程，PID 1）。
 
 ## 当前运行实例
@@ -60,6 +62,9 @@
 12. **终端提交命令跳到最新（2026-12-18）**：`TerminalInput` 在提交非空命令时触发 `TerminalScrollToBottomEvents`，`TerminalRoot` 立即 `scrollTop = scrollHeight` 并将 `stickToBottom` 重新置为 true；原有上滚保持/回底跟随逻辑不变，命令执行后的新输出继续跟随底部。`verify-scroll-browser.mjs` 新增该项检查（9/9）。
 
 
+13. **双栏文件管理器（2026-12-18）**：新增 `source/src/FileManager/`（`FileManagerRoot`、`FilePanel`、`FileDialogs`、`fileManagerUtils`）并接入侧栏/路由；新增服务端 `file.copy`/`file.move` 命令。真实 Chromium 回归 `verify-file-manager-browser.mjs` 16/16 PASS（侧栏顺序/管理员服务器过滤/双栏响应式、新建无扩展名拒绝与 `/` 隐式目录、点击可编辑文件进编辑器、删空目录后目录消失、条目行非投放目标、同服务器左右双向移动、跨服务器复制与覆盖确认）。
+
+
 ## 实测记录
 
 ### 自动化回归（2026-12-17 整理后，全部在临时目录/独立端口运行）
@@ -78,6 +83,7 @@
 | `node tools/tests/verify-webdav.mjs` | 104/104 PASS（隔离 mock 网关：token、WebDAV 全方法、symlink 逃逸、MOVE/COPY 保护与回滚、静态边界、慢 WS） |
 | `node tools/tests/verify-ws-slow.mjs` | PASS（慢 WS 单元检查） |
 | `BITBURNER_URL=http://127.0.0.1:18296 node tools/tests/verify-scroll-browser.mjs`（隔离临时实例，新客户端） | 9/9 PASS（终端起始滚底、上滚后新输出/镜像 patch 不弹底、提交命令跳最新、回底恢复跟随；文档跨 patch 保持滚动、站内跳转回顶、切页恢复位置；主题浏览器跨 patch 保持滚动、关闭截图预览后恢复位置） |
+| `BITBURNER_URL=http://127.0.0.1:18306 node tools/tests/verify-file-manager-browser.mjs`（隔离临时实例，管理员服务器含 home+n00dles 等） | 16/16 PASS（文件管理器侧栏位置/服务器过滤/双栏响应式、无扩展名拒绝、`/` 路径隐式文件夹、点击文件打开编辑器、删空目录后目录消失、文件夹行不可拖放/非投放目标、同服务器双向移动、跨服务器复制+覆盖确认、无浏览器异常） |
 
 ### 历史真实浏览器与交互实测（整理前）
 
@@ -107,6 +113,7 @@
 8. 当前运行环境未安装 `davfs2`，因此 WebDAV 用隔离脚本/HTTP 完整验证协议响应与读写行为，未实际执行内核挂载；支持 WebDAV 的系统可用 Finder/资源管理器/davfs2 挂载 `/dav/`。
 9. **审计残留风险**：见 `docs/AUDIT.md` 末节（存档轮转非整体事务、损坏 current 不自动回退、workspace 跨文件系统 MOVE/崩溃间隙临时项、sanitizer 有意丢弃任意 CSS/外链资源、部分编辑器边界场景仅单测/类型检查/既有 9 项浏览器 e2e 覆盖）。
 10. **中文化边界**：4 个历史 changelog（`source/src/Documentation/doc/en/changelog*.md`）与自动生成的 Netscript API 参考 `source/markdown/bitburner.*.md` 保留英文原文；专有名词/API 命令/枚举标识与城市 ASCII 地图标签按规范保留英文，以保证脚本、存档与协议兼容。
+11. **文件管理器边界**：拖拽/复制/移动仅支持脚本与文本内容文件（与终端 `cp`/`mv` 的文件类型一致）；程序/合约/消息/暗网缓存等不可编辑文件只展示，删除仍经服务端 `file.delete` 按其支持类型处理（`.msg`/暗网缓存等原版 `removeFile` 不支持的会返回错误）；文件夹不可单独新建/删除/拖动，也不作为投放目标，只由文件路径推导，删除其内全部文件后自动消失；不能把文件拖放到文件夹条目，只能投到另一栏当前目录；空文件夹不写入存档（与原版一致）。
 
 ## 复现构建与回归
 
@@ -124,5 +131,6 @@ BITBURNER_WEB_CLIENT_DIR=/tmp/bb-client node tools/tests/verify-client-static.mj
 # PORT=18280 HOST=127.0.0.1 BITBURNER_DATA_DIR=/tmp/bb-data BITBURNER_NO_LEGACY_IMPORT=1 node server/index.mjs
 # BITBURNER_URL=http://127.0.0.1:18280 node tools/tests/verify-browser.mjs
 # BITBURNER_URL=http://127.0.0.1:18280 node tools/tests/verify-scroll-browser.mjs   # 会清空终端，仅用于隔离实例
+# BITBURNER_URL=http://127.0.0.1:18306 node tools/tests/verify-file-manager-browser.mjs  # 仅隔离实例；至少 2 台管理员服务器可测跨服复制
 # BITBURNER_GATEWAY=http://127.0.0.1:18280 node tools/tests/test-ws-clients.mjs
 ```

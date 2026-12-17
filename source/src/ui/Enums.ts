@@ -21,6 +21,7 @@ export enum SimplePage {
   DarkNet = "Dark Net",
   DevMenu = "Dev",
   Factions = "Factions",
+  FileManager = "File Manager",
   Gang = "Gang",
   Go = "IPvGO Subnet",
   Hacknet = "Hacknet",

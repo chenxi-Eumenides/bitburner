@@ -10,8 +10,10 @@
 import { Player } from "@player";
 import { GetServer } from "../Server/AllServers";
 import { resolveFilePath } from "../Paths/FilePath";
-import { resolveScriptFilePath } from "../Paths/ScriptFilePath";
-import { resolveTextFilePath } from "../Paths/TextFilePath";
+import { hasScriptExtension, resolveScriptFilePath } from "../Paths/ScriptFilePath";
+import { hasTextExtension, resolveTextFilePath } from "../Paths/TextFilePath";
+import type { ContentFilePath } from "../Paths/ContentFile";
+import type { BaseServer } from "../Server/BaseServer";
 import { Terminal } from "../Terminal";
 import { AlertEvents } from "../ui/React/AlertManager";
 import { Settings } from "../Settings/Settings";
@@ -164,6 +166,129 @@ function fileWrite(deps: CommandDeps, payload: Record<string, unknown>): Promise
   return Promise.resolve(result);
 }
 
+/** Resolve a player-provided path and ensure it has a script or text extension. */
+function resolveContentFilePath(filename: string): ContentFilePath | null {
+  const path = resolveFilePath(filename);
+  if (!path) return null;
+  if (hasScriptExtension(path)) return path;
+  if (hasTextExtension(path)) return path;
+  return null;
+}
+
+interface FileTransfer {
+  sourceHostname: string;
+  sourceFilename: string;
+  targetHostname: string;
+  targetFilename: string;
+  sourceServer: BaseServer;
+  targetServer: BaseServer;
+  sourcePath: ContentFilePath;
+  targetPath: ContentFilePath;
+  sourceContent: string;
+}
+
+/**
+ * Validate a file.copy / file.move request completely before any mutation:
+ * required fields, both servers, both paths, and the existence of the source
+ * content file.
+ */
+function prepareFileTransfer(payload: Record<string, unknown>): FileTransfer {
+  const sourceHostname = requireString(payload, "sourceHostname");
+  const sourceFilename = requireString(payload, "sourceFilename");
+  const targetHostname = requireString(payload, "targetHostname");
+  const targetFilename = requireString(payload, "targetFilename");
+  const sourceServer = GetServer(sourceHostname);
+  if (sourceServer === null) throw new Error(`找不到服务器：${sourceHostname}`);
+  const targetServer = GetServer(targetHostname);
+  if (targetServer === null) throw new Error(`找不到服务器：${targetHostname}`);
+  const sourcePath = resolveContentFilePath(sourceFilename);
+  if (!sourcePath) throw new Error(`无效的文件路径：${sourceFilename}`);
+  const targetPath = resolveContentFilePath(targetFilename);
+  if (!targetPath) throw new Error(`无效的目标文件路径：${targetFilename}`);
+  if (sourceHostname === targetHostname && sourcePath === targetPath) {
+    throw new Error("源文件与目标文件相同");
+  }
+  const sourceFile = sourceServer.getContentFile(sourcePath);
+  if (sourceFile === null) throw new Error(`找不到文件：${sourceFilename}`);
+  return {
+    sourceHostname,
+    sourceFilename,
+    targetHostname,
+    targetFilename,
+    sourceServer,
+    targetServer,
+    sourcePath,
+    targetPath,
+    sourceContent: sourceFile.content,
+  };
+}
+
+function fileCopy(
+  deps: CommandDeps,
+  payload: Record<string, unknown>,
+): Promise<{ copied: true; overwritten: boolean }> {
+  const transfer = prepareFileTransfer(payload);
+  const { overwritten } = deps.server.writeFile(
+    transfer.targetHostname,
+    transfer.targetFilename,
+    transfer.sourceContent,
+  );
+  deps.enqueueEvent({
+    type: "fileChanged",
+    action: "write",
+    hostname: transfer.targetHostname,
+    filename: transfer.targetFilename,
+  });
+  const result: { copied: true; overwritten: boolean } = { copied: true, overwritten };
+  if (Settings.SaveGameOnFileSave) {
+    return saveGame().then(() => result);
+  }
+  return Promise.resolve(result);
+}
+
+function fileMove(deps: CommandDeps, payload: Record<string, unknown>): Promise<{ moved: true; overwritten: boolean }> {
+  const transfer = prepareFileTransfer(payload);
+  if (hasScriptExtension(transfer.sourcePath) && transfer.sourceServer.isRunning(transfer.sourcePath)) {
+    throw new Error("无法移动正在运行的脚本！");
+  }
+  const { overwritten } = deps.server.writeFile(
+    transfer.targetHostname,
+    transfer.targetFilename,
+    transfer.sourceContent,
+  );
+  const removeStatus = transfer.sourceServer.removeFile(transfer.sourcePath);
+  if (!removeStatus.res) {
+    // Roll back the freshly created target when it did not overwrite an
+    // existing file. An overwritten target cannot be restored, so surface the
+    // original failure instead of hiding it.
+    if (!overwritten) {
+      try {
+        transfer.targetServer.removeFile(transfer.targetPath);
+      } catch {
+        // Best-effort cleanup only.
+      }
+    }
+    throw new Error(removeStatus.msg ?? `无法删除源文件：${transfer.sourceFilename}`);
+  }
+  deps.enqueueEvent({
+    type: "fileChanged",
+    action: "write",
+    hostname: transfer.targetHostname,
+    filename: transfer.targetFilename,
+  });
+  deps.enqueueEvent({
+    type: "fileChanged",
+    action: "delete",
+    hostname: transfer.sourceHostname,
+    filename: transfer.sourceFilename,
+  });
+  const result: { moved: true; overwritten: boolean } = { moved: true, overwritten };
+  if (Settings.SaveGameOnFileSave) {
+    return saveGame().then(() => result);
+  }
+  return Promise.resolve(result);
+}
+
 function fileDelete(deps: CommandDeps, payload: Record<string, unknown>): { deleted: boolean } {
   const hostname = requireString(payload, "hostname");
   const filename = requireString(payload, "filename");
@@ -202,9 +327,7 @@ function mergeSettingObject(target: Record<string, unknown>, value: unknown, lab
       if (!Array.isArray(newValue)) throw new Error(`Setting ${label}.${key} expects an array value`);
       target[key] = cloneSettingValue(newValue);
     } else if (typeof current !== typeof newValue) {
-      throw new Error(
-        `Setting ${label}.${key} type mismatch: expected ${typeof current}, got ${typeof newValue}`,
-      );
+      throw new Error(`Setting ${label}.${key} type mismatch: expected ${typeof current}, got ${typeof newValue}`);
     } else {
       target[key] = newValue;
     }
@@ -383,7 +506,12 @@ async function remoteApiRequest(deps: CommandDeps, payload: Record<string, unkno
         deps.enqueueEvent({ type: "fileChanged", action: "write", hostname: params.server, filename: params.filename });
       }
       if (method === "deleteFile" && typeof params.filename === "string" && typeof params.server === "string") {
-        deps.enqueueEvent({ type: "fileChanged", action: "delete", hostname: params.server, filename: params.filename });
+        deps.enqueueEvent({
+          type: "fileChanged",
+          action: "delete",
+          hostname: params.server,
+          filename: params.filename,
+        });
       }
     }
   }
@@ -408,6 +536,10 @@ function dispatchCommand(deps: CommandDeps, command: CommandRequest): Promise<Co
       return Promise.resolve({ ok: true, result: scriptKill(deps, command.payload) });
     case "file.write":
       return fileWrite(deps, command.payload).then((result) => ({ ok: true, result }));
+    case "file.copy":
+      return fileCopy(deps, command.payload).then((result) => ({ ok: true, result }));
+    case "file.move":
+      return fileMove(deps, command.payload).then((result) => ({ ok: true, result }));
     case "file.delete":
       return Promise.resolve({ ok: true, result: fileDelete(deps, command.payload) });
     case "settings.update":
@@ -488,22 +620,20 @@ export function createCommandRunner(
 
   const run = (command: CommandRequest): Promise<CommandReply> => {
     pending++;
-    const execution = chain.then(
-      (): Promise<CommandOutcome> | CommandOutcome => {
-        if (isRestartPending()) {
-          // Restart barrier: once a switch succeeded no further command may
-          // run on the old engine (especially checkpoints / saves).
-          return { ok: false, error: "Engine is restarting after a save switch; command rejected" };
-        }
-        try {
-          deps.onCommandStart?.(command);
-          return dispatchCommand(deps, command);
-        } catch (error) {
-          // Synchronous validation errors.
-          return { ok: false, error: error instanceof Error ? error.message : String(error) };
-        }
-      },
-    );
+    const execution = chain.then((): Promise<CommandOutcome> | CommandOutcome => {
+      if (isRestartPending()) {
+        // Restart barrier: once a switch succeeded no further command may
+        // run on the old engine (especially checkpoints / saves).
+        return { ok: false, error: "Engine is restarting after a save switch; command rejected" };
+      }
+      try {
+        deps.onCommandStart?.(command);
+        return dispatchCommand(deps, command);
+      } catch (error) {
+        // Synchronous validation errors.
+        return { ok: false, error: error instanceof Error ? error.message : String(error) };
+      }
+    });
     chain = execution.then(
       () => {
         deps.onCommandEnd?.();

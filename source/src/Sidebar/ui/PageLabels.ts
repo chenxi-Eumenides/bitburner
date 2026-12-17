@@ -15,6 +15,7 @@ const PAGE_LABELS: Record<Page, string> = {
   "Dark Net": "暗网",
   Dev: "开发菜单",
   Factions: "派系",
+  "File Manager": "文件管理器",
   Gang: "帮派",
   "IPvGO Subnet": "IPvGO 子网",
   Hacknet: "Hacknet 网络",

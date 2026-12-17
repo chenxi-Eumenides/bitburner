@@ -85,6 +85,8 @@ curl -X POST http://127.0.0.1:8000/api/command \
 | `script.kill` | `{pid}` | 终止运行脚本 |
 | `file.write` | `{hostname, filename, content}` | 写脚本/文本文件（原版支持扩展名） |
 | `file.delete` | `{hostname, filename}` | 删除文件 |
+| `file.copy` | `{sourceHostname, sourceFilename, targetHostname, targetFilename}` | 复制脚本/文本内容文件（可跨服务器），返回 `{copied:true, overwritten}` |
+| `file.move` | `{sourceHostname, sourceFilename, targetHostname, targetFilename}` | 移动脚本/文本内容文件（同路径/运行中脚本拒绝），返回 `{moved:true, overwritten}` |
 | `settings.update` | `{key, value}` 或 `{key, path, value}` | 更新原版 Settings 已有键 |
 | `game.saveNow` | `{emitToast?: false}` | 立即保存当前官方存档 |
 | `game.export` | `{}` | 返回官方存档 base64/base64 与文件名 |
@@ -262,7 +264,7 @@ BITBURNER_FILE_SERVER=1 tools/bitburner.sh restart
 - WebDAV 挂载根：`http://<host>:8000/dav/`（支持 `OPTIONS/PROPFIND/GET/HEAD/PUT/DELETE/MKCOL/MOVE/COPY/PROPPATCH/LOCK/UNLOCK`）
 - REST 直连接口：`/files`（见 9.4）
 
-存储权威仍是服务端游戏状态（原版 `BaseServer.scripts/textFiles` + 官方存档），WebDAV/REST 不是第二份副本：读来自当前视图快照，写/删通过引擎 `file.write`/`file.delete` FIFO 命令执行并广播给所有客户端；本轮修改后“游戏状态为唯一权威”的架构不变。
+存储权威仍是服务端游戏状态（原版 `BaseServer.scripts/textFiles` + 官方存档），WebDAV/REST 与界面文件管理器都不是第二份副本：读来自当前视图快照，写/删/移动/复制通过引擎 `file.write`/`file.delete`/`file.move`/`file.copy` FIFO 命令执行并广播给所有客户端；本轮修改后“游戏状态为唯一权威”的架构不变。
 
 ### 9.2 默认挂载目录结构
 

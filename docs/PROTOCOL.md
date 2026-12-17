@@ -111,6 +111,8 @@
 | `script.kill` | `{ pid: number }` | 原版 killWorkerScriptByPid |
 | `file.write` | `{ hostname, filename, content }` | 原版 BaseServer.writeToContentFile；支持脚本/文本文件；如需保存按原版 Settings.SaveGameOnFileSave 执行 |
 | `file.delete` | `{ hostname, filename }` | 原版 BaseServer.removeFile |
+| `file.copy` | `{ sourceHostname, sourceFilename, targetHostname, targetFilename }` | 读取源脚本/文本内容 → 目标 `writeFile` 覆盖/创建；源保留；触发目标 `fileChanged/write`；保存遵循 `Settings.SaveGameOnFileSave`；返回 `{ copied: true, overwritten }` |
+| `file.move` | `{ sourceHostname, sourceFilename, targetHostname, targetFilename }` | 同 `file.copy` 前置校验（含同路径拒绝、运行中脚本拒绝），写目标后删除源并触发目标 `fileChanged/write`、源 `fileChanged/delete`；返回 `{ moved: true, overwritten }` |
 | `settings.update` | `{ key, value }` 或 `{ key, path: [...], value }` | 仅允许 Settings 已有键；先在深拷贝上完成 path 遍历、对象合并与全部类型校验，通过后一次性应用到原版 Settings；失败不产生部分修改 |
 | `game.import` | `{ saveBase64?: string, saveText?: string, binary?: boolean }` | 读取 gzip/文本/JSON（按实际编码）→ 与启动一致的完整校验（必需模块如 `PlayerSave`/`AllServersSave` 等可解析）→ 关闭保存门并等待在途保存 → 独占写锁下旋转快照/原子写当前档 → 回复成功并排定退出，由网关重启加载；失败返回错误、原档和后续保存能力不受影响 |
 | `game.restoreSnapshot` | `{ index: 1|2|3 }` | 统一编码检测与完整校验快照 → 保存门/独占切换 → 当前档替换 → 回复后重启引擎；失败不进入屏障 |
