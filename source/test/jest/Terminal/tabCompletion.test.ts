@@ -158,6 +158,16 @@ describe("getTabCompletionPossibilities", function () {
     );
   });
 
+  it("completes programs as the first command", async () => {
+    let options = await getTabCompletionPossibilities("NU", root);
+    expect(options).toEqual(["NUKE.exe"]);
+    options = await getTabCompletionPossibilities("nuk", root);
+    expect(options).toEqual(["NUKE.exe"]);
+    // Programs still complete with an explicit relative path, without duplicates
+    options = await getTabCompletionPossibilities("./NU", root);
+    expect(options).toEqual(["./NUKE.exe"]);
+  });
+
   it("autocomplete function", async () => {
     writeFiles();
     const tempAutocomplete = setUpAutocompleteFunction("temp.js");

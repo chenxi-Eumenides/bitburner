@@ -164,10 +164,10 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
   if (onCommand) {
     addAliases();
     addCommands();
+    addPrograms();
     // Allow any relative pathing as a command arg to act as previous ./ command
     if (relativeDir) {
       addScripts();
-      addPrograms();
       addCodingContracts();
     }
   }
