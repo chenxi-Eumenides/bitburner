@@ -62,7 +62,8 @@
 12. **终端提交命令跳到最新（2026-12-18）**：`TerminalInput` 在提交非空命令时触发 `TerminalScrollToBottomEvents`，`TerminalRoot` 立即 `scrollTop = scrollHeight` 并将 `stickToBottom` 重新置为 true；原有上滚保持/回底跟随逻辑不变，命令执行后的新输出继续跟随底部。`verify-scroll-browser.mjs` 新增该项检查（9/9）。
 
 
-13. **双栏文件管理器（2026-12-18）**：新增 `source/src/FileManager/`（`FileManagerRoot`、`FilePanel`、`FileDialogs`、`fileManagerUtils`）并接入侧栏/路由；新增服务端 `file.copy`/`file.move` 命令。真实 Chromium 回归 `verify-file-manager-browser.mjs` 16/16 PASS（侧栏顺序/管理员服务器过滤/双栏响应式、新建无扩展名拒绝与 `/` 隐式目录、点击可编辑文件进编辑器、删空目录后目录消失、条目行非投放目标、同服务器左右双向移动、跨服务器复制与覆盖确认）。
+13. **双栏文件管理器（2026-12-18）**：新增 `source/src/FileManager/`（`FileManagerRoot`、`FilePanel`、`FileDialogs`、`fileManagerUtils`）并接入侧栏/路由；新增服务端 `file.copy`/`file.move` 命令。真实 Chromium 回归 `verify-file-manager-browser.mjs` 17/17 PASS（侧栏顺序/管理员服务器过滤/双栏响应式、主题对比度、新建无扩展名拒绝与 `/` 隐式目录、点击可编辑文件进编辑器、删空目录后目录消失、条目行非投放目标、同服务器左右双向移动、跨服务器复制与覆盖确认）。
+14. **文件管理器配色遵循主题（2026-12-18）**：用户反馈部分文字与背景过近后，排查为 FileManager 使用了主题未配置的 MUI 默认 `text.secondary`/`action`/`divider`/`action.hover`（在暗色背景上接近黑色）。改为与其它页面一致的显式 `Settings.theme.*`：主文本/文件名/路径 `primary`，次级说明/文件 meta/面包屑分隔符/删除图标默认色 `secondary`，面板/对话框背景 `backgroundsecondary` 或 `well`，边框 `welllight`，按钮使用 `button`/`primary`/`warning`/`error` 对应主题色；不可编辑文件移除 `disabled` 0.38 透明度改用 `aria-disabled` 保持可读。`verify-file-manager-browser.mjs` 新增主题对比度断言（17/17 PASS）。
 
 
 ## 实测记录
@@ -83,7 +84,7 @@
 | `node tools/tests/verify-webdav.mjs` | 104/104 PASS（隔离 mock 网关：token、WebDAV 全方法、symlink 逃逸、MOVE/COPY 保护与回滚、静态边界、慢 WS） |
 | `node tools/tests/verify-ws-slow.mjs` | PASS（慢 WS 单元检查） |
 | `BITBURNER_URL=http://127.0.0.1:18296 node tools/tests/verify-scroll-browser.mjs`（隔离临时实例，新客户端） | 9/9 PASS（终端起始滚底、上滚后新输出/镜像 patch 不弹底、提交命令跳最新、回底恢复跟随；文档跨 patch 保持滚动、站内跳转回顶、切页恢复位置；主题浏览器跨 patch 保持滚动、关闭截图预览后恢复位置） |
-| `BITBURNER_URL=http://127.0.0.1:18306 node tools/tests/verify-file-manager-browser.mjs`（隔离临时实例，管理员服务器含 home+n00dles 等） | 16/16 PASS（文件管理器侧栏位置/服务器过滤/双栏响应式、无扩展名拒绝、`/` 路径隐式文件夹、点击文件打开编辑器、删空目录后目录消失、文件夹行不可拖放/非投放目标、同服务器双向移动、跨服务器复制+覆盖确认、无浏览器异常） |
+| `BITBURNER_URL=http://127.0.0.1:18306 node tools/tests/verify-file-manager-browser.mjs`（隔离临时实例，管理员服务器含 home+n00dles 等） | 17/17 PASS（文件管理器侧栏位置/服务器过滤/双栏响应式、主题文字/图标对比度、无扩展名拒绝、`/` 路径隐式文件夹、点击文件打开编辑器、删空目录后目录消失、文件夹行不可拖放/非投放目标、同服务器双向移动、跨服务器复制+覆盖确认、无浏览器异常） |
 
 ### 历史真实浏览器与交互实测（整理前）
 

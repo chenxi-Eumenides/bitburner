@@ -447,6 +447,79 @@ try {
     JSON.stringify({ nonEditable, rowCount: homeRows.length })
   );
 
+  // 2b. Theme contrast: secondary text, icons and borders must be readable on the game's dark theme.
+  const contrastReport = await page.evaluate(`(() => {
+    const parse = (value) => {
+      const match = value && value.match(/rgba?\\(([^)]+)\\)/);
+      if (!match) return null;
+      const parts = match[1].split(',').map((part) => parseFloat(part.trim()));
+      return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    };
+    const composite = (top, bottom) => ({
+      r: top.r * top.a + bottom.r * (1 - top.a),
+      g: top.g * top.a + bottom.g * (1 - top.a),
+      b: top.b * top.a + bottom.b * (1 - top.a),
+      a: 1,
+    });
+    const effectiveBackground = (el) => {
+      const layers = [];
+      for (let cur = el; cur; cur = cur.parentElement) {
+        const color = parse(getComputedStyle(cur).backgroundColor);
+        if (color && color.a > 0) {
+          layers.push(color);
+          if (color.a >= 1) break;
+        }
+      }
+      let background = { r: 0, g: 0, b: 0, a: 1 };
+      for (let i = layers.length - 1; i >= 0; i--) background = composite(layers[i], background);
+      return background;
+    };
+    const luminance = (color) => {
+      const channel = (v) => {
+        const x = v / 255;
+        return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+    };
+    const contrastOf = (el) => {
+      if (!el) return 0;
+      const background = effectiveBackground(el);
+      const foreground = parse(getComputedStyle(el).color);
+      if (!foreground) return 0;
+      const fg = composite(foreground, background);
+      const l1 = luminance(fg), l2 = luminance(background);
+      return Math.round(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)) * 100) / 100;
+    };
+    const pane = document.querySelectorAll('#root .MuiPaper-outlined')[0];
+    const subtitle = [...document.querySelectorAll('p')].find((e) => e.textContent.includes('浏览和管理服务器文件'));
+    const rows = [...pane.querySelectorAll('[data-file-manager-item]')];
+    const editableRow = rows.find((row) => row.querySelector('.MuiListItemText-secondary')?.textContent.includes('可编辑'));
+    const nonEditableRow = rows.find((row) => row.querySelector('.MuiListItemText-secondary')?.textContent.includes('不可编辑'));
+    return {
+      subtitle: contrastOf(subtitle),
+      fileMeta: contrastOf(editableRow?.querySelector('.MuiListItemText-secondary')),
+      nonEditablePrimary: contrastOf(nonEditableRow?.querySelector('.MuiListItemText-primary')),
+      nonEditableMeta: contrastOf(nonEditableRow?.querySelector('.MuiListItemText-secondary')),
+      deleteIcon: contrastOf(editableRow?.querySelector('button[aria-label^="删除"]')),
+      breadcrumbSeparator: contrastOf(pane.querySelector('.MuiBreadcrumbs-separator svg')),
+      nonEditableOpacity: nonEditableRow ? getComputedStyle(nonEditableRow).opacity : null,
+      nonEditableAriaDisabled: nonEditableRow?.querySelector('.MuiListItemButton-root')?.getAttribute('aria-disabled') || null,
+    };
+  })()`);
+  check(
+    "file manager text and icons have readable theme contrast",
+    contrastReport.subtitle >= 4 &&
+      contrastReport.fileMeta >= 4 &&
+      contrastReport.nonEditablePrimary >= 4 &&
+      contrastReport.nonEditableMeta >= 4 &&
+      contrastReport.deleteIcon >= 4 &&
+      contrastReport.breadcrumbSeparator >= 4 &&
+      contrastReport.nonEditableOpacity === "1" &&
+      (!contrastReport.nonEditableAriaDisabled ||
+        contrastReport.nonEditableAriaDisabled === "true"),
+    JSON.stringify(contrastReport)
+  );
+
   // 3. New file dialog: no extension rejected; slash path creates implicit folders.
   await clickPaneButton(0, "新建");
   const createDialogShown = await sleepUntil(

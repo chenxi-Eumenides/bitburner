@@ -57,33 +57,22 @@ export interface FilePanelProps {
   dragState: FileDragState | null;
 }
 
-const breadcrumbButtonSx = {
-  minWidth: 0,
-  px: 0.5,
-  py: 0,
-  textTransform: "none",
-  fontSize: "0.875rem",
-  fontWeight: 600,
-  lineHeight: 1.4,
-  whiteSpace: "nowrap",
-} as const;
-
 function iconForFileKind(kind: FileKind | undefined): React.ReactElement {
   switch (kind) {
     case "script":
-      return <CodeIcon fontSize="small" color="info" />;
+      return <CodeIcon fontSize="small" sx={{ color: Settings.theme.info }} />;
     case "text":
-      return <DescriptionIcon fontSize="small" color="success" />;
+      return <DescriptionIcon fontSize="small" sx={{ color: Settings.theme.success }} />;
     case "program":
-      return <ExtensionIcon fontSize="small" color="secondary" />;
+      return <ExtensionIcon fontSize="small" sx={{ color: Settings.theme.secondary }} />;
     case "contract":
-      return <AssignmentIcon fontSize="small" color="warning" />;
+      return <AssignmentIcon fontSize="small" sx={{ color: Settings.theme.warning }} />;
     case "message":
-      return <EmailIcon fontSize="small" color="action" />;
+      return <EmailIcon fontSize="small" sx={{ color: Settings.theme.info }} />;
     case "cache":
-      return <StorageIcon fontSize="small" color="action" />;
+      return <StorageIcon fontSize="small" sx={{ color: Settings.theme.disabled }} />;
     default:
-      return <DescriptionIcon fontSize="small" color="action" />;
+      return <DescriptionIcon fontSize="small" sx={{ color: Settings.theme.secondary }} />;
   }
 }
 
@@ -103,11 +92,36 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<DirectoryEntry | null>(null);
 
+  const breadcrumbButtonSx = {
+    minWidth: 0,
+    px: 0.5,
+    py: 0,
+    textTransform: "none",
+    fontSize: "0.875rem",
+    fontWeight: 600,
+    lineHeight: 1.4,
+    whiteSpace: "nowrap",
+    color: Settings.theme.primary,
+    backgroundColor: "transparent",
+    border: "none",
+    "&:hover": { backgroundColor: Settings.theme.button, color: Settings.theme.white },
+  } as const;
+
+  const listButtonSx = {
+    color: Settings.theme.primary,
+    backgroundColor: "transparent",
+    "&:hover": { backgroundColor: Settings.theme.button },
+    "&.Mui-focusVisible": {
+      backgroundColor: Settings.theme.button,
+      outline: `1px solid ${Settings.theme.primary}`,
+    },
+  } as const;
+
   function renderBreadcrumb(): React.ReactElement {
     if (position.kind === "servers") {
       return (
-        <Breadcrumbs separator={<ChevronRightIcon fontSize="small" />}>
-          <Typography variant="body2" sx={{ fontWeight: 700 }}>
+        <Breadcrumbs separator={<ChevronRightIcon fontSize="small" sx={{ color: Settings.theme.secondary }} />}>
+          <Typography variant="body2" sx={{ fontWeight: 700, color: Settings.theme.primary }}>
             服务器列表
           </Typography>
         </Breadcrumbs>
@@ -117,7 +131,7 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
     const hostLabel = segments.length === 0 ? `${position.hostname}:/` : position.hostname;
     return (
       <Breadcrumbs
-        separator={<ChevronRightIcon fontSize="small" />}
+        separator={<ChevronRightIcon fontSize="small" sx={{ color: Settings.theme.secondary }} />}
         sx={{ "& .MuiBreadcrumbs-li": { minWidth: 0 }, "& .MuiBreadcrumbs-ol": { flexWrap: "wrap" } }}
       >
         <Button size="small" sx={breadcrumbButtonSx} onClick={() => onPositionChange(SERVER_LIST_POSITION)}>
@@ -176,10 +190,10 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
     if (servers.length === 0) {
       return (
         <Box sx={{ p: 4, textAlign: "center" }}>
-          <Typography variant="body1" sx={{ mb: 0.5 }}>
+          <Typography variant="body1" sx={{ mb: 0.5, color: Settings.theme.primary }}>
             没有可访问的服务器
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: Settings.theme.secondary }}>
             这里会显示拥有管理员权限的服务器（例如 home、已 root 的服务器和已购买的服务器）。
           </Typography>
         </Box>
@@ -191,17 +205,19 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
           <ListItem key={server.hostname} data-file-manager-item disablePadding draggable={false}>
             <ListItemButton
               draggable={false}
+              sx={listButtonSx}
               onClick={() => onPositionChange({ kind: "directory", hostname: server.hostname, path: "" })}
             >
               <ListItemIcon sx={{ minWidth: 36 }}>
-                <ComputerIcon fontSize="small" color="primary" />
+                <ComputerIcon fontSize="small" sx={{ color: Settings.theme.primary }} />
               </ListItemIcon>
               <ListItemText
                 primary={server.hostname}
                 secondary="打开根目录"
-                primaryTypographyProps={{ sx: { fontWeight: 600 } }}
+                primaryTypographyProps={{ sx: { fontWeight: 600, color: Settings.theme.primary } }}
+                secondaryTypographyProps={{ sx: { color: Settings.theme.secondary } }}
               />
-              <ChevronRightIcon fontSize="small" color="action" />
+              <ChevronRightIcon fontSize="small" sx={{ color: Settings.theme.secondary }} />
             </ListItemButton>
           </ListItem>
         ))}
@@ -214,10 +230,10 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
     if (!server) {
       return (
         <Box sx={{ p: 4, textAlign: "center" }}>
-          <Typography variant="body1" sx={{ mb: 0.5 }}>
+          <Typography variant="body1" sx={{ mb: 0.5, color: Settings.theme.primary }}>
             服务器 {hostname} 不存在或当前不可用
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: Settings.theme.secondary }}>
             可点击上方“服务器列表”返回并选择其他服务器。
           </Typography>
         </Box>
@@ -228,10 +244,10 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
     if (folders.length === 0 && files.length === 0) {
       return (
         <Box sx={{ p: 4, textAlign: "center" }}>
-          <Typography variant="body1" sx={{ mb: 0.5 }}>
+          <Typography variant="body1" sx={{ mb: 0.5, color: Settings.theme.primary }}>
             此目录为空
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: Settings.theme.secondary }}>
             点击右上角“新建”创建一个文件。
           </Typography>
         </Box>
@@ -244,13 +260,17 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
           <ListItem key={`folder:${folder.fullPath}`} data-file-manager-item disablePadding draggable={false}>
             <ListItemButton
               draggable={false}
+              sx={listButtonSx}
               onClick={() => onPositionChange({ kind: "directory", hostname, path: folder.fullPath })}
             >
               <ListItemIcon sx={{ minWidth: 36 }}>
-                <FolderIcon fontSize="small" color="warning" />
+                <FolderIcon fontSize="small" sx={{ color: Settings.theme.warning }} />
               </ListItemIcon>
-              <ListItemText primary={folder.name} primaryTypographyProps={{ noWrap: true }} />
-              <ChevronRightIcon fontSize="small" color="action" />
+              <ListItemText
+                primary={folder.name}
+                primaryTypographyProps={{ noWrap: true, sx: { color: Settings.theme.primary } }}
+              />
+              <ChevronRightIcon fontSize="small" sx={{ color: Settings.theme.secondary }} />
             </ListItemButton>
           </ListItem>
         ))}
@@ -270,7 +290,7 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
                 <Box component="span" sx={{ flex: 1, minWidth: 0, display: "flex" }}>
                   <ListItemButton
                     draggable={editable}
-                    disabled={!editable}
+                    aria-disabled={!editable}
                     onDragStart={(event) => {
                       if (editable) onFileDragStart(panelIndex, event, file);
                     }}
@@ -279,16 +299,27 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
                     sx={{
                       flex: 1,
                       minWidth: 0,
-                      cursor: editable ? "grab" : undefined,
-                      opacity: editable ? 1 : 0.65,
+                      color: Settings.theme.primary,
+                      backgroundColor: "transparent",
+                      cursor: editable ? "grab" : "not-allowed",
+                      opacity: 1,
+                      "&:hover": { backgroundColor: editable ? Settings.theme.button : Settings.theme.well },
+                      "&.Mui-focusVisible": {
+                        backgroundColor: editable ? Settings.theme.button : Settings.theme.well,
+                        outline: `1px solid ${editable ? Settings.theme.primary : Settings.theme.welllight}`,
+                      },
                     }}
                   >
                     <ListItemIcon sx={{ minWidth: 36 }}>{iconForFileKind(file.kind)}</ListItemIcon>
                     <ListItemText
                       primary={file.name}
                       secondary={meta}
-                      primaryTypographyProps={{ noWrap: true }}
-                      secondaryTypographyProps={{ noWrap: true, variant: "caption" }}
+                      primaryTypographyProps={{ noWrap: true, sx: { color: Settings.theme.primary } }}
+                      secondaryTypographyProps={{
+                        noWrap: true,
+                        variant: "caption",
+                        sx: { color: Settings.theme.secondary },
+                      }}
                     />
                   </ListItemButton>
                 </Box>
@@ -302,8 +333,8 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
                     mr: 1,
                     ml: 0.5,
                     flexShrink: 0,
-                    color: "text.secondary",
-                    "&:hover": { color: "error.main" },
+                    color: Settings.theme.secondary,
+                    "&:hover": { color: Settings.theme.errorlight, backgroundColor: Settings.theme.button },
                   }}
                 >
                   <DeleteIcon fontSize="small" />
@@ -334,11 +365,10 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
         minHeight: { xs: 320, md: 520 },
         maxHeight: { xs: 520, md: "min(74vh, 760px)" },
         overflow: "hidden",
-        borderWidth: isDropTarget ? 2 : 1,
-        borderColor: isDropTarget ? "primary.main" : "divider",
-        bgcolor: isDropTarget ? "action.hover" : "background.paper",
+        backgroundColor: isDropTarget ? Settings.theme.well : Settings.theme.backgroundsecondary,
+        border: isDropTarget ? `2px solid ${Settings.theme.primary}` : `1px solid ${Settings.theme.welllight}`,
+        boxShadow: isDropTarget ? `0 0 8px ${Settings.theme.primary}` : "none",
         transition: "border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease",
-        boxShadow: isDropTarget ? 6 : 1,
       }}
     >
       <Box
@@ -349,8 +379,8 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
           alignItems: "center",
           gap: 1,
           flexWrap: "wrap",
-          borderBottom: "1px solid",
-          borderColor: "divider",
+          backgroundColor: Settings.theme.backgroundsecondary,
+          borderBottom: `1px solid ${Settings.theme.welllight}`,
         }}
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>{renderBreadcrumb()}</Box>
@@ -363,6 +393,18 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
               disabled={position.kind !== "directory"}
               onClick={() => setCreateDialogOpen(true)}
               aria-label="新建文件"
+              sx={{
+                color: Settings.theme.primary,
+                backgroundColor: Settings.theme.button,
+                borderColor: Settings.theme.welllight,
+                "&:hover": { backgroundColor: Settings.theme.welllight, color: Settings.theme.primary },
+                "&.Mui-disabled": {
+                  color: Settings.theme.secondary,
+                  backgroundColor: Settings.theme.well,
+                  borderColor: Settings.theme.welllight,
+                  opacity: 1,
+                },
+              }}
             >
               新建
             </Button>
@@ -378,15 +420,21 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
           alignItems: "center",
           justifyContent: "space-between",
           gap: 2,
-          borderBottom: "1px solid",
-          borderColor: "divider",
-          bgcolor: "background.default",
+          backgroundColor: Settings.theme.well,
+          borderBottom: `1px solid ${Settings.theme.welllight}`,
         }}
       >
-        <Typography variant="caption" color="text.secondary" noWrap title={fullPathLabel}>
+        <Typography
+          variant="caption"
+          noWrap
+          title={fullPathLabel}
+          sx={{
+            color: position.kind === "directory" ? Settings.theme.primary : Settings.theme.secondary,
+          }}
+        >
           {position.kind === "directory" ? `当前目录：${fullPathLabel}` : "选择服务器开始浏览文件"}
         </Typography>
-        <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }}>
+        <Typography variant="caption" noWrap sx={{ flexShrink: 0, color: Settings.theme.secondary }}>
           {position.kind === "directory" ? "文件夹在前 · 支持跨栏拖拽" : "管理员权限服务器"}
         </Typography>
       </Box>
@@ -396,19 +444,18 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
           sx={{
             px: 2,
             py: 1,
-            bgcolor: "primary.main",
-            color: "primary.contrastText",
-            borderBottom: "1px solid",
-            borderColor: "primary.dark",
+            backgroundColor: Settings.theme.button,
+            color: Settings.theme.primary,
+            borderBottom: `1px solid ${Settings.theme.welllight}`,
           }}
         >
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+          <Typography variant="body2" sx={{ fontWeight: 600, color: Settings.theme.primary }}>
             松开以{dropVerb}到当前目录：{fullPathLabel}
           </Typography>
         </Box>
       )}
 
-      <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
+      <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", backgroundColor: Settings.theme.backgroundsecondary }}>
         {position.kind === "servers" ? renderServers() : renderDirectory(position.hostname, position.path)}
       </Box>
 

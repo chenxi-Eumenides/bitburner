@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 
 import { ToastVariant } from "@enums";
 import { GetServer } from "../Server/AllServers";
+import { Settings } from "../Settings/Settings";
 import { useRerender } from "../ui/React/hooks";
 import { SnackbarEvents } from "../ui/React/Snackbar";
 import { tryCommand } from "../mirror/actions";
@@ -181,13 +182,13 @@ export function FileManagerRoot(): React.ReactElement {
   const pendingVerb = pendingTransfer?.command === "file.move" ? "移动" : "复制";
 
   return (
-    <Box sx={{ p: { xs: 1.5, md: 2 }, maxWidth: 1700, mx: "auto" }}>
+    <Box sx={{ p: { xs: 1.5, md: 2 }, maxWidth: 1700, mx: "auto", color: Settings.theme.primary }}>
       <Box sx={{ mb: 2, display: "flex", alignItems: "baseline", gap: 1.5, flexWrap: "wrap" }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, letterSpacing: 0.5 }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, letterSpacing: 0.5, color: Settings.theme.primary }}>
           文件管理器
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          管理服务器上的脚本与文本文件；拖拽文件到另一栏的当前目录可移动或复制
+        <Typography variant="body2" sx={{ color: Settings.theme.secondary }}>
+          浏览和管理服务器文件；点击可编辑的脚本或文本文件在脚本编辑器中打开，拖拽文件到另一栏的当前目录可移动或复制
         </Typography>
       </Box>
 
@@ -222,24 +223,62 @@ export function FileManagerRoot(): React.ReactElement {
       </Box>
 
       {pendingTransfer && (
-        <Dialog open onClose={() => setPendingTransfer(null)} maxWidth="sm" fullWidth>
-          <DialogTitle>覆盖文件</DialogTitle>
-          <DialogContent dividers>
-            <Typography variant="body2" sx={{ mb: 1.5 }}>
+        <Dialog
+          open
+          onClose={() => setPendingTransfer(null)}
+          maxWidth="sm"
+          fullWidth
+          PaperProps={{
+            sx: {
+              backgroundColor: Settings.theme.backgroundsecondary,
+              border: `1px solid ${Settings.theme.welllight}`,
+            },
+          }}
+        >
+          <DialogTitle sx={{ color: Settings.theme.primary }}>覆盖文件</DialogTitle>
+          <DialogContent dividers sx={{ borderColor: Settings.theme.welllight }}>
+            <Typography variant="body2" sx={{ mb: 1.5, color: Settings.theme.secondary }}>
               目标位置已存在同名文件，确认后将把以下文件{pendingVerb}到目标位置并覆盖已有文件：
             </Typography>
-            <Box sx={{ p: 1.5, borderRadius: 1, bgcolor: "action.hover" }}>
-              <Typography variant="body2" sx={{ mb: 0.5 }}>
+            <Box
+              sx={{
+                p: 1.5,
+                borderRadius: 1,
+                backgroundColor: Settings.theme.well,
+                border: `1px solid ${Settings.theme.welllight}`,
+              }}
+            >
+              <Typography variant="body2" sx={{ mb: 0.5, color: Settings.theme.primary }}>
                 来源：{formatServerFile(pendingTransfer.sourceHostname, pendingTransfer.sourceFilename)}
               </Typography>
-              <Typography variant="body2" sx={{ wordBreak: "break-all" }}>
+              <Typography variant="body2" sx={{ wordBreak: "break-all", color: Settings.theme.primary }}>
                 目标：{formatServerFile(pendingTransfer.targetHostname, pendingTransfer.targetFilename)}
               </Typography>
             </Box>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => setPendingTransfer(null)}>取消</Button>
-            <Button variant="contained" color="warning" onClick={confirmPendingTransfer}>
+            <Button
+              onClick={() => setPendingTransfer(null)}
+              sx={{
+                color: Settings.theme.primary,
+                backgroundColor: Settings.theme.button,
+                borderColor: Settings.theme.welllight,
+                "&:hover": { backgroundColor: Settings.theme.welllight, color: Settings.theme.primary },
+              }}
+            >
+              取消
+            </Button>
+            <Button
+              variant="contained"
+              color="warning"
+              onClick={confirmPendingTransfer}
+              sx={{
+                backgroundColor: Settings.theme.warning,
+                color: Settings.theme.black,
+                border: `1px solid ${Settings.theme.welllight}`,
+                "&:hover": { backgroundColor: Settings.theme.warninglight, color: Settings.theme.black },
+              }}
+            >
               确认覆盖
             </Button>
           </DialogActions>
