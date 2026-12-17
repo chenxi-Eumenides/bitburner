@@ -1,0 +1,105 @@
+import React from "react";
+import { CONSTANTS } from "../Constants";
+import { AugmentationName } from "@enums";
+import { GraftableAugmentations } from "../PersonObjects/Grafting/ui/GraftingRoot";
+import { Player } from "@player";
+import { PlayerBaseWork, WorkType } from "./Work";
+import { graftingIntBonus } from "../PersonObjects/Grafting/GraftingHelpers";
+import { applyAugmentation } from "../Augmentation/AugmentationHelpers";
+import { dialogBoxCreate } from "../ui/React/DialogBox";
+import { makeSerializable } from "../utils/GenericReviver";
+import { GraftableAugmentation } from "../PersonObjects/Grafting/GraftableAugmentation";
+import { Augmentations } from "../Augmentation/Augmentations";
+
+export const isGraftingWork = (w: PlayerBaseWork | null): w is GraftingWork =>
+  w !== null && w.type === WorkType.GRAFTING;
+
+interface GraftingWorkParams {
+  augmentation: AugmentationName;
+  singularity: boolean;
+}
+
+export class GraftingWork extends PlayerBaseWork {
+  augmentation: AugmentationName;
+  unitCompleted: number;
+  unitRate: number;
+
+  constructor(params?: GraftingWorkParams) {
+    super(WorkType.GRAFTING, params?.singularity ?? true);
+    this.unitCompleted = 0;
+    this.unitRate = 0;
+    this.augmentation = params?.augmentation ?? AugmentationName.Targeting1;
+    const gAugs = GraftableAugmentations();
+    if (params) Player.loseMoney(gAugs[this.augmentation].cost, "augmentations");
+  }
+
+  unitNeeded(): number {
+    return new GraftableAugmentation(Augmentations[this.augmentation]).time;
+  }
+
+  process(cycles: number): boolean {
+    const focusBonus = Player.focusPenalty();
+    this.cyclesWorked += cycles;
+    this.unitRate = CONSTANTS.MilliPerCycle * graftingIntBonus() * focusBonus;
+    this.unitCompleted += this.unitRate * cycles;
+    return this.unitCompleted >= this.unitNeeded();
+  }
+
+  finish(cancelled: boolean): void {
+    const augName = this.augmentation;
+    if (!cancelled) {
+      applyAugmentation({ name: augName, level: 1 });
+
+      // Remove this augmentation from the list of queued augmentations.
+      for (let i = 0; i < Player.queuedAugmentations.length; ++i) {
+        if (Player.queuedAugmentations[i].name === augName) {
+          Player.queuedAugmentations.splice(i, 1);
+          break;
+        }
+      }
+
+      if (!Player.hasAugmentation(AugmentationName.CongruityImplant, true)) {
+        Player.entropy += 1;
+        Player.applyEntropy(Player.entropy);
+      }
+
+      if (!this.singularity) {
+        dialogBoxCreate(
+          <>
+            You've finished grafting {augName}.<br />
+            The augmentation has been applied to your body
+            {Player.hasAugmentation(AugmentationName.CongruityImplant, true) ? "." : ", but you feel a bit off."}
+          </>,
+        );
+      }
+    } else if (cancelled && !this.singularity) {
+      dialogBoxCreate(
+        <>
+          You cancelled the grafting of {augName}.
+          <br />
+          Your money was not returned to you.
+        </>,
+      );
+    }
+
+    // Intelligence gain
+    if (!cancelled) {
+      Player.gainIntelligenceExp(
+        (CONSTANTS.IntelligenceGraftBaseExpGain * this.cyclesWorked * CONSTANTS.MilliPerCycle) / 10000,
+      );
+    }
+
+    this.resolveNextCompletion();
+  }
+
+  APICopy() {
+    return {
+      type: WorkType.GRAFTING as const,
+      cyclesWorked: this.cyclesWorked,
+      augmentation: this.augmentation,
+      nextCompletion: this.nextCompletion,
+    };
+  }
+
+  static includedKeys = makeSerializable("GraftingWork", GraftingWork);
+}

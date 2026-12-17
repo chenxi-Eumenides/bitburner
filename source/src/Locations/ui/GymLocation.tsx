@@ -1,0 +1,62 @@
+/**
+ * React Subcomponent for displaying a location's UI, when that location is a gym
+ *
+ * This subcomponent renders all of the buttons for training at the gym
+ */
+import * as React from "react";
+import Button from "@mui/material/Button";
+
+import { Location } from "../Location";
+
+import { Player } from "@player";
+
+import { Money } from "../../ui/React/Money";
+import { Page, Router } from "../../ui/Router";
+import { Box } from "@mui/material";
+import { ClassWork, Classes } from "../../Work/ClassWork";
+import { calculateCost } from "../../Work/Formulas";
+import { GymType } from "@enums";
+import { IS_CLIENT } from "../../mirror/bypass";
+import { callAction } from "../../mirror/actions";
+
+interface IProps {
+  loc: Location;
+}
+
+export function GymLocation(props: IProps): React.ReactElement {
+  function train(stat: GymType): void {
+    if (IS_CLIENT) {
+      callAction("world.startGymWork", [props.loc.name, stat]);
+      Router.toPage(Page.Work);
+      return;
+    }
+    Player.startWork(
+      new ClassWork({
+        classType: stat,
+        location: props.loc.name,
+        singularity: false,
+      }),
+    );
+    Player.startFocusing();
+    Router.toPage(Page.Work);
+  }
+
+  const cost = calculateCost(Classes[GymType.strength], props.loc);
+
+  return (
+    <Box sx={{ display: "grid", width: "fit-content" }}>
+      <Button onClick={() => train(GymType.strength)}>
+        Train Strength (<Money money={cost} forPurchase={true} /> / sec)
+      </Button>
+      <Button onClick={() => train(GymType.defense)}>
+        Train Defense (<Money money={cost} forPurchase={true} /> / sec)
+      </Button>
+      <Button onClick={() => train(GymType.dexterity)}>
+        Train Dexterity (<Money money={cost} forPurchase={true} /> / sec)
+      </Button>
+      <Button onClick={() => train(GymType.agility)}>
+        Train Agility (<Money money={cost} forPurchase={true} /> / sec)
+      </Button>
+    </Box>
+  );
+}

@@ -1,0 +1,153 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(here, "..", "..");
+
+/** Default values written to config.json on first run. */
+export const DEFAULT_CONFIG = {
+  port: 8000,
+  host: "0.0.0.0",
+  dataDir: "data/runtime",
+  remoteApiPort: 0,
+  legacySavePath: "data/legacy-import/bitburner-save-v3.0.2.json.gz",
+  noLegacyImport: false,
+  bodyLimitBytes: 50 * 1024 * 1024,
+  fileServer: {
+    enabled: false,
+    token: "",
+    workspaceDir: "data/workspace",
+  },
+};
+
+function parseBool(value, key) {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number" && (value === 0 || value === 1)) return value === 1;
+  if (typeof value === "string") {
+    const lower = value.trim().toLowerCase();
+    if (["1", "true", "yes", "on"].includes(lower)) return true;
+    if (["0", "false", "no", "off"].includes(lower)) return false;
+  }
+  throw new Error(`config.${key} must be a boolean`);
+}
+
+function parseIntStrict(value, key, fallback) {
+  if (value === undefined || value === null || value === "") return fallback;
+  const n = typeof value === "number" ? value : Number(String(value).trim());
+  if (!Number.isInteger(n)) throw new Error(`config.${key} must be an integer`);
+  return n;
+}
+
+function readString(value, key, fallback) {
+  if (value === undefined || value === null) return fallback;
+  if (typeof value !== "string") throw new Error(`config.${key} must be a string`);
+  return value;
+}
+
+function loadConfigFile(configPath) {
+  if (!fs.existsSync(configPath)) {
+    fs.mkdirSync(path.dirname(configPath), { recursive: true });
+    fs.writeFileSync(configPath, JSON.stringify(DEFAULT_CONFIG, null, 2) + "\n", "utf8");
+    return { raw: JSON.parse(JSON.stringify(DEFAULT_CONFIG)), created: true };
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(configPath, "utf8"));
+  } catch (err) {
+    throw new Error(`Cannot parse config file ${configPath}: ${err.message}`);
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error(`Config file ${configPath} must contain a JSON object`);
+  }
+  return { raw: parsed, created: false };
+}
+
+function envBool(env, key, fallback) {
+  if (env[key] === undefined || env[key] === "") return fallback;
+  return parseBool(env[key], key);
+}
+
+/**
+ * Load gateway configuration: defaults < config.json < environment variables.
+ *
+ * Config path: BITBURNER_CONFIG (resolved relative to project root) or
+ * <root>/config.json. The file is generated with defaults if missing.
+ * Relative paths in config.json are resolved relative to the project root.
+ */
+export function loadConfig(env = process.env) {
+  const root = ROOT;
+  const configPath = path.resolve(root, env.BITBURNER_CONFIG?.trim() || "config.json");
+  const { raw, created } = loadConfigFile(configPath);
+
+  const rawFileServer = raw.fileServer ?? {};
+
+  // File values (validate early so typos fail fast with a clear message).
+  const filePort = parseIntStrict(raw.port, "port", DEFAULT_CONFIG.port);
+  const fileHost = readString(raw.host, "host", DEFAULT_CONFIG.host);
+  const fileDataDir = readString(raw.dataDir, "dataDir", DEFAULT_CONFIG.dataDir);
+  const fileRemoteApiPort = parseIntStrict(raw.remoteApiPort, "remoteApiPort", DEFAULT_CONFIG.remoteApiPort);
+  const fileLegacySavePath = readString(raw.legacySavePath, "legacySavePath", DEFAULT_CONFIG.legacySavePath);
+  const fileNoLegacyImport = parseBool(raw.noLegacyImport ?? DEFAULT_CONFIG.noLegacyImport, "noLegacyImport");
+  const fileBodyLimit = parseIntStrict(raw.bodyLimitBytes, "bodyLimitBytes", DEFAULT_CONFIG.bodyLimitBytes);
+  const fileServerEnabled = parseBool(
+    rawFileServer.enabled ?? DEFAULT_CONFIG.fileServer.enabled,
+    "fileServer.enabled",
+  );
+  const fileServerToken = readString(
+    rawFileServer.token,
+    "fileServer.token",
+    DEFAULT_CONFIG.fileServer.token,
+  );
+  const fileWorkspaceDir = readString(
+    rawFileServer.workspaceDir,
+    "fileServer.workspaceDir",
+    DEFAULT_CONFIG.fileServer.workspaceDir,
+  );
+
+  // Environment variables override the file (useful for one-off/CI runs).
+  const port = parseIntStrict(env.PORT, "PORT", filePort);
+  if (port < 1 || port > 65535) throw new Error("port must be between 1 and 65535");
+  const host = env.HOST?.trim() || fileHost;
+  const dataDirInput = env.BITBURNER_DATA_DIR?.trim() || fileDataDir;
+  const dataDir = path.resolve(root, dataDirInput);
+  const remoteApiPort = parseIntStrict(env.REMOTE_API_PORT, "REMOTE_API_PORT", fileRemoteApiPort);
+  if (remoteApiPort < 0 || remoteApiPort > 65535) throw new Error("remoteApiPort must be between 0 and 65535");
+  const engineHostPath = path.resolve(
+    env.BITBURNER_ENGINE_HOST?.trim() || path.join(root, "server", "engine-host.mjs"),
+  );
+  const webClientDir = path.resolve(
+    env.BITBURNER_WEB_CLIENT_DIR?.trim() || path.join(root, "web-client"),
+  );
+  const zhDir = path.resolve(env.BITBURNER_ZH_DIR?.trim() || path.join(root, "zh"));
+  const legacySavePath = path.resolve(
+    root,
+    env.BITBURNER_LEGACY_SAVE?.trim() || fileLegacySavePath,
+  );
+  const noLegacyImport = envBool(env, "BITBURNER_NO_LEGACY_IMPORT", fileNoLegacyImport);
+  const bodyLimitBytes = parseIntStrict(env.BITBURNER_BODY_LIMIT, "BITBURNER_BODY_LIMIT", fileBodyLimit);
+  const fileEnabled = envBool(env, "BITBURNER_FILE_SERVER", fileServerEnabled);
+  const tokenFromEnv = env.BITBURNER_FILE_TOKEN !== undefined ? env.BITBURNER_FILE_TOKEN.trim() : fileServerToken.trim();
+  const workspaceDirInput =
+    env.BITBURNER_WORKSPACE_DIR?.trim() || env.BITBURNER_FILE_WORKSPACE?.trim() || fileWorkspaceDir;
+  const workspaceDir = path.resolve(root, workspaceDirInput);
+
+  return {
+    root,
+    configPath,
+    configCreated: created,
+    port,
+    host,
+    dataDir,
+    remoteApiPort,
+    engineHostPath,
+    webClientDir,
+    zhDir,
+    legacySavePath,
+    noLegacyImport,
+    bodyLimitBytes,
+    fileServerEnabled: fileEnabled,
+    fileServerToken: tokenFromEnv,
+    workspaceDir,
+  };
+}

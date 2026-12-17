@@ -1,0 +1,95 @@
+import React, { useState } from "react";
+
+import { Faction } from "../Faction";
+import { Player } from "@player";
+import { canDonate, donate, repFromDonation } from "../formulas/donation";
+import { Favor } from "../../ui/React/Favor";
+
+import { Money } from "../../ui/React/Money";
+import { Reputation } from "../../ui/React/Reputation";
+
+import { dialogBoxCreate } from "../../ui/React/DialogBox";
+import { IS_CLIENT } from "../../mirror/bypass";
+import { tryAction } from "../../mirror/actions";
+
+import Typography from "@mui/material/Typography";
+import Paper from "@mui/material/Paper";
+import Button from "@mui/material/Button";
+import { NumberInput } from "../../ui/React/NumberInput";
+import MathNotation from "../../Documentation/data/MathNotation.json";
+import { MathNotationOutput } from "../../Documentation/ui/MathNotationOutput";
+
+type DonateOptionProps = {
+  faction: Faction;
+  disabled: boolean;
+  favorToDonate: number;
+  rerender: () => void;
+};
+
+/** React component for a donate option on the Faction UI */
+export function DonateOption({ faction, favorToDonate, disabled, rerender }: DonateOptionProps): React.ReactElement {
+  const [donateAmt, setDonateAmt] = useState<number>(NaN);
+
+  function onDonate(): void {
+    let repGain: number;
+    if (IS_CLIENT) {
+      const result = tryAction("faction.donate", [faction.name, donateAmt]);
+      if (!result.ok) {
+        dialogBoxCreate(result.error ?? `Failed to donate to ${faction.name}.`);
+        return;
+      }
+      repGain = Number(result.result ?? 0);
+    } else {
+      repGain = donate(donateAmt, faction);
+    }
+    if (repGain > 0) {
+      dialogBoxCreate(
+        <>
+          You just donated <Money money={donateAmt} /> to {faction.name} to gain <Reputation reputation={repGain} />{" "}
+          reputation.
+        </>,
+      );
+      rerender();
+    }
+  }
+
+  function Status(): React.ReactElement {
+    if (isNaN(donateAmt)) return <></>;
+    if (!canDonate(donateAmt)) {
+      if (Player.money < donateAmt) return <Typography>Insufficient funds</Typography>;
+      return <Typography>Invalid donate amount entered!</Typography>;
+    }
+    return (
+      <Typography>
+        This donation will result in <Reputation reputation={repFromDonation(donateAmt, Player)} /> reputation gain
+      </Typography>
+    );
+  }
+
+  return (
+    <Paper sx={{ my: 1, p: 1 }}>
+      <Status />
+      {disabled ? (
+        <Typography>
+          Unlock donations at <Favor favor={favorToDonate} /> favor with {faction.name}
+        </Typography>
+      ) : (
+        <>
+          <NumberInput
+            onChange={setDonateAmt}
+            placeholder={"Donation amount"}
+            disabled={disabled}
+            InputProps={{
+              endAdornment: (
+                <Button onClick={onDonate} disabled={disabled || !canDonate(donateAmt)}>
+                  donate
+                </Button>
+              ),
+            }}
+          />
+          <MathNotationOutput notation={MathNotation.RepDonation} />
+        </>
+      )}
+    </Paper>
+  );
+}

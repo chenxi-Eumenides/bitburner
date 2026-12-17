@@ -1,0 +1,77 @@
+import type { Bladeburner } from "../Bladeburner";
+
+import React, { useMemo } from "react";
+import { CopyableText } from "../../ui/React/CopyableText";
+import { formatBigNumber } from "../../ui/formatNumber";
+import { Box, IconButton, Paper, Tooltip, Typography } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
+import CloseIcon from "@mui/icons-material/Close";
+import { Skill } from "../Skill";
+import { dialogBoxCreate } from "../../ui/React/DialogBox";
+import { IS_CLIENT } from "../../mirror/bypass";
+import { tryAction } from "../../mirror/actions";
+
+interface SkillElemProps {
+  skill: Skill;
+  bladeburner: Bladeburner;
+  onUpgrade: () => void;
+}
+
+export function SkillElem({ skill, bladeburner, onUpgrade }: SkillElemProps): React.ReactElement {
+  const skillName = skill.name;
+  const skillLevel = bladeburner.getSkillLevel(skillName);
+  const pointCost = useMemo(() => skill.calculateCost(skillLevel), [skill, skillLevel]);
+  // Use skill.canUpgrade() instead of reimplementing all conditional checks.
+  const check = skill.canUpgrade(bladeburner, 1);
+  /**
+   * maxLvl is only useful when we check if we should show "MAX LEVEL". For the check of the icon button, we don't need
+   * it. This condition is checked in skill.canUpgrade().
+   */
+  const maxLvl = skill.maxLvl ? skillLevel >= skill.maxLvl : false;
+
+  function onClick(): void {
+    if (IS_CLIENT) {
+      const result = tryAction("bladeburner.upgradeSkill", [skillName]);
+      if (!result.ok) {
+        dialogBoxCreate(result.error ?? `Failed to upgrade ${skillName}.`);
+        return;
+      }
+      const upgradeResult = result.result as { success?: boolean; message?: string } | undefined;
+      if (upgradeResult && !upgradeResult.success) {
+        dialogBoxCreate(upgradeResult.message ?? `Cannot upgrade ${skillName}.`);
+      }
+      onUpgrade();
+      return;
+    }
+    bladeburner.upgradeSkill(skillName);
+    onUpgrade();
+  }
+
+  return (
+    <Paper sx={{ my: 1, p: 1 }}>
+      <Box display="flex" flexDirection="row" alignItems="center">
+        <CopyableText variant="h6" color="primary" value={skillName} />
+        {!check.available ? (
+          <Tooltip title={check.error}>
+            <span>
+              <IconButton disabled>
+                <CloseIcon />
+              </IconButton>
+            </span>
+          </Tooltip>
+        ) : (
+          <IconButton onClick={onClick}>
+            <AddIcon />
+          </IconButton>
+        )}
+      </Box>
+      <Typography>Level: {formatBigNumber(skillLevel)}</Typography>
+      {maxLvl ? (
+        <Typography>MAX LEVEL</Typography>
+      ) : (
+        <Typography>Skill Points required: {formatBigNumber(pointCost)}</Typography>
+      )}
+      <Typography>{skill.desc}</Typography>
+    </Paper>
+  );
+}
