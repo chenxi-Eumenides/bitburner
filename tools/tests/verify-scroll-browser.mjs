@@ -257,6 +257,79 @@ try {
     beforeLeave === 420 && returned === 420 && returnedAfterPatches === 420,
     JSON.stringify({ beforeLeave, returned, returnedAfterPatches })
   );
+
+  // 7. Theme Browser keeps the window scroll position across mirror patches.
+  await clickNav(page, "设置");
+  await page.waitFor(
+    `[...document.querySelectorAll('button')].some((e) => e.innerText.trim() === '主题浏览器')`,
+    { timeoutMs: 8000 }
+  );
+  const openedThemeBrowser = await page.evaluate(`(() => {
+    const button = [...document.querySelectorAll('button')].find((e) => e.innerText.trim() === '主题浏览器');
+    if (!button) return false;
+    button.click();
+    return true;
+  })()`);
+  const themePageLoaded = await sleepUntil(async () => {
+    return await page.evaluate(`(() =>
+      [...document.querySelectorAll('button')].some((e) => e.innerText.trim() === '使用') &&
+      document.documentElement.scrollHeight > innerHeight + 500
+    )()`);
+  }, 6000);
+  await sleep(500);
+  await page.evaluate(`window.scrollTo(0, 600)`);
+  await sleep(150);
+  const themeScrolled = await page.evaluate(`window.scrollY`);
+  const themeVersionBefore = await getVersion();
+  await sleep(1100);
+  const themeAfterWait = await page.evaluate(`window.scrollY`);
+  const themeVersionAfter = await getVersion();
+  check(
+    "theme browser scroll position persists across mirror patches",
+    openedThemeBrowser &&
+      themePageLoaded &&
+      themeScrolled === 600 &&
+      themeAfterWait === 600 &&
+      themeVersionAfter > themeVersionBefore,
+    JSON.stringify({
+      openedThemeBrowser,
+      themePageLoaded,
+      themeScrolled,
+      themeAfterWait,
+      themeVersionBefore,
+      themeVersionAfter,
+    })
+  );
+
+  // 8. Opening/closing the theme screenshot preview restores the saved scroll.
+  const zoomed = await page.evaluate(`(() => {
+    const img = [...document.querySelectorAll('img')].find((e) => e.alt.endsWith('主题截图'));
+    if (!img) return false;
+    img.click();
+    return true;
+  })()`);
+  await sleep(250);
+  await page.send("Input.dispatchKeyEvent", {
+    type: "rawKeyDown",
+    key: "Escape",
+    code: "Escape",
+    windowsVirtualKeyCode: 27,
+    nativeVirtualKeyCode: 27,
+  });
+  await page.send("Input.dispatchKeyEvent", {
+    type: "keyUp",
+    key: "Escape",
+    code: "Escape",
+    windowsVirtualKeyCode: 27,
+    nativeVirtualKeyCode: 27,
+  });
+  await sleep(600);
+  const afterZoomClose = await page.evaluate(`window.scrollY`);
+  check(
+    "theme browser restores scroll after closing zoom preview",
+    zoomed && afterZoomClose === 600,
+    JSON.stringify({ zoomed, afterZoomClose })
+  );
 } finally {
   await page.close();
 }

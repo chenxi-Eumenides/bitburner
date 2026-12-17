@@ -58,7 +58,7 @@ node tools/tests/verify-gateway.mjs             # HTTP/WS/Remote API/守护重�
 node tools/tests/verify-client-static.mjs       # 客户端产物与无本地引擎约束
 BITBURNER_GATEWAY=http://127.0.0.1:8000 node tools/tests/test-ws-clients.mjs # 双客户端协议
 node tools/tests/verify-browser.mjs             # 真实 Chromium 双页中文 UI/终端/设置/编辑器同步
-node tools/tests/verify-scroll-browser.mjs      # 真实 Chromium 滚动回归：终端上滚保持/回底跟随、文档滚动保持/跳转回顶/切页恢复
+node tools/tests/verify-scroll-browser.mjs      # 真实 Chromium 滚动回归：终端、文档、主题浏览器滚动保持/跟随/恢复
 node tools/tests/verify-audit-core.mjs          # 审计回归：存档轮转/重启屏障/文本旧档/命令校验
 node tools/tests/verify-webdav.mjs              # WebDAV/文件服务器/静态边界/符号链接/同路径保护
 node tools/tests/verify-ws-slow.mjs             # 慢 WebSocket 客户端发送保护单元检查

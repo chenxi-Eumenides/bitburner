@@ -1,6 +1,6 @@
 import type { Bladeburner } from "../Bladeburner";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useLayoutEffect } from "react";
 import { KEY } from "../../utils/KeyboardEventKey";
 
 import { Box, List, ListItem, Paper, TextField, Typography } from "@mui/material";
@@ -178,19 +178,26 @@ interface ILogProps {
 
 function Logs({ entries }: ILogProps): React.ReactElement {
   const scrollHook = useRef<HTMLUListElement>(null);
+  const stickToBottom = useRef(true);
 
-  // TODO unplanned: Text gets shifted up as new entries appear, if the user scrolled up it should attempt to keep the text focused
-  function scrollToBottom(): void {
-    if (!scrollHook.current) return;
-    scrollHook.current.scrollTop = scrollHook.current.scrollHeight;
+  // Follow new console output only while the user is at the bottom, so
+  // scrolling up to read earlier output is not undone by the next update.
+  useLayoutEffect(() => {
+    const hook = scrollHook.current;
+    if (hook !== null && stickToBottom.current) {
+      hook.scrollTop = hook.scrollHeight;
+    }
+  });
+
+  function handleScroll(): void {
+    const hook = scrollHook.current;
+    if (hook === null) return;
+    const distanceToBottom = hook.scrollHeight - hook.scrollTop - hook.clientHeight;
+    stickToBottom.current = distanceToBottom <= 24;
   }
 
-  useEffect(() => {
-    scrollToBottom();
-  }, [entries.length]);
-
   return (
-    <List sx={{ height: "100%", overflow: "auto", p: 1 }} ref={scrollHook}>
+    <List sx={{ height: "100%", overflow: "auto", p: 1 }} ref={scrollHook} onScroll={handleScroll}>
       {entries && entries.map((log: string, i: number) => <Line key={i} content={log} />)}
     </List>
   );

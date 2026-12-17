@@ -4,6 +4,11 @@
 
 2026-12-18 缓存更新修复：刷新后仍复现旧滚动问题是浏览器继续命中旧 `main.bundle.js`——网关对 `/dist/*` 返回 `Cache-Control: public, max-age=3600`，而 webpack 产物文件名固定为 `main.bundle.js`/`vendor.bundle.js`。`tools/build-client.sh` 现在在 `index.html` 的脚本引用上追加构建哈希 `?v=<12位sha256>`（`index.html` 本身 `no-cache`），正常刷新即请求新 URL；当前线上首页已输出带版本查询的脚本引用。已重新部署 `web-client/` 并按约定重启服务。
 
+2026-12-18 全站滚动审计：逐个检查了所有 `scrollTo`/`scrollTop`/`scrollIntoView` 调用点与无依赖 `useEffect`，并在隔离实例上用真实 Chromium 遍历侧栏页面、设置各标签页、派系页与主题浏览器。除已修复的终端/文档外，发现并修复：
+- 主题浏览器：原 `useEffect` 无依赖，每次镜像重渲染都会把窗口滚回 `previousScrollY`；改为显式 `scrollRestoreToken`，仅在主题切换/撤销、截图预览打开/关闭后恢复滚动。
+- Bladeburner 控制台：日志原先按 `entries.length` 变化强制滚底；改为与终端一致的“仅在底部时跟随新输出”，上滚阅读不被新日志打断。
+其余页面/弹窗滚动位置在镜像 patch 下保持稳定（`verify-scroll-browser.mjs` 已扩展到 8/8，覆盖主题浏览器滚动与预览关闭）。
+
 阶段 0→1→2→3 已实现并实测；玩家代理与教程代理均已实际游玩。之后完成了改动代码审计、问题修复、代码/目录结构整理、项目清理与单根 Git 仓库提交。当前磁盘上的本地 `config.json` 为 `port=9990`、`fileServer.enabled=true`（运行时本地配置，已忽略不提交），已有服务进程 **pid 2912164** 监听 `0.0.0.0:9990`；本次中文化未停止、重启或修改该运行进程及其 `data/runtime`。正式 `web-client/` 与 `source/server-build/` 已重新构建为最新原生简体中文代码（`web-client/index.html` 不再加载 `/zh` 动态注入脚本）：网关静态服务即时读取到新的 `web-client/`，服务端引擎/网关新构建在下次人工重启（`tools/bitburner.sh restart`）后生效。当前 runtime 仍是全新新档状态，已完成 `PLAY_GUIDE.md` 阶段 0+1（`first-hack.js` 3 线程，PID 1）。
 
 ## 当前运行实例
@@ -47,6 +52,9 @@
 9. **滚动稳定性修复（2026-12-18）**：终端仅当用户处于底部（24px 阈值）时跟随新输出，上滚后保持位置，回到底部后恢复跟随，清屏时重置回底；文档主页/弹窗仅在页面变化时回到顶部/恢复保存位置，不再随镜像快照 patch 重渲染重置滚动。回归脚本 `tools/tests/verify-scroll-browser.mjs`（真实 Chromium）：新客户端 6/6 PASS，旧客户端同用例 4/6（复现两项原问题）。
 10. **客户端缓存破除（2026-12-18）**：`tools/build-client.sh` 对 index.html 中 `dist/*.bundle.js` 的 `src` 追加 12 位构建哈希查询（`?v=<sha256前12位>`），解决固定文件名 + `/dist/*` 一小时缓存导致的刷新仍执行旧脚本；`verify-client-static.mjs` 新增检查（41/41）。
 
+11. **主题浏览器与 Bladeburner 控制台滚动修复（2026-12-18）**：`ThemeBrowser` 去掉每次渲染都执行的 `requestAnimationFrame(scrollTo(previousScrollY))`，改为仅在页面自身动作后恢复滚动；`Bladeburner/ui/Console.tsx` 日志列表改为粘底跟随（`useLayoutEffect` + `onScroll`，距底 24px），上滚保持位置。全站扫描未发现其他会重置滚动的页面代码。
+
+
 ## 实测记录
 
 ### 自动化回归（2026-12-17 整理后，全部在临时目录/独立端口运行）
@@ -64,7 +72,7 @@
 | `node tools/tests/verify-audit-core.mjs` | 48/48 PASS（文本/gzip 导入、损坏/缺失档恢复、轮转失败、import/reset 重启屏障、settings 原子、script.run 校验、busy terminal） |
 | `node tools/tests/verify-webdav.mjs` | 104/104 PASS（隔离 mock 网关：token、WebDAV 全方法、symlink 逃逸、MOVE/COPY 保护与回滚、静态边界、慢 WS） |
 | `node tools/tests/verify-ws-slow.mjs` | PASS（慢 WS 单元检查） |
-| `BITBURNER_URL=http://127.0.0.1:18296 node tools/tests/verify-scroll-browser.mjs`（隔离临时实例，新客户端） | 6/6 PASS（终端起始滚底、上滚后新输出/镜像 patch 不弹底、回底恢复跟随；文档跨 patch 保持滚动、站内跳转回顶、切页恢复位置；旧客户端同用例 4/6 复现原问题） |
+| `BITBURNER_URL=http://127.0.0.1:18296 node tools/tests/verify-scroll-browser.mjs`（隔离临时实例，新客户端） | 8/8 PASS（终端起始滚底、上滚后新输出/镜像 patch 不弹底、回底恢复跟随；文档跨 patch 保持滚动、站内跳转回顶、切页恢复位置；主题浏览器跨 patch 保持滚动、关闭截图预览后恢复位置） |
 
 ### 历史真实浏览器与交互实测（整理前）
 

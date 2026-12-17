@@ -19,6 +19,7 @@ let previousScrollY = 0;
 export function ThemeBrowser(): React.ReactElement {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalImageSrc, setModalImageSrc] = useState<string | undefined>();
+  const [scrollRestoreToken, setScrollRestoreToken] = useState(0);
   const predefinedThemes = getPredefinedThemes();
   const themes = (predefinedThemes &&
     Object.entries(predefinedThemes).map(([key, templateTheme]) => (
@@ -29,6 +30,10 @@ export function ThemeBrowser(): React.ReactElement {
         onImageClick={handleZoom}
       />
     ))) || <></>;
+
+  function restoreScrollAfterRender(): void {
+    setScrollRestoreToken((token) => token + 1);
+  }
 
   function setTheme(theme: IPredefinedTheme): void {
     previousScrollY = window.scrollY;
@@ -43,8 +48,10 @@ export function ThemeBrowser(): React.ReactElement {
           color="secondary"
           size="small"
           onClick={() => {
+            previousScrollY = window.scrollY;
             Object.assign(Settings.theme, previousColors);
             ThemeEvents.emit();
+            restoreScrollAfterRender();
           }}
         >
           撤销
@@ -53,22 +60,30 @@ export function ThemeBrowser(): React.ReactElement {
       ToastVariant.INFO,
       30000,
     );
+    restoreScrollAfterRender();
   }
 
   function handleZoom(src: string): void {
     previousScrollY = window.scrollY;
     setModalImageSrc(src);
     setModalOpen(true);
+    restoreScrollAfterRender();
   }
 
   function handleCloseZoom(): void {
     previousScrollY = window.scrollY;
     setModalOpen(false);
+    restoreScrollAfterRender();
   }
 
   useEffect(() => {
-    requestAnimationFrame(() => window.scrollTo(0, previousScrollY));
-  });
+    // Restore the saved position only after one of this page's own actions
+    // (theme switch / zoom modal open or close). Mirror patches rerender the
+    // page every tick; running this on every render reset the user's scroll.
+    if (scrollRestoreToken === 0) return;
+    const frame = requestAnimationFrame(() => window.scrollTo(0, previousScrollY));
+    return () => cancelAnimationFrame(frame);
+  }, [scrollRestoreToken]);
 
   return (
     <Box sx={{ mx: 2 }}>
