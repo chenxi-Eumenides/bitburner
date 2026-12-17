@@ -2,6 +2,8 @@
 
 2026-12-18 滚动稳定性修复：`TerminalRoot` 改为仅在用户位于底部时自动跟随新输出（`useLayoutEffect` + `onScroll`，距底阈值 24px）；`DocumentationRoot` 与 `DocumentationPopUp` 的回顶 effect 仅在 `history.page` / `path` 变化时执行，避免父级 `GameRoot` 随 250ms 镜像 patch 重渲染时重置滚动。仅重建并替换 `web-client/` 静态产物（网关即时读盘生效），未修改/重启运行中服务、配置或 `data/runtime`；最近观察到的运行实例为 pid `3006478`，监听 `0.0.0.0:9990`（`config.json` 仍 `port=9990`、`fileServer.enabled=true`）。
 
+2026-12-18 缓存更新修复：刷新后仍复现旧滚动问题是浏览器继续命中旧 `main.bundle.js`——网关对 `/dist/*` 返回 `Cache-Control: public, max-age=3600`，而 webpack 产物文件名固定为 `main.bundle.js`/`vendor.bundle.js`。`tools/build-client.sh` 现在在 `index.html` 的脚本引用上追加构建哈希 `?v=<12位sha256>`（`index.html` 本身 `no-cache`），正常刷新即请求新 URL；当前线上首页已输出带版本查询的脚本引用。已重新部署 `web-client/` 并按约定重启服务。
+
 阶段 0→1→2→3 已实现并实测；玩家代理与教程代理均已实际游玩。之后完成了改动代码审计、问题修复、代码/目录结构整理、项目清理与单根 Git 仓库提交。当前磁盘上的本地 `config.json` 为 `port=9990`、`fileServer.enabled=true`（运行时本地配置，已忽略不提交），已有服务进程 **pid 2912164** 监听 `0.0.0.0:9990`；本次中文化未停止、重启或修改该运行进程及其 `data/runtime`。正式 `web-client/` 与 `source/server-build/` 已重新构建为最新原生简体中文代码（`web-client/index.html` 不再加载 `/zh` 动态注入脚本）：网关静态服务即时读取到新的 `web-client/`，服务端引擎/网关新构建在下次人工重启（`tools/bitburner.sh restart`）后生效。当前 runtime 仍是全新新档状态，已完成 `PLAY_GUIDE.md` 阶段 0+1（`first-hack.js` 3 线程，PID 1）。
 
 ## 当前运行实例
@@ -43,6 +45,7 @@
 7. **修复历史**：`HeadlessServer.runScript` 现在应用 `threads`（此前 `script.run`/`-t` 被忽略，已由教程代理 `-t 3` 验证 3 线程 7.2GB）；网关新连接/重同步始终取最新快照（修复旧快照+新版本错配、resync 循环）；审计修复详见 `docs/AUDIT.md`。
 8. **原生简体中文化（2026-12-17）**：移除 `index.html` 对 `zh/bitburner-zh-cn.user.js` 的动态注入（旧资源文件保留磁盘但不加载）；三方合并上游原生源码汉化 PR #3068（500 文件）并保留 fork 逻辑；新增 `Sidebar/ui/PageLabels.ts` 原生映射页面标签（不改路由枚举值）；补译所有残留界面/设置/开发菜单/客户端 fallback/脚本运行日志与时间格式（`convertTimeMsToTimeElapsedString` 输出“天/小时/分钟/秒”）；63 个游戏内非 changelog 文档原地译为中文并保持 Markdown 结构；`artifacts/final-ui-terminal-zh.png`、`artifacts/final-ui-settings-zh.png` 已更新为无动态浮层的原生中文界面截图。
 9. **滚动稳定性修复（2026-12-18）**：终端仅当用户处于底部（24px 阈值）时跟随新输出，上滚后保持位置，回到底部后恢复跟随，清屏时重置回底；文档主页/弹窗仅在页面变化时回到顶部/恢复保存位置，不再随镜像快照 patch 重渲染重置滚动。回归脚本 `tools/tests/verify-scroll-browser.mjs`（真实 Chromium）：新客户端 6/6 PASS，旧客户端同用例 4/6（复现两项原问题）。
+10. **客户端缓存破除（2026-12-18）**：`tools/build-client.sh` 对 index.html 中 `dist/*.bundle.js` 的 `src` 追加 12 位构建哈希查询（`?v=<sha256前12位>`），解决固定文件名 + `/dist/*` 一小时缓存导致的刷新仍执行旧脚本；`verify-client-static.mjs` 新增检查（41/41）。
 
 ## 实测记录
 
@@ -55,7 +58,7 @@
 | `node tools/tests/verify-phase0.mjs --skip-build` | 26/26 PASS |
 | `node tools/tests/verify-phase1-engine.mjs --skip-build` | 93/93 PASS（真实 fork IPC、视图/补丁/命令/导入导出/快照回退/杀进程恢复） |
 | `node tools/tests/verify-gateway.mjs --port 18180 --remote-port 18181` | 58/58 PASS（真实 engine-host，HTTP/WS/Remote API/守护/静态） |
-| `node tools/tests/verify-client-static.mjs`（隔离网关） | 40/40 PASS（原生中文入口检查） |
+| `node tools/tests/verify-client-static.mjs`（隔离网关） | 41/41 PASS（原生中文入口 + bundle 构建哈希查询缓存破除检查） |
 | `BITBURNER_GATEWAY=http://127.0.0.1:18280 node tools/tests/test-ws-clients.mjs` | 24/24 PASS（隔离临时网关双 WS 客户端） |
 | `node tools/tests/verify-browser.mjs`（隔离临时实例 18293） | 9/9 PASS（真实 Chromium 双页：原生中文 UI 且无动态注入脚本/浮层、终端广播、设置双向同步、nano 路由本地化、编辑器保存与自动刷新） |
 | `node tools/tests/verify-audit-core.mjs` | 48/48 PASS（文本/gzip 导入、损坏/缺失档恢复、轮转失败、import/reset 重启屏障、settings 原子、script.run 校验、busy terminal） |

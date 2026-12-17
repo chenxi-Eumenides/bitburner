@@ -29,7 +29,7 @@ tools/bitburner.sh stop      # 停止
 
 ```bash
 tools/build-server.sh        # Node 引擎 bundle -> source/server-build/server.js（约 4 秒）
-tools/build-client.sh        # 浏览器客户端 -> web-client/（约 80 秒；自动清理 webpack 生成的 bundle/worker/assets 与 source/index.html，保留 source/dist 上游静态资源）
+tools/build-client.sh        # 浏览器客户端 -> web-client/（约 80 秒；index.html 的 bundle URL 自动追加 ?v=<构建哈希> 防缓存；清理 webpack 生成的 bundle/worker/assets 与 source/index.html，保留 source/dist 上游静态资源）
 # 可选：BITBURNER_WEB_CLIENT_OUT=/tmp/bb-client tools/build-client.sh 输出到临时目录，不覆盖当前 web-client/
 ```
 

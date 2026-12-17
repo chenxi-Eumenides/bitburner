@@ -49,6 +49,11 @@ if (indexHtml) {
   check("index.html does not inject /zh userscript", !indexHtml.includes("/zh/bitburner-zh-cn.user.js"));
   check('index.html has lang="zh-CN"', /lang=['"]?zh-CN['"]?/.test(indexHtml));
   check("index.html references dist bundle", /dist\/[a-z]+\.bundle\.js/.test(indexHtml));
+  check(
+    "index.html bundle URLs carry a build hash (cache-busting)",
+    /src="dist\/vendor\.bundle\.js\?v=[0-9a-f]{12}"/.test(indexHtml) &&
+      /src="dist\/main\.bundle\.js\?v=[0-9a-f]{12}"/.test(indexHtml),
+  );
 }
 
 // 3. Native Chinese source: page labels mapped in-sidebar; legacy zh asset retained on disk

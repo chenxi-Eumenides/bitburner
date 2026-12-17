@@ -19,6 +19,24 @@ cp "$ROOT/source/index.html" "$WEB/index.html"
 cp "$ROOT/source/favicon.ico" "$WEB/favicon.ico"
 cp -r "$ROOT/source/dist" "$WEB/dist"
 
+# The gateway serves /dist/* with a one-hour cache while webpack keeps stable
+# bundle filenames (main.bundle.js / vendor.bundle.js). Append a build hash
+# query to the script tags in index.html so a normal reload after a rebuild
+# fetches the new client instead of a browser-cached old bundle. index.html
+# itself is served with Cache-Control: no-cache.
+BUNDLE_VERSION="$(sha256sum "$WEB"/dist/*.bundle.js | sha256sum | cut -c1-12)"
+sed -i -E \
+  -e "s#src=\"dist/([A-Za-z0-9._-]+\.bundle\.js)\"#src=\"dist/\1?v=${BUNDLE_VERSION}\"#g" \
+  -e "s#src='dist/([A-Za-z0-9._-]+\.bundle\.js)'#src='dist/\1?v=${BUNDLE_VERSION}'#g" \
+  -e "s#src=\"/dist/([A-Za-z0-9._-]+\.bundle\.js)\"#src=\"/dist/\1?v=${BUNDLE_VERSION}\"#g" \
+  -e "s#src='/dist/([A-Za-z0-9._-]+\.bundle\.js)'#src='/dist/\1?v=${BUNDLE_VERSION}'#g" \
+  -e "s#src=dist/([A-Za-z0-9._-]+\.bundle\.js)#src=\"dist/\1?v=${BUNDLE_VERSION}\"#g" \
+  -e "s#src=/dist/([A-Za-z0-9._-]+\.bundle\.js)#src=\"/dist/\1?v=${BUNDLE_VERSION}\"#g" \
+  "$WEB/index.html"
+if ! grep -q "dist/main.bundle.js?v=${BUNDLE_VERSION}" "$WEB/index.html"; then
+  echo "WARNING: failed to attach client build hash to bundle URLs in index.html" >&2
+fi
+
 # source/dist mixes upstream-tracked static assets (icons/manifest/favicon) with
 # webpack-generated bundles (also ignored by source/.gitignore). The gateway
 # serves web-client/, so after copying remove only the generated intermediates
