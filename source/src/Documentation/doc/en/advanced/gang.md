@@ -1,37 +1,37 @@
-# Gangs
+# 帮派
 
-In the wake of crisis and war, Gang activity surged. Stronger than ever in a lawless world - Enhanced with fantastic technology, no longer held back by ethics and morals, 'free from the shadows'....
+危机与战争之后，帮派活动激增。在无法无天的世界里，它们比以往更强大——借助先进科技，不再受伦理与道德约束，“从阴影中解放”……
 
-Seen by most of the population as nihilistic, murderous and vile, occasional rumors suggest Gangs sometimes involve themselves with vigilantism, hacktivism, perhaps even plotting against The Enders, seeking to destroy a world they cannot save.
+大多数人认为帮派虚无、嗜杀而卑劣，但偶尔有传言称，帮派有时会参与义警行动、黑客行动主义，甚至密谋对抗 Enders，试图摧毁一个自己无法拯救的世界。
 
-## Starting and Recruiting
+## 创建与招募
 
-Outside of [BitNode-2](bitnodes.md), you need to have -54000 karma or lower to create a Gang. It takes a long time to reduce your karma, but Gang is a great help. If you have access to [Sleeves](sleeves.md), you can make them commit crimes and "farm karma" for you.
+在 [BitNode-2](bitnodes.md) 之外，你需要业力达到 -54000 或更低才能创建帮派。降低业力需要很长时间，但帮派会有很大帮助。如果你能使用 [分身](sleeves.md)，可以让它们去犯罪，为你“刷业力”。
 
-Creating a Gang in other [BitNodes](bitnodes.md) will offer more [Augmentations](../basic/augmentations.md) than other [Factions](../basic/factions.md), but they will not be a way to destroy the [BitNode](bitnodes.md) alone.
+在其他 [BitNode](bitnodes.md) 中创建帮派会提供比其他 [派系](../basic/factions.md) 更多的 [强化](../basic/augmentations.md)，但它们本身不能作为摧毁 [BitNode](bitnodes.md) 的途径。
 
-After creating a gang, you will be able to start recruiting, adding members to your gang as you gain Respect. While in a BitNode, your gang and gang member stats will not reset if you install augmentations.
+创建帮派后，随着威望提升，你可以开始招募成员。在 BitNode 中，安装强化不会重置你的帮派及帮派成员的属性。
 
-## Respect
+## 威望
 
-Earned as your gang members complete tasks, Respect affects your gang's productivity, including your Faction Reputation (needed to buy augmentations from your Gang Faction), and the number of recruits you can have. An individual gang member's Respect is lost or reset if they Ascend, or are killed in a Territory Warfare clash.
+成员完成任务时会获得威望。威望影响帮派的生产力，包括你的派系声望（用于从帮派派系购买强化）以及可招募的人数。如果成员飞升，或在领地争夺冲突中死亡，其个人威望会丢失或重置。
 
-## Ascending
+## 飞升
 
-When experienced enough, gang members are offered Ascension, a permanent boost to their stat multipliers at the cost of resetting their base stats and equipment to 0, and reducing your Gang Reputation by the same amount as that member had earned since they last Ascended.
+当成员经验足够时，可以选择飞升。飞升会永久提高其属性倍率，但代价是将其基础属性和装备重置为 0，并从你的帮派声望中扣除该成员自上次飞升以来所获得的等量数值。
 
-## Equipping and Managing
+## 装备与管理
 
-Buying Equipment for a gang member will give them a stat boost until they Ascend or are killed, at which point most equipment will reset.
+为帮派成员购买装备会提升其属性，直到他们飞升或死亡；届时大部分装备会被重置。
 
-Augmentations you install on gang members (in the Gang Equipment subpage) do not reset when they Ascend.
+你在帮派成员身上安装的强化（在帮派装备子页面中）不会因飞升而重置。
 
-Active gang members earn stats, respect and money based on their current stats, their equipment, and the effects of Ascending.
+活跃的帮派成员会根据当前属性、装备和飞升效果获得属性经验、威望和金钱。
 
-## Wanted, Territory and Clashes
+## 通缉、领地与冲突
 
-Your gang's "Wanted Level" can make tasks much less productive, and is affected by the tasks assigned to gang members. "Ethical Hacking" or "Vigilante Justice" tasks can lower Wanted Level.
+帮派的“通缉等级”会大幅降低任务产出，并受分配给帮派成员的任务影响。“Ethical Hacking”或“Vigilante Justice”任务可以降低通缉等级。
 
-"Territory Warfare" is a special task that builds Power for your gang. If "Territory Clashes" are enabled [see the Territory subpage of your Gang page], members have a chance to win or lose territory by clashing with other gangs. The % of Territory you control affects most aspects of your gang productivity.
+“Territory Warfare”是一项特殊任务，可为你帮派积累实力（Power）。如果启用“Territory Clashes”（参见帮派页面的领地子页面），成员在与其他帮派冲突时有机会赢得或失去领地。你控制的领地百分比会影响帮派生产力的多数方面。
 
-Note that gang members can die during clashes, even if your gang wins.
+注意，即使你的帮派获胜，成员也可能在冲突中死亡。

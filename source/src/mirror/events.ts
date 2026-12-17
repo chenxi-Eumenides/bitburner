@@ -40,11 +40,11 @@ export function handleSyncEvent(event: SyncEvent): void {
       if (Settings.SuppressLoadPopups) return;
       AlertEvents.emit(
         [
-          `Offline for ${convertTimeMsToTimeElapsedString(event.timeOfflineMs ?? 0)}`,
+          `离线时长：${convertTimeMsToTimeElapsedString(event.timeOfflineMs ?? 0)}`,
           "",
-          `Hacking income: ${formatMoney(event.hackingIncome ?? 0)}`,
-          `Hacknet income: ${formatMoney(event.hacknetProduction ?? 0)}`,
-          `Faction reputation: ${formatReputation(event.reputation ?? 0)}`,
+          `入侵收入：${formatMoney(event.hackingIncome ?? 0)}`,
+          `Hacknet 收入：${formatMoney(event.hacknetProduction ?? 0)}`,
+          `派系声望：${formatReputation(event.reputation ?? 0)}`,
         ].join("\n"),
       );
       return;

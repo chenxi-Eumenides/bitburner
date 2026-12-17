@@ -1,9 +1,9 @@
-# Hacknet nodes
+# Hacknet 节点
 
-This distributed network of computers allows you to gain passive income.
-By upgrading a node's level, RAM, and CPU cores you can increase the amount of money it earns.
-You can also purchase new nodes to expand your Hacknet - The cost for each node increases as your network grows.
+这个分布式计算机网络可以为你带来被动收入。
+升级节点的等级、RAM 和 CPU 核心，可以提高其收益。
+你也可以购买新节点来扩展你的 Hacknet——网络越大，每个节点的成本越高。
 
-**Hacknet nodes won't make as much money as basic hacking scripts, and they are not enough to progress alone.**
+**Hacknet 节点的收益不如基础入侵脚本，仅靠它们不足以推进游戏。**
 
-Later in the game, there is a powerful change to the Hacknet system called [Hacknet Servers](../advanced/hacknetservers.md).
+游戏后期，Hacknet 系统会有一项强大的变化，称为 [Hacknet 服务器](../advanced/hacknetservers.md)。

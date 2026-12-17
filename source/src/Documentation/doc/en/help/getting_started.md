@@ -1,38 +1,38 @@
-# Getting Started Guide for Beginner Programmers
+# 编程初学者入门指南
 
-_Note_: The [Scripts](../basic/scripts.md) and strategies in this guide aren't necessarily optimal or comprehensive.
-This guide is tailored to help those with minimal programming knowledge experience Bitburner during early stages of the game.
+_注意_：本指南中的[脚本](../basic/scripts.md)和策略未必最优，也不一定全面。
+本指南面向编程基础较少的玩家，帮助大家在游戏早期阶段体验 Bitburner。
 
-If you are confused or overwhelmed by the game, especially the coding and scripting aspects, this guide is perfect for you!
+如果你对游戏感到困惑或不知所措，尤其是在编程和脚本方面，这份指南非常适合你！
 
-## Introduction
+## 简介
 
-Bitburner is a cyberpunk-themed incremental RPG.
-You will progress by raising your [Stats](../basic/stats.md), earning money, and with practice, advancing your real-world coding skills.
-After reaching certain criteria, you will receive invitations from in-game [Factions](../basic/factions.md).
-Joining [Factions](../basic/factions.md) and working for them will unlock various [Augmentations](../basic/augmentations.md),
-which are purchased and "installed," adding a persistent bonus to [stats](../basic/stats.md) and other abilities. Working with Factions and installing Augmentations is a basic step for progressing in Bitburner.
+Bitburner 是一款赛博朋克题材的增量 RPG。
+你可以通过提升[属性](../basic/stats.md)、赚取金钱来推进游戏，并在实践中提高现实中的编程技能。
+满足一定条件后，你会收到游戏内[派系](../basic/factions.md)的邀请。
+加入[派系](../basic/factions.md)并为其工作可以解锁各种[强化](../basic/augmentations.md)，
+这些强化需要购买并“安装”，安装后会为[属性](../basic/stats.md)和其他能力提供永久加成。与派系合作并安装强化，是推进 Bitburner 的基本步骤。
 
-The game has an open, minimalistic storyline that can be played in multiple ways to reach your goals.
-Since this guide is written as a basic introduction to Bitburner, it will not expose the entire scope or storyline available.
+游戏拥有开放而简约的剧情，可以通过多种方式达成目标。
+由于本指南只是 Bitburner 的基础入门介绍，不会揭示游戏的全部内容或剧情。
 
-## First Steps
+## 第一步
 
-I'm going to assume you followed the introductory tutorial when you first began the game.
-In this introductory tutorial, you created a [Script](../basic/scripts.md) called `n00dles.js` and ran it on the `n00dles` server.
-Now, we'll kill this [Script](../basic/scripts.md). There are two ways to do this:
+假设你刚开始游戏时完成了介绍教程。
+在介绍教程中，你创建了一个名为 `n00dles.js` 的[脚本](../basic/scripts.md)，并在 `n00dles` 服务器上运行了它。
+现在，我们来终止这个[脚本](../basic/scripts.md)。有两种方式：
 
-- You can go to the Terminal and enter: `kill n00dles.js`
-- You can go to the `Active Scripts` page (Alt + s) and press the `Kill Script` button for `n00dles.js`.
+- 你可以前往终端并输入：`kill n00dles.js`
+- 你可以前往 `Active Scripts` 页面（Alt + s），按下 `n00dles.js` 对应的 `Kill Script` 按钮。
 
-If you skipped the introductory tutorial, then ignore the part above.
-Instead, go to the `Hacknet Nodes` page (Alt + h) and purchase a [Hacknet Node](../basic/hacknet_nodes.md) to start generating some passive income.
+如果你跳过了介绍教程，请忽略上面的内容。
+转而前往 `Hacknet Nodes` 页面（Alt + h），购买一个[Hacknet 节点](../basic/hacknet_nodes.md)，开始获得被动收入。
 
-## Creating our First Script
+## 创建第一个脚本
 
-Now, we'll create a generic [hacking](../basic/hacking.md) [Script](../basic/scripts.md) that can be used early on in the game (or throughout the entire game, if you want). This script is usually called "early hack template" or EHT.
+现在，我们创建一个通用的[入侵](../basic/hacking.md)[脚本](../basic/scripts.md)，它可以在游戏早期使用（如果你愿意，也可以贯穿整个游戏）。这个脚本通常被称为“early hack template”（早期入侵模板，简称 EHT）。
 
-Before we write the [Script](../basic/scripts.md), here are some things you'll want to familiarize yourself with:
+在编写这个[脚本](../basic/scripts.md)之前，你需要先熟悉以下内容：
 
 - `hacking`
 - `security`
@@ -42,24 +42,24 @@ Before we write the [Script](../basic/scripts.md), here are some things you'll w
 - `brutessh`
 - `nuke`
 
-To briefly summarize: Each [Server](../basic/servers.md) has a security level that affects how difficult it is to hack.
-Each [Server](../basic/servers.md) also has a certain amount of money, as well as a maximum amount of money it can hold.
-[Hacking](../basic/hacking.md) a [Server](../basic/servers.md) steals a percentage of that [Server](../basic/servers.md)'s money.
-The `hack()` function is used to hack a [Server](../basic/servers.md).
-The `grow()` function is used to increase the amount of money available on a [Server](../basic/servers.md).
-The `weaken()` function is used to decrease a [Server](../basic/servers.md)'s security level.
+简要概括：每台[服务器](../basic/servers.md)都有一个安全等级，决定入侵它的难度。
+每台[服务器](../basic/servers.md)也有一定数量的资金，以及可持有资金的上限。
+[入侵](../basic/hacking.md)一台[服务器](../basic/servers.md)会窃取该[服务器](../basic/servers.md)资金的一定比例。
+`hack()` 函数用于入侵[服务器](../basic/servers.md)。
+`grow()` 函数用于增加[服务器](../basic/servers.md)上的可用资金。
+`weaken()` 函数用于降低[服务器](../basic/servers.md)的安全等级。
 
-Now let's move on to actually creating the [Script](../basic/scripts.md).
-Go to your home computer and then create a [Script](../basic/scripts.md) called `early-hack-template.js` by going to [Terminal](../basic/terminal.md) and entering the following two commands:
+现在我们开始实际创建这个[脚本](../basic/scripts.md)。
+返回家用电脑，然后前往[终端](../basic/terminal.md)输入以下两条命令，创建一个名为 `early-hack-template.js` 的[脚本](../basic/scripts.md)：
 
 ```text
 $ home
 $ nano early-hack-template.js
 ```
 
-This will take you to the [Script](../basic/scripts.md) editor, which you can use to code and create [Scripts](../basic/scripts.md).
+这会带你进入[脚本](../basic/scripts.md)编辑器，你可以用它编写和创建[脚本](../basic/scripts.md)。
 
-Enter the following code in the [Script](../basic/scripts.md) editor:
+在[脚本](../basic/scripts.md)编辑器中输入以下代码：
 
 ```js
 /** @param {NS} ns */
@@ -102,32 +102,32 @@ export async function main(ns) {
 }
 ```
 
-The [Script](../basic/scripts.md) above contains comments that document what it does, but let's go through it step-by-step anyway.
+上面的[脚本](../basic/scripts.md)已用注释说明了它的作用，但我们还是逐步讲解一遍。
 
 ```js
 const target = "n00dles";
 ```
 
-This first command defines a string which contains our target [Server](../basic/servers.md).
-That's the [Server](../basic/servers.md) that we're going to [hack](../basic/hacking.md).
-For now, it's set to `"n00dles"` because that's the only [Server](../basic/servers.md) with a required hacking level of `1`.
-If you want to [hack](../basic/hacking.md) a different [Server](../basic/servers.md), simply change this variable to be the hostname of another [Server](../basic/servers.md).
+第一条命令定义了一个字符串，其中保存我们的目标[服务器](../basic/servers.md)。
+也就是我们要[入侵](../basic/hacking.md)的[服务器](../basic/servers.md)。
+目前它被设为 `"n00dles"`，因为这是唯一一台所需入侵等级为 `1` 的[服务器](../basic/servers.md)。
+如果你想[入侵](../basic/hacking.md)另一台[服务器](../basic/servers.md)，只需将这个变量改为另一台[服务器](../basic/servers.md)的主机名。
 
 ```js
 const moneyThresh = ns.getServerMaxMoney(target);
 ```
 
-This second command defines a numerical value representing the minimum amount of money that must be available on the target [Server](../basic/servers.md) in order for our [Script](../basic/scripts.md) to [hack](../basic/hacking.md) it.
-If the money available on the target [Server](../basic/servers.md) is less than this value, then our [Script](../basic/scripts.md) will `grow()` the [Server](../basic/servers.md) rather than [hacking](../basic/hacking.md) it.
-It is set to the maximum amount of money that can be available on the [Server](../basic/servers.md).
-The `getServerMaxMoney()` function is used to find this value
+第二条命令定义了一个数值，表示目标[服务器](../basic/servers.md)上至少要有多少资金，我们的[脚本](../basic/scripts.md)才会[入侵](../basic/hacking.md)它。
+如果目标[服务器](../basic/servers.md)上的可用资金低于这个值，我们的[脚本](../basic/scripts.md)将对[服务器](../basic/servers.md)执行 `grow()`，而不是[入侵](../basic/hacking.md)它。
+该值被设为[服务器](../basic/servers.md)上可拥有的最大资金量。
+`getServerMaxMoney()` 函数用于获取这个值。
 
 ```js
 const securityThresh = ns.getServerMinSecurityLevel(target);
 ```
 
-This third command defines a numerical value representing the minimum security level the target [Server](../basic/servers.md) can have.
-If the target [Server](../basic/servers.md)'s security level is higher than this value, then our [Script](../basic/scripts.md) will `weaken()` the server before doing anything else.
+第三条命令定义了一个数值，表示目标[服务器](../basic/servers.md)可达到的最低安全等级。
+如果目标[服务器](../basic/servers.md)的安全等级高于这个值，我们的[脚本](../basic/scripts.md)会先执行 `weaken()`，再进行其他操作。
 
 ```js
 if (ns.fileExists("BruteSSH.exe", "home")) {
@@ -137,8 +137,8 @@ if (ns.fileExists("BruteSSH.exe", "home")) {
 ns.nuke(target);
 ```
 
-This section of code is used to gain root access on the target [Server](../basic/servers.md).
-This is necessary for [hacking](../basic/hacking.md).
+这段代码用于获取目标[服务器](../basic/servers.md)的 root 权限。
+这是进行[入侵](../basic/hacking.md)所必需的。
 
 ```js
 while (true) {
@@ -155,31 +155,31 @@ while (true) {
 }
 ```
 
-This is the main section that drives our [Script](../basic/scripts.md).
-It dictates the [Script](../basic/scripts.md)'s logic and carries out the [hacking](../basic/hacking.md) operations.
-The `while (true)` creates an infinite loop that will continuously run the [hacking](../basic/hacking.md) logic until the the [Script](../basic/scripts.md) is killed.
+这是驱动我们[脚本](../basic/scripts.md)的主要部分。
+它决定[脚本](../basic/scripts.md)的逻辑并执行[入侵](../basic/hacking.md)操作。
+`while (true)` 创建一个无限循环，会持续运行[入侵](../basic/hacking.md)逻辑，直到[脚本](../basic/scripts.md)被终止。
 
-The await keyword is needed for `hack()` / `grow()` / `weaken()` because these commands take time to execute, unlike the others.
-If you forget to await these commands, you will get an exception saying you tried to do multiple things at once, because your code will immediately finish the function call without waiting for the operation to be done.
-Also important is that await can only be used in functions marked `async` (note that `main()` is marked `async`).
+`hack()` / `grow()` / `weaken()` 需要使用 await 关键字，因为这些命令与其他命令不同，执行需要时间。
+如果忘记 await 这些命令，就会收到异常，提示你试图同时执行多项操作，因为代码会立即结束函数调用而不等待操作完成。
+另一点也很重要：await 只能用于标记为 `async` 的函数中（注意 `main()` 标记了 `async`）。
 
-## Running our Scripts
+## 运行我们的脚本
 
-Now we want to start running our [hacking](../basic/hacking.md) [Script](../basic/scripts.md) so that it can start earning us money and experience.
-Our home computer only has 8GB of [RAM](../basic/ram.md), and we'll be using it for something else later.
-Instead, we'll take advantage of the [RAM](../basic/ram.md) on other machines.
+现在我们要开始运行[入侵](../basic/hacking.md)[脚本](../basic/scripts.md)，让它为我们赚取金钱和经验。
+我们的家用电脑只有 8GB [RAM](../basic/ram.md)，而且稍后还要用于其他用途。
+因此，我们改为利用其他机器上的 [RAM](../basic/ram.md)。
 
-Go to `Terminal` and enter the following command:
+前往 `Terminal` 并输入以下命令：
 
 ```text
 $ scan-analyze 2
 ```
 
-This will show detailed information about some [Servers](../basic/servers.md) on the network.
+这会显示网络中部分[服务器](../basic/servers.md)的详细信息。
 
-**_The network is randomized, so it will be different for every person._**
+**_网络是随机生成的，所以每个人的结果都会不同。_**
 
-Here's what mine showed at the time I made this:
+这是我编写本指南时屏幕上的显示：
 
 ```text
 [home ~]> scan-analyze 2
@@ -233,7 +233,7 @@ Here's what mine showed at the time I made this:
             RAM: 8.00GB
 ```
 
-Take note of the following servers:
+请留意以下服务器：
 
 - `sigma-cosmetics`
 - `joesguns`
@@ -242,30 +242,30 @@ Take note of the following servers:
 - `harakiri-sushi`
 - `foodnstuff`
 
-All of these servers have 16GB of [RAM](../basic/ram.md).
-Furthermore, all of these servers do not require any open ports in order to NUKE.
-In other words, we can gain root access to all of these servers and then run [Scripts](../basic/scripts.md) on them.
+这些服务器都有 16GB [RAM](../basic/ram.md)。
+此外，这些服务器执行 NUKE 都不需要开放任何端口。
+换句话说，我们可以获取所有这些服务器的 root 权限，然后在上面运行[脚本](../basic/scripts.md)。
 
-First, let's determine how many threads of our [hacking](../basic/hacking.md) [Script](../basic/scripts.md) we can run.
-(See the page on [scripts](../basic/scripts.md) for more information on multithreading.)
+首先，我们来确定[入侵](../basic/hacking.md)[脚本](../basic/scripts.md)可以运行多少个线程。
+（有关多线程的更多信息，请参阅[脚本](../basic/scripts.md)页面。）
 
-The [Script](../basic/scripts.md) we wrote uses 2.6GB of [RAM](../basic/ram.md).
-You can check this using the following `Terminal` command:
+我们编写的[脚本](../basic/scripts.md)占用 2.6GB [RAM](../basic/ram.md)。
+你可以通过以下 `Terminal` 命令查看：
 
 ```text
 $ mem early-hack-template.js
 ```
 
-This means we can run 6 threads on a 16GB server.
-Now, to run our [Scripts](../basic/scripts.md) on all of these servers, we have to do the following:
+这意味着在一台 16GB 服务器上可以运行 6 个线程。
+现在，要在所有这些服务器上运行我们的[脚本](../basic/scripts.md)，需要执行以下步骤：
 
-1. Use the `scp` command to copy our [Script](../basic/scripts.md) to each server.
-2. Use the `connect` command to connect to a server.
-3. Use the `run` command to run the `NUKE.exe` program and gain root access.
-4. Use the `run` command again to run our [Script](../basic/scripts.md).
-5. Repeat steps 2-4 for each server.
+1. 使用 `scp` 命令将我们的[脚本](../basic/scripts.md)复制到每台服务器。
+2. 使用 `connect` 命令连接到服务器。
+3. 使用 `run` 命令运行 `NUKE.exe` 程序并获取 root 权限。
+4. 再次使用 `run` 命令运行我们的[脚本](../basic/scripts.md)。
+5. 对每台服务器重复步骤 2-4。
 
-Here's the sequence of `Terminal` commands I used in order to achieve this:
+以下是我为此使用的 `Terminal` 命令顺序：
 
 ```text
 $ home
@@ -306,75 +306,75 @@ $ run NUKE.exe
 $ run early-hack-template.js -t 6
 ```
 
-Pressing the `Tab` key in the middle of a Terminal command will attempt to auto-complete the command.
-For example, if you type in `scp ea` and then hit `Tab`, the rest of the [Script](../basic/scripts.md)'s name should automatically be filled in.
-This works for most commands in the game!
+在输入终端命令时按下 `Tab` 键会尝试自动补全命令。
+例如，输入 `scp ea` 然后按 `Tab`，[脚本](../basic/scripts.md)名称的剩余部分应该会自动填入。
+游戏中的大多数命令都支持这一功能！
 
-The `home` command is used to connect to the home computer. When running our [Scripts](../basic/scripts.md) with the `run early-hack-template.js -t 6` command, the `-t 6` specifies that the [Script](../basic/scripts.md) should be run with 6 threads.
+`home` 命令用于连接到家用电脑。使用 `run early-hack-template.js -t 6` 命令运行我们的[脚本](../basic/scripts.md)时，`-t 6` 表示该[脚本](../basic/scripts.md)应以 6 个线程运行。
 
-Note that the `nectar-net` [Server](../basic/servers.md) isn't in the home computer's immediate network.
-This means you can't directly connect to it from home. You will have to search for it inside the network.
-The results of the `scan-analyze 2` command we ran before will show where it is.
-In my case, I could connect to it by going from `n00dles` -> `nectar-net`.
-However, this will probably be different for you.
+请注意，`nectar-net` [服务器](../basic/servers.md)不在家用电脑的直接网络中。
+这意味着你无法从 home 直接连接它，必须在网络内部查找。
+我们之前运行的 `scan-analyze 2` 命令结果会显示它的位置。
+在我的示例中，可以通过 `n00dles` -> `nectar-net` 连接它。
+不过，你的路径很可能不同。
 
-After running all of these `Terminal` commands, our [Scripts](../basic/scripts.md) are now up and running.
-These will earn money and hacking experience over time.
-These gains will be really slow right now, but they will increase once our hacking skill rises and we start running more [Scripts](../basic/scripts.md).
+执行完所有这些 `Terminal` 命令后，我们的[脚本](../basic/scripts.md)就运行起来了。
+它们会随着时间推移赚取金钱和入侵经验。
+目前收益会非常缓慢，但随着入侵技能提高并运行更多[脚本](../basic/scripts.md)，收益会增加。
 
-## Increasing Hacking Level
+## 提升入侵等级
 
-There are many [Servers](../basic/servers.md) besides `n00dles` that can be hacked, but they have higher required hacking levels.
-Therefore, we should raise our hacking level.
-Not only will this let us hack more [Servers](../basic/servers.md), but it will also increase the effectiveness of our [hacking](../basic/hacking.md) against `n00dles`.
+除了 `n00dles`，还有很多可入侵的[服务器](../basic/servers.md)，但它们所需入侵等级更高。
+因此，我们应该提升自己的入侵等级。
+这不仅能让我们入侵更多[服务器](../basic/servers.md)，还会提高我们[入侵](../basic/hacking.md) `n00dles` 的效率。
 
-The easiest way to train your hacking level is to visit Rothman University.
-You can do this from the `City` tab (Alt + w) on the left-hand navigation menu.
-Rothman University should be the "U" near the bottom-right.
-Click the "U" to go to the location.
+训练入侵等级最简单的方法是前往 Rothman University。
+你可以通过左侧导航菜单中的 `City` 页签（Alt + w）前往。
+Rothman University 应该是右下角附近的“U”。
+点击“U”前往该地点。
 
-Once you go to Rothman University, you should see a screen with several options.
-These options describe different courses you can take.
-You should click the first button, which says: `Study Computer Science (free)`.
+进入 Rothman University 后，你会看到一个有若干选项的界面。
+这些选项描述了你可能选修的不同课程。
+你应该点击第一个按钮：`Study Computer Science (free)`。
 
-After you click the button, you will start studying and earning hacking experience.
-While you are doing this, you cannot interact with any other part of the game until you click either `Stop taking course` or `Do something else simultaneously`.
+点击按钮后，你会开始学习并赚取入侵经验。
+在此期间，在你点击 `Stop taking course` 或 `Do something else simultaneously` 之前，无法与游戏的其他部分交互。
 
-Right now, we want a hacking level of 10.
-You need approximately 174 hacking experience to reach level 10.
-You can check how much hacking experience you have by going to the `Stats` tab (Alt + c) on the left-hand navigation menu.
-Since studying at Rothman University earns you 1 experience per second, this will take 174 seconds, or approximately 3 minutes.
-Feel free to do something in the meantime!
+现在，我们想要达到 10 级入侵。
+达到 10 级大约需要 174 点入侵经验。
+你可以通过左侧导航菜单中的 `Stats` 页签（Alt + c）查看当前有多少入侵经验。
+由于在 Rothman University 学习每秒获得 1 点经验，这需要 174 秒，约 3 分钟。
+同时你可以随意做点别的事！
 
-## Editing our Hacking Script
+## 编辑我们的入侵脚本
 
-Now that we have a hacking level of 10, we can hack the `joesguns` [Server](../basic/servers.md).
-This [Server](../basic/servers.md) will be slightly more profitable than `n00dles`.
-Therefore, we want to change our [hacking](../basic/hacking.md) [Script](../basic/scripts.md) to target `joesguns` instead of `n00dles`.
+现在我们的入侵等级达到 10 级，可以入侵 `joesguns` [服务器](../basic/servers.md)了。
+这台[服务器](../basic/servers.md)的收益会比 `n00dles` 略高。
+因此，我们要修改[入侵](../basic/hacking.md)[脚本](../basic/scripts.md)，把目标从 `n00dles` 改为 `joesguns`。
 
-Go to `Terminal` and edit the [hacking](../basic/hacking.md) [Script](../basic/scripts.md) by entering:
+前往 `Terminal`，输入以下命令编辑[入侵](../basic/hacking.md)[脚本](../basic/scripts.md)：
 
 ```text
 $ home
 $ nano early-hack-template.js
 ```
 
-At the top of the [Script](../basic/scripts.md), change the `target` variable to be `"joesguns"`:
+在[脚本](../basic/scripts.md)顶部，将 `target` 变量改为 `"joesguns"`：
 
 ```js
 const target = "joesguns";
 ```
 
-Note that this will **NOT** affect any instances of the [Script](../basic/scripts.md) that are already running.
-This will only affect instances of the [Script](../basic/scripts.md) that are run from this point forward.
+请注意，这**不会**影响任何已经在运行的[脚本](../basic/scripts.md)实例。
+它只会影响从此以后运行的[脚本](../basic/scripts.md)实例。
 
-## Creating a New Script to Access Cloud Servers
+## 创建用于访问云服务器的新脚本
 
-Next, we're going to create a [Script](../basic/scripts.md) that automatically purchases access to additional cloud [Servers](../basic/servers.md).
-These cloud [Servers](../basic/servers.md) will be used to run many [Scripts](../basic/scripts.md).
-Running this [Script](../basic/scripts.md) will initially be very expensive since purchasing a cloud [Server](../basic/servers.md) costs money, but it will pay off in the long run.
+接下来，我们要创建一个[脚本](../basic/scripts.md)，自动购买额外云[服务器](../basic/servers.md)的使用权。
+这些云[服务器](../basic/servers.md)将用于运行大量[脚本](../basic/scripts.md)。
+运行这个[脚本](../basic/scripts.md)起初会非常昂贵，因为购买云[服务器](../basic/servers.md)需要花钱，但长期来看是值得的。
 
-In order to create this [Script](../basic/scripts.md), you should familiarize yourself with the following functions, some of which are in the [Cloud API](../../../../../markdown/bitburner.cloud.md):
+为了创建这个[脚本](../basic/scripts.md)，你应该先熟悉以下函数，其中一部分位于[Cloud API](../../../../../markdown/bitburner.cloud.md)：
 
 - `cloud.purchaseServer()`
 - `cloud.getServerCost()`
@@ -384,14 +384,14 @@ In order to create this [Script](../basic/scripts.md), you should familiarize yo
 - `scp()`
 - `exec()`
 
-Create the [Script](../basic/scripts.md) by going to `Terminal` and typing:
+前往 `Terminal` 并输入以下命令来创建这个[脚本](../basic/scripts.md)：
 
 ```text
 $ home
 $ nano purchase-server-8gb.js
 ```
 
-Paste the following code into the [Script](../basic/scripts.md) editor:
+将以下代码粘贴到[脚本](../basic/scripts.md)编辑器中：
 
 ```js
 /** @param {NS} ns */
@@ -424,131 +424,131 @@ export async function main(ns) {
 }
 ```
 
-This code uses a while loop to purchase the maximum amount of cloud [Servers](../basic/servers.md) using the `purchaseServer()` function.
-Each of these [Servers](../basic/servers.md) will have 8GB of [RAM](../basic/ram.md), as defined in the `ram` variable.
-Note that the [Script](../basic/scripts.md) uses the command `getServerMoneyAvailable("home")` to get the amount of money you currently have.
-This is then used to check if you can afford to purchase a cloud [Server](../basic/servers.md).
+这段代码使用 while 循环，通过 `purchaseServer()` 函数购买最大数量的云[服务器](../basic/servers.md)。
+每台[服务器](../basic/servers.md)都有 8GB [RAM](../basic/ram.md)，由 `ram` 变量定义。
+注意，该[脚本](../basic/scripts.md)使用命令 `getServerMoneyAvailable("home")` 获取你当前拥有的资金。
+然后用它检查你是否有能力购买一台云[服务器](../basic/servers.md)。
 
-Whenever the script purchases a new cloud [Server](../basic/servers.md), it uses the `scp()` function to copy our [Script](../basic/scripts.md) onto that new [Server](../basic/servers.md), and then it uses the `exec()` function to execute it on that cloud [Server](../basic/servers.md).
+每当脚本购买一台新云[服务器](../basic/servers.md)，它会使用 `scp()` 函数将我们的[脚本](../basic/scripts.md)复制到这台新[服务器](../basic/servers.md)上，然后使用 `exec()` 函数在这台云[服务器](../basic/servers.md)上执行它。
 
-To run this [Script](../basic/scripts.md), go to `Terminal` and type:
+要运行这个[脚本](../basic/scripts.md)，前往 `Terminal` 并输入：
 
 ```text
 $ run purchase-server-8gb.js
 ```
 
-This purchase will continuously run until it has purchased the maximum number of cloud [Servers](../basic/servers.md).
-When this happens, it'll mean that you have a bunch of new [Servers](../basic/servers.md) that are all running [hacking](../basic/hacking.md) [Scripts](../basic/scripts.md) against the `joesguns` [Server](../basic/servers.md)!
+购买过程会持续运行，直到购买到最大数量的云[服务器](../basic/servers.md)。
+完成后，你就拥有了一批新的[服务器](../basic/servers.md)，它们都在针对 `joesguns` [服务器](../basic/servers.md)运行[入侵](../basic/hacking.md)[脚本](../basic/scripts.md)！
 
-The reason we're using so many [Scripts](../basic/scripts.md) to hack `joesguns` instead of targeting other [Servers](../basic/servers.md) is because it's more effective.
-This early in the game, we don't have enough [RAM](../basic/ram.md) to efficiently hack multiple targets, and trying to do so would be slow as we'd be spread too thin.
-You should definitely do this later on, though!
+我们使用这么多[脚本](../basic/scripts.md)来入侵 `joesguns`，而不是针对其他[服务器](../basic/servers.md)，是因为这样更高效。
+在游戏早期，我们没有足够的 [RAM](../basic/ram.md) 来高效入侵多个目标，试图这样做会因为资源分散而变得很慢。
+不过，后期你绝对应该尝试多个目标！
 
-Note that purchasing a cloud [Server](../basic/servers.md) is fairly expensive, and purchasing the maximum amount of cloud [Servers](../basic/servers.md) even more so.
-At the time of writing this guide, the [Script](../basic/scripts.md) above requires \$11 million in order to finish purchasing all of the 8GB [Servers](../basic/servers.md).
-Therefore, we need to find additional ways to make money to speed up the process!
-These are covered in the next section.
+注意，购买一台云[服务器](../basic/servers.md)相当昂贵，买满最大数量的云[服务器](../basic/servers.md)更是如此。
+在编写本指南时，上面的[脚本](../basic/scripts.md)需要 \$11 million 才能买完所有 8GB [服务器](../basic/servers.md)。
+因此，我们需要寻找其他赚钱方式来加快进度！
+下一节会介绍这些方式。
 
-## Additional Sources of Income
+## 额外收入来源
 
-There are other ways to gain money in this game besides [Scripts](../basic/scripts.md) & [hacking](../basic/hacking.md).
+除了[脚本](../basic/scripts.md)和[入侵](../basic/hacking.md)，游戏中还有其他赚钱方式。
 
-## Hacknet Nodes
+## Hacknet 节点
 
-If you completed the introductory tutorial, you were already introduced to this method: [Hacknet Nodes](../basic/hacknet_nodes.md).
-Once you have enough money, you can start upgrading your [Hacknet Nodes](../basic/hacknet_nodes.md) in order to increase your passive income stream.
-This is completely optional.
-Since each [Hacknet Node](../basic/hacknet_nodes.md) upgrade takes a certain amount of time to "pay itself off", it may not necessarily be in your best interest to use these.
+如果你完成了介绍教程，就已经接触过这种方法：[Hacknet 节点](../basic/hacknet_nodes.md)。
+有了足够的资金后，你可以开始升级[Hacknet 节点](../basic/hacknet_nodes.md)，以增加被动收入来源。
+这完全是可选的。
+由于每次升级[Hacknet 节点](../basic/hacknet_nodes.md)都需要一定时间才能“回本”，使用它们未必对你最有利。
 
-Nonetheless, [Hacknet Nodes](../basic/hacknet_nodes.md) are a good source of income early in the game, although their effectiveness tapers off later on.
-If you do wind up purchasing and upgrading [Hacknet Nodes](../basic/hacknet_nodes.md), I would suggest only upgrading their levels for now.
-I wouldn't bother with [RAM](../basic/ram.md) and Core upgrades until later on.
+尽管如此，[Hacknet 节点](../basic/hacknet_nodes.md)在游戏早期仍是良好的收入来源，只是后期效果会逐渐减弱。
+如果你最终决定购买并升级[Hacknet 节点](../basic/hacknet_nodes.md)，我建议目前只升级它们的等级。
+暂时不用考虑 [RAM](../basic/ram.md) 和核心升级，留到后期再说。
 
-## Crime
+## 犯罪
 
-The best source of income right now is from [crimes](../basic/crimes.md).
-This is because it not only gives you a large amount of money, but it also raises your hacking level.
-To commit [crimes](../basic/crimes.md), go to the `City` tab (Alt + w).
-Then, click on the link that says `The Slums`.
+目前最好的收入来源是[犯罪](../basic/crimes.md)。
+因为它不仅能给你大量金钱，还能提升你的入侵等级。
+要实施[犯罪](../basic/crimes.md)，前往 `City` 页签（Alt + w）。
+然后点击名为 `The Slums` 的链接。
 
-In the Slums, you can attempt to commit a variety of [crimes](../basic/crimes.md), each of which gives certain types of experience and money if successful.
-See [crimes](../basic/crimes.md) for more details.
+在贫民窟，你可以尝试实施各种[犯罪](../basic/crimes.md)，每种犯罪成功后都会提供特定类型的经验和金钱。
+详情请参阅[犯罪](../basic/crimes.md)。
 
-You are not always successful when you attempt to commit a crime.
-Nothing bad happens if you fail a [crime](../basic/crimes.md), but you won't earn any money and the experience gained will be reduced.
-Raising your stats improves your chance of successfully committing a [crime](../basic/crimes.md).
+尝试犯罪并不总是成功。
+失败一项[犯罪](../basic/crimes.md)不会发生什么坏事，但你不会获得任何金钱，获得的经验也会减少。
+提高属性可以增加成功实施[犯罪](../basic/crimes.md)的几率。
 
-Right now, the best option is the `Rob Store` [crime](../basic/crimes.md).
-This takes 60 seconds to attempt, gives \$400k if successful, and gives hacking experience (which is very important right now).
+目前，最佳选择是 `Rob Store` [犯罪](../basic/crimes.md)。
+它需要 60 秒尝试，成功可获得 \$400k，并提供入侵经验（这在当前非常重要）。
 
-Alternatively, you can also use the `Shoplift` [crime](../basic/crimes.md).
-This takes 2 seconds to attempt and gives \$15k if successful.
-This [crime](../basic/crimes.md) is slightly easier and more profitable than `Rob Store`, but doesn't give hacking experience.
+另外，你也可以选择 `Shoplift` [犯罪](../basic/crimes.md)。
+它需要 2 秒尝试，成功可获得 \$15k。
+这种[犯罪](../basic/crimes.md)比 `Rob Store` 稍简单、收益也更高，但不提供入侵经验。
 
-## Work for a Company
+## 为公司工作
 
-If you don't want to commit [crimes](../basic/crimes.md), there's another option - working for a [company](../basic/companies.md).
-This will not be nearly as profitable as [crimes](../basic/crimes.md), but will provide [company](../basic/companies.md) [reputation](../basic/reputation.md).
+如果你不想实施[犯罪](../basic/crimes.md)，还有另一种选择：为[公司](../basic/companies.md)工作。
+这远不如[犯罪](../basic/crimes.md)赚钱，但会提供[公司](../basic/companies.md)[声望](../basic/reputation.md)。
 
-Go to the `City` tab on the left-hand navigation menu and then go to `Joe's Guns`.
-At `Joe's Guns`, there will be an option that says `Apply to be an Employee`.
-Click this to get the job.
-Then, a new option will appear that simply says `Work`.
-Click this to start working.
-Working at `Joe's Guns` earns \$110 per second and also grants some experience for every stat except hacking.
+前往左侧导航菜单中的 `City` 页签，然后前往 `Joe's Guns`。
+在 `Joe's Guns`，会有一个选项写着 `Apply to be an Employee`。
+点击它获得工作。
+然后会出现一个新选项，只写着 `Work`。
+点击它开始工作。
+在 `Joe's Guns` 工作每秒赚取 \$110，并为除入侵以外的每项属性提供一些经验。
 
-Working for a [company](../basic/companies.md), like [crime](../basic/crimes.md), is completely passive.
-You can choose to focus on your work, do something else simultaneously, or switch between those two.
-While you focus on work, you will not be able to do anything else in the game.
-If you do something else simultaneously, you will not gain [reputation](../basic/reputation.md) at the same speed.
-You can cancel working at any time.
+为[公司](../basic/companies.md)工作与[犯罪](../basic/crimes.md)一样，完全是被动的。
+你可以选择专注于工作、同时做其他事，或在两者之间切换。
+专注工作时，你无法在游戏中做其他任何事情。
+如果同时做其他事，你获得[声望](../basic/reputation.md)的速度会降低。
+你可以随时取消工作。
 
-Once your hacking hits level 75, you can visit `Carmichael Security` in the city and get a software job there.
-This job offers higher pay and also earns you hacking experience.
+当你的入侵达到 75 级后，可以访问城里的 `Carmichael Security`，获得一份软件职位。
+这份工作工资更高，也能获得入侵经验。
 
-There are many more companies in the `City` tab that offer more pay and also more gameplay features.
-Feel free to explore!
+`City` 页签中还有更多公司，提供更高的工资和更多游戏功能。
+欢迎自由探索！
 
-## After you Purchase your New Cloud Servers
+## 购买新云服务器之后
 
-After you've made a total of \$11 million, your automatic cloud [Server](../basic/servers.md)-purchasing [Script](../basic/scripts.md) should finish running.
-This will free up some [RAM](../basic/ram.md) on your home computer.
-We don't want this [RAM](../basic/ram.md) to go to waste, so we'll make use of it.
-Go to `Terminal` and enter the following commands:
+当你累计赚到 \$11 million 后，自动购买云[服务器](../basic/servers.md)的[脚本](../basic/scripts.md)应该运行完毕。
+这会释放家用电脑上的一些 [RAM](../basic/ram.md)。
+我们不想浪费这些 [RAM](../basic/ram.md)，所以要把它利用起来。
+前往 `Terminal` 并输入以下命令：
 
 ```text
 $ home
 $ run early-hack-template.js -t 3
 ```
 
-## Reaching a Hacking Level of 50
+## 达到 50 级入侵
 
-Once you reach a hacking level of 50, two new important parts of the game open up.
+当你的入侵等级达到 50 级时，游戏中会开放两个重要的新内容。
 
-## Creating your first program: BruteSSH.exe
+## 创建你的第一个程序：BruteSSH.exe
 
-On the left-hand navigation menu you will notice a `Create Program` tab (Alt + p) with a red notification icon.
-This indicates that there are programs available to be created.
-Go to that tab, and you'll see a list of all the programs you can currently create.
-Hovering over a program will give a brief description of its function.
-Simply click on a program to start creating it.
+在左侧导航菜单中，你会注意到 `Create Program` 页签（Alt + p）带有红色通知图标。
+这表示有可以创建的程序。
+前往该页签，你会看到当前可创建的所有程序列表。
+将鼠标悬停在程序上会显示其功能的简要说明。
+只需点击一个程序即可开始创建。
 
-Right now, the program we want to create is `BruteSSH.exe`.
-This program is used to open up SSH ports on [Servers](../basic/servers.md).
-This will allow you to hack more [Servers](../basic/servers.md), as many [Servers](../basic/servers.md) in the game require a certain number of opened ports in order for `NUKE.exe` to gain root access.
+目前，我们要创建的程序是 `BruteSSH.exe`。
+该程序用于打开[服务器](../basic/servers.md)上的 SSH 端口。
+这会让你能够入侵更多[服务器](../basic/servers.md)，因为游戏中的许多[服务器](../basic/servers.md)需要开放一定数量的端口，`NUKE.exe` 才能取得 root 权限。
 
-Feel free to cancel your work on creating a program at any time, as your progress will be saved and can be picked back up later.
-`BruteSSH.exe` takes about 10 minutes to complete.
+你可以随时取消创建程序的工作，进度会被保存，之后可以继续。
+`BruteSSH.exe` 大约需要 10 分钟完成。
 
-## Optional: Create AutoLink.exe
+## 可选：创建 AutoLink.exe
 
-On the `Create Programs` page, you will notice another program you can create called `AutoLink.exe`.
-If you don't mind waiting another 10-15 minutes, you should go ahead and create this program.
-It makes it much less tedious to connect to other [Servers](../basic/servers.md), but it's not necessary for progression.
+在 `Create Programs` 页面，你会注意到另一个可以创建的程序，名为 `AutoLink.exe`。
+如果你不介意再等 10-15 分钟，应该继续创建这个程序。
+它让连接其他[服务器](../basic/servers.md)变得不那么繁琐，但并非推进游戏所必需。
 
-## Joining your first faction: CyberSec
+## 加入你的第一个派系：CyberSec
 
-Shortly after you reached level 50 hacking, you should have received a message that said this:
+在你达到 50 级入侵后不久，你应该会收到这样一条消息：
 
 ```text
 Message received from unknown sender:
@@ -564,29 +564,29 @@ But first, you must pass our test. Find and install the backdoor on our server.
 This message was saved as csec-test.msg onto your home computer.
 ```
 
-If you didn't, or if you accidentally closed it, that's okay!
-Messages get saved onto your home computer.
-Enter the following `Terminal` commands to view the message:
+如果你没有收到，或者不小心关闭了它，也没关系！
+消息会保存到你的家用电脑上。
+输入以下 `Terminal` 命令查看消息：
 
 ```text
 $ home
 $ cat csec-test.msg
 ```
 
-This message is part of the game's main "quest-line".
-It is a message from the `CyberSec` [faction](../basic/factions.md) that is asking you to pass their test.
-Passing their test is simple, you just have to find their [Server](../basic/servers.md), hack it, and install a backdoor through the `Terminal`.
-Their [Server](../basic/servers.md) is called `CSEC`.
-To do this, we'll use the `scan-analyze` Terminal command, just like we did before:
+这条消息是游戏主线“任务线”的一部分。
+它来自 `CyberSec` [派系](../basic/factions.md)，要求你通过他们的考验。
+通过考验很简单，只需找到他们的[服务器](../basic/servers.md)，入侵它，然后通过 `Terminal` 安装后门。
+他们的[服务器](../basic/servers.md)名为 `CSEC`。
+为此，我们像之前一样使用 `scan-analyze` 终端命令：
 
 ```text
 $ home
 $ scan-analyze 2
 ```
 
-This will show you the network for all [Servers](../basic/servers.md) that are up to 2 "nodes" away from your home computer.
-Remember that the network is randomly generated so it'll look different for everyone.
-Here's the relevant part of my `scan-analyze` results:
+这会显示距离家用电脑最多 2 个“节点”的所有[服务器](../basic/servers.md)网络。
+请记住，网络是随机生成的，所以每个人的结果都不同。
+以下是我的 `scan-analyze` 结果中相关的部分：
 
 ```text
 ┕ home
@@ -607,26 +607,26 @@ Here's the relevant part of my `scan-analyze` results:
             RAM: 8.00GB
 ```
 
-This tells me that I can reach `CSEC` by going through `iron-gym`:
+这说明我可以途经 `iron-gym` 到达 `CSEC`：
 
 ```text
 $ connect iron-gym
 $ connect CSEC
 ```
 
-If you created the `AutoLink.exe` program earlier, then there is an easier method of connecting to `CSEC`.
-You'll notice that in the `scan-analyze` results, all of the [Server](../basic/servers.md) hostnames are white and underlined.
-You can simply click one of the [Server](../basic/servers.md) hostnames in order to connect to it.
-So, simply click `CSEC`!
+如果你之前创建了 `AutoLink.exe` 程序，则有更简单的连接 `CSEC` 的方法。
+你会注意到，在 `scan-analyze` 结果中，所有[服务器](../basic/servers.md)主机名都是白色并带下划线。
+你只需点击其中一个[服务器](../basic/servers.md)主机名即可连接它。
+所以，直接点击 `CSEC`！
 
-Make sure you notice the required hacking skill for the `CSEC` [Server](../basic/servers.md).
-This is a random value between 51 and 60.
-Although you receive the message from CSEC once you hit 50 hacking, you cannot actually pass their test until your hacking is high enough to install a backdoor on their [Server](../basic/servers.md).
+请务必注意 `CSEC` [服务器](../basic/servers.md)所需的入侵等级。
+这是一个 51 到 60 之间的随机值。
+虽然入侵达到 50 级就会收到 CSEC 的消息，但在你的入侵等级足够高、能在他们的[服务器](../basic/servers.md)上安装后门之前，实际上无法通过考验。
 
-After you are connected to the `CSEC` [Server](../basic/servers.md), you can backdoor it.
-Note that this [Server](../basic/servers.md) requires one open port in order to gain root access.
-We can open the SSH port using the `BruteSSH.exe` program we created earlier.
-In `Terminal`:
+连接到 `CSEC` [服务器](../basic/servers.md)后，你就可以安装后门。
+请注意，这台[服务器](../basic/servers.md)需要开放一个端口才能取得 root 权限。
+我们可以用之前创建的 `BruteSSH.exe` 程序打开 SSH 端口。
+在 `Terminal` 中：
 
 ```text
 $ run BruteSSH.exe
@@ -634,33 +634,33 @@ $ run NUKE.exe
 $ backdoor
 ```
 
-After you successfully install the backdoor, you should receive a [faction](../basic/factions.md) invitation from `CyberSec` shortly afterwards.
-Accept it.
-If you accidentally reject the invitation, that's okay.
-Just go to the `Factions` tab (Alt + f) and you should see an option that lets you accept the invitation.
+成功安装后门后，你应该很快就会收到来自 `CyberSec` 的[派系](../basic/factions.md)邀请。
+接受它。
+如果你不小心拒绝了邀请，也没关系。
+只要前往 `Factions` 页签（Alt + f），应该会看到允许你接受邀请的选项。
 
-Congrats!
-You just joined your first [faction](../basic/factions.md).
-Don't worry about doing anything with this [faction](../basic/factions.md) yet, we can come back to it later.
+恭喜！
+你刚刚加入了第一个[派系](../basic/factions.md)。
+暂时不用担心要对这个[派系](../basic/factions.md)做什么，我们稍后再回来处理。
 
-## Using Additional Servers to Hack Joesguns
+## 使用额外服务器入侵 Joesguns
 
-Once you have the `BruteSSH` program, you will be able to gain root access to several additional [Servers](../basic/servers.md).
-These [Servers](../basic/servers.md) have more [RAM](../basic/ram.md) that you can use to run [Scripts](../basic/scripts.md).
-We'll use the [RAM](../basic/ram.md) on these [Servers](../basic/servers.md) to run more [Scripts](../basic/scripts.md) that target `joesguns`.
+拥有 `BruteSSH` 程序后，你就能获取更多[服务器](../basic/servers.md)的 root 权限。
+这些[服务器](../basic/servers.md)有更多 [RAM](../basic/ram.md)，可用于运行[脚本](../basic/scripts.md)。
+我们将利用这些[服务器](../basic/servers.md)上的 [RAM](../basic/ram.md)运行更多以 `joesguns` 为目标的[脚本](../basic/scripts.md)。
 
-## Copying our Scripts
+## 复制我们的脚本
 
-The [Servers](../basic/servers.md) we'll be using to run our [Scripts](../basic/scripts.md) are:
+我们将用于运行[脚本](../basic/scripts.md)的[服务器](../basic/servers.md)有：
 
 - `neo-net`
 - `zer0`
 - `max-hardware`
 - `iron-gym`
 
-All of these [Servers](../basic/servers.md) have 32GB of [RAM](../basic/ram.md).
-You can use the `Terminal` command `scan-analyze 3` to see for yourself.
-To copy our [hacking](../basic/hacking.md) [Scripts](../basic/scripts.md) onto these [Servers](../basic/servers.md), go to `Terminal` and run:
+这些[服务器](../basic/servers.md)都有 32GB [RAM](../basic/ram.md)。
+你可以使用 `Terminal` 命令 `scan-analyze 3` 亲自查看。
+要把我们的[入侵](../basic/hacking.md)[脚本](../basic/scripts.md)复制到这些[服务器](../basic/servers.md)上，前往 `Terminal` 并运行：
 
 ```text
 $ home
@@ -670,107 +670,107 @@ $ scp early-hack-template.js max-hardware
 $ scp early-hack-template.js iron-gym
 ```
 
-Since each of these [Servers](../basic/servers.md) has 32GB of [RAM](../basic/ram.md), we can run our [hacking](../basic/hacking.md) script with 12 threads on each [Server](../basic/servers.md).
-By now, you should know how to connect to [Servers](../basic/servers.md).
-So find and connect to each of the [Servers](../basic/servers.md) above using the `scan-analyze 3` `Terminal` command.
-Then, use following `Terminal` command to run our [hacking](../basic/hacking.md) script with 12 threads:
+由于这些[服务器](../basic/servers.md)每台都有 32GB [RAM](../basic/ram.md)，我们可以在每台[服务器](../basic/servers.md)上以 12 个线程运行[入侵](../basic/hacking.md)脚本。
+到现在，你应该知道如何连接[服务器](../basic/servers.md)了。
+所以使用 `scan-analyze 3` `Terminal` 命令找到并连接上述每台[服务器](../basic/servers.md)。
+然后，使用以下 `Terminal` 命令以 12 个线程运行我们的[入侵](../basic/hacking.md)脚本：
 
 ```text
 $ run early-hack-template.js -t 12
 ```
 
-Remember that if you have the `AutoLink` program, you can simply click on the hostname of a [Server](../basic/servers.md) after running `scan-analyze` to connect to it.
+记住，如果你有 `AutoLink` 程序，运行 `scan-analyze` 后只需点击[服务器](../basic/servers.md)的主机名即可连接它。
 
-## Profiting from Scripts & Gaining Reputation with CyberSec
+## 从脚本获利并积累 CyberSec 声望
 
-Now it's time to play the waiting game.
-It will take some time for your [Scripts](../basic/scripts.md) to start earning money.
-Remember that most of your [Scripts](../basic/scripts.md) are targeting `joesguns`.
-It will take a bit for them to `grow()` and `weaken()` the [Server](../basic/servers.md) to the appropriate values before they start [hacking](../basic/hacking.md) it.
-Once they do, however, the [Scripts](../basic/scripts.md) will be very profitable.
+现在该玩等待游戏了。
+你的[脚本](../basic/scripts.md)需要一段时间才开始赚钱。
+记住，你的大部分[脚本](../basic/scripts.md)都以 `joesguns` 为目标。
+它们需要先花一点时间对[服务器](../basic/servers.md)执行 `grow()` 和 `weaken()`，将其调整到合适的数值，然后才开始[入侵](../basic/hacking.md)它。
+不过，一旦开始，这些[脚本](../basic/scripts.md)就会非常赚钱。
 
-For reference, in about two hours after starting my first [Script](../basic/scripts.md), my [Scripts](../basic/scripts.md) had a production rate of \$20k per second and had earned a total of \$70 million.
-(You can see these stats on the `Active Scripts` tab).
+作为参考，在我运行第一个[脚本](../basic/scripts.md)大约两小时后，我的[脚本](../basic/scripts.md)产出达到每秒 \$20k，累计赚取了 \$70 million。
+（你可以在 `Active Scripts` 页签查看这些统计数据。）
 
-After another 15 minutes, the production rate had increased to \$25k per second and the [Scripts](../basic/scripts.md) had made an additional \$55 million.
+又过 15 分钟后，产出率提高到每秒 \$25k，[脚本](../basic/scripts.md)又额外赚了 \$55 million。
 
-Your results will vary based on how fast you earned money from [crime](../basic/crimes.md)/[working](../basic/companies.md)/[hacknet nodes](../basic/hacknet_nodes.md), but this will hopefully give you a good indication of how much the [Scripts](../basic/scripts.md) can earn.
+实际结果会因你通过[犯罪](../basic/crimes.md)/[工作](../basic/companies.md)/[Hacknet 节点](../basic/hacknet_nodes.md)赚钱的速度而有所不同，但希望这能让你大致了解这些[脚本](../basic/scripts.md)能赚多少。
 
-In the meantime, we are going to be gaining reputation with the `CyberSec` [faction](../basic/factions.md).
-Go to the `Factions` tab (Alt + f) on the left-hand navigation menu, and from there select `CyberSec`.
-In the middle of the page there should be a button for `Hacking Contracts`.
-Click it to start earning [reputation](../basic/reputation.md) for the `CyberSec` [faction](../basic/factions.md) (as well as some hacking experience).
-The higher your hacking level, the more [reputation](../basic/reputation.md) you will gain.
-Note that while you are working for a [faction](../basic/factions.md), you can choose to not interact with the rest of the game in any way to gain [reputation](../basic/reputation.md) at full speed.
-You can also select to do something else simultaneously, gaining [reputation](../basic/reputation.md) a bit more slowly, until you focus again.
-You can cancel your [faction](../basic/factions.md) work at any time with no penalty to your [reputation](../basic/reputation.md) gained so far.
+与此同时，我们要积累 `CyberSec` [派系](../basic/factions.md)的声望。
+前往左侧导航菜单中的 `Factions` 页签（Alt + f），然后选择 `CyberSec`。
+页面中间应该有一个 `Hacking Contracts` 按钮。
+点击它开始为 `CyberSec` [派系](../basic/factions.md)赚取[声望](../basic/reputation.md)（也会获得一些入侵经验）。
+入侵等级越高，获得的[声望](../basic/reputation.md)越多。
+注意，在为一个[派系](../basic/factions.md)工作时，你可以选择完全不与游戏其他部分交互，以全速获得[声望](../basic/reputation.md)。
+你也可以选择同时做其他事，这样获得[声望](../basic/reputation.md)会稍慢一些，直到你重新专注。
+你可以随时取消[派系](../basic/factions.md)工作，不会扣除已获得的[声望](../basic/reputation.md)。
 
-## Purchasing Upgrades and Augmentations
+## 购买升级和强化
 
-As I mentioned before, within 1-2 hours I had earned over \$200 million.
-Now, it's time to spend all of this money on some persistent upgrades to help progress!
+正如我之前提到的，我在 1-2 小时内就赚了超过 \$200 million。
+现在，是时候把这些钱花在一些永久升级上来帮助推进游戏了！
 
-## Upgrading RAM on Home computer
+## 升级家用电脑的 RAM
 
-The most important thing to upgrade right now is the [RAM](../basic/ram.md) on your home computer.
-This will allow you to run more [Scripts](../basic/scripts.md).
+现在最重要的升级是家用电脑上的 [RAM](../basic/ram.md)。
+这会让你能够运行更多[脚本](../basic/scripts.md)。
 
-To upgrade your [RAM](../basic/ram.md), go to the `City` tab and visit the company `Alpha Enterprises`.
-There will be a button that says `Upgrade 'home' RAM (8.00GB -> 16.00GB) - $1.010m`.
-Click it to upgrade your [RAM](../basic/ram.md).
+要升级 [RAM](../basic/ram.md)，前往 `City` 页签并访问公司 `Alpha Enterprises`。
+会有一个按钮写着 `Upgrade 'home' RAM (8.00GB -> 16.00GB) - $1.010m`。
+点击它升级你的 [RAM](../basic/ram.md)。
 
-I recommend getting your home computer's [RAM](../basic/ram.md) to **at least** 128GB.
-Getting it even higher would be better.
+我建议将家用电脑的 [RAM](../basic/ram.md)升级到**至少** 128GB。
+更高当然更好。
 
-## Purchasing your First Augmentations
+## 购买你的第一个强化
 
-Once you get ~1000 [reputation](../basic/reputation.md) with the `CyberSec` [faction](../basic/factions.md), you can purchase your first [Augmentation](../basic/augmentations.md) from them.
+当你与 `CyberSec` [派系](../basic/factions.md)的[声望](../basic/reputation.md)达到约 1000 后，就可以从他们那里购买第一个[强化](../basic/augmentations.md)。
 
-To do this, go to the `Factions` tab on the left-hand navigation menu (Alt + f) and select `CyberSec`.
-There is a button near the bottom that says `Purchase Augmentations`.
-This will bring up a page that displays all of the [Augmentations](../basic/augmentations.md) available from `CyberSec`.
-Some of them may be locked right now.
-To unlock these, you will need to earn more [reputation](../basic/reputation.md) with `CyberSec`.
+为此，前往左侧导航菜单中的 `Factions` 页签（Alt + f）并选择 `CyberSec`。
+页面底部附近有一个按钮写着 `Purchase Augmentations`。
+点击后会打开一个页面，显示 `CyberSec` 提供的所有[强化](../basic/augmentations.md)。
+其中一些目前可能处于锁定状态。
+要解锁它们，你需要获得更多与 `CyberSec` 的[声望](../basic/reputation.md)。
 
-[Augmentations](../basic/augmentations.md) give persistent upgrades in the form of multipliers.
-These aren't very powerful early in the game because the multipliers are small.
-However, the effects of [Augmentations](../basic/augmentations.md) stack multiplicatively **with each other**, so as you continue to install many [Augmentations](../basic/augmentations.md), their effects will increase significantly.
+[强化](../basic/augmentations.md)以乘数形式提供永久升级。
+在游戏早期它们不算很强，因为乘数较小。
+不过，[强化](../basic/augmentations.md)的效果会**彼此**乘算叠加，所以随着你不断安装许多[强化](../basic/augmentations.md)，它们的效果会显著增强。
 
-Because of this, I would recommend investing more in [RAM](../basic/ram.md) upgrades for your home computer rather than [Augmentations](../basic/augmentations.md) early on.
-Having enough [RAM](../basic/ram.md) to run many [Scripts](../basic/scripts.md) will allow you to make much more money, and then you can come back later on and get all these [Augmentations](../basic/augmentations.md).
+因此，我建议早期更多投资家用电脑的 [RAM](../basic/ram.md) 升级，而不是[强化](../basic/augmentations.md)。
+拥有足够的 [RAM](../basic/ram.md) 来运行大量[脚本](../basic/scripts.md)能让你赚更多钱，之后你可以回来购买所有这些[强化](../basic/augmentations.md)。
 
-Right now, I suggest purchasing at the very least the `Neurotrainer I` [Augmentation](../basic/augmentations.md) from `CyberSec`.
-If you have the money to spare, I would also suggest getting `BitWire` and several levels of the `NeuroFlux Governor` (`NFG`) [Augmentations](../basic/augmentations.md).
-Note that each time you purchase an [Augmentation](../basic/augmentations.md), **the price of purchasing another increases by 90%**, so make sure you buy the most expensive [Augmentation](../basic/augmentations.md) first.
-Don't worry, once you choose to install [Augmentations](../basic/augmentations.md), their prices will reset back to their original values.
+目前，我建议至少从 `CyberSec` 购买 `Neurotrainer I` [强化](../basic/augmentations.md)。
+如果有多余资金，我还建议购买 `BitWire` 和若干等级的 `NeuroFlux Governor`（`NFG`）[强化](../basic/augmentations.md)。
+注意，每次购买一个[强化](../basic/augmentations.md)，**下一个强化的价格会提高 90%**，所以请务必先购买最贵的[强化](../basic/augmentations.md)。
+不用担心，一旦你选择安装[强化](../basic/augmentations.md)，它们的价格会重置回原始值。
 
-## Next Steps
+## 下一步
 
-That's the end of the walkthrough portion of this guide!
-You should continue to explore what the game has to offer.
-There's quite a few features that aren't covered or mentioned in this guide, and even more that get unlocked as you continue to play!
+本指南的流程讲解到此结束！
+你应该继续探索游戏所提供的丰富内容。
+本指南没有涵盖或提及相当多的功能，随着你继续游玩还会解锁更多！
 
-Also, check out the API documentation to see what it has to offer.
-Writing [Scripts](../basic/scripts.md) to perform and automate various tasks is where most of the fun in the game comes from (in my opinion)!
+另外，请查看 API 文档，了解其中提供的内容。
+编写[脚本](../basic/scripts.md)来执行和自动化各种任务，是游戏最大的乐趣来源之一（至少在我看来）！
 
-The following are a few things you may want to consider doing in the near future.
+以下是你近期可能想要考虑的几件事。
 
-## Installing Augmentations (and Resetting)
+## 安装强化（并重置）
 
-If you've purchased any [Augmentations](../basic/augmentations.md), you'll need to install them before you actually gain their effects.
-Installing [Augmentations](../basic/augmentations.md) is the game's "soft-reset" or "prestige" mechanic.
+如果你购买了任何[强化](../basic/augmentations.md)，需要先安装它们才能真正获得效果。
+安装[强化](../basic/augmentations.md)是游戏的“软重置”或“转生”机制。
 
-To install your [Augmentations](../basic/augmentations.md), go to the `Augmentations` tab (Alt + a) on the left-hand navigation menu.
-You will see a list of all of the [Augmentations](../basic/augmentations.md) you have purchased.
-Below that, you will see a button that says `Install Augmentations`.
-Be warned, after clicking this there is no way to undo it (unless you load an earlier save).
+要安装你的[强化](../basic/augmentations.md)，前往左侧导航菜单中的 `Augmentations` 页签（Alt + a）。
+你会看到已购买的所有[强化](../basic/augmentations.md)列表。
+在下方，你会看到一个写着 `Install Augmentations` 的按钮。
+请注意，点击后将无法撤销（除非载入较早的存档）。
 
-## Automating the Script Startup Process
+## 自动化脚本启动流程
 
-Whenever you install [Augmentations](../basic/augmentations.md), all of your [Scripts](../basic/scripts.md) are killed and you'll have to re-run them.
-Doing this every time you install [Augmentations](../basic/augmentations.md) would be very tedious and annoying, so you should write a [Script](../basic/scripts.md) to automate the process.
-Here's a simple example for a startup [Script](../basic/scripts.md).
-Feel free to adjust it to your liking.
+每当你安装[强化](../basic/augmentations.md)时，所有[脚本](../basic/scripts.md)都会被终止，你必须重新运行它们。
+每次安装[强化](../basic/augmentations.md)都手动操作会非常繁琐和烦人，所以你应该编写一个[脚本](../basic/scripts.md)来自动化这个过程。
+以下是一个简单的启动[脚本](../basic/scripts.md)示例。
+你可以随意调整成自己喜欢的样子。
 
 ```js
 /** @param {NS} ns */
@@ -813,15 +813,15 @@ export async function main(ns) {
 }
 ```
 
-## Random Tips
+## 随机提示
 
-- Early on in the game, it's better to spend your money on upgrading [RAM](../basic/ram.md) and purchasing new cloud [Servers](../basic/servers.md) rather than spending it on [Augmentations](../basic/augmentations.md)
-- The more money available on a [Server](../basic/servers.md), the more effective the `hack()` and `grow()` functions will be.
-  This is because both of these functions use percentages rather than flat values.
-  `hack()` steals a percentage of a [Server](../basic/servers.md)'s total available money, and `grow()` increases a [Server](../basic/servers.md)'s money by X%.
-- There is a limit to how much money can exist on a [Server](../basic/servers.md).
-  This value is different for each [Server](../basic/servers.md).
-  The `getServerMaxMoney()` function will tell you this maximum value.
-- At this stage in the game, your combat stats (strength, defense, etc.) are not nearly as useful as your hacking stat.
-  Do not invest too much time or money into gaining combat stat exp.
-- As a rule of thumb, your hacking target should be the [Server](../basic/servers.md) that has the highest ratio of `MaxMoney / MinimumSecurityLevel` and its `RequiredHackingLevel` is under half of your hacking level.
+- 在游戏早期，与其把钱花在[强化](../basic/augmentations.md)上，不如用于升级 [RAM](../basic/ram.md)和购买新的云[服务器](../basic/servers.md)
+- [服务器](../basic/servers.md)上的可用资金越多，`hack()` 和 `grow()` 函数的效果越好。
+  这是因为这两个函数都使用百分比而非固定数值。
+  `hack()` 窃取[服务器](../basic/servers.md)总可用资金的一定比例，而 `grow()` 会让[服务器](../basic/servers.md)的资金增加 X%。
+- [服务器](../basic/servers.md)上的资金存在上限。
+  这个值因[服务器](../basic/servers.md)而异。
+  `getServerMaxMoney()` 函数会告诉你这个最大值。
+- 在游戏当前阶段，你的战斗属性（力量、防御等）远不如入侵属性有用。
+  不要在获取战斗属性经验上投入太多时间或金钱。
+- 经验法则：你的入侵目标应该是 `MaxMoney / MinimumSecurityLevel` 比值最高，且其 `RequiredHackingLevel` 低于你入侵等级一半的[服务器](../basic/servers.md)。

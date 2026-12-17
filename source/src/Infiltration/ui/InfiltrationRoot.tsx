@@ -102,11 +102,9 @@ export function InfiltrationRoot(): React.ReactElement {
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "calc(100vh - 16px)" }}>
         <Paper sx={{ p: 2, textAlign: "center" }}>
-          <Typography variant="h5">Infiltration is not available in the browser client yet.</Typography>
-          <Typography sx={{ my: 1 }}>
-            Infiltration uses real-time minigames and is not synchronized with the server state yet.
-          </Typography>
-          <Button onClick={() => Router.toPage(Page.City)}>Back to City</Button>
+          <Typography variant="h5">浏览器客户端暂不支持潜入。</Typography>
+          <Typography sx={{ my: 1 }}>潜入使用实时小游戏，目前尚未与服务端状态同步。</Typography>
+          <Button onClick={() => Router.toPage(Page.City)}>返回城市</Button>
         </Paper>
       </div>
     );
@@ -119,7 +117,7 @@ export function InfiltrationRoot(): React.ReactElement {
     // fix this state.
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "calc(100vh - 16px)" }}>
-        <Typography variant="h2">Not currently infiltrating!</Typography>
+        <Typography variant="h2">当前未在进行潜入！</Typography>
       </div>
     );
   }
@@ -136,11 +134,11 @@ export function InfiltrationRoot(): React.ReactElement {
           <Paper sx={{ p: 1, mb: 1, display: "grid", justifyItems: "center", gap: 1 }}>
             {!(state.stage instanceof VictoryModel) && (
               <Button sx={{ width: "100%" }} onClick={cancel}>
-                Cancel Infiltration
+                取消潜入
               </Button>
             )}
             <Typography variant="h5">
-              Level {state.level} / {state.maxLevel}
+              第 {state.level} / {state.maxLevel} 层
             </Typography>
             <Progress results={state.results} />
           </Paper>

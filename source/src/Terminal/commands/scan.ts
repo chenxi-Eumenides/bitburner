@@ -5,28 +5,28 @@ import { exceptionAlert } from "../../utils/helpers/exceptionAlert";
 
 export function scan(args: (string | number | boolean)[], currServ: BaseServer): undefined {
   if (args.length !== 0) {
-    Terminal.error("Incorrect usage of scan command. Usage: scan");
+    Terminal.error("scan 命令用法不正确。用法：scan");
     return;
   }
   const servers = [
     {
-      hostname: "Hostname",
+      hostname: "主机名",
       ip: "IP",
-      hasRoot: "Root Access",
+      hasRoot: "Root 权限",
     },
   ];
   for (const neighborHostname of currServ.serversOnNetwork) {
     const neighborServer = GetServer(neighborHostname);
     if (neighborServer === null) {
       exceptionAlert(
-        new Error(`${neighborHostname} is on the network of ${currServ.hostname}, but we cannot find its data`),
+        new Error(`${neighborHostname} 位于 ${currServ.hostname} 的网络上，但找不到它的数据`),
       );
       continue;
     }
     servers.push({
       hostname: neighborServer.hostname,
       ip: neighborServer.ip,
-      hasRoot: neighborServer.hasAdminRights ? "Y" : "N",
+      hasRoot: neighborServer.hasAdminRights ? "是" : "否",
     });
   }
   const maxHostname = Math.max(...servers.map((s) => s.hostname.length));

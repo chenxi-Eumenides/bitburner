@@ -1,66 +1,66 @@
-Below are some of the stats that will increase with play and reset during augmentation installs as you progress through the game.
-Your stats can be found in the Overview panel, the Stats subpage of the side menu, or with API methods like `ns.getPlayer()`.
+以下是一些会随游玩提升、并在你安装强化时重置的属性。
+你可以在概览面板、侧边菜单的“属性”子页面中查看属性，也可以通过 `ns.getPlayer()` 等 API 方法查看。
 
-## Hack Skill
+## 入侵技能
 
-For many aspects of Bitburner, increasing your Hack skill will be an important goal. Primarily affected by the efficiency of your hacking strategies, you will also be offered [Augmentations](augmentations.md) that greatly enhance your Hack Skill level and how effective its results are.
+在 Bitburner 的许多方面，提高入侵技能都是重要目标。它主要受你的入侵策略效率影响；你也会获得能大幅提高入侵技能等级及其效果效率的[强化](augmentations.md)。
 
-Affects:
+影响：
 
-- Time needed to execute `hack`, `grow`, or `weaken` and similar methods
-- Your chance to successfully hack a server
-- Percent of a server's money stolen when hacking it
-- Success rate of certain [crimes](crimes.md)
-- Time needed to create a [Program](programs.md)
-- [Faction](factions.md) [Reputation](reputation.md) gain when carrying out Hacking Contracts or Field Work
-- [Company](companies.md) [Reputation](reputation.md) gain for certain jobs
+- 执行 `hack`、`grow`、`weaken` 及类似方法所需的时间
+- 成功入侵服务器的概率
+- 入侵时窃取服务器资金的百分比
+- 某些[犯罪](crimes.md)的成功率
+- 创建[程序](programs.md)所需的时间
+- 执行入侵合约或外勤工作时获得的[派系](factions.md)[声望](reputation.md)
+- 某些工作获得的[公司](companies.md)[声望](reputation.md)
 
-Gain Hack experience by:
+获取入侵经验的途径：
 
-- Manually hacking servers through the [Terminal](terminal.md)
-- Using `ns.hack()`, `ns.grow()`, or `ns.weaken()` through scripts
-- Committing certain [crimes](crimes.md)
-- Carrying out Hacking Contracts or doing Field work for [Factions](factions.md)
-- Some [Company](companies.md) jobs and other types of work
-- Studying at a university
+- 通过[终端](terminal.md)手动入侵服务器
+- 通过脚本使用 `ns.hack()`、`ns.grow()` 或 `ns.weaken()`
+- 实施某些[犯罪](crimes.md)
+- 为[派系](factions.md)执行入侵合约或外勤工作
+- 某些[公司](companies.md)职位及其他类型的工作
+- 在大学学习
 
-## Combat Skills
+## 战斗技能
 
-### Strength, Defense, Dexterity, and Agility
+### 力量、防御、灵巧和敏捷
 
-These represent your physical skill and attributes, including your ability to sneak, inflict or endure damage, and pull off high precision tasks. Similar to your Hack skill, you will be offered [Faction](factions.md) [Augmentations](augmentations.md) to multiplicatively enhance your Combat Skills and exp gain.
+这些属性代表你的身体技能与特质，包括潜行、造成或承受伤害以及执行高精度任务的能力。与入侵技能类似，你会获得来自[派系](factions.md)的[强化](augmentations.md)，以乘法方式增强你的战斗技能和经验获取。
 
-Affects:
+影响：
 
-- HP scales with Defense. Infiltration and some jobs may cause you to take damage.
-- Success rate of certain [crimes](crimes.md)
-- [Faction](factions.md) [Reputation](reputation.md) gain for Security and Field Work
-- [Company](companies.md) [Reputation](reputation.md) gain for certain jobs
+- 生命值随防御提升。潜入和某些工作可能使你受到伤害。
+- 某些[犯罪](crimes.md)的成功率
+- 安保和外勤工作获得的[派系](factions.md)[声望](reputation.md)
+- 某些工作获得的[公司](companies.md)[声望](reputation.md)
 
-Gain experience by:
+获取经验的途径：
 
-- Working out at a gym
-- Committing certain [crimes](crimes.md)
-- Doing Security or Field Work for a [Faction](factions.md)
-- Working certain jobs at a [Company](companies.md)
+- 在健身房锻炼
+- 实施某些[犯罪](crimes.md)
+- 为[派系](factions.md)执行安保或外勤工作
+- 在[公司](companies.md)担任某些职位
 
-## Charisma
+## 魅力
 
-Rarely as useful as Hacking and Physical skills, Charisma can help get a company job, gain trust, or calm chaos in social situations.
+魅力很少像入侵和身体技能那样有用，但它可以帮助你获得公司职位、赢得信任，或在社交场合平息混乱。
 
-Charisma can also be enhanced with [Augmentations](augmentations.md).
+魅力也可以通过[强化](augmentations.md)提升。
 
-Affects:
+影响：
 
-- Success rate of certain [crimes](crimes.md)
-- [Faction](factions.md) [Reputation](reputation.md) gain for Field Work
-- [Company](companies.md) [Reputation](reputation.md) gain for most jobs
+- 某些[犯罪](crimes.md)的成功率
+- 外勤工作获得的[派系](factions.md)[声望](reputation.md)
+- 大多数工作获得的[公司](companies.md)[声望](reputation.md)
 
-Gain experience by:
+获取经验的途径：
 
-- Committing certain [crimes](crimes.md)
-- Studying at a university
-- Working certain jobs at a [Company](companies.md)
-- Doing Field work for a [Faction](factions.md)
+- 实施某些[犯罪](crimes.md)
+- 在大学学习
+- 在[公司](companies.md)担任某些职位
+- 为[派系](factions.md)执行外勤工作
 
-### Other Stats and abilities are available in later stages of the game.
+### 其他属性和能力会在游戏后期开放。

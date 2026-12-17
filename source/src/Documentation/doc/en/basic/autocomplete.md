@@ -1,12 +1,12 @@
-# Autocomplete
+# 自动补全
 
-The BitBurner terminal offers tab-completion, where pressing tab after typing a command offers suggestions for arguments to pass. You can customize this behavior for your scripts.
+Bitburner 终端提供 Tab 补全：输入命令后按 Tab，会提示可传入的参数。你可以为脚本自定义这一行为。
 
-This relies on an exported function named "autocomplete" that is placed _outside_ of main, in the base scope of the script.
+这依赖一个导出的名为 "autocomplete" 的函数，它位于 main _之外_，处于脚本的基础作用域中。
 
-This function must return an array, the contents of which make up the autocomplete options.
+该函数必须返回一个数组，其内容组成自动补全选项。
 
-A basic example as a complete script;
+一个完整脚本的基础示例：
 
 ```js
 /**
@@ -25,13 +25,13 @@ export function main(ns) {
 }
 ```
 
-Running this script from the terminal like `run script.js` or `./script.js` and pressing tab, would offer "argument0", "argument1" and "argument2" as autocomplete options.
+从终端运行此脚本（如 `run script.js` 或 `./script.js`）并按 Tab，会提示 "argument0"、"argument1" 和 "argument2" 作为自动补全选项。
 
 ## AutocompleteData
 
-To make this feature more useful, an [AutocompleteData](../../../../../markdown/bitburner.autocompletedata.md) object is provided to the autocomplete function that holds information commonly passed as arguments to scripts, such as server names and filenames.
+为了让此功能更有用，会向 autocomplete 函数传入一个 [AutocompleteData](../../../../../markdown/bitburner.autocompletedata.md) 对象，其中包含通常作为脚本参数传入的信息，例如服务器名和文件名。
 
-AutocompleteData is an object with the following properties;
+AutocompleteData 是一个具有以下属性的对象：
 
 ```js
   {
@@ -57,7 +57,7 @@ AutocompleteData is an object with the following properties;
   }
 ```
 
-Here is a more complete example, utilising and returning information from the AutocompleteData object.
+下面是一个更完整的示例，使用并返回 AutocompleteData 对象中的信息。
 
 ```js
 /**
@@ -79,11 +79,11 @@ export function autocomplete(data, args) {
 
 ## args
 
-The args array is also passed to the autocomplete function as a second parameter. Similar to ns.args passed to `main` in normal scripts, this array contains the arguments currently inputted into the terminal.
+args 数组也会作为第二个参数传给 autocomplete 函数。与普通脚本中传给 `main` 的 ns.args 类似，该数组包含当前已在终端中输入的参数。
 
-This can be used to remove already passed arguments from the autocomplete suggestions.
+可用它从补全建议中移除已经传入的参数。
 
-For example;
+例如：
 
 ```js
 /**
@@ -99,11 +99,11 @@ export function autocomplete(data, args) {
 }
 ```
 
-In that example typing `run script.js` and pressing tab would initially suggest every server for autocomplete. Then if "n00dles" is added to the arguments and tab is pressed again, "n00dles" would no longer be suggested in subsequent autocomplete calls.
+在这个例子中，输入 `run script.js` 并按 Tab，起初会建议所有服务器。之后若将 "n00dles" 添加到参数中并再次按 Tab，"n00dles" 就不会再出现在后续的补全建议中。
 
 ## data.flags
 
-This is a function that works nearly identically to `ns.flags()`. The only difference is that it allows unknown options. For example:
+这是一个工作方式与 `ns.flags()` 几乎完全相同的函数。唯一区别是它允许未知选项。例如：
 
 ```js
 export function autocomplete(data, args) {
@@ -117,21 +117,21 @@ export async function main(ns) {
 }
 ```
 
-If you type `run a.js --f` in the terminal and press tab, `parsedFlags` in `autocomplete` is `{_: ["--f"], foo: true}`.
+如果在终端中输入 `run a.js --f` 并按 Tab，`autocomplete` 中的 `parsedFlags` 为 `{_: ["--f"], foo: true}`。
 
-- `f` is not defined in the schema, so it's added to `_`.
-- The command does not specify `foo`, so `foo` is set to the default value.
+- `f` 未在 schema 中定义，因此会被添加到 `_`。
+- 命令未指定 `foo`，因此 `foo` 被设为默认值。
 
-If you type `run a.js --f` in the terminal and press enter, an error will be thrown:
+如果在终端中输入 `run a.js --f` 并按 Enter，则会抛出错误：
 
 ```text
 ArgError: unknown or unexpected option: --f
 ```
 
-This is because `f` is not defined in the schema, and `ns.flags` does not allow unknown options.
+这是因为 `f` 未在 schema 中定义，而 `ns.flags` 不允许未知选项。
 
-# Notes
+# 备注
 
-- The autocomplete function in the file is called each time the tab key is pressed following `run file.js` or `./file.js` in the terminal.
-- The autocomplete function is separate from `main`, and does not receive an `ns` context as a parameter. This means no `ns` game commands will work in autocomplete functions.
-- If a multi-element array is returned then multiple options are displayed. If a single-element array is returned then that element is auto-filled to the terminal. This is handy for the "--tail" run argument, for example.
+- 每当在终端中 `run file.js` 或 `./file.js` 后按 Tab 键时，都会调用文件中的 autocomplete 函数。
+- autocomplete 函数独立于 `main`，不会以参数形式接收 `ns` 上下文。这意味着任何 `ns` 游戏命令都无法在 autocomplete 函数中使用。
+- 返回多元素数组时会显示多个选项；返回单元素数组时，该元素会自动填入终端。例如，这对 "--tail" 运行参数很方便。

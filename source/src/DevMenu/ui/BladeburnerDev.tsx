@@ -176,12 +176,12 @@ export function BladeburnerDev(): React.ReactElement {
           <tbody>
             <tr>
               <td>
-                <Typography>Rank:</Typography>
+                <Typography>军衔：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="rank"
-                  placeholder="amt"
+                  label="军衔"
+                  placeholder="数量"
                   tons={addTonsBladeburnerRank}
                   add={modifyBladeburnerRank(1)}
                   subtract={modifyBladeburnerRank(-1)}
@@ -191,12 +191,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>SP:</Typography>
+                <Typography>技能点：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="skill points"
-                  placeholder="amt"
+                  label="技能点"
+                  placeholder="数量"
                   tons={addTonsBladeburnerSP}
                   add={modifyBladeburnerSP(1)}
                   subtract={modifyBladeburnerSP(-1)}
@@ -206,12 +206,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Cycles: </Typography>
+                <Typography>周期： </Typography>
               </td>
               <td>
                 <Adjuster
-                  label="cycles"
-                  placeholder="amt"
+                  label="周期"
+                  placeholder="数量"
                   tons={addTonsBladeburnerCycles}
                   add={modifyBladeburnerCycles(1)}
                   subtract={modifyBladeburnerCycles(-1)}
@@ -221,12 +221,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Chaos:</Typography>
+                <Typography>混乱：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="chaos in all cities"
-                  placeholder="amt"
+                  label="所有城市混乱度"
+                  placeholder="数量"
                   tons={addTonsAllChaos}
                   add={addAllChaos(1)}
                   subtract={addAllChaos(-1)}
@@ -234,8 +234,8 @@ export function BladeburnerDev(): React.ReactElement {
                 />
               </td>
               <td>
-                <Tooltip title="Wipe Active City Chaos">
-                  <IconButton onClick={wipeActiveCityChaos} size="large" aria-label="clear-active-city-chaos">
+                <Tooltip title="清除当前城市混乱度">
+                  <IconButton onClick={wipeActiveCityChaos} size="large" aria-label="清除当前城市混乱度">
                     <DeleteIcon sx={{ fontSize: 40 }} />
                   </IconButton>
                 </Tooltip>
@@ -243,7 +243,7 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Skills: </Typography>
+                <Typography>技能： </Typography>
               </td>
               <td align="center">
                 <FormControl>
@@ -260,12 +260,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Level:</Typography>
+                <Typography>等级：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="Level"
-                  placeholder="amt"
+                  label="等级"
+                  placeholder="数量"
                   tons={addTonsOfSkill}
                   add={modifySkill(1)}
                   subtract={modifySkill(-1)}
@@ -275,7 +275,7 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Contracts: </Typography>
+                <Typography>合约：</Typography>
               </td>
               <td align="center">
                 <FormControl>
@@ -297,12 +297,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Level:</Typography>
+                <Typography>等级：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="Level"
-                  placeholder="amt"
+                  label="等级"
+                  placeholder="数量"
                   tons={addTonsOfContractLevel}
                   add={modifyContractLevel(1)}
                   subtract={modifyContractLevel(-1)}
@@ -312,12 +312,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Successes:</Typography>
+                <Typography>成功次数：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="Successes"
-                  placeholder="amt"
+                  label="成功次数"
+                  placeholder="数量"
                   tons={addTonsOfContractSuccesses}
                   add={modifyContractSuccesses(1)}
                   subtract={modifyContractSuccesses(-1)}
@@ -327,12 +327,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Count:</Typography>
+                <Typography>次数：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="Count"
-                  placeholder="amt"
+                  label="次数"
+                  placeholder="数量"
                   tons={addTonsOfContractCount}
                   add={modifyContractCount(1)}
                   subtract={modifyContractCount(-1)}
@@ -342,7 +342,7 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Operations: </Typography>
+                <Typography>行动：</Typography>
               </td>
               <td align="center">
                 <FormControl>
@@ -364,12 +364,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Level:</Typography>
+                <Typography>等级：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="Level"
-                  placeholder="amt"
+                  label="等级"
+                  placeholder="数量"
                   tons={addTonsOfOperationLevel}
                   add={modifyOperationLevel(1)}
                   subtract={modifyOperationLevel(-1)}
@@ -379,12 +379,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Successes:</Typography>
+                <Typography>成功次数：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="Successes"
-                  placeholder="amt"
+                  label="成功次数"
+                  placeholder="数量"
                   tons={addTonsOfOperationSuccesses}
                   add={modifyOperationSuccesses(1)}
                   subtract={modifyOperationSuccesses(-1)}
@@ -394,12 +394,12 @@ export function BladeburnerDev(): React.ReactElement {
             </tr>
             <tr>
               <td>
-                <Typography>Count:</Typography>
+                <Typography>次数：</Typography>
               </td>
               <td>
                 <Adjuster
-                  label="Count"
-                  placeholder="amt"
+                  label="次数"
+                  placeholder="数量"
                   tons={addTonsOfOperationCount}
                   add={modifyOperationCount(1)}
                   subtract={modifyOperationCount(-1)}

@@ -1,27 +1,27 @@
-# How Scripts Work Offline
+# 脚本如何离线运行
 
-The scripts you write and execute in the BitVerse are real, working JavaScript.
-For this reason, it is not possible for Bitburner scripts to run when
+你在 BitVerse 中编写并执行的脚本是真实可运行的 JavaScript。
+因此，Bitburner 脚本无法在以下情况下运行：
 
-- the game is closed
-- the browser tab is inactive (if playing Bitburner in a web browser)
-- or your system is sleeping
+- 游戏已关闭
+- 浏览器标签页处于非活动状态（如果在网页浏览器中玩 Bitburner）
+- 或系统正在休眠
 
-all of which we call being "offline" for game purposes.
+在游戏语境中，这些情况统称为“离线”。
 
-It is important to know that logic such as `if`/`else` statements and most functions such as `ns.purchaseHacknetNode()`, `ns.hack()`, and `ns.nuke()` will not work while the game is offline.
+需要知道的是，像 `if`/`else` 语句这样的逻辑以及大多数函数（如 `ns.purchaseHacknetNode()`、`ns.hack()` 和 `ns.nuke()`）在游戏离线时不会运行。
 
-However, scripts WILL continue to generate money and hacking exp for you while offline.
-This offline production is based on the average online production of all your hacking scripts since your last augmentation, as shown on your Active Scripts page.
+不过，脚本在离线时 WILL（会）继续为你产生金钱和黑客经验。
+这种离线产出基于自你上次安装强化以来所有黑客脚本的平均在线产出，可在“运行中的脚本”页面查看。
 
-`ns.grow()` and `ns.weaken()` methods are also applied when the game is offline, although at a slower rate.
-This is done by having each script track the rate at which the `ns.grow()` and `ns.weaken()` commands are called while online,
-then determining how many calls would have been made while offline, and their effect is applied.
+游戏离线时，`ns.grow()` 和 `ns.weaken()` 方法也会生效，但速度较慢。
+其实现方式是让每个脚本记录在线时调用 `ns.grow()` 和 `ns.weaken()` 命令的速率，
+然后计算离线期间本应调用多少次，并应用其效果。
 
-Also, note that because of the way the JavaScript engine works, whenever you reload or re-open the game all of your Active Scripts will start again from the BEGINNING of their code. The game does not keep track of where exactly the execution of a script is when it saves/loads.
+另外注意，由于 JavaScript 引擎的工作方式，每当你重新加载或重新打开游戏时，所有运行中的脚本都会从其代码的**开头**重新开始。游戏在保存/加载时不会记录脚本执行的确切位置。
 
-# Bonus Time
+# 奖励时间
 
-Because of the above details, some activities in Bitburner accumulate "Bonus Time" while the game is closed or in an inactive browser tab. For mechanics that have a Bonus Time effect, the rate of the associated activity or task is significantly increased.
+由于上述细节，Bitburner 中的某些活动会在游戏关闭或浏览器标签页处于非活动状态时积累“奖励时间”。对于具有奖励时间效果的机制，相关活动或任务的速率会显著提高。
 
-For example, if your opponent in [IPvGO](../programming/go_algorithms.md) takes 1 second to play a move under normal conditions, it will only take 200ms if the Bonus Time effect is 5x. The specific details and effects of Bonus Time vary by mechanic.
+例如，如果你的 [IPvGO](../programming/go_algorithms.md) 对手在正常情况下走一步需要 1 秒，那么在奖励时间效果为 5 倍时只需 200ms。奖励时间的具体细节和效果因机制而异。

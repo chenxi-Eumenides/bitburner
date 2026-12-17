@@ -1,8 +1,8 @@
-# Source-Files
+# 源文件
 
-Source-Files are a type of persistent upgrade that is more powerful than [Augmentations](../basic/augmentations.md).
-Source-Files are received by destroying a [Bitnode](bitnodes.md).
-There are many different [BitNodes](bitnodes.md) in the game and each [BitNode](bitnodes.md) will grant a different Source-File when it is destroyed.
+源文件是一种永久升级，比 [强化](../basic/augmentations.md) 更强大。
+摧毁一个 [BitNode](bitnodes.md) 可以获得源文件。
+游戏中有许多不同的 [BitNode](bitnodes.md)，每个 [BitNode](bitnodes.md) 被摧毁时都会授予不同的源文件。
 
-A Source-File can be upgraded by destroying its corresponding [BitNode](bitnodes.md) a second or third time (playing through that [BitNode](bitnodes.md) again).
-It can be upgraded to a maximum of level 3, with the exception of Source-File 12, which has no hard limit.
+摧毁对应的 [BitNode](bitnodes.md) 第二或第三次（再次通关该 [BitNode](bitnodes.md)）可以升级源文件。
+源文件最高可升至 3 级，但 Source-File 12 例外，它没有硬性上限。

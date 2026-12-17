@@ -1,81 +1,81 @@
-# Corporation
+# 企业（Corporation）
 
-Corporation is an interesting feature of Bitburner. It's the most profitable feature in the game, and it's so overpowered that many BitNodes tend to apply a penalty modifier. However, it's extremely complex and opaque for newbies. There are too many mechanisms that are intertwined with each other, so it's very easy to make a mistake, and that mistake can cripple your corporation. This documentation explains all the mechanisms that you need to know to build a successful corporation.
+企业是 Bitburner 中一项有趣的玩法。它是游戏中最赚钱的机制，强大到许多 BitNode 都会对其施加惩罚倍率。然而，它对新手来说极其复杂且不透明。太多机制相互交织，很容易犯错，而一个错误就可能拖垮你的企业。本文档解释了建立成功企业所需了解的所有机制。
 
-The documentation is a bit long and intimidating at first glance, but you don't need to read all the sections below at once. I recommend that you read the first 4 sections. They are the most important sections for newbies. After that, you can read the following sections at your leisure.
+文档篇幅较长，初看可能令人望而生畏，但你不需要一次读完下面所有章节。我建议先阅读前 4 节，这些是对新手最重要的部分。之后，你可以按自己的节奏阅读其余章节。
 
-## Contents
+## 目录
 
-- [Basic gameplay and term](./corporation/basic-gameplay-and-term.md)
-  - Basic gameplay
-  - Term
-- [FAQ](./corporation/faq.md)
-- [Industry - Supply chain](./corporation/industry-supply-chain.md)
-  - Basic term
-  - Criterion
-  - Agriculture + Chemical + Tobacco
-  - Other product industries
-  - Conclusion
-- [General advice](./corporation/general-advice.md)
-  - Round 1
-  - Round 2
-  - Round 3+
-- [Unlocks - Upgrade - Research](./corporation/unlocks-upgrade-research.md)
-  - Unlocks
-  - Upgrade
-  - Research
-- [Warehouse](./corporation/warehouse.md)
-- [Boost material](./corporation/boost-material.md)
-  - Division production multiplier
-  - Optimizer
-  - Solution
-    - Lagrange multiplier method
-  - Proof
-  - Handle low storage space
-- [Division raw production](./corporation/division-raw-production.md)
-  - Definition
-  - Production scaling due to insufficient storage space
-  - Formula
-- [Office](./corporation/office.md)
-  - Basic information
-  - Upgrade
-  - Energy and morale
-  - Employee production by job
-  - Calculate employee's stat
-- [Quality](./corporation/quality.md)
-  - Basic term
-  - Material
-  - Product
-- [Smart Supply](./corporation/smart-supply.md)
-  - Logic
-  - Detect warehouse congestion
-- [Wilson Analytics – Advert](./corporation/wilson-analytics-advert.md)
-  - Awareness and popularity
+- [基础玩法与术语](./corporation/basic-gameplay-and-term.md)
+  - 基础玩法
+  - 术语
+- [常见问题](./corporation/faq.md)
+- [行业 - 供应链](./corporation/industry-supply-chain.md)
+  - 基础术语
+  - 选择标准
+  - 农业 + 化工 + 烟草
+  - 其他产品行业
+  - 结论
+- [通用建议](./corporation/general-advice.md)
+  - 第 1 轮
+  - 第 2 轮
+  - 第 3 轮及以后
+- [解锁 - 升级 - 研究](./corporation/unlocks-upgrade-research.md)
+  - 解锁
+  - 升级
+  - 研究
+- [仓库](./corporation/warehouse.md)
+- [增产材料](./corporation/boost-material.md)
+  - 部门生产倍率
+  - 优化器
+  - 解法
+    - 拉格朗日乘数法
+  - 证明
+  - 处理低存储空间
+- [部门原始产量](./corporation/division-raw-production.md)
+  - 定义
+  - 存储空间不足导致的产量缩放
+  - 公式
+- [办公室](./corporation/office.md)
+  - 基本信息
+  - 升级
+  - 精力与士气
+  - 各职位员工产出
+  - 计算员工属性
+- [质量](./corporation/quality.md)
+  - 基础术语
+  - 材料
+  - 产品
+- [智能供应](./corporation/smart-supply.md)
+  - 逻辑
+  - 检测仓库拥堵
+- [Wilson Analytics – 广告](./corporation/wilson-analytics-advert.md)
+  - 知名度与人气
   - Wilson Analytics
-  - Advert
-  - Advice
-- [Demand – Competition](./corporation/demand-competition.md)
-  - Usage
-  - Material
-  - Product
-- [Product](./corporation/product.md)
-  - Overview
-  - Formula
-  - Approximation value of product markup
-- [Optimal selling price – Market-TA2](./corporation/optimal-selling-price-market-ta2.md)
-  - Market price and markup limit
-  - Maximize sales volume
-  - Optimal selling price
-- [Financial statement](./corporation/financial-statement.md)
-  - Total assets
-  - Valuation
-  - Investment offer
-  - Dividend
-  - Shares
-- [Miscellany](./corporation/miscellany.md)
-  - Corporation's states
-  - Import and export
-  - Use mathematical library
+  - 广告
+  - 建议
+- [需求 – 竞争](./corporation/demand-competition.md)
+  - 用法
+  - 材料
+  - 产品
+- [产品](./corporation/product.md)
+  - 概览
+  - 公式
+  - 产品加价系数的近似值
+- [最优售价 – Market-TA2](./corporation/optimal-selling-price-market-ta2.md)
+  - 市场价格与加价上限
+  - 最大化销量
+  - 最优售价
+- [财务报表](./corporation/financial-statement.md)
+  - 总资产
+  - 估值
+  - 投资报价
+  - 分红
+  - 股份
+- [杂项](./corporation/miscellany.md)
+  - 企业的状态
+  - 进口与出口
+  - 使用数学库
     - Ceres Solver
-  - Noodles trick
-  - Dummy division
+  - Noodles 技巧
+  - 占位部门

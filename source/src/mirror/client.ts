@@ -102,7 +102,7 @@ function connectOnce(): void {
     for (const [cmdId, entry] of pendingAcks) {
       clearTimeout(entry.timer);
       pendingAcks.delete(cmdId);
-      entry.resolve({ ok: false, error: "Mirror connection closed before the command was acknowledged" });
+      entry.resolve({ ok: false, error: "在命令被确认前，镜像连接已关闭" });
     }
     if (closedByPage) return;
     scheduleReconnect();
@@ -257,7 +257,7 @@ export function applySnapshot(next: ViewSnapshot, nextSession?: string, envelope
     for (const [cmdId, entry] of pendingAcks) {
       clearTimeout(entry.timer);
       pendingAcks.delete(cmdId);
-      entry.resolve({ ok: false, error: "Engine session changed before the command was acknowledged" });
+      entry.resolve({ ok: false, error: "在命令被确认前，引擎会话已更改" });
     }
   }
   session = nextSession ?? session;
@@ -346,12 +346,12 @@ export function sendCommand(type: string, payload?: unknown, options?: { sync?: 
   const cmd: Command = { cmdId, type, payload: payload ?? {}, baseVersion: version };
   return new Promise<CommandResult>((resolve) => {
     if (!ws || ws.readyState !== WebSocket.OPEN) {
-      resolve({ ok: false, error: "Mirror connection is offline" });
+      resolve({ ok: false, error: "镜像连接已离线" });
       return;
     }
     const timer = setTimeout(() => {
       pendingAcks.delete(cmdId);
-      resolve({ ok: false, error: `Command ${type} timed out` });
+      resolve({ ok: false, error: `命令 ${type} 执行超时` });
     }, ACK_TIMEOUT_MS);
     pendingAcks.set(cmdId, { resolve, timer });
     const message: ClientMessage = { type: "command", cmd };
@@ -360,7 +360,7 @@ export function sendCommand(type: string, payload?: unknown, options?: { sync?: 
     } catch (error) {
       clearTimeout(timer);
       pendingAcks.delete(cmdId);
-      resolve({ ok: false, error: `Failed to send command: ${String(error)}` });
+      resolve({ ok: false, error: `发送命令失败：${String(error)}` });
     }
   });
 }
@@ -398,7 +398,7 @@ export function rpcCommand(type: string, payload?: unknown): CommandResult {
       session: response.session,
     };
   } catch (error) {
-    return { ok: false, error: `Command ${type} failed: ${String(error)}` };
+    return { ok: false, error: `命令 ${type} 执行失败：${String(error)}` };
   }
 }
 

@@ -33,12 +33,12 @@ export function SkillElem({ skill, bladeburner, onUpgrade }: SkillElemProps): Re
     if (IS_CLIENT) {
       const result = tryAction("bladeburner.upgradeSkill", [skillName]);
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? `Failed to upgrade ${skillName}.`);
+        dialogBoxCreate(result.error ?? `升级 ${skillName} 失败。`);
         return;
       }
       const upgradeResult = result.result as { success?: boolean; message?: string } | undefined;
       if (upgradeResult && !upgradeResult.success) {
-        dialogBoxCreate(upgradeResult.message ?? `Cannot upgrade ${skillName}.`);
+        dialogBoxCreate(upgradeResult.message ?? `无法升级 ${skillName}。`);
       }
       onUpgrade();
       return;
@@ -65,11 +65,11 @@ export function SkillElem({ skill, bladeburner, onUpgrade }: SkillElemProps): Re
           </IconButton>
         )}
       </Box>
-      <Typography>Level: {formatBigNumber(skillLevel)}</Typography>
+      <Typography>等级：{formatBigNumber(skillLevel)}</Typography>
       {maxLvl ? (
-        <Typography>MAX LEVEL</Typography>
+        <Typography>已达最高等级</Typography>
       ) : (
-        <Typography>Skill Points required: {formatBigNumber(pointCost)}</Typography>
+        <Typography>所需技能点：{formatBigNumber(pointCost)}</Typography>
       )}
       <Typography>{skill.desc}</Typography>
     </Paper>

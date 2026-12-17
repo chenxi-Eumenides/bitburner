@@ -21,12 +21,12 @@ export function StartButton({ bladeburner, action, rerender }: StartButtonProps)
     if (IS_CLIENT) {
       const result = tryAction("bladeburner.startAction", [action.type, action.name]);
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? `Failed to start ${action.name}.`);
+        dialogBoxCreate(result.error ?? `开始 ${action.name} 失败。`);
         return;
       }
       const startResult = result.result as { success?: boolean; message?: string } | undefined;
       if (startResult && !startResult.success) {
-        dialogBoxCreate(startResult.message ?? `Could not start action ${action.name}.`);
+        dialogBoxCreate(startResult.message ?? `无法开始行动 ${action.name}。`);
       }
       rerender();
       return;
@@ -41,7 +41,7 @@ export function StartButton({ bladeburner, action, rerender }: StartButtonProps)
       disabledTooltip={disabledReason}
       onClick={onStart}
     >
-      Start
+      开始
     </ButtonWithTooltip>
   );
 }

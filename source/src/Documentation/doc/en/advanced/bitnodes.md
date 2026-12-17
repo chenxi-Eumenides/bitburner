@@ -1,281 +1,280 @@
-# BitNodes
+# BitNode
 
-A BitNode is an important part of the game's storyline.
-In the game, you discover what BitNodes are by following the trail of clues left by the mysterious `jump3r`.
+BitNode 是游戏剧情的重要组成部分。
+在游戏中，你会追随神秘人物 `jump3r` 留下的线索，逐步发现 BitNode 是什么。
 
-## What is a BitNode
+## 什么是 BitNode
 
-A BitNode is the complex simulated reality in which you reside.
-By following the messages from `jump3r`, you discover that humanity was enslaved by an advanced alien race, called the Enders, using virtual simulations that trapped the minds of humans.
+BitNode 是你所处的复杂模拟现实。
+通过 `jump3r` 发来的消息，你会发现人类已被一个称为 Enders 的先进外星种族奴役，它们用困住人类意识的虚拟模拟来维持统治。
 
-However, the Enders didn't just create a single virtual reality to enslave humans, but many different simulations.
-In other words, there are many different BitNodes that exist.
-These BitNodes are very different from each other.
+然而，Enders 并不只是创造了一个虚拟现实来奴役人类，而是创造了许多不同的模拟。
+换句话说，存在着许多不同的 BitNode。
+这些 BitNode 彼此差异很大。
 
-jump3r tells you that the only hope for humanity is to destroy all of these BitNodes.
-Therefore, the end goal for the player is to enter and then destroy each BitNode.
+jump3r 告诉你，人类唯一的希望是摧毁所有这些 BitNode。
+因此，玩家的最终目标是进入并摧毁每一个 BitNode。
 
-Destroying a BitNode resets most of the player's progress but grants the player a powerful second-tier persistent upgrade called a [Source-File](sourcefiles.md).
-Different BitNodes grant different [Source-Files](sourcefiles.md).
+摧毁一个 BitNode 会重置玩家的大部分进度，但会授予一种强大的第二层永久升级，称为 [源文件](sourcefiles.md)。
+不同的 BitNode 授予不同的 [源文件](sourcefiles.md)。
 
-Each BitNode has unique characteristics that are related to varying backstories.
-For example, in one BitNode the world is in the middle of a financial catastrophe with a collapsing market.
-In this BitNode, most forms of income such as working at a [Company](../basic/companies.md) or [Hacknet Nodes](../basic/hacknet_nodes.md) are significantly less profitable.
-[Servers](../basic/servers.md) have less money on them and lowered growth rates, but it is easier to lower their security level using the `weaken` function.
+每个 BitNode 都有与其不同背景故事相关的独特特征。
+例如，在某个 BitNode 中，世界正处于市场崩溃的金融灾难之中。
+在这个 BitNode 中，大多数收入来源，例如为 [公司](../basic/companies.md) 工作或经营 [Hacknet 节点](../basic/hacknet_nodes.md)，收益都会显著降低。
+[服务器](../basic/servers.md) 上的资金更少，增长率也更低，但使用 `weaken` 函数降低其安全等级更容易。
 
-Furthermore, some BitNodes introduce new content and mechanics.
-For example, there is one BitNode that grants access to the [Singularity API](../../../../../markdown/bitburner.singularity.md).
-There is another BitNode in which you can manage a [Gang](gang.md) to earn money and [Reputation](../basic/reputation.md).
+此外，一些 BitNode 会引入新内容和机制。
+例如，有一个 BitNode 会开放 [Singularity API](../../../../../markdown/bitburner.singularity.md)。
+另一个 BitNode 中，你可以管理一个 [帮派](gang.md) 来赚钱和 [声望](../basic/reputation.md)。
 
-After entering a BitNode, if you want to jump to another BitNode immediately, you can run `b1t_flum3.exe` to return to
-the BitVerse screen.
-Note that if you leave the current BitNode in this way, you will lose all progress made in that BitNode.
+进入 BitNode 后，如果你想立即跳到另一个 BitNode，可以运行 `b1t_flum3.exe` 返回
+BitVerse 界面。
+注意，如果你以这种方式离开当前 BitNode，你在该 BitNode 中取得的所有进度都会丢失。
 
-## How to destroy a BitNode
+## 如何摧毁 BitNode
 
-Initially, the only way to destroy a BitNode is to join Daedalus.
-From Daedalus, the player can obtain an [Augmentation](../basic/augmentations.md) called `The Red Pill`, which doesn't cost any money but does require a good amount of [Faction](../basic/factions.md) [Reputation](../basic/reputation.md).
+起初，摧毁 BitNode 的唯一方法是加入 Daedalus。
+从 Daedalus 处，玩家可以获得一个名为 `The Red Pill` 的 [强化](../basic/augmentations.md)，它不需要花费金钱，但需要相当数量的 [派系](../basic/factions.md) [声望](../basic/reputation.md)。
 
-After installing `The Red Pill`, the player must search for and then manually `hack` a server called `w0r1d_d43m0n`.
-This server requires a hacking level of `3000`, sometimes more, in order to successfully hack it.
-This will destroy the player's current BitNode.
+安装 `The Red Pill` 后，玩家必须搜索然后手动 `hack` 一个名为 `w0r1d_d43m0n` 的服务器。
+要成功入侵该服务器，需要 `3000` 或有时更高的黑客等级。
+这会摧毁玩家当前的 BitNode。
 
-There is a second method of destroying a BitNode, but it must be unlocked by first destroying BitNode-6 or BitNode-7 ([Bladeburners](bladeburners.md)).
+还有第二种摧毁 BitNode 的方法，但必须先摧毁 BitNode-6 或 BitNode-7 才能解锁（[Bladeburners](bladeburners.md)）。
 
-When the player destroys a BitNode, most of their progress will be reset.
-This includes things such as [Augmentations](../basic/augmentations.md) and [RAM](../basic/ram.md) upgrades on the home computer.
-The only things that will persist through destroying BitNodes are:
+当玩家摧毁一个 BitNode 时，其大部分进度都会被重置。
+这包括家用电脑上的 [强化](../basic/augmentations.md) 和 [RAM](../basic/ram.md) 升级等。
+摧毁 BitNode 后唯一会保留的东西是：
 
-- [Source-Files](sourcefiles.md)
-- [Scripts](../basic/scripts.md) on the home computer
-- [Intelligence](intelligence.md)
+- [源文件](sourcefiles.md)
+- 家用电脑上的 [脚本](../basic/scripts.md)
+- [智力](intelligence.md)
 
-## BitNode recommendation
+## BitNode 推荐
 
-If you want to get advice on choosing your next BitNode, you can check these BitNode recommendation guides:
+如果你想获得选择下一个 BitNode 的建议，可以查看这些 BitNode 推荐指南：
 
-- [BitNode recommendation - Short guide](bitnode_recommendation_short_guide.md)
-- [BitNode recommendation - Comprehensive guide](bitnode_recommendation_comprehensive_guide.md)
+- [BitNode 推荐 - 简明指南](bitnode_recommendation_short_guide.md)
+- [BitNode 推荐 - 综合指南](bitnode_recommendation_comprehensive_guide.md)
 
-## BitNode list
+## BitNode 列表
 
-### BitNode 1: Source Genesis
+### BitNode 1：源之创世（Source Genesis）
 
-This is the first BitNode created by the Enders to imprison the minds of humans. It became the prototype and testing ground for all of the BitNodes that followed.
+这是 Enders 为囚禁人类意识而创造的第一个人 BitNode。它成为了之后所有 BitNode 的原型和试验场。
 
-This is the first BitNode that you play through. It has no special modifications or mechanics.
+这是你首先通关的 BitNode。它没有特殊的修改或机制。
 
-Destroying this BitNode will give you Source-File 1, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File lets the player start with 32GB of RAM on their home computer when entering a new BitNode and increases all of the player's multipliers by:
+摧毁此 BitNode 会给予你源文件 1；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件让玩家在进入新的 BitNode 时，家用电脑初始拥有 32GB 的 RAM，并提高玩家的所有倍率：
 
-- Level 1: 16%
-- Level 2: 24%
-- Level 3: 28%
+- 1 级：16%
+- 2 级：24%
+- 3 级：28%
 
-### BitNode 2: Rise of the Underworld
+### BitNode 2：地下世界的崛起（Rise of the Underworld）
 
-Organized crime groups quickly filled the void of power left behind from the collapse of Western government in the 2050s. As society and civilization broke down, people quickly succumbed to the innate human impulse of evil and savagery. The organized crime factions quickly rose to the top of the modern world.
+2050 年代西方政府崩溃后，有组织犯罪集团迅速填补了权力真空。随着社会与文明瓦解，人们很快屈从于人类固有的邪恶与野蛮冲动。有组织犯罪派系迅速登上了现代世界的顶端。
 
-Certain factions (Slum Snakes, Tetrads, The Syndicate, The Dark Army, Speakers for the Dead, NiteSec, and The Black Hand) give the player the ability to form and manage their own gang, which can earn the player money and reputation with the corresponding faction. The gang faction offers more augmentations than other factions, and in BitNode-2, it offers The Red Pill.
+某些派系（Slum Snakes、Tetrads、The Syndicate、The Dark Army、Speakers for the Dead、NiteSec 和 The Black Hand）赋予玩家建立并管理自己帮派的能力，帮派可以为玩家赚取金钱以及与相应派系的声望。帮派派系提供比其他派系更多的强化，并且在 BitNode-2 中，它还提供 The Red Pill。
 
-Destroying this BitNode will give you Source-File 2, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File allows you to form gangs in other BitNodes once your karma decreases to a certain value. It also increases your crime success rate, crime money, and charisma multipliers by:
+摧毁此 BitNode 会给予你源文件 2；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件允许你在其他 BitNode 中创建帮派，但需要你的业力降低到特定数值。它还会提高你的犯罪成功率、犯罪金钱和魅力倍率：
 
-- Level 1: 24%
-- Level 2: 36%
-- Level 3: 42%
+- 1 级：24%
+- 2 级：36%
+- 3 级：42%
 
-### BitNode 3: Corporatocracy
+### BitNode 3：企业统治（Corporatocracy）
 
-Our greatest illusion is that a healthy society can revolve around a single-minded pursuit of wealth.
+我们最大的幻觉，是认为一个健康的社会可以围绕着对财富的单一追求运转。
 
-Sometime in the early 21st century, economic and political globalization turned the world into a corporatocracy, and it never looked back. Now, the privileged elite will happily bankrupt their own countrymen, decimate their own community, and evict their neighbors from houses in their desperate bid to increase their wealth.
+21 世纪初的某个时候，经济与政治全球化把世界变成了一个企业统治的社会，并从此一去不回头。如今，特权精英会乐于让自己的同胞破产、摧毁自己的社区、把邻居赶出家园，只为拼命增加自己的财富。
 
-In this BitNode, you can create and manage your own corporation. Running a successful corporation has the potential to generate massive profits.
+在这个 BitNode 中，你可以创建并管理自己的企业。经营一家成功的企业有可能带来巨额利润。
 
-Destroying this BitNode will give you Source-File 3, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File lets you create corporations on other BitNodes (although some BitNodes will disable this mechanic) and level 3 permanently unlocks the full API. This Source-File also increases your charisma and company salary multipliers by:
+摧毁此 BitNode 会给予你源文件 3；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件让你可以在其他 BitNode 中创建企业（不过有些 BitNode 会禁用此机制），并且 3 级会永久解锁完整 API。此源文件还会提高你的魅力和公司薪水倍率：
 
-- Level 1: 8%
-- Level 2: 12%
-- Level 3: 14%
+- 1 级：8%
+- 2 级：12%
+- 3 级：14%
 
-### BitNode 4: The Singularity
+### BitNode 4：奇点（The Singularity）
 
-The Singularity has arrived. The human race is gone, replaced by artificially super intelligent beings that are more machine than man.
+奇点已经到来。人类已经消失，被比机器更像机器的人工超级智慧生命所取代。
 
-In this BitNode, you will gain access to a new set of Netscript functions known as Singularity functions. These functions allow you to control most aspects of the game through scripts, including working for factions/companies, purchasing/installing augmentations, and creating programs.
+在这个 BitNode 中，你将获得一组新的 Netscript 函数，称为 Singularity 函数。这些函数允许你通过脚本控制游戏的大多数方面，包括为派系/公司工作、购买/安装强化以及创建程序。
 
-Destroying this BitNode will give you Source-File 4, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File lets you access and use the Singularity functions in other BitNodes. Each level of this Source-File reduces the RAM cost of singularity functions:
+摧毁此 BitNode 会给予你源文件 4；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件让你可以在其他 BitNode 中访问并使用 Singularity 函数。此源文件的每一级都会降低 Singularity 函数的 RAM 成本：
 
-- Level 1: 16x
-- Level 2: 4x
-- Level 3: 1x
+- 1 级：16x
+- 2 级：4x
+- 3 级：1x
 
-### BitNode 5: Artificial Intelligence
+### BitNode 5：人工智能（Artificial Intelligence）
 
-They said it couldn't be done. They said the human brain, along with its consciousness and intelligence, couldn't be replicated. They said the complexity of the brain results from unpredictable, nonlinear interactions that couldn't be modeled by 1's and 0's. They were wrong.
+他们曾说这做不到。他们曾说人脑及其意识和智力无法被复制。他们曾说大脑的复杂性源于不可预测的非线性交互，无法用 1 和 0 来建模。他们错了。
 
-Destroying this BitNode will give you Source-File 5, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File grants you a new stat called Intelligence. Intelligence is unique because it is permanent and persistent (it never gets reset back to 1). However, gaining Intelligence experience is much slower than other stats. Higher Intelligence levels will boost your production for many actions in the game.
+摧毁此 BitNode 会给予你源文件 5；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件会授予你一项名为智力的新属性。智力非常独特，因为它是永久的且会持续保留（永远不会重置回 1）。然而，获得智力经验比其他属性慢得多。更高的智力等级会提升你在游戏中许多行动的产出。
 
-In addition, this Source-File will unlock:
+此外，此源文件将解锁：
 
-- `getBitNodeMultipliers()` Netscript function
-- Permanent access to `Formulas.exe`
-- Access to BitNode multiplier information on the `Stats` page
+- `getBitNodeMultipliers()` Netscript 函数
+- 永久访问 `Formulas.exe`
+- 在 `Stats` 页面查看 BitNode 倍率信息
 
-It will also raise all of your hacking-related multipliers by:
+它还会提高你所有与黑客相关的倍率：
 
-- Level 1: 8%
-- Level 2: 12%
-- Level 3: 14%
+- 1 级：8%
+- 2 级：12%
+- 3 级：14%
 
-### BitNode 6: Bladeburners
+### BitNode 6：Bladeburners
 
-In the middle of the 21st century, OmniTek Incorporated began designing and manufacturing advanced synthetic androids, or Synthoids for short. They achieved a major technological breakthrough in the sixth generation of their Synthoid design, called MK-VI, by developing a hyper-intelligent AI. Many argue that this was the first sentient AI ever created. This resulted in Synthoid models that were stronger, faster, and more intelligent than the humans that had created them.
+21 世纪中叶，OmniTek Incorporated 开始设计和制造先进的合成仿生人，简称合成人（Synthoid）。他们通过开发超智能 AI，在第六代合成人设计（称为 MK-VI）上取得了重大技术突破。许多人认为这是有史以来第一个有知觉的 AI。由此产生的合成人型号比创造它们的人类更强壮、更快速、更聪明。
 
-In this BitNode, you will be able to access the Bladeburner division at the NSA, which provides a new mechanic for progression.
+在这个 BitNode 中，你可以使用 NSA 的 Bladeburner 部门，它提供了一种新的进程推进机制。
 
-Destroying this BitNode will give you Source-File 6, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File allows you to access the NSA's Bladeburner division in other BitNodes. In addition, this Source-File will raise both the level and experience gain rate of all your combat stats by:
+摧毁此 BitNode 会给予你源文件 6；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件允许你在其他 BitNode 中使用 NSA 的 Bladeburner 部门。此外，此源文件会提高你所有战斗属性的等级和经验获取率：
 
-- Level 1: 8%
-- Level 2: 12%
-- Level 3: 14%
+- 1 级：8%
+- 2 级：12%
+- 3 级：14%
 
-### BitNode 7: Bladeburners 2079
+### BitNode 7：Bladeburners 2079
 
-In the middle of the 21st century, you were doing cutting-edge work at OmniTek Incorporated as part of the AI design team for advanced synthetic androids, or Synthoids for short. You helped achieve a major technological breakthrough in the sixth generation of the company's Synthoid design, called MK-VI, by developing a hyper-intelligent AI. Many argue that this was the first sentient AI ever created. This resulted in Synthoid models that were stronger, faster, and more intelligent than the humans that had created them.
+21 世纪中叶，你在 OmniTek Incorporated 从事前沿工作，是先进合成仿生人（简称合成人）AI 设计团队的一员。你帮助公司通过开发超智能 AI，在第六代合成人设计（称为 MK-VI）上取得了重大技术突破。许多人认为这是有史以来第一个有知觉的 AI。由此产生的合成人型号比创造它们的人类更强壮、更快速、更聪明。
 
-In this BitNode, you will be able to access the Bladeburner division at the NSA, which provides a new mechanic for progression.
+在这个 BitNode 中，你可以使用 NSA 的 Bladeburner 部门，它提供了一种新的进程推进机制。
 
-Destroying this BitNode will give you Source-File 7, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File allows you to access the NSA's Bladeburner division in other BitNodes. In addition, this Source-File will increase all of your Bladeburner multipliers by:
+摧毁此 BitNode 会给予你源文件 7；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件允许你在其他 BitNode 中使用 NSA 的 Bladeburner 部门。此外，此源文件会提高你所有的 Bladeburner 倍率：
 
-- Level 1: 8%
-- Level 2: 12%
-- Level 3: 14% and immediately receive "The Blade's Simulacrum" augmentation after joining the Bladeburner division
+- 1 级：8%
+- 2 级：12%
+- 3 级：14%，并在加入 Bladeburner 部门后立即获得“The Blade's Simulacrum”强化
 
-### BitNode 8: Ghost of Wall Street
+### BitNode 8：华尔街幽灵（Ghost of Wall Street）
 
-You are trying to make a name for yourself as an up-and-coming hedge fund manager on Wall Street.
+你正努力作为一名崭露头角的华尔街对冲基金经理扬名立万。
 
-In this BitNode:
+在这个 BitNode 中：
 
-- Your starting money is 250 million.
-- You start with a WSE membership and access to the TIX API
-- You are able to short stocks and place different types of orders (limit/stop)
+- 你的初始资金为 2.5 亿。
+- 你初始拥有 WSE 会员资格和 TIX API 的访问权限
+- 你可以做空股票，并下达不同类型的订单（限价/止损）
 
-Destroying this BitNode will give you Source-File 8, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File grants the following benefits:
+摧毁此 BitNode 会给予你源文件 8；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件提供以下增益：
 
-- Level 1: Permanent access to WSE and TIX API
-- Level 2: Ability to short stocks in other BitNodes
-- Level 3: Ability to use limit/stop orders in other BitNodes
+- 1 级：永久访问 WSE 和 TIX API
+- 2 级：在其他 BitNode 中可以做空股票
+- 3 级：在其他 BitNode 中可以使用限价/止损订单
 
-This Source-File also increases your grow() power multiplier by:
+此源文件还会提高你的 grow() 威力倍率：
 
-- Level 1: 12%
-- Level 2: 18%
-- Level 3: 21%
+- 1 级：12%
+- 2 级：18%
+- 3 级：21%
 
-### BitNode 9: Hacktocracy
+### BitNode 9：黑客统治（Hacktocracy）
 
-When Fulcrum Secret Technologies released their open-source Linux distro Chapeau, it quickly became the OS of choice for the underground hacking community. Chapeau became especially notorious for powering the Hacknet, which is a global, decentralized network used for nefarious purposes. Fulcrum Secret Technologies quickly abandoned the project and dissociated themselves from it.
+当 Fulcrum Secret Technologies 发布其开源 Linux 发行版 Chapeau 时，它迅速成为地下黑客社区首选的系统。Chapeau 尤其因支撑 Hacknet 而臭名昭著——Hacknet 是一个用于不法目的的全球去中心化网络。Fulcrum Secret Technologies 很快放弃了这个项目并与之撇清关系。
 
-This BitNode unlocks the Hacknet Server, which is an upgraded version of the Hacknet Node. Hacknet Servers generate hashes, which can be spent on a variety of different upgrades.
+这个 BitNode 解锁 Hacknet 服务器，它是 Hacknet 节点的升级版本。Hacknet 服务器产生哈希，可用于购买各种不同的升级。
 
-Destroying this BitNode will give you Source-File 9, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File grants the following benefits:
+摧毁此 BitNode 会给予你源文件 9；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件提供以下增益：
 
-- Level 1: Permanently unlocks the Hacknet Server in other BitNodes
-- Level 2: You start with 128GB of RAM on your home computer when entering a new BitNode
-- Level 3: Grants a highly-upgraded Hacknet Server when entering a new BitNode
+- 1 级：在其他 BitNode 中永久解锁 Hacknet 服务器
+- 2 级：进入新的 BitNode 时，家用电脑初始拥有 128GB RAM
+- 3 级：进入新的 BitNode 时，获得一台高度升级的 Hacknet 服务器
 
-(Note that the Level 3 effect of this Source-File only applies when entering a new BitNode, NOT when installing augmentations)
+（注意，此源文件的 3 级效果仅在进入新的 BitNode 时生效，安装强化时**不**生效）
 
-This Source-File also increases hacknet production and reduces hacknet costs by:
+此源文件还会提高 Hacknet 产量并降低 Hacknet 成本：
 
-- Level 1: 12%
-- Level 2: 18%
-- Level 3: 21%
+- 1 级：12%
+- 2 级：18%
+- 3 级：21%
 
-### BitNode 10: Digital Carbon
+### BitNode 10：数字碳基（Digital Carbon）
 
-In 2084, VitaLife unveiled to the world the Persona Core, a technology that allowed people to digitize their consciousness. Their consciousness could then be transferred into Synthoids or other bodies by transmitting the digitized data. Human bodies became nothing more than 'sleeves' for the human consciousness. Mankind had finally
-achieved immortality - at least for those that could afford it.
+2084 年，VitaLife 向世界展示了 Persona Core，这项技术让人们可以将自己的意识数字化。随后，这些意识可以通过传输数字化数据被转移到合成人或其他身体中。人类的身体变成了人类意识仅剩的“外壳”。人类终于实现了永生——至少对负担得起的人来说是这样。
 
-This BitNode unlocks Sleeve and Grafting technology:
+这个 BitNode 解锁分身与移植技术：
 
-- Sleeve: Duplicate your consciousness into Synthoids, allowing you to perform different tasks asynchronously. You cannot buy Sleeves or upgrade them outside this BitNode.
-- Grafting: Visit VitaLife in New Tokyo to get access to this technology. It allows you to graft augmentations, which is an alternative way of installing augmentations.
+- 分身：将你的意识复制到合成人中，让你可以异步执行不同任务。在此 BitNode 之外，你无法购买或升级分身。
+- 移植：前往New Tokyo的 VitaLife 以使用这项技术。它允许你移植强化，这是安装强化的另一种方式。
 
-Destroying this BitNode will give you Source-File 10, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File unlocks Sleeve and Grafting API in other BitNodes. Each level of this Source-File also grants you a Sleeve.
+摧毁此 BitNode 会给予你源文件 10；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件会在其他 BitNode 中解锁分身和移植 API。此源文件的每一级还会授予你一个分身。
 
-### BitNode 11: The Big Crash
+### BitNode 11：大崩溃（The Big Crash）
 
-The 2050s was defined by the massive amounts of violent civil unrest and anarchic rebellion that rose all around the world. It was this period of disorder that eventually led to the governmental reformation of many global superpowers, most notably the USA and China. But just as the world was slowly beginning to recover from these dark times, financial catastrophes hit.
+2050 年代的特征是席卷全球的大规模暴力社会动荡和无政府叛乱。正是这段混乱时期，最终促成了许多全球超级大国的政府改革，其中最显著的是美国和中国。但就在世界开始从这些黑暗时代缓慢复苏之际，金融灾难又降临了。
 
-In many countries, the high cost of trying to deal with the civil disorder bankrupted the governments. In all of this chaos and confusion, hackers were able to steal billions of dollars from the world's largest electronic banks, prompting an international banking crisis as governments were unable to bail out insolvent banks. Now, the world is slowly crumbling in the middle of the biggest economic crisis of all time.
+在许多国家，应对社会动荡的高昂成本使政府破产。在这一切混乱与困惑中，黑客们从世界上最大的电子银行窃取了数十亿美元，引发了国际银行业危机，因为政府无力救助资不抵债的银行。如今，世界正在有史以来最大的经济危机中缓慢崩塌。
 
-Destroying this BitNode will give you Source-File 11, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File makes it so that company favor increases BOTH the player's salary and reputation gain rate at that company by 1% per favor (rather than just the reputation gain). This Source-File also increases the player's company salary and reputation gain multipliers by:
+摧毁此 BitNode 会给予你源文件 11；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件使公司的人脉每增加 1 点，就会将玩家在该公司的薪水和声望获取率都提高 1%（而不仅仅是声望获取）。此源文件还会提高玩家的公司薪水和声望获取倍率：
 
-- Level 1: 32%
-- Level 2: 48%
-- Level 3: 56%
+- 1 级：32%
+- 2 级：48%
+- 3 级：56%
 
-It also reduces the price increase for every augmentation bought by:
+它还会降低每购买一个强化的价格涨幅：
 
-- Level 1: 4%
-- Level 2: 6%
-- Level 3: 7%
+- 1 级：4%
+- 2 级：6%
+- 3 级：7%
 
-### BitNode 12: The Recursion
+### BitNode 12：递归（The Recursion）
 
-To iterate is human; to recurse, divine.
+迭代者是人，递归者是神。
 
-Every time this BitNode is destroyed, it becomes slightly harder. Destroying this BitNode will give you Source-File 12, or if you already have this Source-File, it will upgrade its level. There is no maximum level for Source-File 12. Each level of Source-File 12 lets you start any BitNodes with NeuroFlux Governor equal to the level of this source file.
+每次摧毁此 BitNode，它都会稍微变难一些。摧毁此 BitNode 会给予你源文件 12；如果你已经拥有此源文件，则其等级会提升。源文件 12 没有最高等级。源文件 12 的每一级都让你在开始任何 BitNode 时拥有等于该源文件等级的 NeuroFlux Governor。
 
-### BitNode 13: They're lunatics
+### BitNode 13：他们都是疯子（They're lunatics）
 
-With the invention of augmentations in the 2040s, a religious group known as the Church of the Machine God has rallied far more support than anyone would have hoped.
+随着 2040 年代强化的发明，一个名为机械神教的宗教团体获得了远超任何人期望的支持。
 
-Their leader, Allison "Mother" Stanek is said to have created her own augmentation whose power goes beyond any other. Find her in Chongqing and gain her trust.
+据说，他们的领袖 Allison“母亲”Stanek 创造了自己的强化，其力量超越其他任何强化。到Chongqing找到她，并赢得她的信任。
 
-Destroying this BitNode will give you Source-File 13, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File lets the Church of the Machine God appear in other BitNodes.
+摧毁此 BitNode 会给予你源文件 13；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件让机械神教出现在其他 BitNode 中。
 
-Each level of this Source-File increases the size of Stanek's Gift.
+此源文件的每一级都会增加 Stanek 的礼物的尺寸。
 
-Due to the effect of Source-File 7.3, you must accept Stanek's Gift before joining the Bladeburner division if you have that Source-File.
+由于源文件 7.3 的效果，如果你拥有该源文件，你必须先接受 Stanek 的礼物，才能加入 Bladeburner 部门。
 
-### BitNode 14: IPvGO Subnet Takeover
+### BitNode 14：IPvGO 子网接管（IPvGO Subnet Takeover）
 
-In late 2070, the .org bubble burst, and most of the newly-implemented IPvGO 'net collapsed overnight. Since then, various factions have been fighting over small subnets to control their computational power. These subnets are very valuable in the right hands, if you can wrest them from their current owners. You will be opposed by the other factions, but you can overcome them with careful choices. Prevent their attempts to destroy your networks by controlling the open space in the 'net!
+2070 年末，.org 泡沫破裂，大多数新实施的 IPvGO 网络在一夜之间崩溃。此后，各个派系一直在争夺小型子网以控制其算力。如果能从当前拥有者手中夺走，这些子网在合适的人手中非常有价值。其他派系会反对你，但通过谨慎的选择你可以战胜他们。通过控制网络中的空白区域来阻止他们摧毁你的网络！
 
-Destroying this BitNode will give you Source-File 14, or if you already have this Source-File, it will upgrade its level up to a maximum of 3. This Source-File grants the following benefits:
+摧毁此 BitNode 会给予你源文件 14；如果你已经拥有此源文件，则其等级会提升，最高为 3 级。此源文件提供以下增益：
 
-- Level 1: 100% increased stat multipliers from Node Power
-- Level 2: Permanently unlocks the go.cheat API
-- Level 3: 25% additive increased success rate for the go.cheat API
+- 1 级：节点能量提供的属性倍率提高 100%
+- 2 级：永久解锁 go.cheat API
+- 3 级：go.cheat API 的成功率增加 25 个百分点
 
-This Source-File also increases the maximum favor from winstreaks you can gain for each faction to:
+此源文件还会将各派系通过连胜可获得的最高人脉提高到：
 
-- Level 1: 200k rep equivalent
-- Level 2: 300k rep equivalent
-- Level 3: 400k rep equivalent
+- 1 级：相当于 200k 声望
+- 2 级：相当于 300k 声望
+- 3 级：相当于 400k 声望
 
-and increases the reputation converted to favor for winning two games in a row to:
+并将连续赢下两局时转化为人脉的声望提高到：
 
-- Level 1: 1000 rep to favor
-- Level 2: 1500 rep to favor
-- Level 3: 2000 rep to favor
+- 1 级：1000 声望转为人脉
+- 2 级：1500 声望转为人脉
+- 3 级：2000 声望转为人脉
 
-### BitNode 15: The Secrets of the Dark Net
+### BitNode 15：暗网的秘密（The Secrets of the Dark Net）
 
-Delving into the uncharted and secretive parts of the internet comes with the promise of freedom from oppressive authority and surveillance. Leaving stability behind and turning to the dark web comes with risks... but also rewards. Unlike the traditional network of servers, the "dark" net is a constantly shifting, complex, unreliable place
-where servers can move or disappear at any moment. Long-distance communication is often impossible, requiring scripts to be self-sufficient and durable, and spread themselves to stay alive.
+探索互联网未知而隐秘的部分，可能带来摆脱压迫性权威和监视的自由。离开稳定、转向暗网伴随着风险……但也伴随着回报。与传统的服务器网络不同，“暗”网是一个不断变化、复杂且不可靠的地方，
+服务器随时可能移动或消失。远距离通信往往不可能实现，因此脚本需要自给自足且经久耐用，并通过传播自身来维持生存。
 
-If you can take advantage of the darknet servers' weak passwords and leaky logs, you will be able to gain access to the deepest parts of the darknet and its secrets. In this BitNode, the Daedalus faction has not yet found and monopolized the fabled Red Pill augmentation.
-Legends say it can be found somewhere, out there in the dark...
+如果你能利用暗网服务器的弱密码和泄漏日志，你就能进入暗网最深处并获取其秘密。在这个 BitNode 中，Daedalus 派系尚未找到并垄断传说中的 Red Pill 强化。
+传说它就在外面黑暗中的某个地方……
 
-Destroying this BitNode will give you Source-File 15, or if you already have this Source-File, it will upgrade
-its level up to a maximum of 3.
+摧毁此 BitNode 会给予你源文件 15；如果你已经拥有此源文件，则其等级会提升，
+最高为 3 级。
 
-This Source-File grants the following benefits:
+此源文件提供以下增益：
 
-- Level 1: Permanently start with the TOR router and DarkscapeNavigator.exe, and unlock the full dark web on all BitNodes.
-- Level 2: Your charisma level increases job salary and rep gain. Also increases authentication speed by 20%
-- Level 3: Your charisma level increases faction work rep gain. Also increases the xp and money gained from .cache files by 50%.
+- 1 级：永久以拥有 TOR 路由器和 DarkscapeNavigator.exe 开局，并在所有 BitNode 中解锁完整暗网。
+- 2 级：你的魅力等级会提高工作薪水和声望获取。身份验证速度还会提高 20%
+- 3 级：你的魅力等级会提高派系工作声望获取。从 .cache 文件获得的经验和金钱还会提高 50%。

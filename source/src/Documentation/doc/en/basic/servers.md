@@ -1,58 +1,58 @@
-# Servers
+# 服务器
 
-In this game, a server refers to a computer that can be connected to, accessed, and manipulated through the [Terminal](terminal.md).
-All servers in the game are connected to each other to form a large, global network.
-To learn about how to navigate this network and connect to other servers, see the [terminal](terminal.md) page.
+在本游戏中，服务器指可以通过[终端](terminal.md)连接、访问和操作的计算机。
+游戏中的所有服务器相互连接，构成一个庞大的全球网络。
+要了解如何在网络中移动并连接到其他服务器，请参阅[终端](terminal.md)页面。
 
-## Server Statistics
+## 服务器属性
 
-Each server has its own statistics, such as [RAM](ram.md), required hacking level, and number of ports required to successfully `NUKE` it.
+每台服务器都有自己的属性，例如 [RAM](ram.md)、所需入侵等级，以及成功 `NUKE` 它所需的端口数。
 
-Perhaps the most important property of a server to make note of is its [RAM](ram.md), which refers to how much memory is available on that machine. [RAM](ram.md) is important because it is required to run [Scripts](scripts.md).
-More [RAM](ram.md) allows the user to run more powerful and complicated [scripts](scripts.md), as well as executing scripts with more threads.
+服务器最值得注意的属性可能是它的 [RAM](ram.md)，即该机器可用的内存量。[RAM](ram.md) 很重要，因为运行[脚本](scripts.md)需要它。
+更多 [RAM](ram.md) 可让你运行更强大、更复杂的[脚本](scripts.md)，也能以更多线程执行脚本。
 
-The `free`, `scan-analyze`, and `analyze` [Terminal](terminal.md) commands can be used to check how much [RAM](ram.md) a server has.
+`free`、`scan-analyze` 和 `analyze` [终端](terminal.md)命令可用于查看服务器有多少 [RAM](ram.md)。
 
-Some servers have some randomized statistics, such as [RAM](ram.md), max Money, or required hacking level.
-These statistics are randomly generated from a range of values.
+部分服务器的某些属性是随机的，例如 [RAM](ram.md)、最大资金或所需入侵等级。
+这些属性从一个数值范围内随机生成。
 
-## Identifying Servers
+## 识别服务器
 
-A server is identified by its hostname.
-A hostname is a label assigned to a server.
-A hostname will usually give you a general idea of what the server is.
-For example, the company Nova Medical might have a server with the hostname `nova-med`.
+服务器通过主机名标识。
+主机名是分配给服务器的标签。
+主机名通常能让你大致了解该服务器是什么。
+例如，Nova Medical 公司可能有一台主机名为 `nova-med` 的服务器。
 
-Hostnames are unique.
-This means that if one server has the the hostname `some-server`, then no other server in the game can have that that hostname.
+主机名是唯一的。
+这意味着如果一台服务器的主机名是 `some-server`，游戏中的其他服务器就不能使用相同的主机名。
 
-There are many `functions` and [terminal](terminal.md) commands in the game that will require you to target a specific server by hostname.
+游戏中有许多 `functions` 和[终端](terminal.md)命令需要你通过主机名指定目标服务器。
 
-## Cloud Servers
+## 云服务器
 
-The player starts with a single server: their home computer.
-This server will have the hostname `home`.
-The player's home computer is special for a variety of reasons:
+玩家开局只有一台服务器：自己的家用电脑。
+该服务器的主机名是 `home`。
+玩家的家用电脑有多处特殊之处：
 
-- The home computer's [RAM](ram.md) can be upgraded.
-  This can be done by visiting certain locations in the [World](world.md).
-- The home computer persists through [Augmentation](augmentations.md) installations.
-  This means that you will not lose any [RAM](ram.md) upgrades or [Scripts](scripts.md) on your home computer when you install [Augmentations](augmentations.md)
-  (you will, however, lose programs and messages on your home computer).
+- 家用电脑的 [RAM](ram.md) 可以升级。
+  这可以通过访问[世界](world.md)中的某些地点完成。
+- 家用电脑在安装[强化](augmentations.md)后会保留。
+  这意味着安装[强化](augmentations.md)时，你不会丢失家用电脑上的任何 [RAM](ram.md) 升级或[脚本](scripts.md)
+  （不过，家用电脑上的程序和消息会丢失）。
 
-The player can also purchase access to additional cloud servers for their use. These are virtual machines hosted remotely that the player has access to.
-This can be done by visiting certain locations in the [World](world.md), or it can be done automatically through a script using the `purchaseServer` function in the [Cloud API](../../../../../markdown/bitburner.cloud.md).
-The advantage of cloud servers is that, in terms of [RAM](ram.md), they are cheaper than upgrading your home computer.
-The disadvantage is that access to your cloud servers is lost when you install [Augmentations](augmentations.md), and you will need to purchase access again.
+玩家还可以购买额外云服务器的使用权。这些是托管在远端、可供玩家使用的虚拟机。
+这可以通过访问[世界](world.md)中的某些地点完成，也可以通过脚本使用 [Cloud API](../../../../../markdown/bitburner.cloud.md) 中的 `purchaseServer` 函数自动完成。
+云服务器的优点是，在 [RAM](ram.md) 方面，它们比升级家用电脑更便宜。
+缺点是你安装[强化](augmentations.md)后会失去云服务器的使用权，需要重新购买。
 
-## Hackable Servers
+## 可入侵的服务器
 
-Most servers that are not owned by the player can be [hacked](hacking.md) for money and exp.
+大多数不属于玩家的服务器都可以被[入侵](hacking.md)以获得金钱和经验。
 
-Different servers have different levels of security, but also offer different rewards when being hacked.
+不同服务器的安全等级不同，入侵时提供的奖励也不同。
 
-## Server Connections
+## 服务器连接
 
-The servers are in a randomly organized tree-structure.
-The distance from the home computer to each server is fixed, but the exact route to them is randomized when you install [augmentations](augmentations.md).
-In general, the further away from home computer a server is the higher its statistics are.
+服务器以随机组织的树状结构排列。
+从家用电脑到每台服务器的距离是固定的，但具体路线会在你安装[强化](augmentations.md)时随机化。
+一般来说，服务器离家用电脑越远，其属性越高。

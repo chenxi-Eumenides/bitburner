@@ -1,140 +1,140 @@
-# Frequently Asked Questions
+# 常见问题
 
-## Beginner questions
+## 新手问题
 
-### I don't have experience in JavaScript/programming experience, is that a problem?
+### 我没有 JavaScript/编程经验，这会有问题吗？
 
-Not at all! In fact, this game is made with beginners in mind. Also, you'll want to refer to [MDN Web Docs](https://developer.mozilla.org/en-US/), and other JavaScript tutorials in case you get stuck while programming your scripts.
-
----
-
-### How do I create directories/folders?
-
-These are just a part of the filename. There is no explicit command to create them, rather files with the same prepending "directory" string are bundled together.
+完全不会！事实上，这款游戏就是为新手设计的。在编写脚本遇到困难时，你还可以参考 [MDN Web Docs](https://developer.mozilla.org/en-US/) 以及其他 JavaScript 教程。
 
 ---
 
-### Should I backdoor all servers?
+### 如何创建目录/文件夹？
 
-Short answer:
-Time-consuming for minimal benefits.
-
-Long answer:
-Backdooring a server takes a certain amount of time, and the duration is dependent on your hacking level and the given server's at the time of sending backdoor command.
-
-Given the number of servers in the network and how often you have to do so after installing augments, it is ill-advised to perform such potentially lengthy tasks unnecessarily.
+目录只是文件名的一部分。游戏没有显式创建目录的命令，带有相同前缀“目录”字符串的文件会被归为一组。
 
 ---
 
-### How do I backdoor through scripts?
+### 我应该给所有服务器安装后门吗？
 
-It is only possible with an endgame ability, or via exploits.
+简短回答：
+耗时多而收益小。
 
----
+详细回答：
+为服务器安装后门需要一定时间，持续时间取决于你执行 backdoor 命令时的入侵等级和该服务器的状态。
 
-### Should I target multiple servers or just one?
-
-[EHTs (Early Hacking Templates)](../programming/hackingalgorithms.md) can somewhat benefit from this at very late stages of the game where the player's hacking level is so high a few threads of `ns.hack()` can take all money of even strongest servers within the network.
-
-However, targeting multiple servers is not viable for batchers in particular due to the fact such algorithms do not suffer from over-hacking (a loose term that describes a targeted server being drained of all reserved money).
+考虑到网络中服务器的数量，以及每次安装强化后都必须重新做一遍，不建议无必要地执行这些可能很耗时的操作。
 
 ---
 
-### What are the differences between threads and processes?
+### 如何通过脚本安装后门？
 
-When you run a script, you spawn a "process" that runs your code. With each process, you can specify a number of threads (default to 1).
-
-"Thread" is simply a multiplier applied to the effect of some actions (e.g., hack, grow, weaken). Using more threads multiplies the effect, but it also multiplies the RAM cost of running the script.
+只有借助终局能力或利用漏洞才可能做到。
 
 ---
 
-### Do in-game threads/processes have anything to do with the real life computer threads/processes?
+### 我应该同时针对多台服务器，还是只针对一台？
 
-No, in fact the game is run in JavaScript which is single-threaded.
+[EHT（Early Hacking Templates，早期入侵模板）](../programming/hackingalgorithms.md)在非常后期阶段能稍微受益于此：那时玩家的入侵等级极高，几个线程的 `ns.hack()` 就能取走网络中哪怕最强服务器的全部资金。
 
----
-
-## General questions
-
-### Can I donate to the project?
-
-No, the project does not take donations.
-
-If you still want to donate, go donate blood to your local blood bank or donate to the [Electronic Frontier Foundation](https://www.eff.org/) or [Médecins Sans Frontières](https://www.msf.org/)
+不过，多目标对批处理算法尤其不可行，因为这类算法不会受到过度入侵的影响（过度入侵指目标服务器的预留资金被全部抽干的非严格说法）。
 
 ---
 
-### I need help / Where can I learn?
+### 线程和进程有什么区别？
 
-The best way to get help is to join the [official discord server](https://discord.gg/TFc3hKD). People of all skill levels will be able to give you hints and tips.
+运行脚本时，你会生成一个运行代码的“进程”。每个进程可以指定若干线程（默认为 1）。
 
----
-
-### Can I play the same save on browser & steam?
-
-Yes, just export the save file from the options menu & import it in the other platform.
+“线程”只是作用于某些操作效果（例如 hack、grow、weaken）的乘数。使用更多线程会倍增效果，但同时也会倍增运行脚本所需的 RAM。
 
 ---
 
-### Game is stuck after running scripts!
+### 游戏内的线程/进程与现实中的计算机线程/进程有关吗？
 
-You may have created an infinite loop with no sleep. You'll have to restart the game by killing all scripts.
-
-- On Browser: Stick `?noScript` at the end of the URL
-- On Steam:
-  - In the menu, "Reloads" -> "Reload & Kill All Scripts".
-  - If this does not work, when launching the game, use the kill all scripts option.
+没有，事实上游戏运行在单线程的 JavaScript 上。
 
 ---
 
-### Steam: Where is the save game located?
+## 一般问题
 
-To maintain compatibility with the web browser version, the save game is not stored as a file on your filesystem. It lives inside the localStorage of the WebKit instance. Export the save (and back it up!) in the option menu.
+### 我可以向项目捐款吗？
 
----
+不可以，本项目不接受捐款。
 
-### Steam: Game won't stop / Game is shown as "Running"
-
-Due to a limitation with the way Steam tracks the game, if you launch an external link (such as documentation), Steam may keep tracking the game as "Running" even after it is closed. Simply close the web browser to fix this.
+如果你仍想捐赠，可以去当地血站献血，或向[电子前哨基金会](https://www.eff.org/)或[无国界医生](https://www.msf.org/)捐款。
 
 ---
 
-### Steam: How do I get to the game files?
+### 我需要帮助 / 在哪里可以学习？
 
-Right-click the game in your Steam library, then go into "Manage" -> "Browse Local Files". The game can be launched directly from that location if you're having issues with Steam.
-
----
-
-### Steam: Game won't launch
-
-#### **On Windows**
-
-If the game is installed on a network drive, it will fail to start due to a [limitation in Chromium](https://github.com/electron/electron/issues/27356).
-
-If you cannot move the game to another drive, you'll have to add `--no-sandbox` to the launch options. In your Steam Library, right click the game and hit "Properties". You'll see the "launch options" section in the "General" window.
-
-#### **On Linux**
-
-The game is built natively. Do not use Proton unless native does not work.
-
-When launching the game, you will be prompted with three options. If the standard launch does not work, you may attempt the `--disable-seccomp-filter-sandbox` or `--no-sandbox` launch options. If this still does not work, the game should be able to start by launching it directly or through the terminal. See "How do I get to the game files?".
+获取帮助的最佳方式是加入[官方 Discord 服务器](https://discord.gg/TFc3hKD)。各个水平的人都能为你提供提示和技巧。
 
 ---
 
-### Steam: File locations
+### 我可以在浏览器和 Steam 上玩同一个存档吗？
 
-#### Logs (using [electron-log](https://github.com/megahertz/electron-log#readme))
+可以，只需从设置菜单导出存档文件，再在另一个平台导入即可。
 
-You may want to access the logs to get information about crashes and such.
+---
 
-- on Linux: `~/.config/bitburner/logs/main.log`
-- on macOS: `~/Library/Logs/bitburner/main.log`
-- on Windows: `%USERPROFILE%\AppData\Roaming\bitburner\logs\main.log`
+### 运行脚本后游戏卡住了！
 
-#### Config (using [electron-store](https://github.com/sindresorhus/electron-store#readme))
+你可能创建了没有 sleep 的死循环。需要通过终止所有脚本来重启游戏。
 
-Configuration files can be found in the application's data directory.
+- 浏览器：在 URL 末尾加上 `?noScript`
+- Steam：
+  - 在菜单中依次选择“Reloads”->“Reload & Kill All Scripts”。
+  - 如果仍不行，在启动游戏时使用终止所有脚本的选项。
 
-- on Linux: `~/.config/bitburner/config.json`
-- on macOS: `~/Library/Application\ Support/bitburner/config.json`
-- on Windows: `%USERPROFILE%\AppData\Roaming\bitburner\config.json`
+---
+
+### Steam：存档文件在哪里？
+
+为了与网页版保持兼容，存档不会以文件形式保存在文件系统中，而是存放在 WebKit 实例的 localStorage 中。请在设置菜单中导出存档（并做好备份！）。
+
+---
+
+### Steam：游戏不会停止 / 游戏显示为“Running”
+
+由于 Steam 跟踪游戏方式的限制，如果你打开外部链接（例如文档），即使游戏已关闭，Steam 仍可能将其显示为“Running”。关闭网页浏览器即可解决。
+
+---
+
+### Steam：如何找到游戏文件？
+
+在 Steam 库中右键点击游戏，然后进入“管理”->“浏览本地文件”。如果使用 Steam 遇到问题，可以直接从该位置启动游戏。
+
+---
+
+### Steam：游戏无法启动
+
+#### **Windows 上**
+
+如果游戏安装在网络驱动器上，由于 [Chromium 的限制](https://github.com/electron/electron/issues/27356)，将无法启动。
+
+如果无法将游戏移到其他驱动器，就必须在启动选项中添加 `--no-sandbox`。在 Steam 库中右键点击游戏并选择“属性”，然后在“常规”窗口中可以看到“启动选项”区域。
+
+#### **Linux 上**
+
+游戏原生构建。除非原生版本无法运行，否则不要使用 Proton。
+
+启动游戏时会弹出三个选项。如果标准启动不起作用，可以尝试 `--disable-seccomp-filter-sandbox` 或 `--no-sandbox` 启动选项。如果仍然不行，直接启动游戏或通过终端启动应该能正常运行。参见“如何找到游戏文件？”。
+
+---
+
+### Steam：文件位置
+
+#### 日志（使用 [electron-log](https://github.com/megahertz/electron-log#readme)）
+
+你可能需要查看日志来获取崩溃等信息。
+
+- Linux：`~/.config/bitburner/logs/main.log`
+- macOS：`~/Library/Logs/bitburner/main.log`
+- Windows：`%USERPROFILE%\AppData\Roaming\bitburner\logs\main.log`
+
+#### 配置（使用 [electron-store](https://github.com/sindresorhus/electron-store#readme)）
+
+配置文件位于应用的数据目录中。
+
+- Linux：`~/.config/bitburner/config.json`
+- macOS：`~/Library/Application\ Support/bitburner/config.json`
+- Windows：`%USERPROFILE%\AppData\Roaming\bitburner\config.json`

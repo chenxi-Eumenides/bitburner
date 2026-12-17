@@ -1,22 +1,22 @@
-# Factions
+# 派系
 
-Throughout the game you may receive invitations from factions.
-There are many different factions, and each faction has different criteria for determining its potential members.
-Joining a faction and furthering its cause is crucial to progressing in the game and unlocking endgame content.
+游戏过程中，你可能会收到派系的邀请。
+游戏中有许多不同的派系，每个派系对其潜在成员的选拔标准各不相同。
+加入派系并推动其事业，是推进游戏、解锁后期内容的关键。
 
-It is possible to join multiple factions if you receive invitations from them.
-However, note that joining a faction may prevent you from joining other rival factions.
-(Don't worry, this usually isn't the case.
-Also, it would only be temporary since resetting the game by installing [Augmentations](augmentations.md) will clear all your factions)
+如果收到多个派系的邀请，你可以同时加入多个派系。
+但请注意，加入某个派系可能会使你无法加入其他敌对派系。
+（别担心，这种情况通常不会发生。
+而且它只是暂时的：通过安装[强化](augmentations.md)重置游戏后，你的所有派系都会被清除。）
 
-The `Factions` link on the menu brings up a list of all factions that you have joined.
-You can select a Faction on this list to go to that Faction page.
-This page displays general information about the Faction and also lets you perform work for the faction.
-Working for a Faction is similar to working for a [Company](companies.md) except that you don't get paid a salary.
-You will only earn [Reputation](reputation.md) in your Faction and train your [Stats](stats.md).
+菜单中的 `Factions` 链接会列出你已加入的所有派系。
+你可以在此列表中选择一个派系进入其页面。
+该页面显示派系的基本信息，也允许你为其工作。
+为派系工作类似于为[公司](companies.md)工作，只是没有工资。
+你只会获得派系的[声望](reputation.md)并训练自己的[属性](stats.md)。
 
-Earning [Reputation](reputation.md) for a Faction unlocks powerful [Augmentations](augmentations.md).
-Purchasing and installing these [Augmentations](augmentations.md) will upgrade your abilities.
-The [Augmentations](augmentations.md) that are available to unlock vary from Faction to Faction.
+为派系赚取[声望](reputation.md)可以解锁强大的[强化](augmentations.md)。
+购买并安装这些[强化](augmentations.md)将提升你的能力。
+可解锁的[强化](augmentations.md)因派系而异。
 
-See also the complete [List of Factions and their Requirements](../advanced/faction_list.md) (contains spoilers).
+另请参阅完整的[派系列表及要求](../advanced/faction_list.md)（含剧透）。

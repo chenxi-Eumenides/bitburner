@@ -210,13 +210,13 @@ function Root(props: IProps): React.ReactElement {
     if (ITutorial.isRunning && ITutorial.currStep === iTutorialSteps.ScriptEditorEditAndSave) {
       //Make sure filename + code properly follow tutorial
       if (currentScript.path !== "n00dles.js") {
-        dialogBoxCreate("Don't change the script name for now.");
+        dialogBoxCreate("暂时不要更改脚本名称。");
         return false;
       }
       const cleanCode = currentScript.code.replace(/\s/g, "");
       const expectedCleanCode = `/**@param{NS}ns*/exportasyncfunctionmain(ns){while(true){awaitns.hack("n00dles");}}`;
       if (!cleanCode.includes(expectedCleanCode)) {
-        dialogBoxCreate("Please copy and paste the code from the tutorial!");
+        dialogBoxCreate("请从教程中复制并粘贴代码！");
         return false;
       }
 
@@ -248,7 +248,7 @@ function Root(props: IProps): React.ReactElement {
     }
     // Check if "currentScript" is a script. It may be a text file.
     if (!hasScriptExtension(currentScript.path)) {
-      dialogBoxCreate(`Cannot run ${currentScript.path}. It is not a script.`);
+      dialogBoxCreate(`无法运行 ${currentScript.path}，它不是脚本。`);
       return;
     }
     // Check if the current script's server is valid.
@@ -284,7 +284,7 @@ function Root(props: IProps): React.ReactElement {
         preventDuplicates: false,
       });
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? `Failed to run ${currentScript.path}`);
+        dialogBoxCreate(result.error ?? `无法运行 ${currentScript.path}`);
       }
       return;
     }
@@ -352,7 +352,7 @@ function Root(props: IProps): React.ReactElement {
               glyphMarginClassName: "myGlyphMarginClass",
               glyphMarginHoverMessage: {
                 value:
-                  "Possible infinite loop, await something. If this is a false positive, use `// @ignore-infinite` to suppress.",
+                  "可能存在无限循环，请 await 某个操作。如果这是误报，请使用 `// @ignore-infinite` 来忽略此警告。",
               },
             },
           })),
@@ -375,7 +375,7 @@ function Root(props: IProps): React.ReactElement {
         if (!(server = GetServer(currentScript.hostname))) {
           showRAMError({
             errorCode: RamCalculationErrorCode.InvalidServer,
-            errorMessage: `Server ${currentScript.hostname} does not exist`,
+            errorMessage: `服务器 ${currentScript.hostname} 不存在`,
           });
           return;
         }
@@ -458,14 +458,14 @@ function Root(props: IProps): React.ReactElement {
         // unsaved and saving will recreate the file.
         openScript.deletedOnServer = true;
         SnackbarEvents.emit(
-          `File ${label} was deleted on the server. Your unsaved draft was kept; saving will recreate the file.`,
+          `文件 ${label} 已在服务器上被删除。你的未保存草稿已保留；保存后将重新创建该文件。`,
           ToastVariant.WARNING,
           6000,
         );
         return true;
       }
       SnackbarEvents.emit(
-        `File ${label} was deleted on the server. The editor tab was closed.`,
+        `文件 ${label} 已在服务器上被删除。编辑器标签页已关闭。`,
         ToastVariant.WARNING,
         5000,
       );
@@ -490,7 +490,7 @@ function Root(props: IProps): React.ReactElement {
     if (hadLocalChanges) {
       // Keep the local draft; last save wins when the player saves.
       SnackbarEvents.emit(
-        `File ${label} was updated on the server. Your unsaved changes were kept and will overwrite it if saved.`,
+        `文件 ${label} 已在服务器上更新。你的未保存更改已保留，保存后将覆盖服务器上的内容。`,
         ToastVariant.WARNING,
         5000,
       );
@@ -675,7 +675,7 @@ function Root(props: IProps): React.ReactElement {
 
     if (isUnsavedFile(openScripts, index)) {
       PromptEvent.emit({
-        txt: `Do you want to save changes to ${closingScript.path} on ${closingScript.hostname}?`,
+        txt: `要将更改保存到 ${closingScript.hostname} 上的 ${closingScript.path} 吗？`,
         resolve: (result: boolean | string) => {
           if (result) {
             // Save changes
@@ -694,7 +694,7 @@ function Root(props: IProps): React.ReactElement {
     const serverScriptCode = getServerCode(openScripts, index);
     if (serverScriptCode === null) {
       SnackbarEvents.emit(
-        `File ${openScript.hostname}:/${openScript.path} no longer exists on the server.`,
+        `文件 ${openScript.hostname}:/${openScript.path} 在服务器上已不存在。`,
         ToastVariant.WARNING,
         5000,
       );
@@ -704,9 +704,9 @@ function Root(props: IProps): React.ReactElement {
     if (openScript.code !== serverScriptCode) {
       PromptEvent.emit({
         txt:
-          "Do you want to overwrite the current editor content with the contents of " +
+          "要用服务器上 " +
           openScript.path +
-          " on the server? This cannot be undone.",
+          " 的内容覆盖当前编辑器中的内容吗？此操作无法撤销。",
         resolve: (result: boolean | string) => {
           if (result) {
             // Save changes

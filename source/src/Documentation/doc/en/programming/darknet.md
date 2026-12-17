@@ -1,90 +1,90 @@
-# The Dark Web Network
+# 暗网（The Dark Web Network）
 
-Easy wealth... secret augments... The siren call of the so-called "dark" network has echoed in rumors for years. Delving into the uncharted and secretive parts of the internet comes with the promise of freedom from oppressive authority and surveillance.
+轻松的财富……秘密的强化……所谓“暗”网络的诱惑呼喊已在传闻中回响了多年。深入互联网未知而隐秘的部分，有望摆脱压迫性的权威与监视。
 
-Leaving the internet behind and turning to the Dark Web, however, comes with its risks... and potential rewards. A person with the right know-how (and enough charm to survive on their wits alone) can find their way into less-than-secure computers on that unregulated network. A person like you, perhaps.
+然而，离开互联网、转向暗网也有风险……以及潜在回报。掌握正确知识（并且有足够魅力仅凭机智生存）的人，可以在那个不受监管的网络中找到进入不那么安全的电脑的方法。也许就是你这样的人。
 
-For the full NS docs for the api, you can go to the [API documentation page](../../../../../markdown/bitburner.darknet.md).
+关于该 API 的完整 NS 文档，可以前往 [API 文档页面](../../../../../markdown/bitburner.darknet.md)。
 
-### Access requires DarkscapeNavigator.exe
+### 访问需要 DarkscapeNavigator.exe
 
-This can be purchased through the [TOR Router](../basic/programs.md), or a shadowy location in Chongqing.
+它可以通过 [TOR 路由器](../basic/programs.md)购买，或在Chongqing的一个隐秘地点获得。
 
-### Network structure
+### 网络结构
 
-Unlike the traditional BitBurner network, the darknet is constantly changing. Servers may sometimes restart, adjust their position or connections to other servers, or even go offline indefinitely. The network is also not a simple tree: it contains loops of connections, backtracks, and disconnected islands of servers to explore.
+与传统的 BitBurner 网络不同，暗网不断变化。服务器有时可能重启、调整其位置或与其他服务器的连接，甚至无限期离线。这个网络也不是简单的树结构：它包含连接环路、回退路径以及相互隔离的服务器孤岛等待探索。
 
-Due to the mutations of the darknet, long-distance communication is often difficult or impossible. Servers on the darknet are not freely accessible and can only be interacted with or modified if your script is running on an authenticated session, which will usually require being directly connected nearby. This means you will need to find a way to make your scripts effectively: deploy, probe, roam, and duplicate themselves to and from servers that will very commonly be completely isolated from the rest of the known darknet.
+由于暗网的变异，远距离通信往往困难或不可能。暗网上的服务器不能自由访问，只有你的脚本运行在已认证的会话中时才能与它们交互或修改它们，而这通常需要直接连接到附近。这意味着你需要想办法让你的脚本有效地：部署、探测、漫游，并在彼此之间复制自身，往返于那些经常与已知暗网其余部分完全隔离的服务器。
 
-In some cases, the only way to get to deeper parts of the darknet is to hitch a ride on a server when it moves to another location!
+在某些情况下，通往暗网更深处的唯一方式是搭上某台服务器，随它一起移动到另一个位置！
 
-### TL;DR: Executive summary of the darknet API
+### 太长不看：暗网 API 摘要
 
-**There is an example starter script at the bottom of this document, to see some of these API methods in action.**
+**本文档底部有一个示例入门脚本，可让你看到其中一些 API 方法的实际使用。**
 
-- `ns.dnet.getServerDetails(hostname)`: tells you a server's password hint and format, and if the server is offline or connected to the current server.
-- `ns.dnet.probe()`: lets you find darknet servers directly connected to your script's server. Use this to find targets to crack and copy your script onto.
-- `await ns.dnet.authenticate(hostname, password)`: lets you guess and check passwords for servers directly connected to your script's server. If you guess right, you get admin access and can use `ns.exec()` and `ns.scp()` to move scripts onto that server.
-- `await ns.dnet.heartbleed(hostname)`: lets you scrape a server's logs after attempting passwords. Some servers provide necessary clues or interactive feedback in their logs.
-- `ns.dnet.connectToSession(hostname, password)`: lets you use a password you already know to log in to a darknet server at a distance. This is required to `ns.scp()` files remotely with no direct connection.
-- `ns.dnet.memoryReallocation(hostname)`: lets you unlock blocked-off RAM on a target server. If a server has blocked RAM, the amount can be obtained in the server details above or through `ns.dnet.getBlockedRam(hostname)`.
-- `ns.dnet.openCache(fileName)`: lets you open `.cache` files on darknet servers, the contents of which can be extremely valuable.
-- `ns.dnet.phishingAttack()`: lets you launch attacks that generate money or sometimes `.cache` files, scaling off your charisma and crime success stat.
-- `ns.dnet.setStasisLink(boolean)`: lets you lock a darknet server in its position. This prevents it from moving or going offline, and also lets you `ns.exec()` scripts to the server at a distance.
-- `ns.dnet.induceServerMigration(hostname)`: can be used to target a connected server and, when used enough, will force it to move to a new location on the darknet.
-- `ns.dnet.promoteStock(stockSymbol)`: increases the volatility of the targeted stock via propaganda, which can increase the potential profits from trading it.
+- `ns.dnet.getServerDetails(hostname)`：告诉你服务器的密码提示和格式，以及该服务器是否离线或是否连接到当前服务器。
+- `ns.dnet.probe()`：让你找到与脚本所在服务器直接相连的暗网服务器。用它来寻找可破解的目标，并把脚本复制上去。
+- `await ns.dnet.authenticate(hostname, password)`：让你猜测并检查与脚本所在服务器直接相连的服务器的密码。如果猜对，你会获得管理员权限，并可以用 `ns.exec()` 和 `ns.scp()` 将脚本移动到该服务器上。
+- `await ns.dnet.heartbleed(hostname)`：让你在尝试密码后抓取服务器日志。有些服务器会在日志中提供必要线索或交互式反馈。
+- `ns.dnet.connectToSession(hostname, password)`：让你使用已经知道的密码远程登录暗网服务器。在无直接连接的情况下远程 `ns.scp()` 文件时需要它。
+- `ns.dnet.memoryReallocation(hostname)`：让你解锁目标服务器上被封锁的 RAM。如果服务器有被封锁的 RAM，其数量可通过上面的服务器详情或 `ns.dnet.getBlockedRam(hostname)` 获取。
+- `ns.dnet.openCache(fileName)`：让你打开暗网服务器上的 `.cache` 文件，其内容可能极有价值。
+- `ns.dnet.phishingAttack()`：让你发动可产生金钱或有时产生 `.cache` 文件的攻击，效果随你的魅力和犯罪成功率属性缩放。
+- `ns.dnet.setStasisLink(boolean)`：让你把暗网服务器锁定在当前位置。这可防止它移动或离线，也让你可以远程用 `ns.exec()` 向该服务器运行脚本。
+- `ns.dnet.induceServerMigration(hostname)`：可用于指定一台已连接的服务器，使用足够多次后会强制它移动到暗网上的新位置。
+- `ns.dnet.promoteStock(stockSymbol)`：通过宣传提高目标股票的波动性，从而增加交易它的潜在利润。
 
-### Glossary of Terms
+### 术语表
 
-- **Dark Web** - The infrastructure provided by the [TOR Router](../basic/programs.md).
+- **Dark Web（暗网）** - 由 [TOR 路由器](../basic/programs.md)提供的基础设施。
 
-- **Darknet** - The "dark" network available on the Dark Web, accessed through `DarkscapeNavigator.exe`. Where everything we'll be discussing, is happening.
+- **Darknet（暗网网络）** - 暗网上的“暗”网络，通过 `DarkscapeNavigator.exe` 访问。我们将要讨论的一切都发生在这里。
 
-- **"darkweb"** - The name of a server that exists in the darknet, not to be confused with the Dark Web itself.
+- **“darkweb”** - 暗网中存在的一台服务器的名称，不要与暗网（Dark Web）本身混淆。
 
-- **Mutation** - An single instance of change in the darknet. Servers can change positions or connections to other servers, and can sometimes restart or go offline.
+- **变异（Mutation）** - 暗网中的一次变化实例。服务器可以改变位置或与其他服务器的连接，有时会重启或离线。
 
-- **Instability** - the name of a penalty applied to authentication behavior.
+- **不稳定性（Instability）** - 应用于身份验证行为的一项惩罚的名称。
 
-- **Authenticated** - When a script calls dnet.authenticate with the correct password, two things happen. Firstly, you are given admin rights to the server (the same as nuking). Second, the script that called authenticate gets a session with the target server. A session on the target server is required for some dnet API methods.
+- **已认证（Authenticated）** - 当脚本使用正确密码调用 dnet.authenticate 时，会发生两件事。首先，你获得该服务器的管理员权限（与 nuke 相同）。其次，调用 authenticate 的脚本获得与目标服务器的会话。某些 dnet API 方法需要目标服务器上的会话。
 
-- **Session** - A script needs a session on a darknet server in order to `ns.scp()` or `ns.exec()` targeting that server. A script gets a session after it calls `ns.dnet.authenticate()` with the correct password. Scripts can also get a session by calling `ns.dnet.connectToSession()` (a sync API with low RAM cost) after any script authenticates successfully on that server at least once. Note that sessions are per-PID (running instance of a script) - each script needs to individually get a session with a specific darknet server in order to `ns.exec()` or `ns.scp()` to that server.
+- **会话（Session）** - 脚本需要在暗网服务器上拥有会话，才能以该服务器为目标执行 `ns.scp()` 或 `ns.exec()`。脚本使用正确密码调用 `ns.dnet.authenticate()` 后会获得会话。在任何脚本于该服务器上成功认证至少一次后，其他脚本也可以通过调用 `ns.dnet.connectToSession()`（一个低 RAM 成本的同步 API）获得会话。注意，会话是按 PID（脚本的运行实例）区分的——每个脚本都需要单独获取特定暗网服务器的会话，才能向该服务器执行 `ns.exec()` 或 `ns.scp()`。
 
-- **Connected** - Each server on the network has specific other servers it is linked to. These are the links seen in the UI, the servers that appear when using "scan" in the terminal, or that can be seen by calling `ns.dnet.probe()`. This kind of direct connection is required for most dnet API methods. `ns.exec()` requires either a direct connection, or a backdoor or stasis link on the target darknet server.
+- **已连接（Connected）** - 网络上的每台服务器都与其特定的其他服务器相连。这些就是 UI 中看到的链接、在终端中使用“scan”时出现的服务器，或通过调用 `ns.dnet.probe()` 看到的服务器。大多数 dnet API 方法都需要这种直接连接。`ns.exec()` 需要直接连接，或者在目标暗网服务器上有后门或静滞链接。
 
-- **Offline** - Sometimes darknet servers will go offline. Effectively, the server is deleted, and any running scripts that were on it are killed. Eventually, a server with the same name may come back online, but it will have a different password, and will be fully cleaned and cleared of scripts. Using an API call targeting an offline server will produce a default/failed response instead of the exception you typically get with non-existent servers. Take care with this, since the list of offline servers is cleared on augment installation and game reload.
+- **离线（Offline）** - 有时暗网服务器会离线。实际上，该服务器会被删除，其上运行的所有脚本都会被杀死。最终，具有相同名称的服务器可能重新上线，但它会拥有不同的密码，并且会被完全清理，脚本也会被清除。对离线服务器使用 API 调用会产生默认/失败响应，而不是对不存在的服务器通常会得到的异常。请小心处理，因为离线服务器列表会在安装强化和重新加载游戏时清空。
 
-### Darknet script design considerations
+### 暗网脚本设计考虑
 
-As you design your darknet scripts, here are some ideas to keep in mind as you decide on your approach.
+在设计暗网脚本时，以下是一些在你决定方案时值得牢记的想法。
 
-#### The darknet mutates, and scripts will sometimes be killed or servers will disappear.
+#### 暗网会发生变异，脚本有时会被杀死，或者服务器会消失。
 
-- How can passwords be preserved so that they are not lost if the script holding them is killed?
-- How can you watch for neighbor servers that have been restarted?
-- How can you recover, if many or all of the running scripts are killed?
+- 如何保存密码，以免持有它们的脚本被杀时丢失密码？
+- 如何监视已重启的相邻服务器？
+- 如果许多或所有正在运行的脚本都被杀死，你如何恢复？
 
-#### The darknet is a tangled web that you cannot easily remotely traverse.
+#### 暗网是一张杂乱的网，你无法轻易远程穿越。
 
-- How can you find a path to a server to connect there via terminal?
-- How do you update your scripts when a new version of them is made?
-- How do you get scripts into parts of the network that aren't connected to areas where you are?
+- 如何找到通往某台服务器的路径，以便通过终端连接到那里？
+- 当你的脚本发布新版本时，你如何更新它们？
+- 如何把脚本送入网络中没有与你所在区域相连的部分？
 
-#### There is a lot of RAM on the darknet, but it is harder to access than the standard network.
+#### 暗网上有很多 RAM，但比标准网络更难访问。
 
-- What is the best use of all that RAM?
-- How do you coordinate scripts using that RAM when the situation changes?
+- 如何最好地利用所有这些 RAM？
+- 当情况变化时，你如何协调使用这些 RAM 的脚本？
 
-#### The darknet is a treasure trove of data, if you know where to look.
+#### 暗网是数据的宝库，如果你知道去哪里找。
 
-- Some data files on darknet servers have authentication info.
-- Sometimes a server will authenticate to another server, and those credentials will be visible in the server logs or active packets.
-- There are lists of commonly re-used passwords that can be found on some data files.
+- 暗网服务器上的一些数据文件包含身份验证信息。
+- 有时一台服务器会认证另一台服务器，而这些凭据会在服务器日志或活动数据包中可见。
+- 在一些数据文件中可以找到常用重复使用密码的列表。
 
-### Navigating the darknet with dnet.probe()
+### 使用 dnet.probe() 导航暗网
 
-Darknet servers, in an attempt to hide from official scrutiny, do not show up when using `ns.scan()`. (This is where the "Darknet" got its name!)
-To find them, you will first need the [program](../basic/programs.md) `DarkscapeNavigator.exe`. This gives access to the `ns.dnet` api. Then, you can use `ns.dnet.probe()` to see a list of darknet servers connected to the current server. Note that probe does not work at a distance: it cannot target distant servers like `ns.scan()` can. To explore the darknet, you will need to place your scripts in it, one server at a time.
+暗网服务器为了躲避官方审查，使用 `ns.scan()` 时不会显示出来。（这就是“暗网”名称的由来！）
+要找到它们，你首先需要 [程序](../basic/programs.md) `DarkscapeNavigator.exe`。它提供对 `ns.dnet` API 的访问。然后，你可以使用 `ns.dnet.probe()` 查看与当前服务器相连的暗网服务器列表。注意，probe 不能远距离工作：它不能像 `ns.scan()` 那样指定远处的服务器。要探索暗网，你需要逐个服务器地把脚本放进去。
 
 ```js
 const nearbyDarknetServers = ns.dnet.probe();
@@ -93,15 +93,15 @@ for (const hostname of nearbyDarknetServers) {
 }
 ```
 
-### Gaining server access
+### 获取服务器访问权限
 
-Darknet servers cannot simply be broken into with a few port openers you can buy off the shelf. Instead, you must find a way to crack the password of each one to run scripts on it and pass through it. Fortunately, each server's logs give some hints and feedback as you attempt to guess the password, and you will find that similar models of computer have similar vulnerabilities. If you aren't sure how to guess a server's auth codes, look around for notes on darknet servers you have already unlocked; they may have hints for how to solve some of the puzzles (and sometimes other helpful data files, too.)
+暗网服务器不能仅靠几个现成的端口开启器就轻松闯入。相反，你必须找到破解每台服务器密码的方法，才能在其上运行脚本并穿过它。幸运的是，每台服务器的日志在你尝试猜测密码时会给出一些提示和反馈，而且你会发现类似型号的计算机具有相似的漏洞。如果你不确定如何猜测服务器的认证码，可以在已经解锁的暗网服务器上寻找笔记；它们可能有解决某些谜题的提示（有时还有其他的有用数据文件。）
 
-### Cracking servers with dnet.authenticate() and dnet.heartbleed()
+### 使用 dnet.authenticate() 和 dnet.heartbleed() 破解服务器
 
-Darknet servers require a password to interact with. To get started, use `ns.dnet.getServerDetails()` to find out critical information about a server. It will give a hint to the password, and tell you if the server is still online.
+暗网服务器需要密码才能交互。首先，使用 `ns.dnet.getServerDetails()` 了解服务器的关键信息。它会给出密码提示，并告诉你服务器是否仍在线。
 
-You can use `await ns.dnet.authenticate()` to check if a guessed password is correct. (Remember to await it, network requests take time!) The higher your charisma, the faster you can smooth-talk your way through these vulnerable servers' security. Using more threads also speeds up this process. It may be faster to divide up the work across multiple scripts, if you can coordinate them. (Note that **`ns.dnet.authenticate()` can only target nearby connected servers**. You can verify if a server is connected to the current one using `ns.dnet.probe()` or `ns.dnet.getServerDetails()`.)
+你可以使用 `await ns.dnet.authenticate()` 检查猜测的密码是否正确。（记得 await 它，网络请求需要时间！）你的魅力越高，就越能更快地凭口才绕过这些脆弱服务器的安全防护。使用更多线程也能加速此过程。如果你能协调多个脚本，把工作分摊给它们可能更快。（注意，**`ns.dnet.authenticate()` 只能指定附近已连接的服务器**。你可以使用 `ns.dnet.probe()` 或 `ns.dnet.getServerDetails()` 验证服务器是否与当前服务器相连。）
 
 ```js
 const details = ns.dnet.getServerDetails(hostname);
@@ -116,11 +116,11 @@ if (details.modelId === "ZeroLogon") {
 }
 ```
 
-When you are trying to find the password, you can extract the server's logs using the exploit `await ns.dnet.heartbleed()`. This will extract the most recent logs from the target server, which in some cases lets you see extra hints or clues to why the last password attempt was not correct. In addition to your authentication attempts, the server's own traffic will register some logs as well. They're often useless, but sometimes have interesting hints or even other server's passwords! (these are the same logs you can see in the Darknet UI when you click on a server.)
+当你尝试寻找密码时，可以使用漏洞利用 `await ns.dnet.heartbleed()` 提取服务器日志。这会提取目标服务器最近的日志，在某些情况下让你看到额外提示或上次密码尝试失败的线索。除了你的认证尝试之外，服务器自身的流量也会记录一些日志。它们通常没什么用，但有时会有有趣的提示，甚至包含其他服务器的密码！（这些与你在暗网 UI 中点击服务器时看到的日志相同。）
 
-Once you successfully run `ns.dnet.authenticate()` with the correct password, you gain admin rights to the server (similar to what NUKE.EXE does). It also gives your scripts a session with that server, so you can edit that server with `ns.scp()` and `ns.exec()`.
+一旦你使用正确密码成功运行 `ns.dnet.authenticate()`，你就获得该服务器的管理员权限（类似于 NUKE.EXE 的作用）。它还会让你的脚本获得与该服务器的会话，因此你可以用 `ns.scp()` 和 `ns.exec()` 修改该服务器。
 
-Once you figure out the right password, you will want it later (so other scripts can connect, or in case the server restarts & you need to start your scripts again.) Make sure to save the password somewhere durable, so it isn't lost if your script gets stopped later on.
+一旦找出正确密码，你之后会需要它（以便其他脚本连接，或者服务器重启后你需要重新启动脚本）。确保把密码保存在持久的地方，这样如果脚本之后被停止，密码也不会丢失。
 
 ```js
 const result = await ns.dnet.authenticate(hostname, passwordToAttempt);
@@ -130,14 +130,14 @@ if (result.success === false) {
 }
 ```
 
-### Modifying servers with ns.exec() and ns.scp()
+### 使用 ns.exec() 和 ns.scp() 修改服务器
 
-Darknet servers are password-protected. This means that you will need to get a session in order to get admin rights, or to `ns.scp()` files onto them or `ns.exec()` scripts on them. Successfully finding a password with `ns.dnet.authenticate()` will automatically grant a session to the script that ran the command.
+暗网服务器受密码保护。这意味着你需要获得会话才能拥有管理员权限，或者用 `ns.scp()` 传输文件到其上，或在其上用 `ns.exec()` 运行脚本。使用 `ns.dnet.authenticate()` 成功找到密码会自动授予运行该命令的脚本会话。
 
-Once you have authenticated at least once, other scripts can then connect to that same server using `ns.dnet.connectToSession()` and the password for the server. This is synchronous and can be done at any distance, meaning you don't have to wait for an authenticate call.
+一旦你至少认证过一次，其他脚本就可以使用 `ns.dnet.connectToSession()` 和服务器的密码连接到同一台服务器。这是同步的，并且可以在任意距离进行，意味着你不必等待 authenticate 调用。
 
-`ns.scp()` file transfers can be performed at any distance once you have established a session. However, `ns.exec()` requires the target to either be directly connected to the script's server, or have a backdoor or stasis link applied.
-You can identify direct connections using `ns.dnet.probe()` or `ns.dnet.getServerDetails()`.
+一旦建立会话，`ns.scp()` 文件传输可以在任意距离进行。然而，`ns.exec()` 要求目标要么与脚本所在服务器直接相连，要么已应用后门或静滞链接。
+你可以使用 `ns.dnet.probe()` 或 `ns.dnet.getServerDetails()` 识别直接连接。
 
 ```js
 // the darknet server in "hostname" must be either backdoored, stasis linked, or directly connected to the server this
@@ -151,51 +151,51 @@ if (ns.dnet.getServerDetails(hostname).isConnectedToCurrentServer) {
 }
 ```
 
-### Looting servers with dnet.openCache() and dnet.phishingAttack()
+### 使用 dnet.openCache() 和 dnet.phishingAttack() 掠夺服务器
 
-Sometimes you will find valuable data in `.cache` files on servers you unlock. They can contain money or experience, programs, or even stock market access keys. They can be opened via `run` from the terminal, or `ns.dnet.openCache()` from a script on that server. You can use `ns.ls(ns.getHostname(), '.cache')` to identify if any `.cache` files exist on the current server.
+有时你会在解锁服务器的 `.cache` 文件中发现有价值的数据。它们可能包含金钱或经验、程序，甚至股票市场访问密钥。你可以通过终端中的 `run`，或服务器上脚本中的 `ns.dnet.openCache()` 打开它们。你可以使用 `ns.ls(ns.getHostname(), '.cache')` 来判断当前服务器上是否存在 `.cache` 文件。
 
-Once you have access to a darknet server, you can begin to use it for your own purposes. One option is to run `ns.dnet.phishingAttack()` to raise your charisma levels and to try and con money out of the less tech-savvy middle managers out there. Occasionally you will even lift `.cache` data files from the attempt!
+一旦你能访问某台暗网服务器，你就可以开始将其用于自己的目的。一种选择是运行 `ns.dnet.phishingAttack()` 来提高你的魅力等级，并试图从那些不太懂技术的中层管理者那里骗取金钱。有时你甚至能从尝试中获取 `.cache` 数据文件！
 
-### Freeing up more RAM with dnet.memoryReallocation()
+### 使用 dnet.memoryReallocation() 释放更多 RAM
 
-Darknet servers belong to somebody already, and they are often already using them. When you first authenticate on some of these servers, a chunk of the RAM will be "in use" by the owner's (clearly wasteful) purposes, and needs to be... liberated. You can fully free up that RAM for yourself using repeated calls to `ns.dnet.memoryReallocation()`. You will usually find valuable `.cache` files left behind after all the RAM is cleared.
+暗网服务器已经属于某人，而且他们通常已经在使用它们。当你第一次认证某些服务器时，一部分 RAM 会被所有者的（显然很浪费的）用途“占用”，需要被……解放。你可以通过反复调用 `ns.dnet.memoryReallocation()` 为自己完全释放那部分 RAM。在所有 RAM 被清理后，你通常会发现留下的有价值 `.cache` 文件。
 
-### Stabilizing a server with dnet.setStasisLink()
+### 使用 dnet.setStasisLink() 稳定服务器
 
-Servers on the darknet are notoriously unreliable. After a mutation they may restart or go offline, killing all the running scripts on them. They also can move away from the area you are working on. To combat this problem, you have a limited number of "stasis links" available to you, which can be applied (or removed from) the current server using `ns.dnet.setStasisLink()`. Placing a stasis link on a server locks that server's position in the darknet and prevents it from going offline. It also allows you to `ns.exec()` scripts to it remotely and `connect` to it from the terminal.
+暗网上的服务器出了名地不可靠。变异后它们可能重启或离线，杀死其上所有正在运行的脚本。它们也可能移出你正在工作的区域。为了解决这个问题，你拥有有限数量的“静滞链接”可用，可以通过 `ns.dnet.setStasisLink()` 应用于当前服务器（或从中移除）。在服务器上放置静滞链接会锁定该服务器在暗网中的位置，并防止它离线。它还允许你远程对其执行 `ns.exec()` 脚本，并从终端 `connect` 到它。
 
-You can see the currently stasis-linked servers with `ns.dnet.getStasisLinkedServers()`, and see the current limit using `ns.dnet.getStasisLinkLimit()`.
+你可以用 `ns.dnet.getStasisLinkedServers()` 查看当前已建立静滞链接的服务器，并用 `ns.dnet.getStasisLinkLimit()` 查看当前上限。
 
-### Backdoors and dnet.getDarknetInstability()
+### 后门与 dnet.getDarknetInstability()
 
-Installing backdoors on darknet servers can grant the ability to not only connect to that server through the terminal, but also `ns.exec()` to launch scripts on that server remotely at any distance. This is a huge benefit on a network that has no guarantee for a direct connection at any given moment.
+在暗网服务器上安装后门不仅能让你通过终端连接到该服务器，还能让你远程在任意距离用 `ns.exec()` 在其上启动脚本。对于一个无法保证在任何时刻都有直接连接的网络来说，这是一个巨大的优势。
 
-However, installing backdoors can also have a significant drawback. "Instability" changes the behavior of authentications, scaling with existing backdoors on the darknet. You can see the darknet's current instability penalty values with `ns.dnet.getDarknetInstability()`.
+然而，安装后门也有一个显著缺点。“不稳定性”会改变认证行为，并随暗网上现有后门的数量缩放。你可以使用 `ns.dnet.getDarknetInstability()` 查看暗网当前的不稳定性惩罚值。
 
-### Moving servers with dnet.induceServerMigration()
+### 使用 dnet.induceServerMigration() 移动服务器
 
-Some parts of the darknet are disconnected from others, leaving "air gaps". These can only be crossed via riding a server as it moves in a mutation. Waiting for a convenient movement may be inconsistent - but you can speed it along.
+暗网的某些部分与其他部分断开，形成“空气间隙”。只能通过搭上服务器在变异中移动来跨越它们。等待一次方便的移动可能不稳定——但你可以加速它。
 
-Repeatedly calling `ns.dnet.induceServerMigration()` builds up a charge on the target server, eventually forcing it to move. (It often will move deeper into the net, but the direction of the movement is not guaranteed.) `ns.dnet.induceServerMigration()` can only target servers directly connected to the script's current server, but the effect stacks if multiple servers all target the same one.
+反复调用 `ns.dnet.induceServerMigration()` 会在目标服务器上积累充能，最终强制它移动。（它通常会向网络更深处移动，但移动方向无法保证。）`ns.dnet.induceServerMigration()` 只能指定与脚本当前服务器直接相连的服务器，但如果多台服务器都以同一台为目标，效果会叠加。
 
-### Increasing stock volatility with dnet.promoteStock()
+### 使用 dnet.promoteStock() 提高股票波动性
 
-A stock's volatility is what determines how much the price can increase or decrease on each stock market update. Repeatedly calling `ns.dnet.promoteStock()` allows you to target a stock and increase this volatility greatly. This does not change its forecast the way using the stock options in `ns.hack()` or `ns.grow()` does - the stock will still be on the same general rising or falling trajectory. However, careful use of `ns.dnet.promoteStock()` on key stocks you hold (or want to buy, or have options on) can increase your profits from the stock market.
+股票的波动性决定了每次股票市场更新时价格能上涨或下跌多少。反复调用 `ns.dnet.promoteStock()` 让你可以指定一只股票并大幅提高其波动性。这不会像在 `ns.hack()` 或 `ns.grow()` 中使用股票选项那样改变其预测——股票仍将沿相同的大致上涨或下跌轨迹运行。然而，对关键股票（你持有的、想买入的或持有期权的股票）谨慎使用 `ns.dnet.promoteStock()` 可以增加你从股票市场获得的利润。
 
-## Example Script
+## 示例脚本
 
-### **Warning: STOP HERE IF YOU WANT TO START YOUR CODE COMPLETELY FROM SCRATCH.**
+### **警告：如果你想完全从头开始编写代码，请在此停止。**
 
-(or don't stop here, it's up to you :)
+（或者不要停在这里，由你决定 :)
 
-(this is to help you get started quickly - you can decide if you want to use it or not)
+（这是为了帮助你快速起步——你可以决定是否使用它）
 
-(by looking at this with your eyeballs, you consent to learning totally non-forbidden knowledge)
+（用你的眼睛看这个，即表示你同意学习完全不被禁止的知识）
 
-This is a simple self-replicating script that demonstrates how the darknet api can be used.
+这是一个简单的自我复制脚本，演示了如何使用暗网 API。
 
-It needs a lot of improvements, and only works on one model type right now. See the `// TODO`s in the code for suggestions and ideas.
+它还需要大量改进，目前只适用于一种型号。请查看代码中的 `// TODO` 获取建议和想法。
 
 ```js
 /** @param {NS} ns */

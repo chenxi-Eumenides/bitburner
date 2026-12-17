@@ -165,7 +165,7 @@
 ## 7. 客户端启动与命令层
 
 - `LoadingScreen` 不再 `initSwc + db.load + Engine.load`；改为建立 `/ws` 连接 → 收全量快照 → `mirror` 纯数据 hydration → 挂载 `GameRoot`。加载期间保留原版 Loading 样式；断线显示重连提示但保留最后镜像。
-- 客户端不导入/不启动 `engine` 循环、不启动 Netscript、不访问 IndexedDB（`db.ts` 不调用 `db.load/save/deleteGame`），`newRemoteFileApiConnection` 不启动本地连接；`index.html` 加载 `/zh/bitburner-zh-cn.user.js` 实现中文。
+- 客户端不导入/不启动 `engine` 循环、不启动 Netscript、不访问 IndexedDB（`db.ts` 不调用 `db.load/save/deleteGame`），`newRemoteFileApiConnection` 不启动本地连接；简体中文为源码原生翻译（`index.html` 不再加载 `/zh/bitburner-zh-cn.user.js` 动态注入脚本）。
 - 镜像 hydration 后发 `GameCycleEvents.emit()`；`useRerender`/`useCycleRerender` 保证收到服务端版本更新时重渲染。初次挂载后 `UIEventEmitter.emit(MainUILoaded)`（如原版组件确实订阅）。
 - 写操作：客户端发 `cmd`，不先改本地镜像（除纯 UI 状态如输入框/弹窗开关/路由）。对原版事件回调必须同步返回结果的关键写入口，使用同步 XHR `POST /api/command` 带 `sync:true`，把返回快照立即灌入镜像后再返回（例如文件保存、脚本运行、设置更新、通用领域 helper RPC）。同一 UI 动作的多步写操作应在服务端一次命令完成或按序发送；不得在客户端执行游戏写逻辑。
 - 终端/编辑器审计约定：终端提交命令仅在服务端 ACK 成功且输入未被继续修改时清空，失败保留输入并提示错误；`Terminal.executeCommands` 只清理/取消本次调用自己的 action。`OpenScript.serverCode` 为服务端基线；编辑器在挂载、`GameCycleEvents`（快照/补丁/重连）和 `EditorEvents` 时核对服务端文件：无本地草稿自动刷新，有草稿保留并提示冲突，服务端删除关闭干净标签或给草稿标记 `deletedOnServer`。`hydrate` 在快照前后比较服务器文件差异并发 `EditorEvents`（覆盖终端 `cp`/`mv`/`rm` 等绕过 `fileChanged` 的写入）；RawOutput HTML 在引擎视图与客户端 hydration 都经白名单 `sanitizeHtml` 净化（禁止脚本/事件处理器/危险 URL/任意 CSS）。

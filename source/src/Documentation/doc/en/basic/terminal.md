@@ -1,60 +1,60 @@
-# Terminal
+# 终端
 
-The Terminal is a console emulator program that lets you interface with other [Servers](servers.md) in the game.
-It can be accessed by clicking the `Terminal` tab on the navigation menu on the left-hand side of the game (you may need to expand the 'Hacking' header in order to see the `Terminal` tab).
-Alternatively, the shortcut Alt + t can be used to open the Terminal.
+终端是一个控制台模拟程序，让你与游戏中的其他[服务器](servers.md)交互。
+点击游戏左侧导航菜单中的 `Terminal` 页签即可打开（你可能需要先展开“入侵”标题才能看到 `Terminal` 页签）。
+也可以使用 Alt + t 快捷键打开终端。
 
-## Filesystem (Directories)
+## 文件系统（目录）
 
-The Terminal contains a very basic filesystem to help you organize files into different directories.
-Note that this is **not** a _true_ filesystem implementation and instead relies almost entirely on string manipulation.
-For this reason, some features found in real-world filesystems do not exist in our Terminal. For example:
+终端包含一个非常基础的文件系统，帮助你按目录组织文件。
+注意这**不是**一个_真正_的文件系统实现，而是几乎完全依赖字符串操作。
+因此，真实文件系统中的某些功能在我们的终端中并不存在。例如：
 
-- Tab autocompletion does not work with relative paths
-- **`mv` and `rm` commands only accept full filepaths in their arguments.**
-  **They do not act on directories.**
+- Tab 自动补全不适用于相对路径
+- **`mv` 和 `rm` 命令的参数只接受完整文件路径。**
+  **它们不对目录进行操作。**
 
-These features are typically in Linux filesystems and have not yet been added to the game.
+这些功能通常存在于 Linux 文件系统中，尚未加入游戏。
 
-## Directories
+## 目录
 
-In order to create a directory, simply name a file using a full absolute Linux-style path:
+要创建目录，只需用完整的 Linux 风格绝对路径命名文件：
 
 ```text
 /scripts/myScript.js
 ```
 
-This will automatically create a "directory" called `scripts`.
-This will also work for subdirectories:
+这会自动创建一个名为 `scripts` 的“目录”。
+也适用于子目录：
 
 ```text
 /scripts/hacking/helpers/myHelperScripts.js
 ```
 
-Files in the root directory do not need to begin with a forward slash:
+根目录中的文件不需要以正斜杠开头：
 
 ```text
 thisIsAFileInTheRootDirectory.txt
 ```
 
-Note that **there is no way to manually create or remove directories.**
-Creation and deletion of "directories" is automatically handled as you create, rename, or delete files in game.
+注意，**无法手动创建或删除目录。**
+在游戏中创建、重命名或删除文件时，“目录”的创建与删除会自动处理。
 
-## Absolute vs Relative Paths
+## 绝对路径与相对路径
 
-Many Terminal commands accept both absolute and relative paths for specifying a file.
+许多终端命令同时接受绝对路径和相对路径来指定文件。
 
-An absolute path specifies the location of the file from the root directory (/).
-Any path that begins with the forward slash is an absolute path:
+绝对路径从根目录（/）开始指定文件位置。
+任何以正斜杠开头的路径都是绝对路径：
 
 ```text
 $ nano /scripts/myScript.js
 $ cat /serverList.txt
 ```
 
-A relative path specifies the location of the file relative to the current working directory.
-Any path that does **not** begin with a forward slash is a relative path.
-Note that the Linux-style dot symbols will work for relative paths:
+相对路径以当前工作目录为基准指定文件位置。
+任何**不**以正斜杠开头的路径都是相对路径。
+注意 Linux 风格的圆点符号也可用于相对路径：
 
 ```text
 . (a single dot) - represents the current directory
@@ -67,22 +67,22 @@ $ nano ../scripts/myScript.js
 $ nano ../../helper.js
 ```
 
-For additional details about specifying paths and references in scripts, see [Scripts](scripts.md).
+有关在脚本中指定路径和引用的更多细节，请参见[脚本](scripts.md)。
 
-## Argument Parsing
+## 参数解析
 
-When evaluating a terminal command, arguments are initially parsed based on whitespace (usually spaces).
-Each whitespace character signifies the end of an argument, and potentially the start of new one.
-For most terminal commands, this is all you need to know.
+求值终端命令时，参数最初按空白字符（通常是空格）解析。
+每个空白字符表示一个参数的结束，也可能表示下一个参数的开始。
+对大多数终端命令来说，了解这些就够了。
 
-When running scripts, however, it may be important to know specific detail, especially two main points:
+不过，运行脚本时，了解具体细节可能很重要，尤其是以下两点：
 
-- Quotation marks can be used to wrap a single argument and force it to be parsed as a string.
-  Any whitespace inside the quotation marks will not cause a new argument to be parsed.
-- Anything that can represent a number is automatically cast to a number, unless it's surrounded by quotation marks.
+- 引号可用于包裹单个参数，强制将其解析为字符串。
+  引号内的任何空白字符都不会导致解析出新参数。
+- 任何能表示数字的内容都会自动转换为数字，除非它被引号包裹。
 
-Here's an example to show how these rules work.
-Consider the following script `argType.js`:
+下面用一个示例展示这些规则如何工作。
+考虑以下脚本 `argType.js`：
 
 ```js
 export async function main(ns) {
@@ -93,13 +93,13 @@ export async function main(ns) {
 }
 ```
 
-Then if we run the following terminal command:
+然后运行以下终端命令：
 
 ```text
 $ run argType.js 123 1e3 "5" "this is a single argument"
 ```
 
-We'll see the following in the Terminal:
+终端中将显示：
 
 ```text
 Running script with 1 thread(s), pid 1 and args: [123, 1000, "5", "this is a single argument"].
@@ -110,19 +110,16 @@ argType.js: string
 argType.js: string
 ```
 
-## Chaining Commands
+## 串联命令
 
-You can run multiple Terminal commands at once by separating each command
-with a semicolon (;). For example:
+可以通过用分号（;）分隔各条命令，一次运行多条终端命令。例如：
 
 ```text
 $ run foo.js; tail foo.js
 ```
 
-Chained commands do **not** wait for functions like `hack` or `wget` to finish executing, and so may not always work as expected.
+串联的命令**不会**等待 `hack` 或 `wget` 等函数执行完毕，因此不一定总按预期工作。
 
-## Quirks
+## 特殊行为
 
-When your scripts render a text box (e.g., `<input>`, `<textarea>`) with the `autoFocus` attribute in the terminal or
-the tail log window, it may not focus automatically as expected. To be precise, the text box receives focus, but the
-terminal may immediately reclaim it. This depends on the specific timing of the render.
+当你的脚本在终端或日志窗口（tail）中渲染一个带 `autoFocus` 属性的文本框（例如 `<input>`、`<textarea>`）时，它可能不会按预期自动聚焦。准确地说，文本框会获得焦点，但终端可能立即重新夺回焦点。这取决于渲染的具体时机。

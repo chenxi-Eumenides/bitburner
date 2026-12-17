@@ -17,7 +17,7 @@ type RpcHook = (type: string, payload?: unknown) => CommandResult;
 function rpc(type: string, payload: unknown): CommandResult {
   const hook = (globalThis as { __bitburnerRpcCommand?: RpcHook }).__bitburnerRpcCommand;
   if (typeof hook !== "function") {
-    return { ok: false, error: "Mirror client is not ready yet (RPC hook missing)" };
+    return { ok: false, error: "镜像客户端尚未就绪（缺少 RPC 钩子）" };
   }
   try {
     return hook(type, payload);
@@ -29,7 +29,7 @@ function rpc(type: string, payload: unknown): CommandResult {
 export function callAction<T = unknown>(name: string, args: unknown[] = []): T {
   const response = rpc("action", { name, args });
   if (!response.ok) {
-    throw new Error(response.error ?? `Action failed: ${name}`);
+    throw new Error(response.error ?? `操作失败：${name}`);
   }
   return response.result as T;
 }

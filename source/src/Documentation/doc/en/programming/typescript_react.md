@@ -1,12 +1,12 @@
-# How to use TypeScript and React in game
+# 如何在游戏中使用 TypeScript 和 React
 
-Bitburner supports TypeScript and React out of the box.
+Bitburner 开箱即支持 TypeScript 和 React。
 
-You can write TypeScript scripts in `.ts` files and use the jsx syntax inside `.jsx` and `.tsx` files. You can run them with the `run` CLI as if they are normal JS files. For example, you can run the `timer.tsx` file in the next section by running `run timer.tsx` in the terminal tab.
+你可以在 `.ts` 文件中编写 TypeScript 脚本，并在 `.jsx` 和 `.tsx` 文件中使用 jsx 语法。你可以像运行普通 JS 文件一样通过 `run` CLI 运行它们。例如，你可以在终端标签页中运行 `run timer.tsx` 来运行下一节中的 `timer.tsx` 文件。
 
-## Example
+## 示例
 
-Use `ns.printRaw` and `ns.tprintRaw` to render React elements in the logs and terminal.
+使用 `ns.printRaw` 和 `ns.tprintRaw` 在日志和终端中渲染 React 元素。
 
 ```tsx
 // timer.tsx

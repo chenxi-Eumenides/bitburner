@@ -1,15 +1,15 @@
-# Grafting
+# 移植
 
-Grafting is an experimental process through which you can obtain the benefits of [Augmentations](../basic/augmentations.md), without needing to reboot your body.
+移植是一种实验性流程，让你无需重启身体即可获得 [强化](../basic/augmentations.md) 的增益。
 
-Grafting can be done at VitaLife in New Tokyo, where you'll find a shady researcher with questionable connections.
-From there, you can spend a sum of money to begin grafting [Augmentations](../basic/augmentations.md).
-This will take some time.
-When done, the [Augmentation](../basic/augmentations.md) will be applied to your character without needing to install.
+移植可以在New Tokyo的 VitaLife 进行，那里有一位人脉可疑、背景不明的研究员。
+在那里，你可以花费一笔钱开始移植 [强化](../basic/augmentations.md)。
+这需要一些时间。
+完成后，[强化](../basic/augmentations.md) 会直接应用于你的角色，无需执行安装。
 
-Be warned: some who have tested grafting have reported an unidentified form of malware.
-Dubbed `Entropy`, this virus seems to grow in potency as more [Augmentations](../basic/augmentations.md) are grafted, impairing the capability of its victim.
+请注意：一些尝试过移植的人报告发现了一种不明形式的恶意软件。
+这种病毒被称为 `Entropy`，随着移植的 [强化](../basic/augmentations.md) 增多，它的威力似乎会增强，从而损害受害者的能力。
 
-Recently however, an implant has been developed that counteracts the effect of virus. The lab has begun making it available to customers, though at an exorbitant price.
+不过最近，一种能够抵消该病毒效果的植入体已被开发出来。实验室已开始向客户提供它，但价格极其高昂。
 
-Note that when grafting an [Augmentation](../basic/augmentations.md), cancelling will **not** save your progress, and the money spent will **not** be returned.
+注意：在移植 [强化](../basic/augmentations.md) 时，取消操作**不会**保存你的进度，已花费的钱也**不会**退还。

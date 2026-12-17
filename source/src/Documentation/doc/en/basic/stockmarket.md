@@ -1,185 +1,181 @@
-# Stock Market
+# 股票市场
 
-The Stock Market refers to the World Stock Exchange (WSE), through which you can buy and sell stocks in order to make money.
+股票市场指世界证券交易所（WSE），你可以通过买卖股票赚钱。
 
-The WSE can be found in the `City` tab, and is accessible in every city.
+WSE 可在 `City` 页签中找到，每座城市都能访问。
 
-## Fundamentals
+## 基本概念
 
-The Stock Market is not as simple as "buy at price X and sell at price Y".
-The following are several fundamental concepts you need to understand about the stock market.
+股票市场并不像“以价格 X 买入、以价格 Y 卖出”那么简单。
+以下是关于股票市场你需要理解的几个基本概念。
 
-For those that have experience with finance/trading/investing, please be aware that the game's stock market does not function exactly like it does in the real world.
-So these concepts below should seem similar, but won't be exactly the same.
+如果你有金融、交易或投资经验，请注意游戏中的股票市场并不完全像现实世界那样运作。
+因此下面的概念看起来相似，但不会完全相同。
 
-## Positions: Long vs Short
+## 持仓：多头与空头
 
-First off, note that _all_ transactions have a flat commission fee, so
-high-frequency trading is not a good strategy.
+首先注意，_所有_交易都收取固定佣金，因此高频交易不是好策略。
 
-When making a transaction on the stock market, there are two types of positions: Long and Short.
-A Long position is the typical scenario where you buy a stock and earn a profit if the price of that stock increases.
-Meanwhile, a Short position is the exact opposite.
+在股票市场交易时，有两种持仓：多头和空头。
+多头是常见情况：你买入股票，股价上涨时获利。
+空头则正好相反。
 
-In a Short position, you borrow shares of a stock to sell and earn a profit if the price of that stock decreases.
-This is also called 'shorting' a stock. The proceeds from the sale are held as
-collateral, called 'margin'. You also have to add additional margin equal to
-the current value of the stock - this is the cost to 'purchase' the short.
+建立空头仓位时，你借入股票并卖出，在股价下跌时获利。
+这也称为“做空”股票。卖出所得会作为抵押品保留，称为“保证金”。
+你还必须追加与股票当前价值相等的保证金——这就是“买入”空头的成本。
 
-When you close a short position, you buy back the shares to pay back the securities loan.
-You then get the margin back, minus whatever was used to repurchase the shares.
-So, your profit is still the change in price times the number of shares.
-Beware that, unlike Long positions which have unlimited upside and limited
-downside, shorts have limited upside and unlimited downside, and selling a
-sufficiently underwater short can cause your money to go negative.
+平掉空头仓位时，你买回股票以偿还借入的证券。
+然后你取回保证金，扣除回购股票所用的部分。
+因此，你的利润仍是价格变动乘以股数。
+注意：多头收益无限、损失有限，而空头收益有限、损失无限；平掉亏损严重的空头仓位可能让你的资金变成负数。
 
-Shorting stocks is not available immediately, and must be unlocked later in the game.
+做空股票不会一开始就开放，必须在游戏后期解锁。
 
-## Forecast & Second-Order Forecast
+## 预测与二阶预测
 
-A stock's forecast is its likelihood of increasing or decreasing in value.
-The forecast is typically represented by its probability of increasing in either a decimal or percentage form.
-For example, a forecast of `70%` means the stock has a `70%` chance of increasing and a `30%` chance of decreasing.
+股票的预测表示其价格上涨或下跌的可能性。
+预测通常用上涨概率表示，可以是小数或百分比形式。
+例如，预测值为 `70%` 表示该股票有 `70%` 的概率上涨、`30%` 的概率下跌。
 
-A stock's second-order forecast is the target value that its forecast trends towards.
-For example, if a stock has a forecast of `60%` and a second-order forecast of `70%`, then the stock's forecast should slowly trend towards `70%` over time.
-However, this is determined by RNG so there is a chance that it may never reach `70%`.
+股票的二阶预测是预测值趋近的目标值。
+例如，如果某股票的预测值为 `60%`，二阶预测为 `70%`，那么该股票的预测值应随时间缓慢趋向 `70%`。
+不过，这由随机数决定，因此它可能永远达不到 `70%`。
 
-Both the forecast and the second-order forecast change over time.
+预测和二阶预测都会随时间变化。
 
-A stock's forecast can be viewed after purchasing Four Sigma (4S) Market Data access.
-This lets you see the forecast info on the Stock Market UI.
-If you also purchase access to the 4S Market Data TIX API, then you can view a stock's forecast using the `stock.getForecast` function.
+购买 Four Sigma（4S）市场数据权限后，可以查看股票的预测。
+这样你可以在股票市场 UI 中查看预测信息。
+如果还购买了 4S 市场数据 TIX API 权限，就可以使用 `stock.getForecast` 函数查看股票的预测。
 
-A stock's second-order forecast is always hidden.
+股票的二阶预测始终隐藏。
 
-## Spread (Bid Price & Ask Price)
+## 买卖价差（买价与卖价）
 
-The **bid price** is the maximum price at which someone will buy a stock on the stock market.
+**买价**是股票市场上有人愿意买入一只股票的最高价格。
 
-The **ask price** is the minimum price that a seller is willing to receive for a stock on the stock market
+**卖价**是股票市场上卖方愿意接受的股票最低价格
 
-The ask price will always be higher than the bid price (This is because if a seller is willing to receive less than the bid price, that transaction is guaranteed to happen).
-The difference between the bid and ask price is known as the **spread**.
-A stock's "price" will be the average of the bid and ask price.
+卖价始终高于买价（因为如果卖方愿意接受低于买价的价格，交易就必定会成交）。
+买价与卖价之间的差称为**价差**。
+股票的“价格”是买价和卖价的平均值。
 
-The bid and ask price are important because these are the prices at which a transaction actually occurs.
-If you purchase a stock in the long position, the cost of your purchase depends on that stock's ask price.
-If you then try to sell that stock (still in the long position), the price at which you sell is the stock's bid price.
-Note that this is reversed for a short position.
-Purchasing a stock in the short position will occur at the stock's bid price, and selling a stock in the short position will occur at the stock's ask price.
+买价和卖价很重要，因为交易实际按这些价格成交。
+如果你以多头买入股票，购买成本取决于该股票的卖价。
+如果你随后尝试卖出该股票（仍为多头），卖出价格就是该股票的买价。
+注意，空头情况正好相反。
+以空头买入股票按股票的买价成交，以空头卖出股票按股票的卖价成交。
 
-## Transactions Influencing Stock Forecast
+## 交易对股票预测的影响
 
-Buying or selling a large number of shares of a stock will influence that stock's forecast & second-order forecast.
-The forecast is the likelihood that the stock will increase or decrease in price.
-The magnitude of this effect depends on the number of shares being transacted.
-More shares will have a bigger effect.
+大量买入或卖出某只股票会影响该股票的预测与二阶预测。
+预测是股票价格上涨或下跌的可能性。
+这种影响的大小取决于交易的股数。
+股数越多，影响越大。
 
-The effect that transactions have on a stock's second-order forecast is significantly smaller than the effect on its forecast.
+交易对股票二阶预测的影响明显小于对预测的影响。
 
-## Order Types
+## 订单类型
 
-There are three different types of orders you can make to buy or sell stocks on the exchange:
-Market Order, Limit Order, and Stop Order.
+在交易所买入或卖出股票时，有三种不同的订单：
+市价单、限价单和止损单。
 
-Limit Orders and Stop Orders are not available immediately, and must be unlocked later in the game.
+限价单和止损单不会一开始就开放，必须在游戏后期解锁。
 
-When you place a Market Order to buy or sell a stock, the order executes immediately at whatever the current price of the stock is.
-For example if you choose to short a stock with 5000 shares using a Market Order, you immediately purchase those 5000 shares in a Short position at whatever the current market price is for that stock.
+下达市价单买入或卖出股票时，订单会立即按股票的当前价格成交。
+例如，如果你选择以市价单做空 5000 股某股票，你就会立即按该股票的当前市价建立 5000 股空头仓位。
 
-A Limit Order is an order that only executes under certain conditions.
-A Limit Order is used to buy or sell a stock at a specified price or better.
-For example, lets say you purchased a Long position of 100 shares of some stock at a price of \$10 per share.
-You can place a Limit Order to sell those 100 shares at \$50 or better.
-The Limit Order will execute when the price of the stock reaches a value of \$50 or higher.
+限价单是只在特定条件下执行的订单。
+限价单用于按指定价格或更优价格买卖股票。
+例如，假设你以每股 \$10 的价格买入了某股票的 100 股多头仓位。
+你可以下一张限价单，以 \$50 或更优价格卖出这 100 股。
+当股票价格达到 \$50 或更高时，限价单就会执行。
 
-A Stop Order is the opposite of a Limit Order.
-It is used to buy or sell a stock at a specified price (before the price gets 'worse').
-For example, lets say you purchased a Short position of 100 shares of some stock at a price of \$100 per share.
-The current price of the stock is \$80 (a profit of \$20 per share).
-You can place a Stop Order to sell the Short position if the stock's price reaches \$90 or higher.
-This can be used to lock in your profits and limit any losses.
+止损单与限价单相反。
+它用于在价格“变差”之前，按指定价格买卖股票。
+例如，假设你以每股 \$100 的价格建立了某股票的 100 股空头仓位。
+该股票当前价格为 \$80（每股盈利 \$20）。
+你可以设置止损单，在股票价格达到 \$90 或更高时卖出该空头仓位。
+这可以用来锁定利润并限制亏损。
 
-Here is a summary of how each order works and when they execute:
+以下概述各种订单的运作方式及执行时机：
 
-**In a LONG Position:**
+**多头仓位：**
 
-A Limit Order to buy will execute if the stock's price <= order's price
+限价买单：如果股票价格 <= 订单价格，则执行
 
-A Limit Order to sell will execute if the stock's price >= order's price
+限价卖单：如果股票价格 >= 订单价格，则执行
 
-A Stop Order to buy will execute if the stock's price >= order's price
+止损买单：如果股票价格 >= 订单价格，则执行
 
-A Stop Order to sell will execute if the stock's price <= order's price
+止损卖单：如果股票价格 <= 订单价格，则执行
 
-**In a SHORT Position:**
+**空头仓位：**
 
-A Limit Order to buy will execute if the stock's price >= order's price
+限价买单：如果股票价格 >= 订单价格，则执行
 
-A Limit Order to sell will execute if the stock's price <= order's price
+限价卖单：如果股票价格 <= 订单价格，则执行
 
-A Stop Order to buy will execute if the stock's price <= order's price
+止损买单：如果股票价格 <= 订单价格，则执行
 
-A Stop Order to sell will execute if the stock's price >= order's price.
+止损卖单：如果股票价格 >= 订单价格，则执行。
 
-## Player Actions Influencing Stocks
+## 玩家行为对股票的影响
 
-It is possible for your actions elsewhere in the game to influence the stock market.
+你在游戏其他方面的行为可能会影响股票市场。
 
-### Hacking
+### 入侵
 
-If a server has a corresponding stock (e.g. _foodnstuff_ server -> FoodNStuff stock), then hacking that server can decrease the stock's second-order forecast.
-This causes the corresponding stock's forecast to trend downwards in value over time.
+如果某台服务器有对应的股票（例如 _foodnstuff_ 服务器 -> FoodNStuff 股票），入侵该服务器可以降低该股票的二阶预测。
+这会使对应股票的预测值随时间呈下降趋势。
 
-This effect only occurs if you set the stock option to true when calling the `hack` function.
-The chance that hacking a server will cause this effect is based on what percentage of the server's total money you steal.
+只有调用 `hack` 函数时将 stock 选项设为 true，才会触发这种效果。
+入侵服务器触发该效果的概率取决于你窃取了该服务器总资金的百分比。
 
-A single hack will have a minor effect, but continuously hacking a server for lots of money over time will have a noticeable effect in making the stock's forecast trend downwards.
+单次入侵的影响很小，但持续入侵服务器、窃取大量资金，会明显推动股票预测值下降。
 
-### Growing
+### 增长
 
-If a server has a corresponding stock (e.g. `foodnstuff` server -> FoodNStuff stock), then growing that server's money can increase the stock's second-order forecast.
-This causes the corresponding stock's forecast to trend upwards in value over time.
+如果某台服务器有对应的股票（例如 `foodnstuff` 服务器 -> FoodNStuff 股票），增加该服务器的资金可以提高该股票的二阶预测。
+这会使对应股票的预测值随时间呈上升趋势。
 
-This effect only occurs if you set the `stock` option to true when calling the `grow` function.
-The chance that growing a server will cause this effect is based on what percentage of the server's total money to add to it.
+只有调用 `grow` 函数时将 `stock` 选项设为 true，才会触发这种效果。
+增加服务器资金触发该效果的概率取决于你向该服务器增加的资金占其总资金的百分比。
 
-A single grow operation will have a minor effect, but continuously growing a server for lots of money over time will have a noticeable effect in making the stock's forecast trend upwards.
+单次增长操作的影响很小，但持续增长服务器、增加大量资金，会明显推动股票预测值上升。
 
-### Working for a Company
+### 为公司工作
 
-If a [Company](companies.md) has a corresponding stock, then working for that [Company](companies.md) will increase the corresponding stock's second-order forecast.
-This will cause the stock's forecast to (slowly) trend upwards in value over time.
+如果某家[公司](companies.md)有对应的股票，为这家[公司](companies.md)工作会提高该股票的二阶预测。
+这会使该股票的预测值随时间（缓慢）呈上升趋势。
 
-The potency of this effect is based on how effective you are when you work (i.e. it's based on your stats and multipliers).
+这种效果的强度取决于你的工作效率（即取决于你的属性和倍率）。
 
-## Automating the Stock Market
+## 股票市场自动化
 
-You can write scripts to perform automatic and algorithmic trading on the Stock Market.
-See [Stock API](../../../../../markdown/bitburner.stock.md) for more details.
+你可以编写脚本，在股票市场上进行自动化的算法交易。
+详情参见 [Stock API](../../../../../markdown/bitburner.stock.md)。
 
-## Under the Hood
+## 内部机制
 
-Stock prices are updated every ~6 seconds.
+股票价格大约每 6 秒更新一次。
 
-Whether a stock's price moves up or down is random.
-However, stocks have properties that can influence the way their price moves.
-These properties are hidden, although some of them can be made visible by purchasing the Four Sigma (4S) Market Data upgrade.
-Some examples of these properties are:
+股票价格上涨还是下跌是随机的。
+不过，股票具有一些会影响其价格走势的属性。
+这些属性是隐藏的，但其中一些可以通过购买 Four Sigma（4S）市场数据升级来显示。
+这些属性的一些例子包括：
 
-- Volatility
-- Likelihood of increasing or decreasing (i.e. the stock's forecast)
-- Likelihood of forecast increasing or decreasing (i.e. the stock's second-order forecast)
-- How easily a stock's price/forecast is influenced by transactions
-- Spread percentage
-- Maximum price (not a real maximum, more of a "soft cap")
+- 波动率
+- 上涨或下跌的可能性（即股票的预测）
+- 预测值上涨或下跌的可能性（即股票的二阶预测）
+- 股票价格/预测受交易影响的难易程度
+- 价差百分比
+- 最高价格（不是真正的上限，更像“软上限”）
 
-Each stock has its own unique values for these properties.
+每只股票都有自己独特的这些属性值。
 
-## Offline Progression
+## 离线进度
 
-The Stock Market does not change or process anything while the game has closed.
-However, it does accumulate time when offline.
-This accumulated time allows the stock market to run `50%` faster when the game is opened again.
-This means that stock prices will update every ~4 seconds instead of 6.
+游戏关闭时，股票市场不会变化，也不会处理任何内容。
+但是它会累计离线时间。
+重新打开游戏后，这些累计时间会让股票市场以 `50%` 的速度加快运行。
+这意味着股票价格将大约每 4 秒更新一次，而不是每 6 秒。

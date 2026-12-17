@@ -51,9 +51,9 @@
 | `tools/tests/verify-audit-core.mjs` | 48/48 PASS |
 | `tools/tests/verify-webdav.mjs` | 104/104 PASS |
 | `tools/tests/verify-ws-slow.mjs` | PASS |
-| `BITBURNER_WEB_CLIENT_DIR=/tmp/... tools/tests/verify-client-static.mjs` | 39/39 PASS（临时构建） |
+| `tools/tests/verify-client-static.mjs`（隔离网关 `BITBURNER_GATEWAY`） | 40/40 PASS（原生中文入口检查） |
 | `BITBURNER_GATEWAY=http://127.0.0.1:18280 tools/tests/test-ws-clients.mjs` | 24/24 PASS（隔离临时网关） |
-| `BITBURNER_URL=http://127.0.0.1:18280 BITBURNER_ARTIFACTS=/tmp/... tools/tests/verify-browser.mjs` | 8/8 PASS（真实 Chromium，临时客户端构建；集成中发现并修复 `hydrate.ts` 提取 `EditorEvents.emit` 未绑定 `this` 导致加载卡住的 bug） |
+| `tools/tests/verify-browser.mjs`（隔离临时实例 18293） | 9/9 PASS（真实 Chromium：中文 UI、无 `/zh` 注入脚本/浮层、终端广播、设置双向同步、nano 路由、编辑器保存/自动刷新） |
 
 所有验证使用 `/tmp` 临时目录、临时配置/数据/客户端构建与独立端口；运行中的 8000 服务、`data/runtime`、`config.json`、live `web-client/` 未被重启或修改。
 
@@ -66,3 +66,17 @@
 5. **WebDAV 锁**：仅内存最小兼容应答，按超时清理，不实际阻塞其它客户端请求。
 6. **HTML 净化取舍**：有意不保留任意布局 CSS、外链图片/字体、class/id 与非白名单标签，这些降级为安全文本/基础格式；已在 `source/src/mirror/SANITIZE_HTML.md` 记录。
 7. **测试覆盖边界**：新增审计核心与 WebDAV 回归覆盖上述修复主路径；编辑器冲突/删除/重连边界以单测、类型检查与既有 8 项浏览器 e2e 覆盖，未逐一做真实浏览器多场景 e2e。
+
+## 五、后续改动：原生简体中文化（2026-12-17）
+
+用户反馈：中文不应以动态注入方式出现在页面上，应与英文原版一样是源码原生文本；同时补全未翻译文本。处理如下：
+
+- **移除动态注入**：`source/src/index.html` 移除 `<script defer src="/zh/bitburner-zh-cn.user.js">`；浏览器不再加载油猴脚本或其后处理面板/MutationObserver。`zh/bitburner-zh-cn.user.js` 作为旧资源保留在磁盘（原约束不删除），但 `web-client` 不再引用。
+- **合并原生源码翻译 PR #3068**：以三方合并方式把上游 BitBurner 原生汉化 PR #3068（`b68cee8`，491 个源码文件修改 + 1 个新增 `LOCALIZATION.md`）合入当前 fork，保留所有镜像/服务端/审计改动并采用其中文译文；57 个因 fork 或 v3.0.2 漂移产生的冲突文件由四组独立修复逐段解决。术语规范存于 [`LOCALIZATION.md`](./LOCALIZATION.md)。
+- **页面标签原生映射**：`src/ui/Enums.ts` 中 `SimplePage`/`ComplexPage` 的值是路由与协议标识，不能改为中文；新增 `source/src/Sidebar/ui/PageLabels.ts` 并在 `SidebarItem.tsx` 渲染时映射为中文标签，使侧边栏语言与其余原生文案一致。
+- **残留 UI 英文补译**：清理 fork 客户端分支（`IS_CLIENT`/`tryAction`/`rpcCommand`）复制的旧英文错误提示与对话框、v3.0.2 新文案、以及页面级未覆盖文本（设置、开发菜单、企业模态框、股市、地点、派系、帮派、Bladeburner、分身、Go、CotMG、DarkNet、镜像事件等）；准则同 `LOCALIZATION.md`，不翻译标识符/命令名/API 名称/URL。
+- **游戏内文档中文化**：`source/src/Documentation/doc/en/` 下 63 个非 changelog 文档（基础、进阶、企业、编程、迁移、帮助与首页）全部原地翻译为中文，保留标题层级、列表、表格、链接目标、代码块与公式结构；4 个历史 changelog（`changelog*.md`）与自动生成的 Netscript API 参考 `source/markdown/` 保留英文原文。
+- **静态检查同步**：`tools/tests/verify-client-static.mjs` 改为断言 `index.html` 不注入 `/zh` 动态脚本、侧边栏中文标签映射存在、旧 `zh` 资源仅保留磁盘；`verify-gateway` 仍验证 `/zh` 旧资源静态服务与路径穿越防护；`verify-browser.mjs` 增加“原生中文 UI（无注入 `/zh` 脚本或浮层）”断言（9/9）。
+- **时间与脚本日志补译**：`StringHelperFunctions.convertTimeMsToTimeElapsedString` 输出改为 `天/小时/分钟/秒` 原生中文；补译 `NetscriptFunctions.ts`、`NetscriptWorker.ts`、`NetscriptJSEvaluator.ts` 及 `NetscriptFunctions/*.ts` 中玩家可见的脚本日志/参数错误，避免终端出现 `Sleeping for ... seconds` 等混合语言输出。
+- **最终中文化验证**：`tsc --noEmit` 0 错误；`verify-client-static` 40/40、`verify-browser` 9/9、`verify-phase0` 26/26、`verify-phase1-engine` 93/93、`verify-gateway` 58/58、`verify-audit-core` 48/48、`verify-webdav` 104/104、`test-ws-clients` 24/24、`jest sanitizeHtml` 24/24、`verify-ws-slow` 通过；真实浏览器遍历终端/脚本编辑器/运行中的脚本/创建程序/属性/Hacknet/城市/旅行/里程碑/文档/成就/设置页面，仅剩 `Bitburner` 品牌、`nano FILENAME` 命令、`scan-analyze`/`formulas API`/`root` 等术语及城市 ASCII 地图专名等预期保留项；原动态浮层（“中文：开 / 显示：直接 / 阅读”）已完全消失。
+- **中文化已知边界**：4 个历史 changelog 文档（`changelog*.md`）与自动生成的 Netscript API 参考 `source/markdown/bitburner.*.md` 保留英文原文；专有名词、API/命令标识、枚举值、ASCII 地图标签按翻译规范保留原文，确保脚本/存档/协议兼容。

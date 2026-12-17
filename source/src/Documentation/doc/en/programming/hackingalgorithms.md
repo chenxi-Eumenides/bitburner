@@ -1,41 +1,41 @@
-# Hacking algorithms
+# 黑客算法
 
-The [Beginner's Guide](../help/getting_started.md) introduces how the [hack, grow and weaken](../basic/hacking.md) functions can be used together.
-Following it also helps you create the `early-hack-template.js`, which is one of the algorithms described in this section. There are many ways to improve this script. This guide will go over each of them and advise on how they can be implemented.
+[新手指南](../help/getting_started.md)介绍了如何将 [hack、grow 和 weaken](../basic/hacking.md) 函数配合使用。
+跟随该指南还可以帮助你创建 `early-hack-template.js`，它是本节描述的算法之一。有很多方法可以改进这个脚本。本指南将逐一介绍这些方法，并就如何实现它们提供建议。
 
-### Common Fundamentals
+### 通用基础
 
-Some issues must be resolved before attempting any algorithms.
+在尝试任何算法之前，必须解决一些问题。
 
-- Copying scripts to different servers and running them there.
-  - You can use the `scan` function recursively to build a list of servers. Using the `scp` and `exec` functions allows you to run your scripts remotely. The [Beginner's Guide](../help/getting_started.md) has an example script without using `scan`.
-- Finding and applying a scoring method to potential targets to find the best one.
-  - The general approach is to compare the maximum money that could be stored on the server against the minimum security of the server. This ratio is an approximate money per time score for that server.
-    Scoring can also incorporate other factors, such as the number of threads or amount of RAM required to take that money, or how close the server is to maximum money and minimum security.
-  - It is often time effective to target a server with a hacking level requirement of less than half of your current hacking level.
+- 将脚本复制到不同服务器并在那里运行。
+  - 你可以递归使用 `scan` 函数来构建服务器列表。使用 `scp` 和 `exec` 函数可以远程运行脚本。[新手指南](../help/getting_started.md)中有一个不使用 `scan` 的示例脚本。
+- 找到一种对潜在目标进行评分的方法，以找出最佳目标。
+  - 通用方法是比较服务器可存储的最大金钱与其最低安全等级。这个比率是该服务器每个时间单位金钱的近似评分。
+    评分还可以纳入其他因素，例如所需线程数或夺取这些金钱所需的 RAM 量，或者服务器距离最大金钱和最低安全等级有多近。
+  - 通常以黑客等级要求低于你当前黑客等级一半的服务器为目标在时间上更高效。
 
-## Early hacking template (EHT)
+## 早期黑客模板（EHT）
 
-**Difficulty**: Easy
+**难度**：简单
 
-Pros:
+优点：
 
-- Easy to implement
-- Does not require other scripts to work
-- Works at any stage of the game
+- 易于实现
+- 不需要其他脚本即可工作
+- 在游戏的任何阶段都有效
 
-Cons:
+缺点：
 
-- Limits income generation
-- Extremely [RAM](../basic/ram.md) inefficient
-- Utilizes script online time poorly
-- Risk of over-hacking
-- Slow to start producing money
+- 限制了收入生成
+- [RAM](../basic/ram.md) 效率极低
+- 脚本在线时间利用不佳
+- 有过度入侵的风险
+- 开始产钱较慢
 
-This is the self-contained algorithm implemented in `early-hack-template.js`. Each script is tasked with choosing which function to execute based on the status of the target server.
-Because of this, they guarantee a consistent, but relatively small flow of money.
+这是 `early-hack-template.js` 中实现的自包含算法。每个脚本根据目标服务器的状态来选择执行哪个函数。
+因此，它们能保证持续但相对较少的金钱流。
 
-The general logic goes like this:
+其通用逻辑如下：
 
 ```text
 loop forever {
@@ -49,61 +49,61 @@ loop forever {
 }
 ```
 
-This algorithm is perfectly capable of paving the way through the early stages of the game, but it has a few significant issues.
+这个算法完全有能力铺平游戏前期的道路，但它有几个显著问题。
 
-For ease of visualisation, this is a simplified representation of the hacking sequence:
+为便于直观理解，下面是黑客流程的简化表示：
 
 ```text
 |Hack=||=Weaken=============||=Grow===========||=Weaken=============|
 ```
 
-- It tends to make all your scripts on every server do the same thing (e.g. If the target is 0.01 security above the minimum, all scripts will decide to weaken, when only a handful of threads should be devoted to the task). This wastes time that could be spent on the next function and delays when the script starts to bring in money.
-- At higher thread counts, these scripts have the potential to hack the server to \$0, or maximum security, requiring a long setup time while the scripts return the server to the best stats.
-- Requires function calls such as `getServerSecurityLevel` and `getServerMoneyAvailable`, as well as calling all three hacking functions, increasing the script RAM cost which is multiplied by the number of allocated threads.
+- 它往往会让你在每台服务器上的所有脚本都做同一件事（例如，如果目标安全等级比最低值高 0.01，所有脚本都会决定执行 weaken，而实际上只需要少量线程完成该任务）。这会浪费本可用于下一个函数的时间，并延迟脚本开始赚钱的时间。
+- 在线程数较高时，这些脚本有可能把服务器入侵到 \$0，或使其达到最高安全等级，从而需要很长的准备时间让脚本把服务器恢复到最佳状态。
+- 需要调用 `getServerSecurityLevel` 和 `getServerMoneyAvailable` 等函数，以及调用全部三个黑客函数，从而增加脚本的 RAM 成本，且该成本会乘以分配的线程数。
 
-## Controller
+## 控制器
 
-To resolve EHT's issues, we can manage the hack, grow and weaken functions from a centralized controller script.
+为了解决 EHT 的问题，我们可以通过一个中心控制器脚本来管理 hack、grow 和 weaken 函数。
 
-- Analysis functions such as `getServerSecurityLevel` and `getServerMoneyAvailable` can be kept on the central controller, making the "worker" scripts much lighter in RAM cost.
+- 像 `getServerSecurityLevel` 和 `getServerMoneyAvailable` 这样的分析函数可以保留在中心控制器上，使“工作”脚本的 RAM 成本大大降低。
 
-  - The worker scripts can be as simple as
+  - 工作脚本可以简单到只有
 
 ```js
 await ns.hack(target); // or grow, or weaken
 ```
 
-- The central controller can monitor the state of the target server and calculate exactly how many weaken, grow or hack threads are needed at any time to maximise RAM effectiveness and reduce the risk of over hacking.
+- 中心控制器可以监控目标服务器的状态，并精确计算任意时刻需要多少 weaken、grow 或 hack 线程，以最大化 RAM 效率并降低过度入侵的风险。
 
-Additionally, this controller script doesn't have to wait for each hack, grow or weaken to finish before launching the next one. Each function can be executed independently of each other and the controller.
+此外，这个控制器脚本不必等待每个 hack、grow 或 weaken 完成后再启动下一个。每个函数都可以彼此独立地执行，并与控制器独立。
 
-**The following must be considered:**
+**必须考虑以下事项：**
 
-- The effects of hack and grow depend on the server security level, a higher security level results in a reduced effect.
-  You generally want these effects to occur when the security level is minimized.
-- Hack and grow are both more effective if the server has more money. You don't want to reduce the server too far from its maximum money value.
-  This is because hack takes a fraction of the current money on the server, and grow increases the current amount of money by a fixed multiple.
-- The time taken to execute hack, grow, or weaken is determined when the function is called and is based on the security level of the target server and your hacking level.
-  You generally want these effects to start when the security level is minimized.
-- The effects of hack, grow, and weaken are also based on the security level of the target server and your hacking level. They are determined when the time is completed, rather than at the beginning. This means that the server will not be at optimal conditions if a hack or grow completes immediately after another one, making the later function less effective.
-  Hack should finish when security is minimum and money is maximum.
-  Grow should finish when security is minimum, shortly after a hack occurred.
-  Weaken should occur when security is not at a minimum due to a hack or grow increasing it.
+- hack 和 grow 的效果取决于服务器安全等级，安全等级越高，效果越低。
+  通常你希望这些效果在安全等级最低时发生。
+- 如果服务器有更多金钱，hack 和 grow 都更有效。你不希望把服务器的金钱降得远低于其最大值。
+  这是因为 hack 会拿走服务器当前金钱的一部分，而 grow 按固定倍数增加当前金钱量。
+- 执行 hack、grow 或 weaken 所需的时间在调用函数时确定，并基于目标服务器的安全等级和你的黑客等级。
+  通常你希望这些效果在安全等级最低时开始。
+- hack、grow 和 weaken 的效果同样基于目标服务器的安全等级和你的黑客等级。它们在时间结束时确定，而不是在开始时。这意味着如果一次 hack 或 grow 紧接在另一个之后完成，服务器将不在最佳状态，从而使后一个函数效果变差。
+  Hack 应在安全等级最低且金钱最多时完成。
+  Grow 应在安全等级最低时、hack 发生后不久完成。
+  Weaken 应在安全等级因 hack 或 grow 提高而未处于最低值时进行。
 
-## Batcher
+## 批处理脚本（Batcher）
 
-### Concept
+### 概念
 
-Before hacking, you need to grow and weaken the server (this "preparation" process is usually abbreviated as "prep"). After hacking, you need to "prep" that server again. This "prep" step takes a long time.
+在入侵之前，你需要 grow 和 weaken 服务器（这个“准备”过程通常缩写为“prep”）。入侵之后，你需要再次“prep”该服务器。这个“prep”步骤需要很长时间。
 
-The idea of "batching" is that, instead of waiting for a long time to prep the server again and again after hacking, you make the server go back to the prepped state instantly or within a few milliseconds by carefully timing actions (i.e., hacking/growing/weakening). A group of hacking/growing/weakening is called a "batch".
+“批处理”的思路是：与其在每次入侵后长时间等待服务器重新 prep，不如通过精心安排行动时间（即入侵/grow/weaken），让服务器瞬间或在几毫秒内恢复到 prep 好的状态。一组入侵/grow/weaken 称为一个“批次”（batch）。
 
-A single batch often consists of four actions:
+单个批次通常包含四个行动：
 
-1.  A hack script removes a predefined, precalculated amount of money from the target server.
-2.  A weaken script counters the security increase of the hack script.
-3.  A grow script counters the money decrease caused by the hack script.
-4.  A weaken script counters the security increase caused by the grow script.
+1.  一个 hack 脚本从目标服务器移除预定义、预先计算好的金钱量。
+2.  一个 weaken 脚本抵消 hack 脚本带来的安全等级提升。
+3.  一个 grow 脚本抵消 hack 脚本造成的金钱减少。
+4.  一个 weaken 脚本抵消 grow 脚本造成的安全等级提升。
 
 ```text
               |Hack=|
@@ -112,47 +112,47 @@ A single batch often consists of four actions:
   |=Weaken=============|
 ```
 
-This is HWGW (Hack-Weaken-Grow-Weaken) batch, which is simple to implement and does not need formulas APIs. There are other batch types that may be better in some cases (e.g., HGW batch), but they usually need formulas APIs.
+这就是 HWGW（Hack-Weaken-Grow-Weaken）批次，实现简单且不需要 formulas API。在其他情况下可能还有其他更好的批次类型（例如 HGW 批次），但它们通常需要 formulas API。
 
-It is also important that these 4 scripts finish in the order specified above, and all their effects be precalculated to optimize the ratios between them.
-This means we must implement a delay into the scripts.
+同样重要的是，这 4 个脚本必须按上述顺序完成，并且它们的所有效果都要预先计算，以优化它们之间的比例。
+这意味着我们必须在脚本中实现延迟。
 
-In older versions of the game, this required using `sleep` or `asleep` functions, which have a RAM cost of zero.
-However, due to JavaScript limitations, the delay duration is not millisecond-precise and can cause the functions to finish out of order.
-Instead, the hack, grow and weaken functions have a special [option](../../../../../markdown/bitburner.basichgwoptions.md) called `additionalMsec` that allows more precise delays.
+在旧版游戏中，这需要使用 `sleep` 或 `asleep` 函数，它们的 RAM 成本为零。
+然而，由于 JavaScript 的限制，延迟时长并非毫秒级精确，可能导致函数乱序完成。
+相反，hack、grow 和 weaken 函数有一个名为 `additionalMsec` 的特殊[选项](../../../../../markdown/bitburner.basichgwoptions.md)，可以实现更精确的延迟。
 
-As well as the run time for each function, we also need information on the impact of a hack, grow or weaken thread on the target's security and/or money to optimise the thread ratios between the functions.
-This information can come from `Formulas.exe` and use of the `getPlayer` and `getServer` functions, but cheaper functions such as `hackAnalyze`, `hackAnalyzeSecurity`, `getHackTime`, `growthAnalyze` and `growthAnalyzeSecurity` can still be used.
-As your stats change over time, you will need to recalculate this information occasionally to keep your batcher working effectively.
+除了每个函数的运行时间外，我们还需要有关 hack、grow 或 weaken 线程对目标安全等级和/或金钱影响的信息，以优化各函数之间的线程比例。
+这些信息可以来自 `Formulas.exe` 以及对 `getPlayer` 和 `getServer` 函数的使用，但也可以使用更便宜的函数，如 `hackAnalyze`、`hackAnalyzeSecurity`、`getHackTime`、`growthAnalyze` 和 `growthAnalyzeSecurity`。
+随着你的属性随时间变化，你需要偶尔重新计算这些信息，以保持批处理脚本有效运行。
 
-Don't forget to explore the [NS API](github.com/bitburner-official/bitburner-src/blob/stable/markdown/bitburner.ns.md) for other functions that might be useful in these calculations!
+别忘了探索 [NS API](github.com/bitburner-official/bitburner-src/blob/stable/markdown/bitburner.ns.md)，寻找这些计算中可能有用的其他函数！
 
-### Proto-batcher
+### 原始批处理器（Proto-batcher）
 
-There are many ways to launch batches. The simplest way is to launch them sequentially like this:
+启动批次的方式有很多。最简单的方式是像这样按顺序启动它们：
 
 ```text
 |=Batch=||=Batch=||=Batch=||=Batch=||=Batch=||=Batch=|
 ```
 
-This is called "proto-batcher", in which the next batch is only launched when the previous batch completes. The next sections will show you other types of batching.
+这称为“原始批处理器”（proto-batcher），只有当前一个批次完成后才会启动下一个批次。接下来的小节将向你展示其他类型的批处理方式。
 
-### Shotgun Batcher
+### 霰弹枪批处理器（Shotgun Batcher）
 
-**Difficulty**: Medium
+**难度**：中等
 
-Pros:
+优点：
 
-- Easy to implement with a working controller script
-- Much better income than EHT
+- 在有可用控制器脚本的情况下易于实现
+- 收入远好于 EHT
 
-Cons:
+缺点：
 
-- Requires a dedicated controller script
-- Can be real-life hardware heavy
+- 需要专用的控制器脚本
+- 可能对现实硬件造成较大负担
 
-A shotgun batcher uses a controller script to launch as many batches in parallel as possible.
-Each function has a delay to make them all the same run time, meaning if they are launched in the correct order they will finish in the correct order. Each batch looks like this:
+霰弹枪批处理器使用控制器脚本尽可能多地并行启动批次。
+每个函数都有延迟，使它们的运行时间相同，这意味着如果按正确顺序启动，它们就会按正确顺序完成。每个批次看起来像这样：
 
 ```text
 |=Hack+additionalMsec=|
@@ -161,7 +161,7 @@ Each function has a delay to make them all the same run time, meaning if they ar
 |=Weaken==============|
 ```
 
-Very little - potentially 0 - time is needed between batches if they are launched correctly. In other words, instead of launching batches sequentially (like the proto-batcher), a shotgun batcher uses the available RAM in parallel to hit the target multiple times almost instantly - hence the name.
+如果启动得当，批次之间几乎不需要——可能是 0——时间间隔。换句话说，霰弹枪批处理器不像原始批处理器那样顺序启动批次，而是利用可用 RAM 并行地几乎瞬间多次命中目标——因此得名。
 
 ```text
 |=Batch=|
@@ -172,22 +172,22 @@ Very little - potentially 0 - time is needed between batches if they are launche
 |=Batch=|
 ```
 
-Launching potentially thousands of batches at the same time is intensive on real-life hardware. It's recommended to limit the number of parallel batches to around 100 000 to reduce the risk of the game soft-crashing. (Also called a "black screen" because of how it appears when this happens.)
+同时启动可能数千个批次会给现实硬件带来很大负担。建议将并行批次数量限制在 100 000 左右，以降低游戏软崩溃的风险。（由于出现时的样子，这也被称为“黑屏”。）
 
-### Just-In-Time ("JIT") Batcher
+### 即时（“JIT”）批处理器
 
-**Difficulty**: Hard
+**难度**：困难
 
-Pros:
+优点：
 
-- Maximises RAM efficiency
-- Maximises income, especially in low RAM
+- 最大化 RAM 效率
+- 最大化收入，尤其是在低 RAM 情况下
 
-Cons:
+缺点：
 
-- Much more complex to implement
+- 实现起来复杂得多
 
-Shotgun batchers are not very RAM efficient because the scripts take up RAM during their delay timer. For example, if a hack function is 4 times faster than a weaken, the same RAM could be used to run the hack function for four different batches. This is shown visually below:
+霰弹枪批处理器的 RAM 效率不太高，因为脚本在延迟计时期间也会占用 RAM。例如，如果一个 hack 函数比 weaken 快 4 倍，那么同一份 RAM 本可以用来为四个不同批次运行 hack 函数。下面以可视化方式展示：
 
 ```text
               |Hack=||Hack=||Hack=||Hack=|
@@ -203,7 +203,7 @@ Shotgun batchers are not very RAM efficient because the scripts take up RAM duri
                      |=Weaken=============|
 ```
 
-Or:
+或者：
 
 ```text
               |Hack=|
@@ -220,11 +220,11 @@ Or:
           |=Weaken=============|
 ```
 
-\*For illustrative purposes only.
+\*仅用于示意目的。
 
-By weaving batches between each other, JIT batchers maximise the effectiveness of the RAM at the cost of very precise timing constraints.
-Good communication between worker scripts and the controller is necessary to schedule the next batch at the right time.
-The controller must have an effective method to predict which scripts need to be launched.
+通过将批次相互交错，JIT 批处理器能最大化 RAM 的效率，代价是极其精确的时序约束。
+工作脚本与控制器之间需要良好的通信，以便在正确的时间安排下一个批次。
+控制器必须有一种有效的方法来预测需要启动哪些脚本。
 
-When creating a JIT batcher, it's important to leave a space between each batch step to allow for any calculations or launching of future batches - typically between 5-50ms.
-At this precision of timing, it becomes important to consider how much the situation has changed between launching the script and the hack, grow or weaken function starting to run. The "worker" scripts may need to adaptively change their delay value to compensate for other factors and complete on time.
+创建 JIT 批处理器时，重要的是在每个批次步骤之间留出空间，以便进行任何计算或启动未来批次——通常为 5-50ms。
+在这种精度下，必须考虑从启动脚本到 hack、grow 或 weaken 函数开始运行之间情况发生了多大变化。“工作”脚本可能需要自适应地改变延迟值，以补偿其他因素并按时完成。

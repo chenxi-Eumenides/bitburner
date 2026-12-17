@@ -121,6 +121,11 @@ try {
   ]);
   await sleep(500);
   check("two pages loaded original Chinese UI", (await A.evaluate(`document.body.innerText.includes('终端') && document.body.innerText.includes('黑客')`)) && (await B.evaluate(`document.body.innerText.includes('设置')`)));
+  check(
+    "native Chinese UI (no injected /zh userscript or overlay)",
+    (await A.evaluate(`!document.querySelector('script[src*="/zh/"]') && !document.body.innerText.includes('显示：直接') && !document.body.innerText.includes('中文：开')`)) &&
+      (await B.evaluate(`!document.querySelector('script[src*="/zh/"]') && !document.body.innerText.includes('显示：直接')`)),
+  );
 
   // Terminal command on A syncs to B. `ls` prints the new file to terminal
   // output (unlike `cat`, which opens a dialog box in the original game).

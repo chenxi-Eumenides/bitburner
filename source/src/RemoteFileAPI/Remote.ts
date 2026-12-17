@@ -9,7 +9,7 @@ import type { getRemoteFileApiConnectionStatus } from "./RemoteFileAPI";
 const timeOutIds = new Set<number>();
 
 function showErrorMessage(address: string, detail: string) {
-  SnackbarEvents.emit(`Error with websocket ${address}, details: ${detail}`, ToastVariant.ERROR, 5000);
+  SnackbarEvents.emit(`WebSocket 连接出错（${address}），详情：${detail}`, ToastVariant.ERROR, 5000);
 }
 
 export const RemoteFileApiConnectionEvents = new EventEmitter<[ReturnType<typeof getRemoteFileApiConnectionStatus>]>();
@@ -67,7 +67,7 @@ export class Remote {
       successfullyConnected = true;
 
       SnackbarEvents.emit(
-        `Remote API connection established on ${this.ipaddr}:${this.port}`,
+        `已在 ${this.ipaddr}:${this.port} 建立远程 API 连接`,
         ToastVariant.SUCCESS,
         2000,
       );
@@ -89,7 +89,7 @@ export class Remote {
        * closed warning is both redundant and confusing.
        */
       if (successfullyConnected) {
-        SnackbarEvents.emit(`Remote API connection closed. Code: ${event.code}.`, ToastVariant.WARNING, 2000);
+        SnackbarEvents.emit(`远程 API 连接已关闭。代码：${event.code}。`, ToastVariant.WARNING, 2000);
       }
 
       if (Settings.RemoteFileApiReconnectionDelay > 0) {
@@ -97,7 +97,7 @@ export class Remote {
         const timeOutId = window.setTimeout(() => {
           timeOutIds.delete(timeOutId);
           if (autoConnectAttempt === 1) {
-            SnackbarEvents.emit(`Attempting to auto connect Remote API`, ToastVariant.WARNING, 2000);
+            SnackbarEvents.emit(`正在尝试自动连接远程 API`, ToastVariant.WARNING, 2000);
           }
 
           // Reset attempts if a connection was established

@@ -1,34 +1,34 @@
-## Automating IPvGO
+## 自动化 IPvGO
 
-IPvGO is a strategic territory control minigame accessible from DefComm in New Tokyo, or the CIA in Sector-12. Form networks of routers on a grid to control open space and gain stat multipliers and favor, but make sure the opposing faction does not surround and destroy your network!
+IPvGO 是一个战略性的领地控制小游戏，可从New Tokyo的 DefComm 或 Sector-12 的 CIA 访问。在网格上组建路由器网络来控制空白区域，获得属性倍率和人脉，但要确保敌对派系不会包围并摧毁你的网络！
 
-For basic instructions, go to DefComm or CIA to access the current subnet, and look through the "How to Play" section. This document is specifically focused on building scripts to automate subnet takeover, which will be more applicable you have played a few subnets.
+关于基础说明，请前往 DefComm 或 CIA 访问当前子网，并查看“How to Play”部分。本文档特别侧重于编写脚本来自动化子网接管，在你玩过几个子网后会更适用。
 
-For a full list of all IPvGO methods and their descriptions and documentation, you can use the game's [IPvGO API documentation page](../../../../../markdown/bitburner.go.md).
-
-&nbsp;
-
-#### Overview
-
-The rules of Go, at their heart, are very simple. Because of this, they can be used to make a very simple script to automatically collect node power from IPvGO subnets.
-
-This script can be iteratively improved upon, gradually giving it more tools and types of move to look for, and becoming more consistent at staking out territory on the current subnet.
-
-This document starts out with a lot of detail and example code to get you started, but will transition to more high-level algorithm design and pseudocode as it progresses. If you get stuck implementing some of these ideas, feel free to discuss in the [official Discord server](https://discord.gg/TFc3hKD)
+关于所有 IPvGO 方法及其说明和文档的完整列表，可以使用游戏的 [IPvGO API 文档页面](../../../../../markdown/bitburner.go.md)。
 
 &nbsp;
 
-### Script outline: Starting with the basics
+#### 概述
+
+围棋的规则本质上非常简单。因此，可以用它来编写一个非常简单的脚本，自动从 IPvGO 子网收集节点能量。
+
+这个脚本可以迭代改进，逐步为它提供更多工具和要寻找的走法类型，使其在当前子网上圈占领地时更加稳定。
+
+本文档一开始会提供大量细节和示例代码帮助你起步，但随着进展会转向更高层次的算法设计和伪代码。如果你在实现这些想法时遇到困难，欢迎到[官方 Discord 服务器](https://discord.gg/TFc3hKD)讨论。
 
 &nbsp;
 
-#### Testing Validity
+### 脚本大纲：从基础开始
 
-The `ns.go` API provides a number of useful tools to understand the current subnet state.
+&nbsp;
 
-`ns.go.analysis.getValidMoves()` returns a 2D array of true/false, indicating if you can place a router on the current square.
+#### 测试有效性
 
-You can test if a given move `x,y` is valid with a test like this:
+`ns.go` API 提供了许多有用的工具来理解当前子网状态。
+
+`ns.go.analysis.getValidMoves()` 返回一个布尔值二维数组，表示你能否在当前格子上放置路由器。
+
+你可以用类似下面的测试来判断某个走法 `x,y` 是否有效：
 
 ```js
 const validMoves = ns.go.analysis.getValidMoves();
@@ -40,15 +40,15 @@ if (validMoves[x][y] === true) {
 
 &nbsp;
 
-#### Choosing a random move
+#### 随机选择走法
 
-The simplest move type, and the fallback if no other move can be found, is to pick a random valid move.
+最简单的走法类型，也是找不到其他走法时的后备方案，就是随机选择一个有效走法。
 
-The `validMoves` grid can be retrieved using `getValidMoves()` as mentioned above. `board` comes from `ns.go.getBoardState()`, more on that later.
+如上所述，可以使用 `getValidMoves()` 获取 `validMoves` 网格。`board` 来自 `ns.go.getBoardState()`，稍后会详细说明。
 
-It would be a problem to fill in every single node on the board, however. If networks ever lose contact with any empty nodes, they will be destroyed! So, leave some "airspace" by excluding certain moves from the random ones we select.
+不过，填满棋盘上的每一个节点会带来问题。如果网络与任何空节点失去接触，它们就会被摧毁！因此，通过从随机选择的走法中排除某些位置来留出一些“空气空间”。
 
-One way to do this is to exclude nodes with both even X coordinate and even y coordinate:
+一种方法是排除 X 坐标和 y 坐标都为偶数的节点：
 
 ```js
 /**
@@ -79,19 +79,19 @@ const getRandomMove = (board, validMoves) => {
 };
 ```
 
-This idea can also be improved to focus on a specific area or corner first, rather than spread across the whole board right away.
+这个想法还可以改进，先聚焦于特定区域或角落，而不是立即分散到整个棋盘。
 
 &nbsp;
 
-#### Playing moves
+#### 执行走法
 
-Now that a simple move type is available, it can be used to play on the current subnet!
+既然有了简单的走法类型，就可以用它来在子网上落子了！
 
-`await ns.go.makeMove(x, y)` can be used to play a chosen move `x,y`. Note that it returns a `Promise`, meaning it needs to be used with `await`.
+`await ns.go.makeMove(x, y)` 可用于执行选定的走法 `x,y`。注意它返回 `Promise`，意味着需要与 `await` 一起使用。
 
-`await ns.go.passTurn()` can be used if no moves are found. This will end the game if the AI also passes (or just passed previously).
+如果找不到走法，可以使用 `await ns.go.passTurn()`。如果 AI 也停一手（或刚刚停过一手），游戏将结束。
 
-Both `makeMove()` and `passTurn()`, when awaited, return an object that tells you what the AI's response is, and if the game is over.
+`makeMove()` 和 `passTurn()` 在被 await 时都会返回一个对象，告诉你 AI 的响应以及游戏是否结束。
 
 ```js
 {
@@ -104,7 +104,7 @@ Both `makeMove()` and `passTurn()`, when awaited, return an object that tells yo
 
 &nbsp;
 
-When used together with the `getRandomMove()` implemented above, the framework of the script is ready. An example `main()` that implements this is below. Search for a new subnet using the UI, then launch the script you have been working on, and watch it play!
+与上面实现的 `getRandomMove()` 配合使用时，脚本框架就准备好了。下面是一个实现此功能的 `main()` 示例。使用 UI 搜索一个新子网，然后启动你正在编写的脚本，看它开始落子！
 
 ```js
 /** @param {NS} ns */
@@ -145,13 +145,13 @@ export async function main(ns) {
 
 &nbsp;
 
-### Adding network expansion moves
+### 添加网络扩张走法
 
-Just playing random moves is not very effective, though. The next step is to use the board state to try and take over territory.
+不过，只走随机走法并不太有效。下一步是利用棋盘状态来尝试占领领地。
 
-`ns.go.getBoardState()` returns a simple grid representing what the current board looks like. The player's routers are marked with `X`, and the opponent's with `O`.
+`ns.go.getBoardState()` 返回一个简单的网格，表示当前棋盘的样子。玩家的路由器用 `X` 标记，对手的用 `O` 标记。
 
-Example 5x5 board state, with a number of networks for each player:
+5x5 棋盘状态示例，包含每位玩家的多个网络：
 
 ```text
 [  "XX.O.",
@@ -161,13 +161,13 @@ Example 5x5 board state, with a number of networks for each player:
    ".XOO.", ]
 ```
 
-The board state can be used to look at all the nodes touching a given point, by looking at an adjacent pair of coordinates.
+通过查看相邻的坐标对，可以利用棋盘状态查看与给定点接触的所有节点。
 
-For example, the point to the 'north' of the current point `x, y` can be retrieved with `board[x + 1]?.[y]`. If it is a friendly router it will have value `"X"`. (It will be undefined if `x,y` is on the north edge of the subnet)
+例如，当前点 `x, y` “北边”的点可以通过 `board[x + 1]?.[y]` 获取。如果它是友方路由器，其值将为 `"X"`。（如果 `x,y` 位于子网的北边缘，则为 undefined）
 
-That info can be used to make decisions about where to place routers.
+这些信息可用于决定在哪里放置路由器。
 
-In order to expand the area that is controlled by the player's networks, connecting to friendly routers (when possible) is a strong move. This can be done with a very similar implementation to `getRandomMove()`, with the additional check of looking for a neighboring friendly router. For each point on the board:
+为了扩张玩家网络控制的区域，连接友方路由器（在可能时）是一步强手。这可以用与 `getRandomMove()` 非常相似的实现完成，只是额外检查是否存在相邻的友方路由器。对棋盘上的每个点：
 
 ```text
 Detect expansion moves:
@@ -179,33 +179,33 @@ Detect expansion moves:
       Then, the move will expand an existing network
 ```
 
-When possible, an expansion move like this should be used over a random move. When neither can be found, pass turn.
+在可能时，应优先使用这样的扩张走法而不是随机走法。两者都找不到时，停一手。
 
-This idea can be improved: reserved spaces can be skipped if the nodes are in different networks. Se `ns.go.analysis.getChains()`
+这个想法可以改进：如果节点属于不同网络，可以跳过保留空间。参见 `ns.go.analysis.getChains()`
 
-After implementing this, the script will consistently get points on the subnet against most opponents (at least on the larger boards), and will sometimes even get lucky and win against the easiest factions.
-
-&nbsp;
-
-#### Next Steps
-
-There is a lot we can still do to improve the script. For one, it currently only plays one game, and must be restarted each time! Also, it does not re-set the subnet upon game completion yet.
-
-In addition, the script only knows about a few types of moves, and does not yet know how to capture or defend networks.
+实现这一点后，脚本将能在大多数对手面前稳定地在子网上取得点数（至少在较大的棋盘上），有时甚至能走运击败最简单的派系。
 
 &nbsp;
 
-#### Killing duplicate scripts
+#### 后续步骤
 
-Because there is only one subnet active at any time, you do not want multiple copies of your scripts running and competing with each other. It may be helpful to kill any other scripts with the same name as your IPvGO script on startup. This can be done using `ns.getRunningScript()` to get the script details and `ns.kill()` to remove old copies of the script.
+我们还可以做很多事情来改进脚本。其一，它目前只玩一局游戏，每次都必须重新启动！另外，它还没有在游戏结束后重置子网。
+
+此外，脚本只知道少数几种走法，还不懂得如何吃掉或防守网络。
 
 &nbsp;
 
-### Move option: Capturing the opponent's networks
+#### 杀死重复脚本
 
-If the opposing faction's network is down to its last open port, placing a router in that empty node will capture and destroy that entire network.
+由于任意时刻只有一个子网处于活动状态，你不希望脚本的多个副本同时运行并相互竞争。在启动时杀死与你的 IPvGO 脚本同名的其他脚本可能会有帮助。这可以使用 `ns.getRunningScript()` 获取脚本详情，并用 `ns.kill()` 移除脚本的旧副本。
 
-To find out what networks are in danger of capture, `ns.go.analysis.getLiberties()` shows how many empty nodes / open ports each network has. As with `getBoardState()` and `getValidMoves()` , the number of liberties (open ports) for a given point's network can be retrieved via its coordinates `[x][y]` on the grid returned by `getLiberties()`
+&nbsp;
+
+### 走法选项：吃掉对手的网络
+
+如果敌对派系的网络只剩下最后一个开放端口，在那个空节点放置路由器就会吃掉并摧毁整个网络。
+
+要找出哪些网络有被吃掉的风险，`ns.go.analysis.getLiberties()` 显示每个网络有多少个空节点/开放端口。与 `getBoardState()` 和 `getValidMoves()` 一样，给定点所在网络的气数（开放端口数）可以通过 `getLiberties()` 返回网格上的坐标 `[x][y]` 获取。
 
 ```text
 Detect moves to capture the opponent's routers:
@@ -219,9 +219,9 @@ Detect moves to capture the opponent's routers:
 
 &nbsp;
 
-### Move option: Defending your networks from capture
+### 走法选项：防守你的网络免被吃掉
 
-`getLiberties()` can also be used to detect your own networks that are in danger of being captured, and look for moves to try and save it.
+`getLiberties()` 也可用于检测你自己的网络是否有被吃掉的风险，并寻找走法来尝试挽救它。
 
 ```text
 Detect moves to defend a threatened network:
@@ -244,79 +244,79 @@ To detect if that network can be saved:
 
 &nbsp;
 
-### Move option: Smothering the opponent's networks
+### 走法选项：扼杀对手的网络
 
-In some cases, an opponent's network cannot YET be captured, but by placing routers all around it, the network can be captured on a future move. (Or at least you force the opponent to spend moves defending their network.)
+在某些情况下，对手的网络还**不能**被吃掉，但通过在它周围放置路由器，可以在未来的一步吃掉它。（或者至少迫使对手花步数防守其网络。）
 
-There are many ways to approach this, but the simplest is to look for any opposing network with the fewest liberties remaining (ideally 2), and find a safe point to place a router that touches it.
+有很多方法可以实现这一点，但最简单的是寻找剩余气数最少的对方网络（理想情况为 2），并找到一个与它接触的安全位置来放置路由器。
 
-To make sure the move will not immediately get re-captured, make sure the point you play on has two adjacent empty nodes, or is touching a friendly network with three+ liberties. (This is the same as the check in the move to defend a friendly chain.)
-
-&nbsp;
-
-### Move option: Expanding your networks' connections to empty nodes
-
-The more empty nodes a network touches, the stronger it is, and the more territory it influences. Thus, placing routers that touch a friendly network and also to as many open nodes as possible is often a strong move.
-
-This is similar to the logic for defending your networks from immediate capture. Look for a friendly network with the fewest open ports, and find an empty node adjacent to it that touches multiple other empty nodes.
+为了确保这一步不会立即被反吃，要确保你落子的点有两个相邻的空节点，或者接触一个拥有 3 个以上气数的友方网络。（这与防守友方链走法中的检查相同。）
 
 &nbsp;
 
-### Move option: Encircling space to control empty nodes
+### 走法选项：扩展你网络与空节点的连接
 
-A key part of the strategy of Go is fully encircling groups of empty nodes. The examples at the start of this doc simply leave out specific nodes and hope they stay empty, but this can be done in much better ways.
+网络接触的空节点越多，它就越强，影响的领地就越多。因此，放置既能接触友方网络、又能接触尽可能多开放节点的路由器，通常是一步强手。
 
-As a simple approach, look for possible moves that are:
-
-- adjacent to two separate empty nodes (open areas it will divide up)
-- adjacent a friendly piece and the edge of a board (or a second friendly piece from a different chain than the first)
-
-This will find moves which are connecting your chains together, or connecting to the edge of the board, and dividing up empty space in the process. This allows you to control space, making it harder to capture your chains in the process.
+这类似于防守网络免被立即吃掉的逻辑。寻找开放端口最少的友方网络，并找到一个与它相邻且接触多个其他空节点的空节点。
 
 &nbsp;
 
-### Choosing a good move option
+### 走法选项：包围空间以控制空节点
 
-Having multiple plausible moves to select from is helpful, but choosing the right option is important to making a strong Go script. In some cases, if a move type is available, it is almost always worth playing (such as defending your network from immediate capture, or capturing a vulnerable enemy network)
+围棋策略的一个关键部分是完整包围成组的空节点。本文档开头的示例只是简单地留出特定节点并希望它们保持为空，但这可以用更好的方式完成。
 
-Each of the IPvGO factions has a few moves they will almost always choose (The Black hand will always capture if possible, for example). Coming up with a simple prioritized list is a good start to compete with these scripts. Experiment to see what works best!
+作为一种简单方法，寻找满足以下条件的可能走法：
 
-This idea can be improved, however, by including information such as the size of the network that is being threatened or that is vulnerable to capture. It is probably worth giving up one router in exchange for capturing a large enemy network, for example. Adding two new open ports to a large network is helpful, but limiting an opponent's network to one open port might be better.
+- 与两个独立的空节点相邻（它会将这些开放区域分割开）
+- 与一枚友方棋子以及棋盘边缘相邻（或者与来自不同链的第二枚友方棋子相邻）
 
-&nbsp;
-
-### Other types of move options
-
-**Preparing to invade the opponent**
-
-Empty areas that are completely surrounded and controlled by a single player can be seen via `ns.go.analysis.getControlledEmptyNodes()`. However, just because the area is currently controlled by the opponent does not mean it cannot be attacked! Start by surrounding an opponent's network from the outside, then it can be captured by attacking the space it surrounds and controls. (Note that this only works on networks that have a single interior empty space: if they have multiple inner empty points, the suicide rule prevents you from filling any of them)
-
-**Wrapping empty space**
-
-The starting script uses some very simple logic to leave open empty nodes inside its networks (simply excluding points with `x % 2 === 0 && y % 2 === 0`). However, it is very strong to look for ways to actively surround empty space.
-
-Look for moves that connect a network to the edge of a board that touch an empty node, or look for moves that connect two networks and touch an empty node. Or, look for a move that touches a friendly network and splits apart a chain of empty nodes.
-
-**Jumps and Knights' moves**
-
-The factions currently only look at moves directly connected to friendly or enemy networks in most cases. however, especially on the larger board, playing a router a few spaces away from an existing line/network allows the player to influence more territory, compared to slower moves that connect one adjacent node at a time. Consider skipping a node or two, or playing diagonally, or combining them to make L shaped jumps (like a knight's move in chess)
-
-**Pattern Matching**
-
-There are a lot of strong shapes in Go, that are worth attempting to re-create. The factions look for ways to slip diagonally between the players' networks and cut them apart. They also look for ways to wrap around isolated opposing routers. Consider making a small library of strong shapes, then looking to match them on the board (or their rotations or mirrors). The exact shapes will require some research into Go, but there is a lot of good documentation online about this idea.
-
-**Creating "Eyes"**
-
-If a single network fully encloses two different disconnected empty nodes, it can never be taken. (If it only had one inner airspace, the opponent could eventually surround and then fill it to capture the network. If there is two, however, the suicide rule prevents them from filling either inner empty space.) Detecting moves that make figure-8 type shapes, or split an encircled empty node chain into two smaller ones, are very strong.
-
-In addition, if the opponent has only a single such move, playing there first to block it is often extremely disruptive, and can even lead to their network being captured.
+这会找到将你的链连接在一起、或连接到棋盘边缘，并在此过程中分割空白空间的走法。这让你能控制空间，在此过程中让对手更难吃掉你的链。
 
 &nbsp;
 
-A deeper dive into this idea will involve making your own code to identify chains of pieces (and continuous empty nodes).
+### 选择好的走法选项
 
-- Find all moves that divide up empty space and connect two chains or a chain and the edge as in the 'encircling empty space' idea above
-- Apply the move on a sample board in memory, one at a time
-- Identify all chains and continuous groups of empty nodes in the resulting board, and which color pieces surround the new empty node groups
-- Prioritize the move that makes the most empty node groups fully surrounded by your player color.
-- Alternatively, count how many empty node groups each friendly chain is touching, and prioritize moves that create a second of these "eyes" for friendly chains
+有多个合理走法可供选择是有帮助的，但选择正确的选项对于写出强大的围棋脚本很重要。在某些情况下，如果某种走法类型可用，几乎总是值得执行（例如防守你的网络免被立即吃掉，或吃掉脆弱的敌方网络）
+
+每个 IPvGO 派系都有几种他们几乎总是会选择的走法（例如 The Black hand 总是在可能时选择吃子）。想出一个简单的优先级列表是开始与这些脚本竞争的好方法。实验一下，看看什么最有效！
+
+不过，这个想法可以通过加入诸如被威胁或易被吃掉的网络规模等信息来改进。例如，牺牲一个路由器来吃掉一个大型敌方网络可能很值得。为一个大型网络增加两个新的开放端口很有帮助，但把对手的网络限制到一个开放端口可能更好。
+
+&nbsp;
+
+### 其他类型的走法选项
+
+**准备入侵对手**
+
+完全被单个玩家包围并控制的空白区域可以通过 `ns.go.analysis.getControlledEmptyNodes()` 查看。然而，仅仅因为该区域目前被对手控制，并不意味着它不能被攻击！先从外部包围对手的网络，然后通过攻击它所包围和控制的空白区域就可以吃掉它。（注意，这仅适用于内部只有一个空节点的网络：如果它们有多个内部空点，自杀规则会阻止你填入其中任何一个）
+
+**包裹空白空间**
+
+起始脚本使用一些非常简单的逻辑来在网络内部留出开放的空节点（只是排除 `x % 2 === 0 && y % 2 === 0` 的点）。然而，主动寻找包围空白空间的方法非常强。
+
+寻找将网络连接到棋盘边缘且接触空节点的走法，或者寻找连接两个网络并接触空节点的走法。或者，寻找接触友方网络并分割一串空节点的走法。
+
+**跳跃与马步**
+
+派系目前在大多数情况下只考虑直接连接到友方或敌方网络的走法。不过，尤其是在较大的棋盘上，把路由器放在离现有线/网络几个格子远的位置，比一次连接一个相邻节点的较慢走法能让玩家影响更多领地。考虑跳过一个或两个节点，或斜着走，或组合它们形成 L 形跳跃（像国际象棋中的马步）
+
+**模式匹配**
+
+围棋中有很多强大的形状，值得尝试重现。派系会寻找从玩家网络之间斜插并将它们切开的方法。它们也会寻找包裹孤立敌方路由器的方法。考虑建立一个小型强形状库，然后在棋盘上寻找匹配它们的形状（或它们的旋转、镜像）。确切的形状需要对围棋做一些研究，但网上有大量关于这个想法的优秀文档。
+
+**制造“眼”**
+
+如果单个网络完整包围两个不同的、不相连的空节点，它就永远无法被吃掉。（如果它只有一个内部空气空间，对手最终可以包围并填入以吃掉网络。但如果有两个，自杀规则会阻止他们填入任一内部空白空间。）检测能形成 8 字形或把被包围的一串空节点分成两串更小空节点的走法，非常强。
+
+此外，如果对手只有唯一这样的走法，先下在那里挡住它通常极具破坏性，甚至可能导致其网络被吃掉。
+
+&nbsp;
+
+更深入地研究这个想法会涉及编写自己的代码来识别棋子链（以及连续的空节点）。
+
+- 找出所有像上面“包围空白空间”想法那样分割空白空间并连接两条链、或一条链与边缘的走法
+- 在内存中的示例棋盘上逐一应用这些走法
+- 识别结果棋盘中的所有链和连续空节点组，以及哪些颜色的棋子包围了新的空节点组
+- 优先选择让你的玩家颜色完全包围最多空节点组的走法
+- 或者，计算每条友方链接触多少个空节点组，并优先选择为友方链创建第二个此类“眼”的走法

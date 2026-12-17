@@ -32,7 +32,7 @@ export class Order {
       invalidArgs = true;
     }
     if (invalidArgs) {
-      throw new Error(`Invalid constructor parameters for Order`);
+      throw new Error(`Order 构造函数参数无效`);
     }
 
     this.stockSymbol = stockSymbol;

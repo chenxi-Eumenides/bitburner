@@ -10,10 +10,10 @@ import { commitHash } from "../utils/helpers/commitHash";
 import { ensureMirrorConnection, subscribeConnection, type MirrorStatus } from "../mirror/client";
 
 const statusTexts: Record<MirrorStatus, string> = {
-  connecting: "Connecting to the game server...",
-  connected: "Syncing game state...",
-  reconnecting: "Connection lost. Reconnecting...",
-  error: "Connection failed. Retrying...",
+  connecting: "正在连接游戏服务器……",
+  connected: "正在同步游戏状态……",
+  reconnecting: "连接已断开，正在重新连接……",
+  error: "连接失败，正在重试……",
 };
 
 export function LoadingScreen(): React.ReactElement {
@@ -68,7 +68,7 @@ export function LoadingScreen(): React.ReactElement {
         <CircularProgress size={150} color="primary" />
       </Grid>
       <Grid item>
-        <Typography variant="h3">Loading Bitburner {version}</Typography>
+        <Typography variant="h3">Bitburner 加载中 {version}</Typography>
       </Grid>
       <Grid item>
         <Typography>{errorText ?? statusTexts[connection]}</Typography>
@@ -76,9 +76,9 @@ export function LoadingScreen(): React.ReactElement {
       {show && (
         <Grid item>
           <Typography>
-            If the connection cannot be established, check that the game server is running.
+            如果无法建立连接，请检查游戏服务器是否正在运行。
             <br />
-            The page keeps retrying and will sync the latest game state once connected.
+            页面将持续重试，连接成功后会自动同步最新的游戏状态。
           </Typography>
         </Grid>
       )}

@@ -18,7 +18,7 @@
 - 设计变更先更新 `docs/DESIGN.md`，再实施。
 - 存档格式沿用官方 JSON，保留最近 3 份快照。
 - 不再使用旧的无头 Chromium 画面流方案作为访问入口。
-- 中文汉化资源保留在 `zh/`，由前端加载。
+- 简体中文为源码原生翻译：UI 文案、运行消息与游戏内文档直接写在 `source/` 中，入口不加载动态注入脚本（规范见 `docs/LOCALIZATION.md`）；旧 `zh/` 资源保留在磁盘但不再加载。
 - 单根 Git 仓库统一跟踪 `source/` 修改与项目文件；上游基线 `5b36fe2` 记录在文档与 `artifacts/source-v3.0.2-changes.patch`，`source/.git` 不再保留。
 
 ## 开发环境

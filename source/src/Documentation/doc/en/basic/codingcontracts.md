@@ -1,120 +1,112 @@
-# Coding Contracts
+# 编程合约
 
-Coding Contracts are a mechanic that lets players earn rewards in exchange for solving programming problems.
+编程合约是一种让玩家通过解决编程问题来获得奖励的机制。
 
-Coding Contracts are files with the `.cct` extension.
-They can be accessed through the [Terminal](terminal.md) or through [Scripts](scripts.md) using the [Coding Contract API](../../../../../markdown/bitburner.codingcontract.md).
+编程合约是扩展名为 `.cct` 的文件。
+它们可以通过[终端](terminal.md)访问，也可以借助 [Coding Contract API](../../../../../markdown/bitburner.codingcontract.md) 通过[脚本](scripts.md)访问。
 
-Each contract has a limited number of attempts.
-If you provide the wrong answer too many times and exceed the number of attempts, the contract will self-destruct (delete itself).
+每份合约都有有限的尝试次数。
+如果错误答案提交过多、超出尝试次数，合约就会自毁（删除自身）。
 
-Coding Contracts are randomly generated and spawn over time. Initially, you'll only see a small range of the easier contracts, but as you progress further through the game more challenging ones will unlock.
+编程合约会随时间随机生成。起初你只会遇到少数较简单的合约，随着游戏推进，会解锁更多更有挑战性的合约。
 
-They can appear on non-darknet [servers](servers.md) that are not owned by the player (`Server.purchasedByPlayer` is false).
+它们可以出现在不属于玩家的非暗网[服务器](servers.md)上（即 `Server.purchasedByPlayer` 为 false）。
 
-## Contract generation
+## 合约生成
 
-### Online
+### 在线
 
-Every 10 minutes, the game makes three independent attempts to generate a contract on normal servers, each with a base
-25% chance. This probability decreases based on the total number of contracts across all servers. In most cases, you can
-assume a ~25% success rate per attempt.
+每隔 10 分钟，游戏会在普通服务器上进行三次独立的合约生成尝试，每次的基础成功率为 25%。该概率会随所有服务器上的合约总数增加而降低。多数情况下，可以认为每次尝试的成功率约为 25%。
 
-### Offline
+### 离线
 
-When the game is launched after being offline, the offline time is used to calculate the number of generation attempts.
-The same rules and probabilities from the online generation process apply.
+离线后再次启动游戏时，会根据离线时长计算生成尝试次数。
+沿用在线生成过程的规则和概率。
 
-### Dark Net
+### 暗网
 
-Opening cache files on [darknet](../programming/darknet.md) servers also has a chance to generate a contract, but with
-lower rewards. Contracts generated this way grant 50% lower rewards than those generated randomly on normal servers.
+打开[暗网](../programming/darknet.md)服务器上的缓存文件也有概率生成合约，但奖励较低。
+以这种方式生成的合约，奖励比在普通服务器上随机生成的合约低 50%。
 
-## Running in Terminal
+## 在终端运行
 
-To run a Coding Contract in the [Terminal](terminal.md), simply use the `run` command:
+要在[终端](terminal.md)中运行编程合约，只需使用 `run` 命令：
 
 ```text
 $ run some-contract.cct
 ```
 
-Doing this will bring up a popup.
-The popup will display the contract's problem, the number of attempts remaining, and an area to provide an answer.
+执行后会弹出一个窗口。
+弹窗会显示合约题目、剩余尝试次数以及填写答案的区域。
 
-## Interacting through Scripts
+## 通过脚本交互
 
-See the [Coding Contract API](../../../../../markdown/bitburner.codingcontract.md).
-Interacting with Coding Contracts via the [Terminal](terminal.md) can be tedious the more contracts you solve.
-Consider using the APIs to automate various aspects of your solution.
-For example, some contracts have long solutions while others have even longer solutions.
-You might want to use the APIs to automate the process of submitting your solution rather than copy and paste a long solution into an answer box.
-The APIs can also be used to find out useful information about a contract including the number of attempts you have left, the type of contract and its difficulty.
-It can also be used to test your algorithm for a specific contract type by [spawning dummy contracts](../../../../../markdown/bitburner.codingcontract.createdummycontract.md).
+参见 [Coding Contract API](../../../../../markdown/bitburner.codingcontract.md)。
+解决的问题越多，通过[终端](terminal.md)与编程合约交互可能就越繁琐。
+可以考虑使用 API 自动化解题流程的各个环节。
+例如，有些合约的答案很长，有些则更长。
+你可能希望用 API 自动提交答案，而不是把冗长的答案复制粘贴到输入框中。
+API 还可以用来查询合约的有用信息，包括剩余尝试次数、合约类型和难度。
+它还可以通过[生成测试合约](../../../../../markdown/bitburner.codingcontract.createdummycontract.md)来测试你针对某种合约类型的算法。
 
-However, using the APIs comes at a cost.
-Like most functions in other APIs, almost all of the functions in the APIs have a RAM cost.
+不过，使用 API 是有代价的。
+与其他 API 中的大多数函数一样，这些 API 中几乎所有函数都消耗 RAM。
 
-Depending on which function you use, the initial [RAM](ram.md) on your home server might not be enough to allow you to use various API functions.
-Plan on upgrading the [RAM](ram.md) on your home server if you want to use the APIs.
+根据所用函数的不同，home 服务器上初始的 [RAM](ram.md) 可能不足以使用各种 API 函数。
+如果想使用这些 API，请计划好升级 home 服务器的 [RAM](ram.md)。
 
-The [`getContractTypes`](../../../../../markdown/bitburner.codingcontract.getcontracttypes.md) function is free, and returns a list of all of the contract types currently in the game.
+[`getContractTypes`](../../../../../markdown/bitburner.codingcontract.getcontracttypes.md) 函数不消耗 RAM，会返回游戏中当前所有合约类型的列表。
 
-## Submitting Solutions
+## 提交答案
 
-### General rules
+### 通用规则
 
-Different contract problem types will require different types of solutions.
-Some may be numbers, others may be strings or arrays.
+不同合约题型需要不同类型的答案。
+有些是数字，有些是字符串或数组。
 
-If a contract asks for a specific solution format, then use that.
-Otherwise, follow these rules when submitting solutions:
+如果合约要求特定的答案格式，请按要求使用。
+否则，提交答案时遵循以下规则：
 
-- String-type solutions (e.g., Shortest Path in a Grid) should **not** have quotation marks surrounding the string (unless specifically asked for). For example, if your answer is `foo` (3 characters: f, o, o), just submit those 3 characters. Don't submit `"foo"` (5 characters).
-  Only quotation marks that are part of the actual string solution should be included.
-- With array-of-strings solutions (e.g., Generate IP Addresses), you need to use double quotes surrounding the string values. Don't use single quotes (`''`) or backticks (\`\`). For example, if your answer is an array containing `foo` (3 characters: f, o, o) and `bar` (3 characters: b, a, r), you should submit `["foo", "bar"]`. Don't submit `['foo', 'bar']`.
-- Array-type solutions should be submitted with each element in the array separated by commas.
-- Numeric solutions should be submitted normally, as expected.
-- Read the description carefully. Some contracts (e.g., the "Square Root" contract) clearly specify the expected solution format.
-- If the solution format is not a string, you should not convert the answer to a string. Read the next sections carefully if you do so.
+- 字符串类型的答案（例如网格中的最短路径）**不应**在字符串两侧加引号（除非明确要求）。例如，如果答案是 `foo`（3 个字符：f、o、o），就只提交这 3 个字符。不要提交 `"foo"`（5 个字符）。
+  只有属于字符串答案本身的引号才应包含在内。
+- 对于字符串数组类型的答案（例如生成 IP 地址），需要用双引号包裹字符串值。不要使用单引号（`''`）或反引号（\`\`）。例如，如果答案是包含 `foo`（3 个字符：f、o、o）和 `bar`（3 个字符：b、a、r）的数组，应提交 `["foo", "bar"]`。不要提交 `['foo', 'bar']`。
+- 数组类型的答案应提交各元素以逗号分隔的形式。
+- 数字类型的答案按常规方式提交即可。
+- 仔细阅读说明。有些合约（例如 "Square Root" 合约）会明确指定期望的答案格式。
+- 如果答案格式不是字符串，就不应把答案转换成字符串。如果你这样做，请仔细阅读下一节。
 
-### String conversion
+### 字符串转换
 
-For convenience (e.g., submitting the answer via the UI) and backward compatibility, the game accepts a string answer even when
-the solution format is not a string. In these cases, the game converts your string answer to the expected format. However,
-this conversion has many pitfalls.
+为方便起见（例如通过 UI 提交答案）并保持向后兼容，即使答案格式不是字符串，游戏也接受字符串答案。在这种情况下，游戏会把你的字符串答案转换成预期格式。但这种转换有很多陷阱。
 
-String conversion only matters when you submit the answer via the UI (your answer, typed in the text box, is always a string). When you call the `ns.codingcontract.attempt` API, you should never convert your non-string answer to a string unless specifically asked for.
+只有通过 UI 提交答案时，字符串转换才重要（你在文本框中输入的答案始终是字符串）。当调用 `ns.codingcontract.attempt` API 时，除非明确要求，否则绝不应将非字符串答案转换为字符串。
 
-First, with arrays, the outermost pair of brackets is optional. For example, both of the following are valid solution formats:
+首先，对于数组，最外层的一对方括号是可选的。例如，以下两种格式都是有效的答案格式：
 
 - `1,2,3`
 - `[1,2,3]`
 
-Note:
+注意：
 
-- If the solution is a multidimensional array, then all arrays that are not the outermost array DO require the brackets. For example, an array of arrays can be submitted as one of the following:
+- 如果答案是多维数组，那么除最外层数组外的所有数组都**需要**方括号。例如，数组的数组可以按以下任一方式提交：
   - `[1,2],[3,4]`
   - `[[1,2],[3,4]]`
-- The empty string is converted to an empty array.
-- `"[]"` (the string that contains only 2 bracket characters; the double quotes are not part of that string) is converted to an empty array.
+- 空字符串会转换为空数组。
+- `"[]"`（仅包含 2 个方括号字符的字符串；双引号不属于该字符串）会转换为空数组。
 
-Second, in the UI:
+其次，在 UI 中：
 
-- If your answer is an empty string, you must leave the text box empty. Do NOT use `""`, `''`, or \`\`.
-- If the answer is a non-empty string, type it as is. For example, if your answer is the word `foo`, type `foo` (3 characters: f, o, o). Do NOT add any types of quotes.
-- If the answer is an array that contains strings, use double quotes for strings. Do NOT use single quotes or backticks. For example, if your answer is an array containing the word `foo`, type `["foo"]` (7 characters: square bracket, double quote, f, o, o, double quote, square bracket). The brackets are optional, as stated above, but we recommend including them.
+- 如果答案是空字符串，必须让文本框保持为空。不要使用 `""`、`''` 或 \`\`。
+- 如果答案是非空字符串，请原样输入。例如，如果答案是单词 `foo`，就输入 `foo`（3 个字符：f、o、o）。不要添加任何类型的引号。
+- 如果答案是包含字符串的数组，字符串要使用双引号。不要使用单引号或反引号。例如，如果答案是包含单词 `foo` 的数组，请输入 `["foo"]`（7 个字符：左方括号、双引号、f、o、o、双引号、右方括号）。如上所述，最外层方括号是可选的，但我们建议保留。
 
-### Tips
+### 提示
 
-If a contract does not expect a string, you should not submit a string. For contracts that do not expect a string
-solution, your answer should never be a string, so if you submit a string, it means that you converted your non-string
-answer to a string. This is usually the wrong thing to do.
+如果合约不期望字符串，就不应提交字符串。对于不期望字符串答案的合约，你的答案绝不应是字符串；因此如果你提交了字符串，就意味着你把非字符串答案转换成了字符串。这通常是错误的做法。
 
-Remember, string conversion is for UI convenience and backward compatibility. If you use NS APIs, do not perform any
-string conversion unless specifically asked for.
+记住，字符串转换是为了 UI 方便和向后兼容。如果使用 NS API，除非明确要求，否则不要进行任何字符串转换。
 
-For example, suppose a contract requires the answer to be an array containing strings, and you determine that those
-strings are `foo` and `bar`. Your code should look like this:
+例如，假设某合约要求答案是由字符串组成的数组，而你确定这些字符串是 `foo` 和 `bar`。你的代码应如下所示：
 
 ```js
 const firstString = "foo";
@@ -123,10 +115,10 @@ const answer = [firstString, secondString];
 ns.codingcontract.attempt(answer, "filename.cct");
 ```
 
-There is no conversion!
+这里没有进行任何转换！
 
-In the "General rules" section above, with array-of-strings solutions, we say `Don't use single quotes or backticks`.
-However, this code works:
+在上面的“通用规则”一节中，关于字符串数组答案，我们说过 `Don't use single quotes or backticks`。
+然而，下面的代码可以正常工作：
 
 <!-- prettier-ignore -->
 ```js
@@ -136,19 +128,15 @@ const answer = [firstString, secondString];
 ns.codingcontract.attempt(answer, "filename.cct");
 ```
 
-Why is that?
+为什么？
 
-In this code, you submit an array containing 2 strings. In JS, `"foo"` and `'foo'` are the same string. However, if you
-submit your answer as a string, you need to convert your array to a string, and the string `["foo", "bar"]` is not the
-same as the string `['foo', 'bar']`.
+在这段代码中，你提交的是包含 2 个字符串的数组。在 JS 中，`"foo"` 和 `'foo'` 是同一个字符串。但是，如果你以字符串形式提交答案，就需要把数组转换为字符串，而字符串 `["foo", "bar"]` 不等于字符串 `['foo', 'bar']`。
 
-Internally, we use `JSON.parse` to convert the string answer, and `['foo', 'bar']` is not a valid string representation
-of an array. In JSON, a string needs to be enclosed by double quotes. Using single quotes or backticks is not allowed.
+在内部，我们使用 `JSON.parse` 来转换字符串答案，而 `['foo', 'bar']` 不是有效的数组字符串表示。在 JSON 中，字符串必须用双引号括起来，不允许使用单引号或反引号。
 
-This is one reason why you should not convert your answer to a string unless requested. If you submit your array as is,
-you do not need to worry about quote types.
+这就是除非有要求，否则不应把答案转换成字符串的原因之一。如果你按原样提交数组，就无需担心引号类型。
 
-Let's check another example:
+再看一个例子：
 
 ```js
 const firstString = "foo";
@@ -158,33 +146,28 @@ ns.codingcontract.attempt(answer.toString(), "filename.cct");
 ns.codingcontract.attempt(String(answer), "filename.cct");
 ```
 
-Do NOT call toString() or use similar methods to convert your string array to a string. `["foo", "bar"]` will be
-converted to `foo,bar`. For contracts that expect a string array, submitting this string causes it to be interpreted as
-`[foo,bar]`, which is then passed to `JSON.parse`. However, `[foo,bar]` is not valid JSON (it lacks double quotes), so
-your answer will be invalid.
+不要调用 toString() 或使用类似方法把字符串数组转换为字符串。`["foo", "bar"]` 会被转换成 `foo,bar`。对于期望字符串数组的合约，提交这个字符串会使它被解释为 `[foo,bar]`，随后传给 `JSON.parse`。然而 `[foo,bar]` 不是有效的 JSON（缺少双引号），因此你的答案无效。
 
-## Rewards
+## 奖励
 
-There are currently four possible rewards for solving a Coding Contract:
+目前解决编程合约可能获得四种奖励：
 
-- [Faction](factions.md) [Reputation](reputation.md) for a specific [Faction](factions.md)
-- [Faction](factions.md) [Reputation](reputation.md) for all [Factions](factions.md) that you are a member of
-- [Company](companies.md) [Reputation](reputation.md) for a specific [Company](companies.md)
-- Money
+- [派系](factions.md) [声望](reputation.md)：针对特定[派系](factions.md)
+- [派系](factions.md) [声望](reputation.md)：适用于你已加入的所有[派系](factions.md)
+- [公司](companies.md) [声望](reputation.md)：针对特定[公司](companies.md)
+- 金钱
 
-The reward type is randomly chosen at spawn time. If the chosen reward is invalid upon completion (e.g., requirements
-are not met), it falls back to an alternative type:
+奖励类型在生成时随机选择。如果完成时所选奖励无效（例如不满足要求），就会回退到替代类型：
 
-- Specific faction reputation ⇒ Money
-- All factions' reputation ⇒ Money
-- Company reputation ⇒ Specific faction reputation or all factions' reputation (50% chance for each).
-  If the fallback reward is also invalid, the reward defaults to Money.
+- 特定派系声望 ⇒ 金钱
+- 所有派系声望 ⇒ 金钱
+- 公司声望 ⇒ 特定派系声望或所有派系声望（各有 50% 概率）。
+  如果回退奖励也无效，则默认奖励为金钱。
 
-For example, if a contract is set to reward "All Factions' Reputation" but you have not joined any factions at the time
-of submission, you will receive Money instead.
+例如，如果某合约设置的奖励为“所有派系的声望”，但你提交时尚未加入任何派系，则改为获得金钱。
 
-The amount of the reward varies based on the difficulty of the problem posed by the Coding Contract.
+奖励金额取决于编程合约题目的难度。
 
-## Notes
+## 备注
 
-- The `scp` CLI command and the `ns.scp` API do not work on Coding Contracts.
+- `scp` CLI 命令和 `ns.scp` API 对编程合约无效。

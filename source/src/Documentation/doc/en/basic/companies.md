@@ -1,14 +1,14 @@
-# Companies
+# 公司
 
-When exploring the [World](world.md), you can visit various companies.
-At these companies, you can apply for jobs.
+探索[世界](world.md)时，你可以访问各种不同的公司。
+在这些公司里，你可以申请工作。
 
-Working a job lets you earn money, experience, and [Reputation](reputation.md) with that company.
+工作可以让你赚取金钱、经验和该公司的[声望](reputation.md)。
 
-While working for a company, you can click `Do something else simultaneously` to be able to do things while you continue to work in the background.
-There is a 20% penalty to the related gains.
-Clicking the `Focus` button under the overview will return you to the current work.
+为公司工作时，你可以点击 `Do something else simultaneously`，在后台继续工作的同时处理其他事情。
+相关收益会降低 20%。
+点击概览下方的 `Focus` 按钮，可返回当前工作。
 
-If you've been hired to do a job you can click that `Apply for X Job` button again to get a promotion if you meet the requirements.
-You can see the requirements by hovering your cursor over the button.
-Higher positions give increased rewards.
+如果受雇从事某份工作，满足条件后你可以再次点击 `Apply for X Job` 按钮申请升职。
+将光标悬停在按钮上即可查看要求。
+更高职位会提供更多奖励。

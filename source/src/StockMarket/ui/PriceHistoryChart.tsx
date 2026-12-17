@@ -38,14 +38,14 @@ export function PriceHistoryChart({
       <Tooltip
         title={
           <Typography>
-            The price history contains at most 10 data points.
+            价格历史最多包含 10 个数据点。
             <br />
-            Hover over the chart to view details for the nearest data point.
+            将鼠标悬停在图表上可查看最近数据点的详细信息。
           </Typography>
         }
       >
         <Typography sx={{ display: "flex", alignItems: "center" }}>
-          Price history
+          价格历史
           <InfoIcon sx={{ fontSize: "1.2em", marginLeft: "10px" }} />
         </Typography>
       </Tooltip>

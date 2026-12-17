@@ -49,18 +49,18 @@ export function validateSourceFileOverrides(
   message?: string;
 } {
   if (!isDataFromPlayer && !(sourceFileOverrides instanceof JSONMap)) {
-    return { valid: false, message: `It must be a JSONMap.` };
+    return { valid: false, message: `必须是 JSONMap。` };
   }
   for (const [sfNumber, sfLevel] of sourceFileOverrides.entries()) {
     if (!validBitNodes.includes(sfNumber)) {
-      return { valid: false, message: `Invalid BitNode: ${sfNumber}.` };
+      return { valid: false, message: `无效的 BitNode：${sfNumber}。` };
     }
     if (!Number.isFinite(sfLevel)) {
-      return { valid: false, message: `Invalid SF level: ${sfLevel}.` };
+      return { valid: false, message: `无效的源文件等级：${sfLevel}。` };
     }
     const maxSfLevel = Player.sourceFileLvl(sfNumber);
     if (sfLevel > maxSfLevel) {
-      return { valid: false, message: `Invalid SF level: ${sfLevel}. Max level: ${maxSfLevel}.` };
+      return { valid: false, message: `无效的源文件等级：${sfLevel}。最高等级：${maxSfLevel}。` };
     }
   }
   return { valid: true };

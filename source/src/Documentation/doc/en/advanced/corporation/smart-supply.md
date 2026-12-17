@@ -1,51 +1,51 @@
-# Smart Supply
+# Smart Supply（智能供应）
 
-## Logic
+## 逻辑
 
-Create a function called `getLimitedRawProduction`:
+创建一个名为 `getLimitedRawProduction` 的函数：
 
-- Calculate `RawProduction`.
-- Multiply `RawProduction` by 10.
-- Calculate `RequiredStorageSpaceOfEachOutputUnit`. It is the net change in warehouse's storage space when producing an output unit.
-- If `RequiredStorageSpaceOfEachOutputUnit` is greater than 0:
-  - Calculate `MaxNumberOfOutputUnits`. It is the maximum number of units that we can produce and store in warehouse's free space.
-  - Limit `RawProduction` to `MaxNumberOfOutputUnits` if needed.
+- 计算 `RawProduction`。
+- 把 `RawProduction` 乘以 10。
+- 计算 `RequiredStorageSpaceOfEachOutputUnit`。它是生产一个输出单位时仓库仓储空间的净变化。
+- 如果 `RequiredStorageSpaceOfEachOutputUnit` 大于 0：
+  - 计算 `MaxNumberOfOutputUnits`。它是我们在仓库空闲空间中最多能生产并存储的单位数量。
+  - 如有需要，将 `RawProduction` 限制为 `MaxNumberOfOutputUnits`。
 
-Create a map called `SmartSupplyData`. Its key is `${divisionName}|${city}`. Its value is the `TotalRawProduction` that will be calculated later.
+创建一个名为 `SmartSupplyData` 的映射。它的键是 `${divisionName}|${city}`，值是稍后会计算的 `TotalRawProduction`。
 
-After PURCHASE state:
+在 PURCHASE 状态之后：
 
-- Initialize `TotalRawProduction` with 0.
-- If division produces materials: call `getLimitedRawProduction`, then add the returned value to `TotalRawProduction`.
-- If division produces products:
-  - Loop through all products of the division.
-  - If the product is finished, call `getLimitedRawProduction`, then add the returned value to `TotalRawProduction`.
-- Set `TotalRawProduction` to `SmartSupplyData`.
+- 用 0 初始化 `TotalRawProduction`。
+- 如果部门生产材料：调用 `getLimitedRawProduction`，然后把返回值加到 `TotalRawProduction`。
+- 如果部门生产产品：
+  - 遍历该部门的所有产品。
+  - 如果产品已完成，调用 `getLimitedRawProduction`，然后把返回值加到 `TotalRawProduction`。
+- 把 `TotalRawProduction` 设置到 `SmartSupplyData`。
 
-Before PURCHASE state:
+在 PURCHASE 状态之前：
 
-- Check if warehouse is congested. If it is, alert player and try to mitigate the situation.
-- Find required quantity of each input material to produce material/product:
-  - Get `TotalRawProduction` from `SmartSupplyData`.
-  - Multiply `TotalRawProduction` with input material's coefficient.
-- Find which input material creates the least number of output units.
-- Align all the input materials to the smallest amount.
-- Calculate the total size of all input materials we are trying to buy.
-- If there is not enough free space, we apply a multiplier to required quantity to not overfill warehouse.
-- Deduct the number of stored input material units from the required quantity.
-- Buy input materials.
+- 检查仓库是否拥堵。如果拥堵，提醒玩家并尝试缓解情况。
+- 找出生产材料/产品所需的每种输入材料数量：
+  - 从 `SmartSupplyData` 获取 `TotalRawProduction`。
+  - 把 `TotalRawProduction` 乘以输入材料的系数。
+- 找出哪种输入材料产生的输出单位最少。
+- 把所有输入材料对齐到最小的数量。
+- 计算我们尝试购买的所有输入材料的总体积。
+- 如果空闲空间不足，对所需数量应用一个倍率，避免仓库溢出。
+- 从所需数量中扣除仓库中已存储的输入材料单位数量。
+- 购买输入材料。
 
-## Detect warehouse congestion
+## 检测仓库拥堵
 
-Warehouse can be congested due to multiple reasons. One common case is when the logic of calculating required quantity of input materials does not take into account of free space and stored input materials units in warehouse. When it happens, warehouse is filled with excessive input materials and the production process is halted completely due to no free space for produced units.
+仓库可能因多种原因发生拥堵。一种常见情况是：计算输入材料所需数量的逻辑没有考虑空闲空间和仓库中已存储的输入材料单位。此时，仓库会被过量的输入材料填满，生产流程会因为产出单位没有空闲空间而完全停止。
 
-For each case, we need to find way(s) to detect congestion and mitigate it. In the case above, we can use this simple heuristic:
+对于每种情况，我们都需要找到检测拥堵并缓解它的方法。对于上述情况，我们可以使用这个简单的启发式方法：
 
-- Create a map called `WarehouseCongestionData`. Its key is `${divisionName}|${city}`. Its value is the number of times that we suspect the warehouse is congested.
-- In each cycle, check `material.productionAmount` and `product.productionAmount` of output material/product.
-  - If `productionAmount` is 0, increase the entry's value of this warehouse in the map by 1. If not, set the entry's value to 0.
-  - If the entry's value is greater than 5, the warehouse is very likely congested.
-- This heuristic is based on the observation: when warehouse is filled with excessive input materials, the production process is halted completely, this means `productionAmount` is 0. We wait for 5 times to reduce false positives.
-- When we start our Smart Supply script, `productionAmount` of output material/product may be 0, because nothing controls the production process in previous cycles.
+- 创建一个名为 `WarehouseCongestionData` 的映射。它的键是 `${divisionName}|${city}`，值是我们怀疑仓库拥堵的次数。
+- 每个周期检查输出材料/产品的 `material.productionAmount` 和 `product.productionAmount`。
+  - 如果 `productionAmount` 为 0，则把映射中该仓库条目的值加 1。否则，把该条目的值设为 0。
+  - 如果条目的值大于 5，仓库非常可能已经拥堵。
+- 这个启发式方法基于以下观察：当仓库被过量输入材料填满时，生产流程完全停止，这意味着 `productionAmount` 为 0。我们等待 5 次以减少误报。
+- 当我们启动 Smart Supply 脚本时，输出材料/产品的 `productionAmount` 可能为 0，因为之前的周期里没有任何东西控制生产流程。
 
-When there are excessive input materials, discarding all of them is the simplest mitigation measure. It's inefficient, but it's the fastest way to make our production line restart.
+当输入材料过量时，丢弃所有输入材料是最简单的缓解措施。它效率不高，但能让生产线最快重启。

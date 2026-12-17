@@ -1,51 +1,51 @@
-# Remote API
+# 远程 API
 
-Bitburner can connect to a WebSocket server, and then that server can read and write Bitburner data via some APIs. The most common usage of this feature is to synchronize files between Bitburner and an external system. With a Remote API tool, you can write your scripts in any text editor and synchronize your scripts with Bitburner.
+Bitburner 可以连接到 WebSocket 服务器，然后该服务器可以通过一些 API 读写 Bitburner 数据。此功能最常见的用途是在 Bitburner 和外部系统之间同步文件。借助远程 API 工具，你可以在任何文本编辑器中编写脚本，并将脚本与 Bitburner 同步。
 
-You only need to do 2 things:
+你只需要做两件事：
 
-- Start the Remote API tool.
-- In Bitburner, Options -> Remote API. Set "hostname" and "port", then press "Connect".
+- 启动远程 API 工具。
+- 在 Bitburner 中，设置 -> 远程 API。设置“hostname”和“port”，然后按“连接”。
 
-## Community tools
+## 社区工具
 
-All these tools support synchronizing scripts to Bitburner. Some tools support transpiling TypeScript/JSX to JavaScript.
-Note that Bitburner has native support for TypeScript/JSX.
+所有这些工具都支持将脚本同步到 Bitburner。有些工具支持将 TypeScript/JSX 转译为 JavaScript。
+注意，Bitburner 原生支持 TypeScript/JSX。
 
-Links:
+链接：
 
-- [typescript-template](https://github.com/bitburner-official/typescript-template): A template for synchronizing Typescript/Javascript from your computer to the game.
-- [viteburner](https://github.com/Tanimodori/viteburner): Daemon tools of bitburner using vite for script transform, file syncing, RAM monitoring and more!
-- [bb-external-editor](https://github.com/shyguy1412/bb-external-editor): This tool uses esbuild to transpile and bundle your scripts. It supports JS, TS and React as well as importing from any browser-compatible npm library out of the box.
-- [BitburnerGoFilesync](https://github.com/CTNOriginals/BitburnerGoFilesync): A standalone binary cli tool that doesn't require any setup or third party libraries. It is designed to be very minimal and easy to use out of the box.
-- [VS Code Extension: Bitburner File Sync Plugin](https://github.com/ficocelliguy/bitburner-file-sync-plugin): A VS Code extension that syncs your local script files to Bitburner.
+- [typescript-template](https://github.com/bitburner-official/typescript-template)：用于将你电脑上的 Typescript/Javascript 同步到游戏的模板。
+- [viteburner](https://github.com/Tanimodori/viteburner)：使用 vite 的 bitburner 守护进程工具，用于脚本转换、文件同步、RAM 监控等！
+- [bb-external-editor](https://github.com/shyguy1412/bb-external-editor)：此工具使用 esbuild 转译并打包你的脚本。开箱即支持 JS、TS 和 React，以及从任何浏览器兼容的 npm 库导入。
+- [BitburnerGoFilesync](https://github.com/CTNOriginals/BitburnerGoFilesync)：一个独立的二进制 CLI 工具，不需要任何设置或第三方库。它被设计得非常精简且开箱即用。
+- [VS Code 扩展：Bitburner File Sync Plugin](https://github.com/ficocelliguy/bitburner-file-sync-plugin)：一个 VS Code 扩展，可将你本地的脚本文件同步到 Bitburner。
 
-`typescript-template` and `BitburnerGoFilesync` both have a small set of options and features, their simplicity is by design.  
-`viteburner`, `bb-external-editor`, and `VS Code Extension: Bitburner File Sync Plugin` have more fancy features and may offer more control for specific use cases.
+`typescript-template` 和 `BitburnerGoFilesync` 都只有少量选项和功能，它们的简洁是刻意设计的。
+`viteburner`、`bb-external-editor` 和 `VS Code Extension: Bitburner File Sync Plugin` 拥有更多花哨功能，可能为特定用例提供更多控制。
 
-## Troubleshooting tips
+## 故障排除提示
 
-- Try to update the tool and restart it. Check error messages printed in the terminal to see what went wrong.
-- When you turn off your machine or put it in sleep mode, the connection between Bitburner and the tool is closed. You have to connect again.
-- Some external programs or browser extensions may interfere with the connection. For example, some antivirus programs and ad-blocker extensions may block the WebSocket connection.
-- Some tools support a feature that is usually called "mirroring". You must read the instructions carefully before using it. This feature allows 2-way sync, but it may overwrite your scripts or other files _on your machine_ if you set it up wrong.
-- If you need further help, please ask us on the [external-editors](https://discord.com/channels/415207508303544321/923428435618058311) channel.
+- 尝试更新工具并重启它。查看终端中打印的错误消息，了解哪里出了问题。
+- 当你关闭机器或使其进入睡眠模式时，Bitburner 与工具之间的连接会关闭。你必须重新连接。
+- 某些外部程序或浏览器扩展可能会干扰连接。例如，某些杀毒程序和广告拦截扩展可能会阻止 WebSocket 连接。
+- 有些工具支持通常称为“镜像”的功能。使用前必须仔细阅读说明。此功能允许双向同步，但如果设置错误，它可能会覆盖**你机器上**的脚本或其他文件。
+- 如果你需要更多帮助，请在 [external-editors](https://discord.com/channels/415207508303544321/923428435618058311) 频道向我们提问。
 
-## How it works
+## 工作原理
 
 ![remote-file-api-sequence-diagram.svg](../../../images/remote-file-api-sequence-diagram.svg)
 
-## API specification
+## API 规范
 
-### Overview
+### 概述
 
-All APIs use a request/response format similar to the JSON RPC 2.0 protocol.
+所有 API 都使用类似于 JSON RPC 2.0 协议的请求/响应格式。
 
-Unknown parameters in requests are ignored.
+请求中的未知参数会被忽略。
 
-Pagination is not supported.
+不支持分页。
 
-Request:
+请求：
 
 ```text
 {
@@ -56,7 +56,7 @@ Request:
 }
 ```
 
-Success Response:
+成功响应：
 
 ```text
 {
@@ -66,7 +66,7 @@ Success Response:
 }
 ```
 
-Error Response:
+错误响应：
 
 ```text
 {
@@ -76,13 +76,13 @@ Error Response:
 }
 ```
 
-### API list
+### API 列表
 
 #### pushFile
 
-Create or update a file.
+创建或更新文件。
 
-Request:
+请求：
 
 ```text
 {
@@ -97,7 +97,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -109,9 +109,9 @@ Response:
 
 #### getFile
 
-Read a file and its content.
+读取文件及其内容。
 
-Request:
+请求：
 
 ```text
 {
@@ -125,7 +125,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -137,9 +137,9 @@ Response:
 
 #### getFileMetadata
 
-Read metadata of a file.
+读取文件的元数据。
 
-Request:
+请求：
 
 ```text
 {
@@ -153,7 +153,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -171,9 +171,9 @@ Response:
 
 #### deleteFile
 
-Delete a file.
+删除文件。
 
-Request:
+请求：
 
 ```text
 {
@@ -187,7 +187,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -199,9 +199,9 @@ Response:
 
 #### getFileNames
 
-List all file names on a server.
+列出服务器上的所有文件名。
 
-Request:
+请求：
 
 ```text
 {
@@ -214,7 +214,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -226,9 +226,9 @@ Response:
 
 #### getAllFiles
 
-Get the content of all files on a server.
+获取服务器上所有文件的内容。
 
-Request:
+请求：
 
 ```text
 {
@@ -241,7 +241,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -256,9 +256,9 @@ Response:
 
 #### getAllFileMetadata
 
-Get the content of all files on a server.
+获取服务器上所有文件的内容。
 
-Request:
+请求：
 
 ```text
 {
@@ -271,7 +271,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -289,9 +289,9 @@ Response:
 
 #### calculateRam
 
-Calculate the in-game ram cost of a script.
+计算脚本在游戏内的 RAM 成本。
 
-Request:
+请求：
 
 ```text
 {
@@ -305,7 +305,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -317,9 +317,9 @@ Response:
 
 #### getDefinitionFile
 
-Get the definition file of NS APIs.
+获取 NS API 的定义文件。
 
-Request:
+请求：
 
 ```text
 {
@@ -329,7 +329,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -341,9 +341,9 @@ Response:
 
 #### getSaveFile
 
-Get save data.
+获取存档数据。
 
-Request:
+请求：
 
 ```text
 {
@@ -353,7 +353,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {
@@ -369,9 +369,9 @@ Response:
 
 #### getAllServers
 
-Get all servers.
+获取所有服务器。
 
-Request:
+请求：
 
 ```text
 {
@@ -381,7 +381,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```text
 {

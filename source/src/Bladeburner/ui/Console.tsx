@@ -68,7 +68,7 @@ export function Console(props: IProps): React.ReactElement {
         if (IS_CLIENT) {
           const result = tryAction("bladeburner.consoleCommand", [command]);
           if (!result.ok) {
-            dialogBoxCreate(result.error ?? "Bladeburner console command failed.");
+            dialogBoxCreate(result.error ?? "Bladeburner 控制台命令执行失败。");
           }
           setConsoleHistoryIndex(Player.bladeburner?.consoleHistory.length ?? 0);
           setCommand("");

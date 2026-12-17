@@ -1,109 +1,109 @@
-# General advice
+# 一般建议
 
-## Round 1
+## 第 1 轮
 
-Create Agriculture division, expand to 6 cities and buy 6 warehouses.
+创建农业部门，扩展到 6 座城市并购买 6 个仓库。
 
-Use API (`upgradeOfficeSize`) to upgrade office size from 3 to 4. Set 4 employees to R&D and wait until RP is at least 55. Switch to Operations (1) + Engineer (1) + Business (1) + Management (1) before buying boost materials.
+使用 API（`upgradeOfficeSize`）把办公室大小从 3 升级到 4。安排 4 名员工做研发，等待 RP 至少达到 55。在购买增产材料之前，切换到 Operations (1) + Engineer (1) + Business (1) + Management (1)。
 
-Make sure that your employees' energy and morale are at maximum value. This is always mandatory, not just in round 1.
+确保员工的精力和士气处于最大值。这始终是必须的，不仅限于第 1 轮。
 
-Buy the "Smart Supply" feature or write a custom "Smart Supply" script. The built-in "Smart Supply" costs 25b, and 25b is huge in round 1. If you have a custom "Smart Supply" script, you will have more funds to invest in other important upgrades. However, the custom "Smart Supply" script may be a bit hard to implement correctly, especially if you are a new player and do not have much corporation experience. It's fine to skip it and use the built-in "Smart Supply". Having a working, non-optimal division is still better than having a non-working division.
+购买“Smart Supply”功能，或者编写自定义的“Smart Supply”脚本。内置“Smart Supply”需要 25b，而 25b 在第 1 轮是一笔巨款。如果你有自定义“Smart Supply”脚本，就能有更多资金投入到其他重要升级上。不过，自定义“Smart Supply”脚本可能有点难写对，尤其是对新手玩家和企业经验不多的人。跳过它、使用内置“Smart Supply”也没问题。一个能正常工作但非最优的部门，仍然好过一个不能工作的部门。
 
-If you buy the built-in feature, remember to check if it's enabled. If you want to implement a custom script, you can look for some hints at [Smart Supply](./smart-supply.md).
+如果你购买内置功能，记得检查它是否已启用。如果你想实现自定义脚本，可以在 [Smart Supply](./smart-supply.md) 中找到一些提示。
 
-There are not many things else to do in this round. The budget is too low, so you can skip all these things:
+这一轮没有太多其他事情要做。预算太低，所以可以跳过以下事项：
 
-- Expand into other industries.
-- Buy corporation's upgrades (except Smart Storage).
+- 扩展到其他行业。
+- 购买企业升级（除了 Smart Storage）。
 
-Use remaining funds to buy these upgrades:
+用剩余资金购买这些升级：
 
-- Only focus on Smart Storage and warehouse upgrade.
-- Buy 2 Advert levels.
+- 只关注 Smart Storage 和仓库升级。
+- 购买 2 级 Advert。
 
-After that, find the optimal quantities of boost materials and buy them. Do not use "Bulk Purchase", it requires paying upfront. Buying boost materials per second does not need funds because you can go into debt.
+之后，找出增产材料的最优数量并购买它们。不要使用“Bulk Purchase”，它需要预先付款。按秒购买增产材料不需要资金，因为你可以进入负债。
 
-## Round 2
+## 第 2 轮
 
-Buy "Export".
+购买“Export”。
 
-Upgrade Agriculture division:
+升级农业部门：
 
-- Find a good number for office size. 8 is the optimal size.
-- Buy a couple of Advert levels. Advert level 8 is enough for most cases.
+- 为办公室大小找一个合适的数值。8 是最优大小。
+- 购买几级 Advert。在大多数情况下，8 级 Advert 就足够了。
 
-Create Chemical division:
+创建化工部门：
 
-- Expanding into Chemical industry is mandatory. Without high-quality Chemicals (material) from Chemical division, output materials in Agriculture will be low-quality, and low-quality materials cannot be sold well.
-- Chemical division is a support division, so don't invest much funds on it. Don't waste funds on its Office/Advert upgrades.
-- Chemical industry has low boost materials' coefficients, so you should only buy very small number of warehouse upgrade for it. On the other hand, you should not skip Chemical's warehouse upgrade entirely. You still need Chemical division produces an acceptable amount of high-quality Chemical; otherwise, the quality of Chemical used in PRODUCTION state of Agriculture division is reduced too much due to "dilution" in PURCHASE state. For this purpose, 1 warehouse upgrade is enough.
+- 扩展到化工行业是必须的。没有化工部门产出的高质量化学品（材料），农业的输出材料质量会很低，而低质量材料卖不出好价钱。
+- 化工部门是支援部门，所以不要在其中投入太多资金。不要把资金浪费在它的 Office/Advert 升级上。
+- 化工行业的增产材料系数较低，因此只应购买极少数量的仓库升级。但另一方面，也不能完全跳过化工的仓库升级。你仍然需要化工部门产出足够数量的高质量化学品；否则，在农业部门的 PURCHASE 状态中，所用化学品的质量会因为“稀释”而下降太多。为此，1 次仓库升级就足够了。
 
-Focus on Smart Storage, Smart Factories, warehouse upgrade (Agriculture).
+专注于 Smart Storage、Smart Factories 以及（农业的）仓库升级。
 
-Waiting for RP is mandatory in this round. It serves 2 purposes:
+在这一轮中，等待 RP 是必须的。它有两个目的：
 
-- Raising RP in Chemical. High RP means high-quality Chemicals (material).
-- Raising RP in Agriculture. High RP means high-quality Plants.
-  - High-quality Plants can be exported to Chemical to create a loop of quality-enhancing process.
-  - High-quality Plants can be sold easier (higher [MaxSalesVolume](./optimal-selling-price-market-ta2.md)). With your limited budget, you can only increase `MaxSalesVolume` by buying Advert and improving quality of output material. Buying Advert costs money, but waiting for RP is free (except your time).
+- 提升化工部门的 RP：高 RP 意味着高质量的化学品（材料）。
+- 提升农业部门的 RP：高 RP 意味着高质量的植物。
+  - 高质量的植物可以导出到化工部门，形成质量提升的循环。
+  - 高质量的植物更容易卖出（更高的 [MaxSalesVolume](./optimal-selling-price-market-ta2.md)）。在预算有限的情况下，你只能通过购买 Advert 和提升输出材料质量来增加 `MaxSalesVolume`。购买 Advert 要花钱，但等待 RP 是免费的（除了你的时间）。
 
-Waiting for 700RP/390RP in Agriculture/Chemical division respectively is enough. You can wait for more if you want.
+农业/化工部门分别等待到 700RP/390RP 就足够了。如果你愿意也可以等更多。
 
-## Round 3+
+## 第 3 轮及以后
 
-Create Tobacco division in round 3 and set up export route for Plants from Agriculture to Tobacco. This is the optimal product division in this phase.
+在第 3 轮创建烟草部门，并设置从农业到烟草的植物导出路线。这是该阶段最优的产品部门。
 
-The basic game loop that you need to do in round 3+ is simple:
+第 3 轮及以后需要执行的基本游戏循环很简单：
 
-- Buy research.
-- Buy Wilson and Advert.
-- Continuously develop new product.
-- Upgrade product division and buy corporation's upgrades.
-- Upgrade support divisions.
+- 购买研究。
+- 购买 Wilson 和 Advert。
+- 持续开发新产品。
+- 升级产品部门并购买企业升级。
+- 升级支援部门。
 
-These are the most important things that you need to focus on:
+以下是你需要关注的最重要事项：
 
-- Buy Wilson and Advert.
-- Continuously develop new product.
-- Get high-quality input materials from support division(s).
-- Stock up on RP.
-- Get Market-TA2 as soon as possible.
+- 购买 Wilson 和 Advert。
+- 持续开发新产品。
+- 从支援部门获取高质量输入材料。
+- 囤积 RP。
+- 尽快获得 Market-TA2。
 
-Wilson and Advert are extremely important, they are the main factors that make product extremely profitable.
+Wilson 和 Advert 极其重要，它们是产品利润高得离谱的主要因素。
 
-- Check this [section](./wilson-analytics-advert.md) for details about the mechanism of Wilson and Advert.
-- When you continuously improve the product division and buy the upgrades with small budget (profit of a few cycles):
-  - Buy Wilson if you can afford it.
-  - After that, use at least 20% of current funds to buy Advert.
-- Stop buying Wilson and Advert when product division's awareness/popularity reaches max value.
+- 查看这一[节](./wilson-analytics-advert.md)了解 Wilson 和 Advert 的机制细节。
+- 当你持续改进产品部门并用少量预算（几个周期的利润）购买升级时：
+  - 如果买得起，就买 Wilson。
+  - 之后，用至少 20% 的当前资金购买 Advert。
+- 当产品部门的知名度/人气达到最大值时，停止购买 Wilson 和 Advert。
 
-[Product](./product.md) is the center of round 3+.
+[产品](./product.md)是第 3 轮及以后的核心。
 
-Product's rating is limited to product's effective rating by quality of input materials. You must make sure that support divisions produce enough high-quality materials for product division. For material divisions, increasing RP is the best way to improve the quality in early rounds. However, in round 3+, the most important factor is `EngineerProduction`, so you must prioritize the "Engineer" job over other jobs. It's especially true for Agriculture due to its mediocre `ScienceFactor`. Check this [section](./quality.md) for details. On the other hand, it's fine to invest minimally in support divisions, as long as they produce enough high-quality materials.
+产品的评级受输入材料质量限制，不能超过产品的有效评级。你必须确保支援部门为产品部门生产足够多的高质量材料。对于材料部门，在早期轮次提高 RP 是提升质量的最佳方式。不过在第 3 轮及以后，最重要的因素是 `EngineerProduction`，因此你必须优先安排“Engineer”职位，优先于其他职位。农业尤其如此，因为它的 `ScienceFactor` 平庸。详情请查看这一[节](./quality.md)。另一方面，只要支援部门能生产足够多的高质量材料，对它们做最低限度投入也没问题。
 
-RP is important for product's rating. Do not deplete RP pool, especially right before completing new product.
+RP 对产品评级很重要。不要耗尽 RP 池，尤其是在即将完成新产品之前。
 
-Check this [section](./unlocks-upgrade-research.md) for more advice about research upgrades.
+查看这一[节](./unlocks-upgrade-research.md)获取更多关于研究升级的建议。
 
-Office setup is important to efficiently develop new product. There are multiple setups for different purposes:
+办公室配置对于高效开发新产品很重要。针对不同目的有多种配置：
 
-- Raw production: This setup prioritizes production capability. For support divisions, you should "combine" the prioritization of "Engineer" job with this setup.
-- Progress: This setup prioritizes development speed of new product. It's best for product division in round 3 and round 4. The product's development speed is very low in these 2 rounds (especially in round 3). By focusing on development speed and get better product sooner, you can reach the point that you can get an adequate offer faster.
-- Profit. This setup prioritizes profit. It's best at the end of a round, before accepting offer.
-- Profit-Progress. This setup provides good balance between current profit and development speed of new product. It's best after accepting last offer.
+- Raw production：这种配置优先考虑生产能力。对于支援部门，你应该把“Engineer”职位的优先安排与该配置“结合”起来。
+- Progress：这种配置优先考虑新产品的开发速度。最适合第 3 轮和第 4 轮的产品部门。在这两轮中，产品的开发速度非常低（尤其是第 3 轮）。通过专注于开发速度并更快获得更好的产品，你可以更快达到能拿到合适报价的阶段。
+- Profit：这种配置优先考虑利润。最适合在一轮结束时、接受报价之前使用。
+- Profit-Progress：这种配置在当前利润和新产品开发速度之间取得良好平衡。最适合接受最后一次报价之后使用。
 
-All the setups above can be calculated by an optimizer. However, that optimizer is hard to implement correctly and efficiently. If you are a newbie, you can skip this optimization and spread employees equally across non-R&D jobs. It's not optimal, but you can still reach the endgame after couple hours if you follow other important advice.
+以上所有配置都可以用优化器计算。不过该优化器很难正确且高效地实现。如果你是新手，可以跳过这一优化，把员工平均分配到非研发职位上。这不是最优解，但只要遵循其他重要建议，你仍然可以在几小时后进入终局阶段。
 
-There are 2 types of office: main office and support office. Main office is where you develop new product. Support office is where you assign a large number of employees to R&D job to increase RP. The most common setup is 1 main office and 5 support offices. The most important office is the main office, its budget must be much higher than support offices' budget.
+办公室有两种类型：主办公室和支援办公室。主办公室是你开发新产品的地方。支援办公室是你安排大量员工做研发职位以提升 RP 的地方。最常见的配置是 1 个主办公室和 5 个支援办公室。最重要的是主办公室，它的预算必须远高于支援办公室的预算。
 
-The purpose of investment offer is to get large funds and quickly grow the corporation. Better product brings more profit, and higher profit means higher offer. However, it takes a long time to develop early product(s). Sometimes, spending more time to develop better product before accepting offer can harm your overall growth. You must find a good number of products to develop before accepting offer.
+投资报价的目的是获得大量资金并快速扩张企业。更好的产品带来更多利润，而更高利润意味着更高报价。不过，开发早期产品需要很长时间。有时，在接受报价前花更多时间开发更好的产品反而会损害整体成长。你必须找到在接受报价前应开发的产品数量，这个数量要合适。
 
-Miscellaneous advice:
+杂项建议：
 
-- Buy tea / throw party every cycle.
-- `DesignInvestment` and `AdvertisingInvestment` scale very badly (the exponent is 0.1). It's fine to spend 1% of your current funds for them.
-- Create [dummy divisions](./miscellany.md) to get higher offer.
-- Prioritize Tobacco division over Chemical division when setting up export routes for Plants. [Export](./miscellany.md) route is FIFO.
+- 每个周期都买茶 / 举办派对。
+- `DesignInvestment` 和 `AdvertisingInvestment` 的规模收益非常差（指数为 0.1）。投入当前资金的 1% 即可。
+- 创建[占位部门](./miscellany.md)以获得更高报价。
+- 在为植物设置导出路线时，优先选择烟草部门而非化工部门。[Export](./miscellany.md) 路线是 FIFO 的。
 
-You can visit the [official Discord server](https://discord.gg/TFc3hKD) to get access to more information.
+你可以访问[官方 Discord 服务器](https://discord.gg/TFc3hKD)获取更多信息。

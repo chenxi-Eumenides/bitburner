@@ -37,7 +37,7 @@ export function TaskSelector(props: IProps): React.ReactElement {
     if (IS_CLIENT) {
       const rpc = tryAction("gang.assignTask", [props.member.name, task]);
       if (!rpc.ok) {
-        dialogBoxCreate(rpc.error ?? `Failed to assign ${props.member.name} to ${task}.`);
+        dialogBoxCreate(rpc.error ?? `指派 ${props.member.name} 执行 ${task} 失败。`);
         return;
       }
       setCurrentTask(task);
@@ -55,7 +55,7 @@ export function TaskSelector(props: IProps): React.ReactElement {
     <Box>
       <Select onChange={onChange} value={currentTask} sx={{ width: "100%" }}>
         <MenuItem key={0} value={GangTaskNameEnum.Unassigned}>
-          {GangTaskNameEnum.Unassigned}
+          未分配
         </MenuItem>
         {tasks.map((task, i) => (
           <MenuItem key={i + 1} value={task}>

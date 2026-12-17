@@ -1,51 +1,51 @@
-# Office
+# 办公室
 
-## Basic information
+## 基本信息
 
-Employee stats are kept track of as average values. There are 6 average values: `AvgEnergy`, `AvgMorale`, `AvgIntelligence`, `AvgCharisma`, `AvgCreativity`, `AvgEfficiency`. Every time you hire a new employee, these average values are recalculated. They are modified by a randomized number from 50 to 100:
+员工属性以平均值的形式记录。共有 6 个平均值：`AvgEnergy`、`AvgMorale`、`AvgIntelligence`、`AvgCharisma`、`AvgCreativity`、`AvgEfficiency`。每次雇佣新员工时，这些平均值都会重新计算。它们会受到 50 到 100 之间的随机数修正：
 
 ```typescript
 this.avgMorale =
   (this.avgMorale * this.numEmployees + getRandomInt(averageStat, averageStat)) / (this.numEmployees + 1);
 ```
 
-Job assignment:
+职位分配：
 
-- Each office has 2 records: `employeeJobs` and `employeeNextJobs`. Data in `employeeJobs` (number of employees in each job) is used for calculations of other relevant data like `EmployeeProductionByJob`, `AvgEnergy`, `AvgMorale`, `TotalExperience`. When you call `setJobAssignment`, its parameter is calculated and assigned to `employeeNextJobs`. In the next cycle's START state, data in `employeeNextJobs` will be copied to `employeeJobs`.
-- Behavior of `setJobAssignment` may be confused at first glance. Let's say you call it like this: `ns.corporation.setJobAssignment("Agriculture","Sector-12","Operations", 5)`
-  - If you have 5 \"Operations\" employees, it does nothing.
-  - If you have 7 \"Operations\" employees, it reduces number of \"Operations\" employees to 5, and set \"Unassigned\" employees to 2.
-  - If you have 2 \"Operations\" employees, it checks if you have at least 3 \"Unassigned\" employees. If yes, it changes \"Operations\" employees to 5 and reduces \"Unassigned\" employees by 3. If not, it throws error. Essentially, it tries to move employees from \"Unassigned\" to \"Operations\".
-- This means the proper way to use `setJobAssignment` is:
-  - Use it to set all jobs to 0.
-  - Use it to set all jobs to your requirements.
+- 每个办公室有 2 条记录：`employeeJobs` 和 `employeeNextJobs`。`employeeJobs` 中的数据（每个职位的员工数量）用于计算其他相关数据，例如 `EmployeeProductionByJob`、`AvgEnergy`、`AvgMorale`、`TotalExperience`。当你调用 `setJobAssignment` 时，它的参数会被计算并赋值给 `employeeNextJobs`。在下一个周期的 START 状态，`employeeNextJobs` 中的数据会复制到 `employeeJobs`。
+- `setJobAssignment` 的行为初看可能令人困惑。假设你这样调用：`ns.corporation.setJobAssignment("Agriculture","Sector-12","Operations", 5)`
+  - 如果你有 5 名 \"Operations\" 员工，它什么也不做。
+  - 如果你有 7 名 \"Operations\" 员工，它会把 \"Operations\" 员工减少到 5，并把 \"Unassigned\" 员工设为 2。
+  - 如果你有 2 名 \"Operations\" 员工，它会检查是否有至少 3 名 \"Unassigned\" 员工。如果有，它会把 \"Operations\" 员工增加到 5，并把 \"Unassigned\" 员工减少 3。如果没有，则抛出错误。本质上，它尝试把员工从 \"Unassigned\" 移到 \"Operations\"。
+- 这意味着使用 `setJobAssignment` 的正确方式是：
+  - 用它把所有职位设为 0。
+  - 用它把所有职位设为你的要求。
 
-Total experience is increased in these cases:
+总经验在以下情况中增加：
 
-- Hire a new employee. Each new employee increases total experience by `getRandomInt(50, 100)`.
-- In the START state. Gain per cycle:
+- 雇佣新员工。每名新员工增加 `getRandomInt(50, 100)` 的总经验。
+- 在 START 状态。每周期获得：
 
 $$
 TotalExperienceGain = 0.0015\ast(TotalEmployees - UnassignedEmployees + InternEmployees\ast 9)
 $$
 
-- If an office has 100 employees and all employees are assigned to non-intern positions, it gains 0.15 experience/cycle. It's 54 experience/hour without bonus time.
+- 如果办公室有 100 名员工，且所有员工都分配到非 Intern 职位，则每周期获得 0.15 经验。没有奖励时间时相当于每小时 54 经验。
 
-Salary per cycle:
+每周期薪水：
 
 $$
 Salary = 3\ast TotalEmployees\ast\left(AvgIntelligence+AvgCharisma+AvgCreativity+AvgEfficiency+\frac{TotalExperience}{TotalEmployees}\right)
 $$
 
-## Upgrade
+## 升级
 
-Upgrade cost:
+升级成本：
 
 $$
 UpgradeCost = BasePrice\ast\left( \frac{\sqrt[3]{1.09} - 1}{0.09} \right)\ast{1.09}^{\frac{CurrentSize}{3}}
 $$
 
-Upgrade cost from size 3 to size n:
+从大小 3 升级到大小 n 的成本：
 
 $$
 UpgradeCost_{From\ 3\ to\ n} = \sum_{k = 3}^{n - 1}{BasePrice\ast\left( \frac{\sqrt[3]{1.09} - 1}{0.09} \right)\ast{1.09}^{\frac{k}{3}}}
@@ -69,25 +69,25 @@ $$
 UpgradeCost_{From\ 3\ to\ n} = BasePrice\ast\left( \frac{{1.09}^{\frac{n}{3}} - 1.09}{0.09} \right)
 $$
 
-Upgrade cost size a to size b:
+从大小 a 升级到大小 b 的成本：
 
 $$
 UpgradeCost_{From\ a\ to\ b} = BasePrice\ast\left( \frac{{1.09}^{\frac{b}{3}} - {1.09}^{\frac{a}{3}}}{0.09} \right)
 $$
 
-Maximum size with a given `MaxCost`:
+给定 `MaxCost` 时的最大大小：
 
 $$
 MaxSize = 3\ast\log_{1.09}\left( MaxCost\ast\frac{0.09}{BasePrice} + {1.09}^{\frac{CurrentSize}{3}} \right)
 $$
 
-## Energy and morale
+## 精力与士气
 
-They are calculated in the START state.
+它们在 START 状态计算。
 
-They start dropping when your office's number of employees is greater than or equal to 9. The minimum value is 10.
+当办公室员工数量大于或等于 9 时，它们开始下降。最小值为 10。
 
-PerfMult is a multiplier that increases/decreases energy/morale.
+PerfMult 是增加/减少精力/士气的倍率。
 
 $$
 InternMultiplier = 0.002\ast Min\left(\frac{1}{9},\frac{InternEmployees}{TotalEmployees}-\frac{1}{9}\right)\ast 9
@@ -101,19 +101,19 @@ $$
 PerfMult = \begin{cases}1.002, & TotalEmployees < 9 \newline 1 + InternMultiplier - PenaltyMultiplier, & TotalEmployees \geq 9\end{cases}
 $$
 
-Buying tea gives a flat +2 to energy. It costs 500e3 per employee.
+买茶会固定增加 +2 精力。每名员工花费 500e3。
 
-When throwing party, `PartyMult` is calculated. It's used in the calculation of morale in the next cycle.
+举办派对时，会计算 `PartyMult`。它用于下一周期士气的计算。
 
 $$
 PartyMult = 1 + \frac{PartyCostPerEmployee}{10^{7}}
 $$
 
-`PartyMult` is not affected by the number of employees. Therefore, you can throw a "big party" (high `PartyCostPerEmployee`) when you have 1 employee at low total cost (due to having only 1 employee), then hire the rest of the employees later.
+`PartyMult` 不受员工数量影响。因此，你可以在只有 1 名员工时举办“大派对”（较高的 `PartyCostPerEmployee`），此时总成本很低（因为只有 1 名员工），之后再雇佣其余员工。
 
-There is a flat randomized reduction of energy/morale per cycle. It's capped at 0.002 per cycle. This is tiny, so it's not a problem.
+每周期有一个固定的随机精力/士气减少量，上限为每周期 0.002。这个量很小，所以不是问题。
 
-There is a flat increase of morale if `PartyMult` is greater than 1. `PartyMult` is based on `PartyCostPerEmployee`, so this increase is based on `PartyCostPerEmployee`.
+如果 `PartyMult` 大于 1，则有一个固定的士气增加量。`PartyMult` 基于 `PartyCostPerEmployee`，因此这个增加量也基于 `PartyCostPerEmployee`。
 
 $$
 IncreaseOfMorale = (PartyMult - 1)\ast 10
@@ -132,29 +132,29 @@ this.avgEnergy = (this.avgEnergy - reduction * Math.random()) * perfMult + (this
 this.avgMorale = ((this.avgMorale - reduction * Math.random()) * perfMult + increase) * this.partyMult;
 ```
 
-There are 3 ways to counter the drop of energy/morale:
+有 3 种方式抵消精力/士气的下降：
 
-- Buy tea and throw party. You should always use this option. Writing a script to automate them is very easy.
-- Assign Intern. Many people throw around the ratio 1/9 as the way to counter the drop of energy/morale. You can only use that ratio when your corporation/division works fine. If it does not, there is a penalty multiplier (0.001). In this case, you need to use 1/6.
-- Buy 2 research upgrades: AutoBrew and AutoPartyManager. They keep energy/morale at maximum value. However, you should never buy them. It's always better to spend your RP on other useful research upgrades or just stock up on RP.
+- 买茶并举办派对。你应该始终使用这个选项。写脚本自动化它们非常简单。
+- 分配 Intern。很多人常把 1/9 这个比例当作抵消精力/士气下降的方法。只有在企业/部门运转正常时才能使用该比例。如果运转不正常，会有惩罚倍率（0.001）。这种情况下需要使用 1/6。
+- 购买 2 个研究升级：AutoBrew 和 AutoPartyManager。它们能把精力/士气保持在最大值。但是，你永远不应该购买它们。把 RP 花在其他有用的研究升级上，或者干脆囤积 RP，总是更好的选择。
 
-`AvgEnergy` and `AvgMorale` are increased by a randomized amount when we hire a new employee.
+`AvgEnergy` 和 `AvgMorale` 在我们雇佣新员工时会按随机量增加。
 
 ```typescript
 this.avgMorale = (this.avgMorale * this.numEmployees + getRandomInt(50, 100)) / (this.numEmployees + 1);
 this.avgEnergy = (this.avgEnergy * this.numEmployees + getRandomInt(50, 100)) / (this.numEmployees + 1);
 ```
 
-Optimal `PartyCostPerEmployee`:
+最优 `PartyCostPerEmployee`：
 
-- The flat randomized reduction is tiny, so we can ignore it.
-- We want to increase `AvgMorale` from `CurrentMorale` to `MaxMorale`:
+- 固定的随机减少量很小，可以忽略。
+- 我们希望把 `AvgMorale` 从 `CurrentMorale` 提升到 `MaxMorale`：
 
 $$
 \left( CurrentMorale\ast PerfMult + \frac{PartyCostPerEmployee}{10^{6}} \right)\ast\left( 1 + \frac{PartyCostPerEmployee}{10^{7}} \right) = MaxMorale
 $$
 
-- Define:
+- 定义：
 
 $$
 a = CurrentMorale
@@ -172,7 +172,7 @@ $$
 x = PartyCostPerEmployee
 $$
 
-- We have equation:
+- 我们得到方程：
 
 $$
 \left( a\ast k + \frac{x}{10^{6}} \right)\ast\left( 1 + \frac{x}{10^{7}} \right) = b
@@ -188,56 +188,56 @@ $$
 x_{2} = 500000\ast\left( \sqrt{(a\ast k - 10)^{2} + 40\ast b} - a\ast k - 10 \right)
 $$
 
-- $x_{1}$ is always negative. Therefore, $x_{2}$ is the only solution.
+- $x_{1}$ 始终为负，因此 $x_{2}$ 是唯一解。
 
-One big party is less cost-effective than multiple small parties. For example: throwing 1 big party for 70→100 morale costs more than throwing 3 small parties: 70→80, 80→90, 90→100.
+一次大派对不如多次小派对划算。例如：为把士气从 70→100 举办 1 次大派对，比举办 3 次小派对（70→80、80→90、90→100）花费更多。
 
-Don't be a cheapskate when it comes to tea/party. Energy and morale are vital to an efficient office. Check the next part for the formulas.
+在茶/派对方面不要吝啬。精力和士气对高效办公室至关重要。公式请看下一部分。
 
-- It's fine to spend 500e3 per employee when throwing party. You can spend more if you want.
-- Try to maintain maximum energy/morale at all times. Personally, I always buy tea / throw party when energy/morale decreases to 99.5 (109.5, if I bought the relevant research upgrades).
-- In round 1 and 2, the office's size is small, it's usually smaller than 9, so energy/morale is not a problem. In round 3+, you should buy tea / throw party every cycle.
+- 举办派对时，每名员工花 500e3 即可。如果你愿意也可以花更多。
+- 尽量始终保持精力/士气为最大值。就我个人而言，当精力/士气下降到 99.5 时，我总会买茶 / 举办派对（如果我买了相关研究升级，则是 109.5）。
+- 在第 1 轮和第 2 轮，办公室规模较小，通常小于 9，因此精力/士气不是问题。第 3 轮及以后，你应该每个周期都买茶 / 举办派对。
 
-## Employee production by job
+## 各职位的员工产出
 
-In each cycle's START state, all stats are used for calculating "production" values. These values are saved in `office.employeeProductionByJob` and used later for calculating:
+在每个周期的 START 状态，所有属性都会用于计算“产出”值。这些值保存在 `office.employeeProductionByJob` 中，之后用于计算：
 
-- RP.
-- Material's quality.
-- Product's stats.
-- Division raw production.
-- Material/product's MaxSalesVolume.
+- RP。
+- 材料质量。
+- 产品属性。
+- 部门基础产量。
+- 材料/产品的 MaxSalesVolume。
 
-Formulas:
+公式：
 
-- Calculate multipliers of Intelligence, Charisma, Creativity, and Efficiency. They are the product of average values, upgrade benefit and research benefit.
-- Production base:
+- 计算 Intelligence、Charisma、Creativity 和 Efficiency 的倍率。它们是平均值、升级收益和研究收益的乘积。
+- 产出基数：
 
 $$
 ProductionBase = AvgMorale\ast AvgEnergy\ast 10^{-4}
 $$
 
-- Experience:
+- 经验：
 
 $$
 Exp = \frac{TotalExperience}{TotalEmployees}
 $$
 
-- Production multiplier:
-  - Operations: $$ProductionMultiplier = 0.6\ast IntelligenceMult + 0.1\ast CharismaMult + Exp + 0.5\ast CreativityMult + EfficiencyMult$$
-  - Engineer: $$ProductionMultiplier = IntelligenceMult + 0.1\ast CharismaMult + 1.5\ast Exp + EfficiencyMult$$
-  - Business: $$ProductionMultiplier = 0.4\ast IntelligenceMult + CharismaMult + 0.5\ast Exp$$
-  - Management: $$ProductionMultiplier = 2\ast CharismaMult + Exp + 0.2\ast CreativityMult + 0.7\ast EfficiencyMult$$
-  - Research and Development: $$ProductionMultiplier = 1.5\ast IntelligenceMult + 0.8\ast Exp + CreativityMult + 0.5\ast EfficiencyMult$$
+- 生产倍率：
+  - Operations：$$ProductionMultiplier = 0.6\ast IntelligenceMult + 0.1\ast CharismaMult + Exp + 0.5\ast CreativityMult + EfficiencyMult$$
+  - Engineer：$$ProductionMultiplier = IntelligenceMult + 0.1\ast CharismaMult + 1.5\ast Exp + EfficiencyMult$$
+  - Business：$$ProductionMultiplier = 0.4\ast IntelligenceMult + CharismaMult + 0.5\ast Exp$$
+  - Management：$$ProductionMultiplier = 2\ast CharismaMult + Exp + 0.2\ast CreativityMult + 0.7\ast EfficiencyMult$$
+  - Research and Development：$$ProductionMultiplier = 1.5\ast IntelligenceMult + 0.8\ast Exp + CreativityMult + 0.5\ast EfficiencyMult$$
 - $EmployeesJobCount = office.employeeJobs[JobName]$
-- Employee production by job:
+- 各职位的员工产出：
 
 $$
 EmployeeProductionByJob = EmployeesJobCount\ast ProductionMultiplier\ast ProductionBase
 $$
 
-## Calculate employee's stat
+## 计算员工属性
 
-4 stats `AvgIntelligence`, `AvgCharisma`, `AvgCreativity`, `AvgEfficiency` are inaccessible through NS API.
+4 项属性 `AvgIntelligence`、`AvgCharisma`、`AvgCreativity`、`AvgEfficiency` 无法通过 NS API 访问。
 
-We can calculate them by using the formulas from the previous part and [Ceres Solver](./miscellany.md). In 5 jobs (i.e., Operations, Engineer, Business, Management, and Research & Development), we need at least 4 jobs having 1 employee at the minimum to use this solution.
+我们可以使用上一部分的公式和 [Ceres Solver](./miscellany.md) 来计算它们。在 5 个职位（即 Operations、Engineer、Business、Management 和 Research & Development）中，我们需要至少 4 个职位各有至少 1 名员工才能使用该解法。

@@ -78,7 +78,7 @@ function ContentPage({ text }) {
       {text}
       <br />
       <br />
-      <button onClick={changeColor}>[ Advance ]</button>
+      <button onClick={changeColor}>[ 继续 ]</button>
     </div>
   );
 }

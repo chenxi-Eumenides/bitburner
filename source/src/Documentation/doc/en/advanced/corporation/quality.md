@@ -1,85 +1,85 @@
-# Quality
+# 质量
 
-## Basic term
+## 基础术语
 
-Let's define some terms:
+我们先定义一些术语：
 
-- `AvgInputQuality`: average quality of input materials.
-- `MaxOutputQuality`: maximum value of output material's quality.
-- `OutputQuality`: final value of output material's quality. This value is always less than or equal to `MaxOutputQuality`.
-- `MaxOutputRating`: maximum value of output product's rating.
-- `OutputRating`: final value of output product's rating. This value is always less than or equal to `MaxOutputRating`.
+- `AvgInputQuality`：输入材料的平均质量。
+- `MaxOutputQuality`：输出材料质量的最大值。
+- `OutputQuality`：输出材料质量的最终值。该值始终小于或等于 `MaxOutputQuality`。
+- `MaxOutputRating`：输出产品评级的最大值。
+- `OutputRating`：输出产品评级的最终值。该值始终小于或等于 `MaxOutputRating`。
 
-Each industry has a set of input materials and their coefficients, for example, Agriculture needs Water and Chemicals, their coefficients are [0.5, 0.2] respectively. These coefficients do not affect `AvgInputQuality`. `AvgInputQuality` is the mean value of qualities of input materials in warehouse. For example, if Agriculture division's warehouse has Water (quality 1) and Chemicals (quality 11), `AvgInputQuality` is (1+11)/2.
+每个行业都有一组输入材料及其系数，例如，农业需要水和化学品，它们的系数分别是 [0.5, 0.2]。这些系数不影响 `AvgInputQuality`。`AvgInputQuality` 是仓库中所有输入材料质量的平均值。例如，如果农业部门的仓库中有水（质量 1）和化学品（质量 11），则 `AvgInputQuality` 为 (1+11)/2。
 
-Purchased material is low-quality. Its quality is always 1.
+购买来的材料是低质量的，其质量始终为 1。
 
-When you import/export your materials between different divisions, you can see quality of some input materials constantly change. Quality is high after EXPORT state, but it reduces after PURCHASE state. Qualities of the materials in warehouse are recalculated in these 2 states.
+当你在不同部门之间导入/导出材料时，你会看到某些输入材料的质量不断变化。EXPORT 状态后质量较高，但 PURCHASE 状态后质量会下降。仓库中材料的质量会在这 2 个状态中重新计算。
 
-In PURCHASE state, material's quality is "diluted" by low-quality purchased material (quality 1).
+在 PURCHASE 状态，材料质量会被低质量的购买材料（质量 1）稀释。
 
 $$
 Quality = \frac{Quality\ast CurrentQuantity + BuyAmount}{CurrentQuantity + BuyAmount}
 $$
 
-In PRODUCTION state, the "diluted" quality value is used for calculating `AvgInputQuality`.
+在 PRODUCTION 状态，“稀释后”的质量值用于计算 `AvgInputQuality`。
 
-In EXPORT state:
+在 EXPORT 状态：
 
 $$
 Quality = \frac{Quality\ast CurrentQuantity + ImportQuality\ast ImportAmount}{CurrentQuantity + ImportAmount}
 $$
 
-The production capability of support division should be balanced. The `ImportAmount` (the number of material units that the support division exports) does not need to equal the required number of input material units, but it should also not be too small.
+支援部门的生产能力应该保持平衡。`ImportAmount`（支援部门导出的材料单位数量）不需要等于所需的输入材料单位数量，但也不能太小。
 
-## Material
+## 材料
 
-`MaxOutputQuality` is sum of 3 values:
+`MaxOutputQuality` 是 3 项值之和：
 
-- Engineer summand:
+- Engineer 项：
   - `EngineerProduction = office.employeeProductionByJob["Engineer"]`
 
 $$
 EngineerSummand = \frac{EngineerProduction}{90}
 $$
 
-- Research point summand:
+- 研究点数项：
 
 $$
 ResearchPointSummand = (RP)^{IndustryScienceFactor}
 $$
 
-- AI Cores summand (if there is AI Cores in the warehouse):
+- AI Cores 项（如果仓库中有 AI Cores）：
 
 $$
 AICoresSummand = AICoresQuantity^{IndustryAICoreFactor}\ast{0.001}
 $$
 
-Output quality:
+输出质量：
 
 $$
 OutputQuality = \sqrt{MaxOutputQuality}\ast AvgInputQuality
 $$
 
-With formulas above, we have these conclusions:
+根据上述公式，我们得到以下结论：
 
-- In early rounds, increasing RP is the best way to improve `MaxOutputQuality`. This is especially true for industry with high science factor like Chemical.
-- In late rounds (round 3+), we have large funds to upgrade offices. In this case, the most important factor of `MaxOutputQuality` is `EngineerProduction`. "Engineer" is more significant than "Research & Development".
-- `OutputQuality` starts at square root of `MaxOutputQuality`. `AvgInputQuality` increases it until it reaches `MaxOutputQuality`.
-- This is a simple strategy for checking if we need to increase `AvgInputQuality`:
-  - If square of `AvgInputQuality` is greater than or equal to current output quality, it's fine.
-  - If not, you need to increase input material's quality. It usually means you need to improve the support division.
+- 在早期轮次，提高 RP 是提升 `MaxOutputQuality` 的最佳方式。对于科学因子高的行业（如化工）尤其如此。
+- 在后期轮次（第 3 轮及以后），我们有大量资金升级办公室。这种情况下，`MaxOutputQuality` 最重要的因素是 `EngineerProduction`。“Engineer”比“Research & Development”更重要。
+- `OutputQuality` 从 `MaxOutputQuality` 的平方根开始。`AvgInputQuality` 会把它提升，直到达到 `MaxOutputQuality`。
+- 下面是一个用于检查是否需要提高 `AvgInputQuality` 的简单策略：
+  - 如果 `AvgInputQuality` 的平方大于或等于当前输出质量，就没问题。
+  - 如果不是，则需要提高输入材料质量。这通常意味着你需要改进支援部门。
 
-## Product
+## 产品
 
-`MaxOutputRating` is product.rating.
+`MaxOutputRating` 即 product.rating。
 
-Game UI shows `OutputRating` as "Effective rating"
+游戏界面把 `OutputRating` 显示为“Effective rating”。
 
-Output rating:
+输出评级：
 
 $$
 OutputRating = \sqrt{MaxOutputRating}\ast AvgInputQuality
 $$
 
-Use same strategy as material for checking `AvgInputQuality`.
+使用与材料相同的策略来检查 `AvgInputQuality`。

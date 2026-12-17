@@ -4,547 +4,547 @@
     "CYBERSEC": {
       "ID": "CYBERSEC",
       "Name": "CyberSec",
-      "Description": "Join CyberSec."
+      "Description": "加入 CyberSec。"
     },
     "NITESEC": {
       "ID": "NITESEC",
       "Name": "avmnite-02h",
-      "Description": "Join NiteSec."
+      "Description": "加入 NiteSec。"
     },
     "THE_BLACK_HAND": {
       "ID": "THE_BLACK_HAND",
       "Name": "I.I.I.I",
-      "Description": "Join The Black Hand."
+      "Description": "加入 The Black Hand。"
     },
     "BITRUNNERS": {
       "ID": "BITRUNNERS",
       "Name": "run4theh111z",
-      "Description": "Join the BitRunners."
+      "Description": "加入 BitRunners。"
     },
     "DAEDALUS": {
       "ID": "DAEDALUS",
       "Name": "fl1ght.exe",
-      "Description": "Join Daedalus."
+      "Description": "加入 Daedalus。"
     },
     "THE_COVENANT": {
       "ID": "THE_COVENANT",
       "Name": "The Covenant",
-      "Description": "Join The Covenant."
+      "Description": "加入 The Covenant。"
     },
     "ILLUMINATI": {
       "ID": "ILLUMINATI",
       "Name": "Illuminati",
-      "Description": "Join the Illuminati."
+      "Description": "加入 Illuminati。"
     },
     "BRUTESSH.EXE": {
       "ID": "BRUTESSH.EXE",
       "Name": "BruteSSH.exe",
-      "Description": "Acquire BruteSSH.exe"
+      "Description": "获得 BruteSSH.exe。"
     },
     "FTPCRACK.EXE": {
       "ID": "FTPCRACK.EXE",
       "Name": "FTPCrack.exe",
-      "Description": "Acquire FTPCrack.exe"
+      "Description": "获得 FTPCrack.exe。"
     },
     "RELAYSMTP.EXE": {
       "ID": "RELAYSMTP.EXE",
       "Name": "relaySMTP.exe",
-      "Description": "Acquire relaySMTP.exe"
+      "Description": "获得 relaySMTP.exe。"
     },
     "HTTPWORM.EXE": {
       "ID": "HTTPWORM.EXE",
       "Name": "HTTPWorm.exe",
-      "Description": "Acquire HTTPWorm.exe"
+      "Description": "获得 HTTPWorm.exe。"
     },
     "SQLINJECT.EXE": {
       "ID": "SQLINJECT.EXE",
       "Name": "SQLInject.exe",
-      "Description": "Acquire SQLInject.exe"
+      "Description": "获得 SQLInject.exe。"
     },
     "FORMULAS.EXE": {
       "ID": "FORMULAS.EXE",
       "Name": "Formulas.exe",
-      "Description": "Acquire Formulas.exe"
+      "Description": "获得 Formulas.exe。"
     },
     "SF1.1": {
       "ID": "SF1.1",
-      "Name": "Source Genesis",
-      "Description": "Acquire SF1.1"
+      "Name": "源文件创世纪",
+      "Description": "获得 SF1.1。"
     },
     "SF2.1": {
       "ID": "SF2.1",
-      "Name": "Rise of the Underworld",
-      "Description": "Acquire SF2.1"
+      "Name": "地下世界崛起",
+      "Description": "获得 SF2.1。"
     },
     "SF3.1": {
       "ID": "SF3.1",
-      "Name": "Corporatocracy",
-      "Description": "Acquire SF3.1"
+      "Name": "企业统治",
+      "Description": "获得 SF3.1。"
     },
     "SF4.1": {
       "ID": "SF4.1",
-      "Name": "The Singularity",
-      "Description": "Acquire SF4.1"
+      "Name": "奇点",
+      "Description": "获得 SF4.1。"
     },
     "SF5.1": {
       "ID": "SF5.1",
-      "Name": "Artificial Intelligence",
-      "Description": "Acquire SF5.1"
+      "Name": "人工智能",
+      "Description": "获得 SF5.1。"
     },
     "SF6.1": {
       "ID": "SF6.1",
       "Name": "Bladeburners",
-      "Description": "Acquire SF6.1"
+      "Description": "获得 SF6.1。"
     },
     "SF7.1": {
       "ID": "SF7.1",
       "Name": "Bladeburners 2079",
-      "Description": "Acquire SF7.1"
+      "Description": "获得 SF7.1。"
     },
     "SF8.1": {
       "ID": "SF8.1",
-      "Name": "Ghost of Wall Street",
-      "Description": "Acquire SF8.1"
+      "Name": "华尔街幽灵",
+      "Description": "获得 SF8.1。"
     },
     "SF9.1": {
       "ID": "SF9.1",
-      "Name": "Hacktocracy",
-      "Description": "Acquire SF9.1"
+      "Name": "黑客统治",
+      "Description": "获得 SF9.1。"
     },
     "SF10.1": {
       "ID": "SF10.1",
-      "Name": "Digital Carbon",
-      "Description": "Acquire SF10.1"
+      "Name": "数字碳基",
+      "Description": "获得 SF10.1。"
     },
     "SF11.1": {
       "ID": "SF11.1",
-      "Name": "The Big Crash",
-      "Description": "Acquire SF11.1"
+      "Name": "大崩溃",
+      "Description": "获得 SF11.1。"
     },
     "SF12.1": {
       "ID": "SF12.1",
-      "Name": "The Recursion",
-      "Description": "Acquire SF12.1"
+      "Name": "递归",
+      "Description": "获得 SF12.1。"
     },
     "SF13.1": {
       "ID": "SF13.1",
-      "Name": "They're lunatics",
-      "Description": "Acquire SF13.1"
+      "Name": "他们全是疯子",
+      "Description": "获得 SF13.1。"
     },
     "SF14.1": {
       "ID": "SF14.1",
-      "Name": "IPvGO Subnet Takeover",
-      "Description": "Acquire SF14.1"
+      "Name": "接管 IPvGO 子网",
+      "Description": "获得 SF14.1。"
     },
     "SF15.1": {
       "ID": "SF15.1",
-      "Name": "The Secrets of the Dark Net",
-      "Description": "Acquire SF15.1"
+      "Name": "暗网秘辛",
+      "Description": "获得 SF15.1。"
     },
     "MONEY_1Q": {
       "ID": "MONEY_1Q",
-      "Name": "Here comes the money!",
-      "Description": "Have $1Q (not $1q) on your home computer."
+      "Name": "有钱啦！",
+      "Description": "在你的家用电脑上拥有 $1Q（不是 $1q）。"
     },
     "MONEY_M1B": {
       "ID": "MONEY_M1B",
-      "Name": "Massive debt",
-      "Description": "Be $1b in debt."
+      "Name": "巨额负债",
+      "Description": "负债达到 $1b。"
     },
     "INSTALL_1": {
       "ID": "INSTALL_1",
-      "Name": "I never asked for this",
-      "Description": "Install your first augmentation."
+      "Name": "我从没要求过这个",
+      "Description": "安装你的第一个强化。"
     },
     "INSTALL_100": {
       "ID": "INSTALL_100",
-      "Name": "I asked for this",
-      "Description": "Have 100 augmentations installed at once."
+      "Name": "这是我要求的",
+      "Description": "同时安装 100 个强化。"
     },
     "QUEUE_40": {
       "ID": "QUEUE_40",
-      "Name": "It's time to install",
-      "Description": "Have 40 augmentations queued at once."
+      "Name": "该安装了",
+      "Description": "同时有 40 个强化在队列中等待安装。"
     },
     "HACKING_100000": {
       "ID": "HACKING_100000",
-      "Name": "Power Overwhelming",
-      "Description": "Achieve 100 000 hacking skill."
+      "Name": "无可匹敌的力量",
+      "Description": "达到 100 000 点黑客技能。"
     },
     "COMBAT_3000": {
       "ID": "COMBAT_3000",
-      "Name": "One punch man",
-      "Description": "Achieve 3000 in all combat stats."
+      "Name": "一拳超人",
+      "Description": "所有战斗属性达到 3000。"
     },
     "NEUROFLUX_255": {
       "ID": "NEUROFLUX_255",
-      "Name": "Neuroflux is love, Neuroflux is life",
-      "Description": "Install Neuroflux Governor level 255"
+      "Name": "Neuroflux 是爱，Neuroflux 是生命",
+      "Description": "安装 255 级 NeuroFlux Governor。"
     },
     "NS2": {
       "ID": "NS2",
-      "Name": "Maximum speed!",
-      "Description": "Write an ns2 script."
+      "Name": "极速！",
+      "Description": "编写一个 ns2 脚本。"
     },
     "FROZE": {
       "ID": "FROZE",
       "Name": "while(true);",
-      "Description": "Restart the game using the reload & kill all option because you froze it with an infinite loop."
+      "Description": "因为死循环让游戏卡死，使用“重新加载并终止所有脚本”选项重启游戏。"
     },
     "RUNNING_SCRIPTS_1000": {
       "ID": "RUNNING_SCRIPTS_1000",
-      "Name": "Need more real life ram",
-      "Description": "Run 1000 scripts simultaneously."
+      "Name": "需要更多现实内存",
+      "Description": "同时运行 1000 个脚本。"
     },
     "DRAIN_SERVER": {
       "ID": "DRAIN_SERVER",
-      "Name": "Big trouble",
-      "Description": "Drain a server of all its money."
+      "Name": "大麻烦",
+      "Description": "榨干一台服务器的全部资金。"
     },
     "MAX_RAM": {
       "ID": "MAX_RAM",
-      "Name": "Download more ram",
-      "Description": "Maximize your home computer ram."
+      "Name": "下载更多内存",
+      "Description": "将家用电脑内存升到最大。"
     },
     "MAX_CORES": {
       "ID": "MAX_CORES",
-      "Name": "Download more cores?",
-      "Description": "Maximize your home computer cores."
+      "Name": "下载更多核心？",
+      "Description": "将家用电脑核心数升到最大。"
     },
     "SCRIPTS_30": {
       "ID": "SCRIPTS_30",
-      "Name": "Thank you folders!",
-      "Description": "Have 30 scripts on your home computer."
+      "Name": "感谢文件夹！",
+      "Description": "在家用电脑上拥有 30 个脚本。"
     },
     "KARMA_1000000": {
       "ID": "KARMA_1000000",
-      "Name": "Wretched hive of scum and villainy",
-      "Description": "Reach -1m karma."
+      "Name": "藏污纳垢的贼窝",
+      "Description": "达到 -1m 业力。"
     },
     "STOCK_1q": {
       "ID": "STOCK_1q",
-      "Name": "Wolf of Wall Street",
-      "Description": "Make 1q on the stock market."
+      "Name": "华尔街之狼",
+      "Description": "在股票市场赚取 1q。"
     },
     "DISCOUNT": {
       "ID": "DISCOUNT",
-      "Name": "Discount!",
-      "Description": "Get a discount at Powerhouse Gym by backdooring their server."
+      "Name": "折扣！",
+      "Description": "通过给 Powerhouse Gym 的服务器安装后门，在 Powerhouse Gym 获得折扣。"
     },
     "SCRIPT_32GB": {
       "ID": "SCRIPT_32GB",
-      "Name": "You'll need upgrade for this one",
-      "Description": "Write a script that costs 32GB per thread."
+      "Name": "你需要升级才能跑这个",
+      "Description": "编写一个每线程占用 32GB 内存的脚本。"
     },
     "FIRST_HACKNET_NODE": {
       "ID": "FIRST_HACKNET_NODE",
-      "Name": "Free money!",
-      "Description": "Purchase your first hacknet node."
+      "Name": "免费的钱！",
+      "Description": "购买你的第一个 Hacknet 节点。"
     },
     "30_HACKNET_NODE": {
       "ID": "30_HACKNET_NODE",
-      "Name": "Big network",
-      "Description": "Have 30 hacknet nodes."
+      "Name": "大网络",
+      "Description": "拥有 30 个 Hacknet 节点。"
     },
     "MAX_HACKNET_NODE": {
       "ID": "MAX_HACKNET_NODE",
-      "Name": "That's the limit",
-      "Description": "Maximize a hacknet node."
+      "Name": "到顶了",
+      "Description": "将一个 Hacknet 节点升到满级。"
     },
     "HACKNET_NODE_10M": {
       "ID": "HACKNET_NODE_10M",
-      "Name": "The original hacker",
-      "Description": "Make 10m from hacknet nodes."
+      "Name": "初代黑客",
+      "Description": "通过 Hacknet 节点赚取 10m。"
     },
     "REPUTATION_10M": {
       "ID": "REPUTATION_10M",
-      "Name": "Well liked",
-      "Description": "Reach 10m reputation with a faction."
+      "Name": "广受欢迎",
+      "Description": "在某派系达到 10m 声望。"
     },
     "DONATION": {
       "ID": "DONATION",
-      "Name": "Donate!",
-      "Description": "Unlock donations with a faction."
+      "Name": "捐赠！",
+      "Description": "解锁对某派系的捐赠功能。"
     },
     "TRAVEL": {
       "ID": "TRAVEL",
-      "Name": "World explorer",
-      "Description": "Travel anywhere."
+      "Name": "世界探险家",
+      "Description": "前往任意地方旅行。"
     },
     "WORKOUT": {
       "ID": "WORKOUT",
-      "Name": "Gains!",
-      "Description": "Workout at a gym."
+      "Name": "增肌！",
+      "Description": "在健身房锻炼。"
     },
     "TOR": {
       "ID": "TOR",
-      "Name": "The Onion Network",
-      "Description": "Purchase the TOR router."
+      "Name": "洋葱网络",
+      "Description": "购买 TOR 路由器。"
     },
     "HOSPITALIZED": {
       "ID": "HOSPITALIZED",
-      "Name": "Ouch!",
-      "Description": "Go to the hospital."
+      "Name": "哎哟！",
+      "Description": "去医院。"
     },
     "GANG": {
       "ID": "GANG",
-      "Name": "Gangster",
-      "Description": "Form a gang."
+      "Name": "黑帮分子",
+      "Description": "组建一个帮派。"
     },
     "FULL_GANG": {
       "ID": "FULL_GANG",
-      "Name": "Don",
-      "Description": "Recruit all gang members."
+      "Name": "老大",
+      "Description": "招募全部帮派成员。"
     },
     "GANG_TERRITORY": {
       "ID": "GANG_TERRITORY",
-      "Name": "Stay out of my territory",
-      "Description": "Have 100% of the territory."
+      "Name": "别踏进我的地盘",
+      "Description": "拥有 100% 的地盘。"
     },
     "GANG_MEMBER_POWER": {
       "ID": "GANG_MEMBER_POWER",
-      "Name": "One punch guy",
-      "Description": "Have a gang member with 10 000 in 1 skill."
+      "Name": "一拳小子",
+      "Description": "让一名帮派成员的某项技能达到 10 000。"
     },
     "CORPORATION": {
       "ID": "CORPORATION",
-      "Name": "A small 150b loan",
-      "Description": "Create a corporation."
+      "Name": "一笔小小的 150b 贷款",
+      "Description": "创建一家企业。"
     },
     "CORPORATION_BRIBE": {
       "ID": "CORPORATION_BRIBE",
-      "Name": "Lobbying is great!",
-      "Description": "Lower your tribute through lobbying."
+      "Name": "游说真棒！",
+      "Description": "通过游说降低你的贡金。"
     },
     "CORPORATION_PROD_1000": {
       "ID": "CORPORATION_PROD_1000",
-      "Name": "Streamlined manufacturing",
-      "Description": "Have a division with a production multiplier of 1000."
+      "Name": "精益制造",
+      "Description": "让某个部门的生产倍率达到 1000。"
     },
     "CORPORATION_EMPLOYEE_3000": {
       "ID": "CORPORATION_EMPLOYEE_3000",
-      "Name": "Small town",
-      "Description": "Have a division with 3000 employees."
+      "Name": "小镇",
+      "Description": "让某个部门拥有 3000 名员工。"
     },
     "CORPORATION_REAL_ESTATE": {
       "ID": "CORPORATION_REAL_ESTATE",
-      "Name": "Own the land",
-      "Description": "Expand to the Real Estate division."
+      "Name": "拥有土地",
+      "Description": "扩展到房地产部门。"
     },
     "INTELLIGENCE_255": {
       "ID": "INTELLIGENCE_255",
-      "Name": "Smart!",
-      "Description": "Reach intelligence level 255."
+      "Name": "聪明！",
+      "Description": "达到 255 级智力。"
     },
     "BLADEBURNER_DIVISION": {
       "ID": "BLADEBURNER_DIVISION",
       "Name": "Bladeburners",
-      "Description": "Join the Bladeburner division."
+      "Description": "加入 Bladeburner 部门。"
     },
     "BLADEBURNER_OVERCLOCK": {
       "ID": "BLADEBURNER_OVERCLOCK",
-      "Name": "Overclock!",
-      "Description": "Reach maximum level of Overclock."
+      "Name": "超频！",
+      "Description": "将 Overclock 升到最高等级。"
     },
     "BLADEBURNER_UNSPENT_100000": {
       "ID": "BLADEBURNER_UNSPENT_100000",
-      "Name": "You should really spend those...",
-      "Description": "Have 100 000 unspent Bladeburner skill points."
+      "Name": "你真该把这些点数花掉……",
+      "Description": "拥有 100 000 点未使用的 Bladeburner 技能点。"
     },
     "4S": {
       "ID": "4S",
       "Name": "4S",
-      "Description": "Purchase the 4S market data."
+      "Description": "购买 4S 市场数据。"
     },
     "FIRST_HACKNET_SERVER": {
       "ID": "FIRST_HACKNET_SERVER",
-      "Name": "The improved hacker",
-      "Description": "Purchase your first hacknet server."
+      "Name": "进阶黑客",
+      "Description": "购买你的第一台 Hacknet 服务器。"
     },
     "ALL_HACKNET_SERVER": {
       "ID": "ALL_HACKNET_SERVER",
-      "Name": "Full network",
-      "Description": "Buy all hacknet servers."
+      "Name": "完整网络",
+      "Description": "购买所有 Hacknet 服务器。"
     },
     "MAX_HACKNET_SERVER": {
       "ID": "MAX_HACKNET_SERVER",
-      "Name": "That's the new limit",
-      "Description": "Maximize a hacknet server."
+      "Name": "新的上限",
+      "Description": "将一台 Hacknet 服务器升到满级。"
     },
     "HACKNET_SERVER_1B": {
       "ID": "HACKNET_SERVER_1B",
-      "Name": "Not passive anymore",
-      "Description": "Make $1b with hacknet servers."
+      "Name": "不再被动",
+      "Description": "通过 Hacknet 服务器赚取 $1b。"
     },
     "MAX_CACHE": {
       "ID": "MAX_CACHE",
-      "Name": "What a waste",
-      "Description": "Cap your hashes."
+      "Name": "真是浪费",
+      "Description": "将哈希存满上限。"
     },
     "SLEEVE_8": {
       "ID": "SLEEVE_8",
-      "Name": "You and what army?",
-      "Description": "Acquire all 8 sleeves."
+      "Name": "你和哪支军队？",
+      "Description": "获得全部 8 个分身。"
     },
     "INDECISIVE": {
       "ID": "INDECISIVE",
-      "Name": "Too many options",
-      "Description": "Spend 1h straight on the BitVerse."
+      "Name": "选项太多",
+      "Description": "在 BitVerse 中连续停留 1 小时。"
     },
     "FAST_BN": {
       "ID": "FAST_BN",
-      "Name": "Speed demon",
-      "Description": "Destroy a BitNode in under 2 days."
+      "Name": "速度恶魔",
+      "Description": "在 2 天内摧毁一个 BitNode。"
     },
     "BN_DESTROYER": {
       "ID": "BN_DESTROYER",
-      "Name": "More BitNodes, please!",
-      "Description": "Reach SF x.3 in each BitNode."
+      "Name": "请再来更多 BitNode！",
+      "Description": "在每个 BitNode 中达到源文件 x.3。"
     },
     "IPVGO_ANTICHEAT": {
       "ID": "IPVGO_ANTICHEAT",
-      "Name": "IPvGO anticheat",
-      "Description": "Fail to cheat an IPvGO game and be ejected from the subnet."
+      "Name": "IPvGO 反作弊",
+      "Description": "在 IPvGO 对局中作弊失败并被逐出子网。"
     },
     "IPVGO_WINNING_STREAK": {
       "ID": "IPVGO_WINNING_STREAK",
-      "Name": "Ten Steps Ahead",
-      "Description": "Get a winning streak of 10 against Illuminati."
+      "Name": "领先十步",
+      "Description": "对 Illuminati 取得 10 连胜。"
     },
     "DARKNET_BACKDOOR": {
       "ID": "DARKNET_BACKDOOR",
-      "Name": "Make your Own Network",
-      "Description": "Install a backdoor on 50 or more darknet servers at once."
+      "Name": "打造自己的网络",
+      "Description": "同时为 50 台或更多暗网服务器安装后门。"
     },
     "DARKNET_DEPTHS": {
       "ID": "DARKNET_DEPTHS",
-      "Name": "Into the Depths",
-      "Description": "Install the augment from the deepest server."
+      "Name": "深入底层",
+      "Description": "安装来自最深服务器的强化。"
     },
     "CHALLENGE_BN1": {
       "ID": "CHALLENGE_BN1",
-      "Name": "BN1: Challenge",
-      "Description": "Destroy BN1 with at most 128GB and 1 core."
+      "Name": "BN1：挑战",
+      "Description": "在最多 128GB 内存和 1 核心的条件下摧毁 BN1。"
     },
     "CHALLENGE_BN2": {
       "ID": "CHALLENGE_BN2",
-      "Name": "BN2: Challenge",
-      "Description": "Destroy BN2 without forming a gang."
+      "Name": "BN2：挑战",
+      "Description": "在不组建帮派的情况下摧毁 BN2。"
     },
     "CHALLENGE_BN3": {
       "ID": "CHALLENGE_BN3",
-      "Name": "BN3: Challenge",
-      "Description": "Destroy BN3 without creating a corporation."
+      "Name": "BN3：挑战",
+      "Description": "在不创建企业的情况下摧毁 BN3。"
     },
     "CHALLENGE_BN6": {
       "ID": "CHALLENGE_BN6",
-      "Name": "BN6: Challenge",
-      "Description": "Destroy BN6 without joining the Bladeburner division."
+      "Name": "BN6：挑战",
+      "Description": "在不加入 Bladeburner 部门的情况下摧毁 BN6。"
     },
     "CHALLENGE_BN7": {
       "ID": "CHALLENGE_BN7",
-      "Name": "BN7: Challenge",
-      "Description": "Destroy BN7 without joining the Bladeburner division."
+      "Name": "BN7：挑战",
+      "Description": "在不加入 Bladeburner 部门的情况下摧毁 BN7。"
     },
     "CHALLENGE_BN8": {
       "ID": "CHALLENGE_BN8",
-      "Name": "BN8: Challenge",
-      "Description": "Destroy BN8 without purchasing the 4S market data."
+      "Name": "BN8：挑战",
+      "Description": "在不购买 4S 市场数据的情况下摧毁 BN8。"
     },
     "CHALLENGE_BN9": {
       "ID": "CHALLENGE_BN9",
-      "Name": "BN9: Challenge",
-      "Description": "Destroy BN9 without converting hashes from hacknet servers into money or using hacknet nodes."
+      "Name": "BN9：挑战",
+      "Description": "在不将 Hacknet 服务器的哈希转换为资金或使用 Hacknet 节点的情况下摧毁 BN9。"
     },
     "CHALLENGE_BN10": {
       "ID": "CHALLENGE_BN10",
-      "Name": "BN10: Challenge",
-      "Description": "Destroy BN10 without using sleeves."
+      "Name": "BN10：挑战",
+      "Description": "在不使用分身的情况下摧毁 BN10。"
     },
     "CHALLENGE_BN12": {
       "ID": "CHALLENGE_BN12",
-      "Name": "BN12: Challenge",
-      "Description": "Destroy BN12 50 times."
+      "Name": "BN12：挑战",
+      "Description": "摧毁 BN12 50 次。"
     },
     "CHALLENGE_BN13": {
       "ID": "CHALLENGE_BN13",
-      "Name": "BN13: Challenge",
-      "Description": "Complete BN13 without Stanek's Gift."
+      "Name": "BN13：挑战",
+      "Description": "在不使用 Stanek 的礼物的情况下完成 BN13。"
     },
     "CHALLENGE_BN14": {
       "ID": "CHALLENGE_BN14",
-      "Name": "BN14: Challenge",
-      "Description": "Destroy BN14 without making a move or cheating via IPvGO APIs."
+      "Name": "BN14：挑战",
+      "Description": "在不落子或通过 IPvGO API 作弊的情况下摧毁 BN14。"
     },
     "CHALLENGE_BN15": {
       "ID": "CHALLENGE_BN15",
-      "Name": "BN15: Challenge",
-      "Description": "Complete BN15 without ever calling dnet.heartbleed."
+      "Name": "BN15：挑战",
+      "Description": "在不调用 dnet.heartbleed 的情况下完成 BN15。"
     },
     "BYPASS": {
       "ID": "BYPASS",
-      "Name": "Exploit: bypass",
-      "Description": "Circumventing the ram cost of document."
+      "Name": "漏洞利用：绕过",
+      "Description": "绕过 document 的 RAM 消耗。"
     },
     "PROTOTYPETAMPERING": {
       "ID": "PROTOTYPETAMPERING",
-      "Name": "Exploit: prototype tampering",
-      "Description": "Tamper with the Numbers prototype."
+      "Name": "漏洞利用：原型篡改",
+      "Description": "篡改 Numbers 原型。"
     },
     "UNCLICKABLE": {
       "ID": "UNCLICKABLE",
-      "Name": "Exploit: unclickable",
-      "Description": "Click the unclickable."
+      "Name": "漏洞利用：不可点击",
+      "Description": "点击那个无法点击的东西。"
     },
     "UNDOCUMENTEDFUNCTIONCALL": {
       "ID": "UNDOCUMENTEDFUNCTIONCALL",
-      "Name": "Exploit: undocumented",
-      "Description": "Call the undocumented function."
+      "Name": "漏洞利用：未公开函数",
+      "Description": "调用未公开的函数。"
     },
     "TIMECOMPRESSION": {
       "ID": "TIMECOMPRESSION",
-      "Name": "Exploit: time compression",
-      "Description": "Compress time."
+      "Name": "漏洞利用：时间压缩",
+      "Description": "压缩时间。"
     },
     "REALITYALTERATION": {
       "ID": "REALITYALTERATION",
-      "Name": "Exploit: reality alteration",
-      "Description": "Alter reality."
+      "Name": "漏洞利用：现实改写",
+      "Description": "改变现实。"
     },
     "N00DLES": {
       "ID": "N00DLES",
-      "Name": "Exploit: noodles",
-      "Description": "Harness the power of the noodles."
+      "Name": "漏洞利用：面条",
+      "Description": "驾驭面条的力量。"
     },
     "EDITSAVEFILE": {
       "ID": "EDITSAVEFILE",
-      "Name": "Exploit: edit",
-      "Description": "Edit your savefile."
+      "Name": "漏洞利用：编辑存档",
+      "Description": "编辑你的存档文件。"
     },
     "UNACHIEVABLE": {
       "ID": "UNACHIEVABLE",
-      "Name": "UNACHIEVABLE",
-      "Description": "This achievement cannot be unlocked."
+      "Name": "无法达成",
+      "Description": "这个成就不可能解锁。"
     },
     "DEVMENU": {
       "ID": "DEVMENU",
-      "Name": "Exploit: you're not meant to access this",
-      "Description": "Open the dev menu."
+      "Name": "漏洞利用：你不该访问这个",
+      "Description": "打开开发者菜单。"
     },
     "RAINBOW": {
       "ID": "RAINBOW",
-      "Name": "Exploit: rainbow",
-      "Description": "Make good use of the rainbow."
+      "Name": "漏洞利用：彩虹",
+      "Description": "好好利用彩虹。"
     },
     "TRUE_RECURSION": {
       "ID": "TRUE_RECURSION",
-      "Name": "Exploit: true recursion",
-      "Description": "Beat BN1 in megabyteburner 2000."
+      "Name": "漏洞利用：真正的递归",
+      "Description": "在 megabyteburner 2000 中击败 BN1。"
     },
     "THE_VOID": {
       "ID": "THE_VOID",
-      "Name": "The Void",
-      "Description": "Visit The Void"
+      "Name": "虚空",
+      "Description": "访问虚空。"
     }
   }
 }

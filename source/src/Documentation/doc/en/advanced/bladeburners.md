@@ -1,46 +1,45 @@
 # Bladeburners
 
-Bladeburner divisions were created internationally in the mid-21st century. Tasked with monitoring and "managing" rogue Synthoids, which may have blended into society and are sometimes considered a threat, working for Bladeburners gives access to powerful enhancements and a goal of destroying [BitNodes](bitnodes.md) by operating against increasingly strong Synthoid opposition.
+Bladeburner 部门于 21 世纪中叶在国际范围内成立。它们负责监视并“管理”失控的合成人——这些合成人可能已混入社会，有时被视为威胁。为 Bladeburner 工作可以解锁强大的强化，并以摧毁 [BitNode](bitnodes.md) 为目标，与越来越强的合成人对抗。
 
-## Bladeburner Skills:
+## Bladeburner 技能：
 
-Designed to improve a human agent's capabilities beyond their natural limits, Bladeburner skills add a persistent bonus while in the [BitNode](bitnodes.md) where they were purchased. Bladeburner skills are purchased with Bladeburner skill points, not money. There is no limit on the skills level, except for "Overclock" which can only reach level 90. Each individual skill will become more expensive as you level it up. Each skill level is additive, however different skills' effects are multiplicative.
+Bladeburner 技能旨在让人类特工的能力超越其自然极限，在购买技能的 [BitNode](bitnodes.md) 中提供永久加成。Bladeburner 技能使用 Bladeburner 技能点购买，而不是金钱。技能等级没有上限，但“Overclock”例外，它最高只能达到 90 级。每项技能在升级时都会变得更昂贵。每个技能等级的加成是相加的，但不同技能之间的效果是相乘的。
 
-## Faction and Rank:
+## 派系与等级：
 
-Bladeburners also offer unique [Augmentations](../basic/augmentations.md) and a [Faction](factions.md) invite to agents who "put in the work" to gain a small amount of rank. While Bladeburner rank and skill points persist after any augmentation installs, faction reputation will be reset. Bladeburner faction reputation can only be gained through Bladeburner actions.
+Bladeburners 还向“付出努力”积累少量等级的成员提供独特的 [强化](../basic/augmentations.md) 以及 [派系](factions.md) 邀请。虽然 Bladeburner 等级和技能点在安装任何强化后都会保留，但派系声望会被重置。Bladeburner 派系声望只能通过 Bladeburner 行动获得。
 
-## Team members
+## 团队成员
 
-You can recruit team members via the "Recruitment" action in the General tab. [Sleeves](../advanced/sleeves.md) can also perform this action.
-The more team members you have, the easier it will be to complete the task successfully. Team members increase your success chance in Operations and
-BlackOps, but they will also die no matter if you fail or succeed in the task. Note that, the more team members you have, the more difficult it is to recruit them.
+你可以通过“General”标签页中的“Recruitment”行动招募团队成员。[分身](../advanced/sleeves.md) 也可以执行该行动。
+你的团队成员越多，成功完成任务就越容易。团队成员会提高你在行动（Operations）和
+黑色行动（BlackOps）中的成功几率，但无论任务失败还是成功，他们都会死亡。注意，团队成员越多，招募他们就越困难。
 
-## Distribution
+## 分配（Distribution）
 
-### General
+### 常规（General）
 
-Here you will find basic activities that can improve your stats and gain you rank. From here, you can recruit members, train, recover HP and take
-some minor contracts to gain rank. You should train your stats first before attempting any of the other activities.
+这里有能够提升属性并获得等级的基础活动。你可以在这里招募成员、训练、恢复 HP，以及接受一些小型合约来获得等级。在尝试任何其他活动之前，你应该先训练自己的属性。
 
-### Contracts
+### 合约（Contracts）
 
-Contracts are a basic way to increase your rank and gain money. Contracts will level up as you succeed and make you lose HP if you fail them.
-The higher the level, the more rank, experience and money you will gain, but the difficulty will also increase. [Sleeves](../advanced/sleeves.md) can also take
-contracts.
+合约是提高等级和赚钱的基础方式。成功完成合约会使合约升级，失败则会损失 HP。
+合约等级越高，获得的等级、经验和金钱就越多，但难度也会增加。[分身](../advanced/sleeves.md) 也可以接受
+合约。
 
-### Operations
+### 行动（Operations）
 
-Operations are harder and more punishing than contracts, but are also more rewarding. Failing an Operation will have the same effects but on a higher scale as failing a contract, but it will also reduce your rank. Similarly, succeeding an Operation will earn you more rank and more experience than Contracts. Operations do not earn money.
-For Operations you may use a team. See the team section above for more detailed information.
+行动比合约更难、惩罚更重，但回报也更高。行动失败的效果与合约失败相同，只是规模更大，并且还会降低你的等级。同样，成功完成行动比完成合约获得更多等级和经验。行动不会赚钱。
+行动可以使用团队。详见上方的团队部分。
 
-### Black Operations
+### 黑色行动（Black Operations）
 
-Black Operations (BlackOps) are special, one-time covert operations. Each BlackOp must be unlocked successively by completing the one before it.
-Failing a BlackOp will incur heavy HP and rank losses.
+黑色行动（BlackOps）是特殊的一次性秘密行动。每个黑色行动都必须依次完成前一个才能解锁。
+黑色行动失败会造成大量 HP 和等级损失。
 
-**You must complete all the BlackOps in order to destroy the World Daemon.**
+**你必须按顺序完成所有黑色行动，才能摧毁世界守护进程（World Daemon）。**
 
-## Sleeves and Bladeburner
+## 分身与 Bladeburner
 
-[Sleeves](../advanced/sleeves.md) can perform various bladeburner actions. They are able to do all the "General" tab actions, Infiltrate Synthoids (generate more contracts and operations), support the main sleeve (bonus to your bladeburner work) and take on contracts (as if it were you).
+[分身](../advanced/sleeves.md) 可以执行各种 Bladeburner 行动。它们能够执行“General”标签页中的所有行动、渗透合成人（生成更多合约和行动）、支援主分身（为你的 Bladeburner 工作提供加成），以及承接合约（就像你本人一样）。

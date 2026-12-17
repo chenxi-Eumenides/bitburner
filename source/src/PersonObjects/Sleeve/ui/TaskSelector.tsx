@@ -22,7 +22,7 @@ import { getRecordKeys } from "../../../Types/Record";
 
 const universitySelectorOptions = Object.values(UniversityClassType);
 
-const gymSelectorOptions: string[] = ["Train Strength", "Train Defense", "Train Dexterity", "Train Agility"];
+const gymSelectorOptions: string[] = ["训练力量", "训练防御", "训练灵巧", "训练敏捷"];
 
 const bladeburnerSelectorOptions: string[] = [
   BladeburnerGeneralActionName.Training,
@@ -115,26 +115,26 @@ function possibleContracts(sleeve: Sleeve): BladeburnerContractName[] | ["------
 
 const tasks: {
   [key: string]: undefined | ((sleeve: Sleeve) => ITaskDetails);
-  ["Idle"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Work for Company"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Work for Faction"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Commit Crime"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Take University Course"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Workout at Gym"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Perform Bladeburner Actions"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Shock Recovery"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Synchronize"]: (sleeve: Sleeve) => ITaskDetails;
+  ["空闲"]: (sleeve: Sleeve) => ITaskDetails;
+  ["为公司工作"]: (sleeve: Sleeve) => ITaskDetails;
+  ["为派系工作"]: (sleeve: Sleeve) => ITaskDetails;
+  ["犯罪"]: (sleeve: Sleeve) => ITaskDetails;
+  ["上大学课程"]: (sleeve: Sleeve) => ITaskDetails;
+  ["健身房锻炼"]: (sleeve: Sleeve) => ITaskDetails;
+  ["执行 Bladeburner 行动"]: (sleeve: Sleeve) => ITaskDetails;
+  ["震荡恢复"]: (sleeve: Sleeve) => ITaskDetails;
+  ["同步"]: (sleeve: Sleeve) => ITaskDetails;
 } = {
-  Idle: (): ITaskDetails => {
+  空闲: (): ITaskDetails => {
     return { first: ["------"], second: () => ["------"] };
   },
-  "Work for Company": (sleeve: Sleeve): ITaskDetails => {
+  "为公司工作": (sleeve: Sleeve): ITaskDetails => {
     let jobs = possibleJobs(sleeve);
 
     if (jobs.length === 0) jobs = ["------"];
     return { first: jobs, second: () => ["------"] };
   },
-  "Work for Faction": (sleeve: Sleeve): ITaskDetails => {
+  "为派系工作": (sleeve: Sleeve): ITaskDetails => {
     let factions = possibleFactions(sleeve);
     if (factions.length === 0) factions = ["------"];
 
@@ -146,22 +146,22 @@ const tasks: {
         const facInfo = faction.getInfo();
         const options: string[] = [];
         if (facInfo.offerHackingWork) {
-          options.push("Hacking Contracts");
+          options.push("黑客合同");
         }
         if (facInfo.offerFieldWork) {
-          options.push("Field Work");
+          options.push("外勤工作");
         }
         if (facInfo.offerSecurityWork) {
-          options.push("Security Work");
+          options.push("安保工作");
         }
         return options;
       },
     };
   },
-  "Commit Crime": (): ITaskDetails => {
+  "犯罪": (): ITaskDetails => {
     return { first: Object.keys(Crimes), second: () => ["------"] };
   },
-  "Take University Course": (sleeve: Sleeve): ITaskDetails => {
+  "上大学课程": (sleeve: Sleeve): ITaskDetails => {
     let universities: string[] = [];
     switch (sleeve.city) {
       case CityName.Aevum:
@@ -174,13 +174,13 @@ const tasks: {
         universities = [LocationName.VolhavenZBInstituteOfTechnology];
         break;
       default:
-        universities = ["No university available in city!"];
+        universities = ["该城市没有可用的大学！"];
         break;
     }
 
     return { first: universitySelectorOptions, second: () => universities };
   },
-  "Workout at Gym": (sleeve: Sleeve): ITaskDetails => {
+  "健身房锻炼": (sleeve: Sleeve): ITaskDetails => {
     let gyms: string[] = [];
     switch (sleeve.city) {
       case CityName.Aevum:
@@ -193,13 +193,13 @@ const tasks: {
         gyms = [LocationName.VolhavenMilleniumFitnessGym];
         break;
       default:
-        gyms = ["No gym available in city!"];
+        gyms = ["该城市没有可用的健身房！"];
         break;
     }
 
     return { first: gymSelectorOptions, second: () => gyms };
   },
-  "Perform Bladeburner Actions": (sleeve: Sleeve): ITaskDetails => {
+  "执行 Bladeburner 行动": (sleeve: Sleeve): ITaskDetails => {
     const contracts = possibleContracts(sleeve);
     const isContractsUnavailable = contracts.length === 1 && contracts[0] === "------";
     const availableOptions = isContractsUnavailable
@@ -217,25 +217,25 @@ const tasks: {
       },
     };
   },
-  "Shock Recovery": (): ITaskDetails => {
+  "震荡恢复": (): ITaskDetails => {
     return { first: ["------"], second: () => ["------"] };
   },
-  Synchronize: (): ITaskDetails => {
+  同步: (): ITaskDetails => {
     return { first: ["------"], second: () => ["------"] };
   },
 };
 
 const canDo = {
-  Idle: () => true,
-  "Work for Company": (sleeve: Sleeve) => possibleJobs(sleeve).length > 0,
-  "Work for Faction": (sleeve: Sleeve) => possibleFactions(sleeve).length > 0,
-  "Commit Crime": () => true,
-  "Take University Course": (sleeve: Sleeve) =>
+  空闲: () => true,
+  "为公司工作": (sleeve: Sleeve) => possibleJobs(sleeve).length > 0,
+  "为派系工作": (sleeve: Sleeve) => possibleFactions(sleeve).length > 0,
+  "犯罪": () => true,
+  "上大学课程": (sleeve: Sleeve) =>
     [CityName.Aevum, CityName.Sector12, CityName.Volhaven].includes(sleeve.city),
-  "Workout at Gym": (sleeve: Sleeve) => [CityName.Aevum, CityName.Sector12, CityName.Volhaven].includes(sleeve.city),
-  "Perform Bladeburner Actions": () => !!Player.bladeburner,
-  "Shock Recovery": (sleeve: Sleeve) => sleeve.shock > 0,
-  Synchronize: (sleeve: Sleeve) => sleeve.sync < 100,
+  "健身房锻炼": (sleeve: Sleeve) => [CityName.Aevum, CityName.Sector12, CityName.Volhaven].includes(sleeve.city),
+  "执行 Bladeburner 行动": () => !!Player.bladeburner,
+  "震荡恢复": (sleeve: Sleeve) => sleeve.shock > 0,
+  同步: (sleeve: Sleeve) => sleeve.sync < 100,
 } as const;
 
 export function TaskSelector(props: IProps): React.ReactElement {

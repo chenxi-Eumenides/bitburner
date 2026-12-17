@@ -174,7 +174,7 @@ export function GameRoot(): React.ReactElement {
       // Reloading the page afterwards is a pure browser lifecycle action.
       const result = tryAction("game.killAllScripts");
       if (!result.ok) {
-        exceptionAlert(new Error(result.error ?? "Failed to kill all scripts"));
+        exceptionAlert(new Error(result.error ?? "终止所有脚本失败"));
         return;
       }
       setTimeout(() => htmlLocation.reload(), 0);
@@ -269,11 +269,11 @@ export function GameRoot(): React.ReactElement {
   }, [pageWithContext.page]);
 
   function softReset(): void {
-    dialogBoxCreate("Soft Reset!");
+    dialogBoxCreate("软重置！");
     if (IS_CLIENT) {
       const result = tryAction("game.installAugmentations", [true]);
       if (!result.ok) {
-        exceptionAlert(new Error(result.error ?? "Soft Reset failed"));
+        exceptionAlert(new Error(result.error ?? "软重置失败"));
         return;
       }
       // UI-only cleanup: close stale tail windows (the original prestige path
@@ -286,7 +286,7 @@ export function GameRoot(): React.ReactElement {
     Router.toPage(Page.Terminal);
   }
 
-  let mainPage = <Typography>Cannot load</Typography>;
+  let mainPage = <Typography>无法加载</Typography>;
   let withSidebar = true;
   const hidePopups = Router.hidingMessages();
   let bypassGame = false;
@@ -438,7 +438,7 @@ export function GameRoot(): React.ReactElement {
             if (IS_CLIENT) {
               const result = tryAction("game.reactivateTutorial");
               if (!result.ok) {
-                exceptionAlert(new Error(result.error ?? "Failed to reactivate tutorial"));
+                exceptionAlert(new Error(result.error ?? "重新激活教程失败"));
                 return;
               }
             } else {

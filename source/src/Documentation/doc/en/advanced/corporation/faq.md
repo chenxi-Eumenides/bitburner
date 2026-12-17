@@ -1,226 +1,226 @@
-# FAQ
+# 常见问题
 
-#### What is a corporation good for?
+#### 企业有什么用处？
 
-Generating ridiculously massive income. With this income, you can buy whatever you want, e.g., augmentations or bribing factions for reputation.
+产生高得离谱的收入。有了这些收入，你可以想买什么就买什么，例如强化，或者贿赂派系换取声望。
 
-#### How many investment rounds should I take?
+#### 我应该接受多少轮投资？
 
-There are 4 rounds, and you should take all of them. Investment funds greatly boost your corporation development. Your corporation won't be able to reach its full potential in a reasonable time without them.
+共有 4 轮，你应该全部接受。投资资金会大幅推动企业发展。没有这些资金，你的企业无法在合理时间内发挥全部潜力。
 
-#### Investors take too many shares. Can I buy them back later?
+#### 投资者拿走的股份太多了，之后能回购吗？
 
-No.
+不能。
 
-#### The government takes too many shares when I use the "Seed money" option. Can I buy them back later?
+#### 使用“Seed money”选项时政府拿走了太多股份，之后能回购吗？
 
-No.
+不能。
 
-#### Why can I not buy back my shares?
+#### 为什么我不能回购自己的股份？
 
-You can buy back shares that were issued. Shares that were given to the government (when you use seed money) and investors (when you take investment offers) cannot be bought back.
+你可以回购已发行的股份。政府持有的股份（使用启动资金时）和投资者持有的股份（接受投资报价时）无法回购。
 
-You always have total control over your corporation, so you don't have to worry about "ownership". When your profit hits exponential growth, the share percentage means nothing. If your corporation's profit is 1e90/s and you only have 1% shares, you still get 1e88/s.
+你始终完全控制你的企业，因此不必担心“所有权”。当利润进入指数增长后，股份比例毫无意义。如果你的企业利润是 1e90/s，而你只持有 1% 的股份，你仍然能获得 1e88/s。
 
-#### My corporation generates profit. Why does my money not increase?
+#### 我的企业在赚钱，为什么我的钱没有增加？
 
-Go public and set a dividend.
+上市并设置股息。
 
-#### How many shares should I issue?
+#### 我应该发行多少股份？
 
 0
 
-#### Why is my "earnings as a shareholder" lower than my calculation ("Dividends per share" \* "Owned Stock Shares")?
+#### 为什么我的“作为股东的收益”低于我的计算值（“每股股息” \* “持有的股份”）？
 
-Your dividend is negatively affected by a penalty modifier called "tribute modifier". `ShadyAccounting` and `GovernmentPartnership` reduce this penalty modifier. Check this [section](./financial-statement.md) for details.
+你的股息会受到一种名为“tribute modifier”的惩罚修正影响。`ShadyAccounting` 和 `GovernmentPartnership` 可以降低这个惩罚修正。详情请查看这一[节](./financial-statement.md)。
 
-#### All corporation APIs require too much RAM. How do I deal with it?
+#### 所有企业 API 占用的 RAM 太多了，怎么办？
 
-Earn money by any normal means: hacking, committing crimes, cheating in the casino, etc. There is also another way:
+通过任何正常方式赚钱：入侵、犯罪、在赌场作弊等。还有另一种办法：
 
-- Follow the [advice](./general-advice.md) on round 1, but at the end, do not accept the investment offer.
-- Go public immediately.
-- Sell all your shares immediately.
-- Sell the CEO position and start a new corporation.
+- 按照第 1 轮的[建议](./general-advice.md)操作，但最后不要接受投资报价。
+- 立即上市。
+- 立即卖掉你所有的股份。
+- 卖掉 CEO 职位并创建新企业。
 
-Also note that you don't have to do everything in one script. You can make smaller scripts that do less and use fewer APIs to keep the RAM usage down, and use `run()` to chain them together.
+另外注意，你不必在一个脚本中完成所有事情。你可以写更小的脚本，做更少的事并使用更少的 API 来降低 RAM 占用，再用 `run()` 把它们串起来。
 
-#### Why can I not create a corporation with the government's seed money ("Use seed money")?
+#### 为什么我不能用政府的启动资金创建企业（“Use seed money”）？
 
-That option is only available in BN3.
+该选项仅在 BN3 中可用。
 
-#### Can I sell my corporation via API?
+#### 能通过 API 卖掉我的企业吗？
 
-No.
+不能。
 
-#### Can I transfer my (personal) money to the corporation's funds?
+#### 我能把（个人）资金转到企业的资金里吗？
 
-No. However, with SF9, you can sell hashes for corporation funds or RP.
+不能。不过，拥有 SF9 时，你可以用哈希换取企业资金或 RP。
 
-#### Why can I not bribe factions for reputations? What's the exchange rate?
+#### 为什么我不能贿赂派系换取声望？兑换比例是多少？
 
-Your corporation's valuation must be at least 100e12 to bribe. Exchange rate: 1e9/reputation.
+企业的估值至少达到 100e12 才能贿赂。兑换比例：1e9/声望。
 
-#### What's the maximum number of divisions?
+#### 部门数量上限是多少？
 
-In BN3, it's 20.
+在 BN3 中是 20。
 
-#### Why does my division not produce anything?
+#### 为什么我的部门什么都不生产？
 
-Check these things:
+检查这些事项：
 
-- Have at least 1 employee in Operations or Engineer
-- Have enough storage space. Warehouse congestion is a common problem.
+- Operations 或 Engineer 职位上至少有 1 名员工
+- 有足够的仓储空间。仓库拥堵是常见问题。
 
-#### Which industry should I focus on?
+#### 我应该专注于哪个行业？
 
-Check this [section](./industry-supply-chain.md).
+查看这一[节](./industry-supply-chain.md)。
 
-#### Should I create more divisions for the same industry? For example: multiple Agriculture divisions.
+#### 我应该为同一个行业创建多个部门吗？例如：多个农业部门。
 
-No, focus your funds on one division for each industry.
+不，把资金集中投入到每个行业的一个部门即可。
 
-#### Which "feature" (Export, Smart Supply, etc.) should I unlock?
+#### 我应该解锁哪个“功能”（Export、Smart Supply 等）？
 
-Check this [section](./unlocks-upgrade-research.md).
+查看这一[节](./unlocks-upgrade-research.md)。
 
-#### Which upgrade should I buy?
+#### 我应该购买哪个升级？
 
-Check this [section](./unlocks-upgrade-research.md).
+查看这一[节](./unlocks-upgrade-research.md)。
 
-#### Which research should I buy?
+#### 我应该购买哪个研究？
 
-Check this [section](./unlocks-upgrade-research.md).
+查看这一[节](./unlocks-upgrade-research.md)。
 
-#### I unlocked "Smart Supply", but it does not work or its behavior is weird.
+#### 我解锁了“Smart Supply”，但它不起作用或者行为很奇怪。
 
-Check these things:
+检查这些事项：
 
-- You have to enable it if you unlock it after purchasing a warehouse.
-- Always choose "Use leftovers". "Use imported" is only useful in special cases.
+- 如果你在购买仓库之后才解锁它，需要手动启用。
+- 始终选择“Use leftovers”。“Use imported”只在特殊情况下有用。
 
-#### How do I implement a custom Smart Supply script?
+#### 如何实现自定义 Smart Supply 脚本？
 
-Check this [section](./smart-supply.md).
+查看这一[节](./smart-supply.md)。
 
-#### How do I setup the quantity of exported materials?
+#### 如何设置导出材料的数量？
 
-Specify an export string. The optimal export string is `(IPROD+IINV/10)*(-1)`. Check this [section](./miscellany.md) for details.
+指定一个导出字符串。最优导出字符串是 `(IPROD+IINV/10)*(-1)`。详情请查看这一[节](./miscellany.md)。
 
-#### Is research's benefit shared between different divisions?
+#### 研究成果会在不同部门之间共享吗？
 
-It's shared if those divisions are in the same industry. However, the RP pool is not shared.
+如果这些部门属于同一个行业，则会共享。但 RP 池不共享。
 
-#### Should I expand to all 6 cities?
+#### 我应该扩展到全部 6 座城市吗？
 
-Yes. In fact, you must do that for maximum efficiency. Check this [section](./boost-material.md).
+是的。事实上，为了最高效率你必须这样做。查看这一[节](./boost-material.md)。
 
-#### What are boost materials?
+#### 什么是增产材料？
 
-They are the materials that boost [division production multiplier](./boost-material.md). There are 4 boost materials: AI Cores, Hardware, Real Estate, and Robots.
+它们是可以提升[部门生产倍率](./boost-material.md)的材料。共有 4 种增产材料：AI Cores、Hardware、Real Estate 和 Robots。
 
-#### How many boost materials should I buy?
+#### 我应该购买多少增产材料？
 
-Check the optimizer in this [section](./boost-material.md).
+查看这一[节](./boost-material.md)中的优化器。
 
-#### Why does the [General advice](./general-advice.md) section tell me to use API to upgrade office size?
+#### 为什么[一般建议](./general-advice.md)一节让我用 API 升级办公室大小？
 
-API (`upgradeOfficeSize`) gives you granular control over office size. You cannot do that through UI.
+API（`upgradeOfficeSize`）可以让你精细控制办公室大小。通过界面无法做到这一点。
 
-#### Why does `setJobAssignment` not take effect immediately?
+#### 为什么 `setJobAssignment` 不立即生效？
 
-It only takes effect in the next cycle's START state.
+它只在下一个周期的 START 状态生效。
 
-#### Why do energy and morale matter?
+#### 为什么精力和士气很重要？
 
-They are used for calculating `employeeProductionByJob`, then that property is used for calculating other things: RP, material's quality, product's stats, division raw production, and material/product's `MaxSalesVolume`.
+它们用于计算 `employeeProductionByJob`，然后该属性又用于计算其他东西：RP、材料质量、产品属性、部门基础产量，以及材料/产品的 `MaxSalesVolume`。
 
-#### What do Interns do?
+#### Interns 是做什么的？
 
-They maintain energy and morale. You should only use them if you don't want to write scripts. A tea/party script can maintain energy and morale for you, and it is very simple to implement. It's recommended to implement that script instead of wasting employees on the "Intern" job.
+他们维持精力和士气。只有在你不想写脚本时才应该使用他们。一个 tea/party 脚本就能为你维持精力和士气，而且实现起来非常简单。建议实现这样的脚本，而不是把员工浪费在“Intern”职位上。
 
-#### I use 1/9 as Intern ratio, but energy and morale still drop.
+#### 我用了 1/9 的 Intern 比例，但精力和士气仍然下降。
 
-You can only use that ratio when your corporation works fine (funds > 0 or profit > 0). If it does not, use 1/6.
+只有在企业运转正常（资金 > 0 或利润 > 0）时才能使用这个比例。如果不是，请使用 1/6。
 
-#### Are there any other ways to maintain these 2 stats?
+#### 还有其他维持这两项属性的方法吗？
 
-There are research upgrades for that. However, you should never buy them. It's always better spending your RP elsewhere or just stock up on RP.
+有对应的研究升级。但是，你永远不应该购买它们。把 RP 花在别处，或者干脆囤积 RP，总是更好的选择。
 
-#### Buying tea and throwing parties cost me too much money. Why are they so expensive?
+#### 买茶和举办派对花掉太多钱了，为什么这么贵？
 
-Tea and parties are cheap. If your budget is so low that they cost you too much money, it means you wasted too much of your funds.
+茶和派对很便宜。如果你的预算低到连它们都显得太贵，说明你在资金上浪费得太多了。
 
-#### How much money should I spend to throw parties? How often should I buy tea / throw party?
+#### 我应该花多少钱举办派对？多久买一次茶 / 办一次派对？
 
-Check this [section](./office.md).
+查看这一[节](./office.md)。
 
-#### How do I know if the qualities of my input materials are too low and need to be improved?
+#### 如何判断输入材料的质量太低、需要提升？
 
-Check this [section](./quality.md).
+查看这一[节](./quality.md)。
 
-#### What are Awareness and Popularity?
+#### 什么是 Awareness 和 Popularity？
 
-Check this [section](./wilson-analytics-advert.md).
+查看这一[节](./wilson-analytics-advert.md)。
 
-#### Is Wilson retroactive?
+#### Wilson 会追溯生效吗？
 
-No.
+不会。
 
-#### Does that mean I should buy Wilson as soon as possible? If yes, then why don't you buy any Wilson in round 1 and 2?
+#### 那是不是意味着应该尽快购买 Wilson？如果是，为什么第 1 轮和第 2 轮你不买 Wilson？
 
-You should buy Wilson as soon as possible, but not too soon. Round 1 and 2 are those cases. Check this [section](./wilson-analytics-advert.md) for details.
+你应该尽快购买 Wilson，但不要太早。第 1 轮和第 2 轮就属于太早的情况。详情请查看这一[节](./wilson-analytics-advert.md)。
 
-#### What are Demand and Competition?
+#### 什么是 Demand 和 Competition？
 
-Check this [section](./demand-competition.md).
+查看这一[节](./demand-competition.md)。
 
-#### How much should I spend for "Design investment" and "Marketing investment" when I create a new product? How do they affect the product?
+#### 创建新产品时，“Design investment”和“Marketing investment”应该投入多少？它们如何影响产品？
 
-They are not too important. It's fine to spend 1% of your current funds for them. Check this [section](./product.md) for details.
+它们不是很重要。投入当前资金的 1% 即可。详情请查看这一[节](./product.md)。
 
-#### Should I buy Market-TA1?
+#### 我应该购买 Market-TA1 吗？
 
-No, wait for Market-TA2. Market-TA1 is useless in most cases.
+不，等 Market-TA2。Market-TA1 在大多数情况下都没用。
 
-#### When should I buy Market-TA2?
+#### 什么时候应该购买 Market-TA2？
 
-As soon as possible, it greatly increases your profit because it can find the optimal price. However, you should not use all your RP to buy it. Depleting the entire RP pool severely degrades your product rating. That research costs a total of 75e3 RP (Hi-Tech R&D Laboratory + Market-TA1 + Market-TA2), so I recommend saving up 150e3 RP before buying it. Depleting half of the RP pool is acceptable, considering the positive effect of Market-TA2.
+越早越好，它能大幅提高利润，因为它能找到最优价格。不过，你不应该把所有 RP 都用来购买它。耗尽整个 RP 池会严重降低你的产品评级。该研究总共需要 75e3 RP（Hi-Tech R&D Laboratory + Market-TA1 + Market-TA2），因此建议先攒够 150e3 RP 再购买。考虑到 Market-TA2 的正面效果，消耗一半 RP 池是可以接受的。
 
-#### What is the difference between Market-TA1 and Market-TA2?
+#### Market-TA1 和 Market-TA2 有什么区别？
 
-If you set the price of the material/product too much higher than the market price, you will get a penalty modifier that makes the material/product not be able to be sold as much as it should be.
+如果你把材料/产品的价格定得比市场价格高太多，就会获得一种惩罚修正，使材料/产品无法按应有的数量售出。
 
-Market-TA1 sets a price higher than the market price while ensuring that you don't get the penalty modifier.
+Market-TA1 会在确保你不会受到惩罚修正的前提下，把价格定得高于市场价格。
 
-Market-TA2 assumes that you can sell all stored units without any problems and can accept a penalty modifier. If that's the case, it finds the highest possible price.
+Market-TA2 假设你可以毫无问题地卖掉所有库存单位，并且可以接受惩罚修正。如果是这样，它会找出尽可能高的价格。
 
-With products, the price set by Market-TA2 is usually several orders of magnitude higher than Market-TA1.
+对于产品，Market-TA2 设置的价格通常比 Market-TA1 高出几个数量级。
 
-#### I bought Market-TA2, but it does not set the optimal price for me.
+#### 我购买了 Market-TA2，但它没有为我设置最优价格。
 
-You have to enable it.
+你需要手动启用它。
 
-#### Is there a workaround for Market-TA2? Waiting for RP takes too long.
+#### 有没有 Market-TA2 的替代方案？等 RP 太久了。
 
-Yes, you can reimplement Market-TA2. Implementing a custom Market-TA2 script is the best optimization in round 3+. Check this [section](./optimal-selling-price-market-ta2.md) to see how to do it.
+有，你可以重新实现 Market-TA2。实现自定义 Market-TA2 脚本是第 3 轮及以后最好的优化。查看这一[节](./optimal-selling-price-market-ta2.md)了解如何实现。
 
-### Why can I not sell all produced goods in the storage even after using Market-TA1 and Market-TA2?
+### 为什么即使使用了 Market-TA1 和 Market-TA2，我还是无法卖掉仓库里所有产出的商品？
 
-In the SALE state, the game calculates `MaxSalesVolume` of the material/product. This is the number of items that can be sold in this state. This value is the product of many multipliers, and one of those multipliers is the markup multiplier. When it's higher than 1, it's a bonus multiplier helping you sell more items. When it's lower than 1, it's a penalty modifier making you sell fewer items.
+在 SALE 状态下，游戏会计算材料/产品的 `MaxSalesVolume`。这是该状态下可以售出的物品数量。这个值是许多倍率的乘积，其中一个倍率是 markup multiplier。当它大于 1 时，它是帮助你卖出更多物品的加成倍率；当它小于 1 时，它是让你卖出更少物品的惩罚修正。
 
-With Market TA1 and Market TA2, the markup multiplier is always less than or equal to 1. In other words, they never help you sell more items than you can. Their job is to help you find a good price that is higher than the market price. If you want to sell more items than you can, you need to set the price below the market price. This is not the job of Market TA1 and Market TA2.
+使用 Market TA1 和 Market TA2 时，markup multiplier 始终小于或等于 1。也就是说，它们从不会帮你卖出比原本能卖出的更多物品。它们的职责是帮你找到一个高于市场价格的合适价格。如果你想卖出比原本能卖出的更多物品，需要把价格定在市场价格以下。这不是 Market TA1 和 Market TA2 的职责。
 
-Check this [section](./optimal-selling-price-market-ta2.md) for more information and tips on how to increase `MaxSalesVolume`.
+查看这一[节](./optimal-selling-price-market-ta2.md)获取更多信息以及提高 `MaxSalesVolume` 的技巧。
 
-#### How do I discard materials/products?
+#### 如何丢弃材料/产品？
 
-Set the selling price to 0.
+将售价设为 0。
 
-#### What is a dummy division?
+#### 什么是占位部门？
 
-Check this [section](./miscellany.md).
+查看这一[节](./miscellany.md)。
 
-#### Can I skip the Chemical division in round 2 and invest all funds in the Agriculture division?
+#### 我可以在第 2 轮跳过化工部门，把所有资金都投入到农业部门吗？
 
-No. Without a Chemical division, the quality of your Agriculture division's output materials will be too low, and you cannot sell all those low-quality materials at a good price.
+不能。没有化工部门，农业部门产出材料的质量会太低，而你也无法把这些低质量材料卖出好价钱。

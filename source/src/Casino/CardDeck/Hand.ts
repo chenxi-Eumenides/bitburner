@@ -15,7 +15,7 @@ export class Hand {
 
   removeByIndex(i: number): Hand {
     if (i >= this.cards.length) {
-      throw new Error(`Tried to remove invalid card from Hand by index: ${i}`);
+      throw new Error(`尝试按索引从手牌中移除无效牌：${i}`);
     }
 
     return new Hand([...this.cards.slice().splice(i, 1)]);

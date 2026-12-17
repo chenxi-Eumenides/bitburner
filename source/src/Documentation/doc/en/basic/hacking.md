@@ -1,27 +1,27 @@
-# Hacking
+# 入侵
 
-In the year 2077, currency has become digital and decentralized.
-People and corporations store their money on [servers](servers.md).
-By hacking these [servers](servers.md), you can steal their money and gain experience.
+2077 年，货币已经数字化和去中心化。
+个人和企业将资金存放在[服务器](servers.md)上。
+通过入侵这些[服务器](servers.md)，你可以窃取它们的资金并获得经验。
 
-## Gaining Root Access
+## 获得 root 权限
 
-The first step to hacking a [server](servers.md) is to gain root access to that [server](servers.md).
-This can be done using the `NUKE.exe` virus.
-You start the game with a copy of the `NUKE.exe` virus on your home computer.
-The `NUKE.exe` virus attacks the target [server](servers.md)'s open ports using buffer overflow exploits.
-When successful, you are granted root administrative access to the machine.
+入侵一台[服务器](servers.md)的第一步是取得该[服务器](servers.md)的 root 权限。
+这可以通过 `NUKE.exe` 病毒完成。
+游戏开始时，你的 home 计算机上就有一份 `NUKE.exe` 病毒。
+`NUKE.exe` 病毒利用缓冲区溢出漏洞攻击目标[服务器](servers.md)的开放端口。
+成功后，你就会获得该机器的 root 管理权限。
 
-In order for the `NUKE.exe` virus to succeed, the target [server](servers.md) needs to have enough open ports.
-Some [servers](servers.md) have no security and will not need any ports opened.
-Some will have very high security and will need many ports opened.
-In order to open ports on another [server](servers.md), you will need to run programs that attack the [server](servers.md) to open specific ports.
-These programs can be coded once your hacking skill gets high enough, or they can be purchased if you can find a seller.
+要使 `NUKE.exe` 病毒成功，目标[服务器](servers.md)需要有足够多的开放端口。
+有些[服务器](servers.md)没有安全防护，不需要开放端口。
+有些安全防护很高，需要开放很多端口。
+要在另一台[服务器](servers.md)上开放端口，你需要运行攻击该[服务器](servers.md)以开放特定端口的程序。
+当你的入侵技能足够高时，可以自己编写这些程序；如果你能找到卖家，也可以购买。
 
-**There are two ways to execute port-opening programs and the NUKE virus:**
+**执行开放端口程序和 NUKE 病毒有两种方式：**
 
-- Connect to the target [server](servers.md) through the [Terminal](terminal.md) and use the `run` command: `$ run [programName]`
-- Use a function:
+- 通过[终端](terminal.md)连接到目标[服务器](servers.md)，使用 `run` 命令：`$ run [programName]`
+- 使用函数：
   - `nuke`
   - `brutessh`
   - `ftpcrack`
@@ -29,59 +29,56 @@ These programs can be coded once your hacking skill gets high enough, or they ca
   - `httpworm`
   - `sqlinject`
 
-**There are two ways to determine how many ports need to be opened
-on a [server](servers.md) in order to successfully NUKE it:**
+**确定成功 NUKE 一台[服务器](servers.md)需要开放多少端口有两种方式：**
 
-- Connect to that [server](servers.md) through the [Terminal](terminal.md) and use the `analyze` command.
-- Use the `getServerNumPortsRequired` function.
+- 通过[终端](terminal.md)连接到该[服务器](servers.md)，使用 `analyze` 命令。
+- 使用 `getServerNumPortsRequired` 函数。
 
-Once you have enough ports opened on a [server](servers.md) and have ran the NUKE virus to gain root access, you will be able to hack it.
+在一台[服务器](servers.md)上开放足够端口并运行 NUKE 病毒获得 root 权限后，你就可以入侵它了。
 
-### For specific details of how Hacking work "offline"
+### 有关入侵在“离线”状态下如何工作的具体细节
 
-See [Offline And Bonus Time](../programming/offlineandbonustime.md).
+见[离线与奖励时间](../programming/offlineandbonustime.md)。
 
-## General Hacking Mechanics
+## 通用入侵机制
 
-When you execute the `hack` command, either manually through the [Terminal](terminal.md) or automatically through a script, you attempt to hack the [server](servers.md).
-This action takes time.
-The more advanced a [server](servers.md)'s security is, the more time it will take.
-Your hacking skill level also affects the hacking time, with a higher hacking skill leading to shorter hacking times.
-Also, running the hack command manually through [Terminal](terminal.md)
-is faster than hacking from a script.
+当你执行 `hack` 命令时——无论是通过[终端](terminal.md)手动执行，还是通过脚本自动执行——你都在尝试入侵目标[服务器](servers.md)。
+此操作需要时间。
+[服务器](servers.md)的安全防护越高级，耗时越长。
+你的入侵技能等级也会影响入侵时间，技能等级越高，入侵时间越短。
+此外，通过[终端](terminal.md)手动运行 hack 命令比通过脚本入侵更快。
 
-Your attempt to hack a [server](servers.md) will not always succeed.
-The chance you have to successfully hack a [server](servers.md) is also determined by the [server](servers.md)'s security and your hacking skill level.
-Even if your hacking attempt is unsuccessful, you will still gain experience points.
+尝试入侵一台[服务器](servers.md)并不总是成功。
+成功入侵一台[服务器](servers.md)的概率同样由该[服务器](servers.md)的安全等级和你的入侵技能等级决定。
+即使入侵失败，你仍然会获得经验值。
 
-When you successfully hack a [server](servers.md).
-You steal a certain percentage of that [server](servers.md)'s total money.
-This percentage is, once again, determined by the [server](servers.md)'s security and your hacking skill level.
-The amount of money on a [server](servers.md) is not limitless.
-So, if you constantly hack a [server](servers.md) and deplete its money, then you will encounter diminishing returns in your hacking (since you are only hacking a certain percentage).
-You can increase the amount of money on a [server](servers.md) using a script and the `grow` function.
+当你成功入侵一台[服务器](servers.md)时，你会窃取该[服务器](servers.md)总资金的一定比例。
+这个比例同样由该[服务器](servers.md)的安全等级和你的入侵技能等级决定。
+一台[服务器](servers.md)上的资金并非无限。
+因此，如果你不断入侵一台[服务器](servers.md)并耗尽它的资金，你的入侵收益就会递减（因为你每次只能入侵一定比例）。
+你可以使用脚本和 `grow` 函数来增加一台[服务器](servers.md)上的资金。
 
-## Server Security
+## 服务器安全等级
 
-Each [server](servers.md) has a security level, typically between `1` and `100`.
-A higher number means the [server](servers.md) has stronger security.
+每台[服务器](servers.md)都有一个安全等级，通常在 `1` 到 `100` 之间。
+数字越高，表示该[服务器](servers.md)的安全防护越强。
 
-As mentioned above, a [server](servers.md)'s security level is an important factor to consider when hacking.
-You can check a [server](servers.md)'s security level using the `analyze` [Terminal](terminal.md) command.
-You can also check a [server](servers.md)'s security in a script, using the `getServerSecurityLevel` function.
+如上所述，[服务器](servers.md)的安全等级是入侵时需要考虑的重要因素。
+你可以使用 `analyze` [终端](terminal.md)命令查看一台[服务器](servers.md)的安全等级。
+也可以在脚本中使用 `getServerSecurityLevel` 函数查看一台[服务器](servers.md)的安全等级。
 
-Whenever a [server](servers.md) is hacked manually or through a script, its security level increases by a small amount.
-Calling the `grow` function in a script will also increase security level of the target [server](servers.md).
-These actions will make it harder for you to hack the [server](servers.md), and decrease the amount of money you can steal.
-You can lower a [server](servers.md)'s security level in a script using the `weaken` function.
+每当一台[服务器](servers.md)被手动或通过脚本入侵时，其安全等级都会略微上升。
+在脚本中调用 `grow` 函数也会提高目标[服务器](servers.md)的安全等级。
+这些操作会让你更难入侵该[服务器](servers.md)，并减少你能窃取的资金。
+你可以在脚本中使用 `weaken` 函数降低一台[服务器](servers.md)的安全等级。
 
-Each server has a minimum security level. The [server](servers.md)'s security level will not fall below this value if you try to `weaken` it. You can get this value with the `getServerMinSecurityLevel` function.
+每台服务器都有最低安全等级。即使你尝试对它执行 `weaken`，该[服务器](servers.md)的安全等级也不会低于这个值。你可以用 `getServerMinSecurityLevel` 函数获取该值。
 
-## Backdoors
+## 后门
 
-[Servers](servers.md) that can be hacked can also have backdoors installed.
-These backdoors will provide you with a benefit - the services may be cheaper, penalties may be reduced or there may be other results.
-Honeypots exist and will let factions know when you have succeeded at backdooring their system.
-Once you have a backdoor installed, you can connect to that [server](servers.md) directly.
+可被入侵的[服务器](servers.md)也可以安装后门。
+这些后门会给你带来好处——服务可能更便宜、惩罚可能减少，或者产生其他效果。
+游戏中存在蜜罐，当你成功入侵它们的系统并安装后门时，会让派系知晓。
+安装后门后，你可以直接连接到该[服务器](servers.md)。
 
-When you visit a location in the city and see that the name is partially scrambled, this indicates that you have backdoored the [server](servers.md) related to the location.
+当你访问城市中的某个地点，发现其名称部分被打乱时，说明你已经给该地点相关的[服务器](servers.md)安装了后门。

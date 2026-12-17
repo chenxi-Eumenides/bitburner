@@ -1,63 +1,63 @@
-# Augmentations
+# 强化
 
-Advances in science and medicine have led to powerful new technologies that allow people to augment themselves beyond normal human capabilities.
-There are many different types of Augmentations, ranging from cybernetic to genetic to biological.
-Acquiring these Augmentations enhances the user's physical and mental faculties.
+科学和医学的进步带来了强大的新技术，让人能突破正常人类的能力极限。
+强化有多种类型，包括机械、基因和生物强化。
+获得强化可提升使用者的身体与心智能力。
 
-Augmentations provide persistent upgrades in the form of multipliers.
-These multipliers apply to a wide variety of things such as stats, experience gain, and [hacking](hacking.md), just to name a few.
-The effects of Augmentations stack multiplicatively.
-Your multipliers can be viewed in the `Character` pages.
+强化以倍率的形式提供持久升级。
+这些倍率适用于许多方面，例如属性、经验获取，以及[入侵](hacking.md)等。
+强化效果以乘法叠加。
+你可以在 `Character` 页面查看你的倍率。
 
-## How to acquire Augmentations
+## 如何获得强化
 
-Because of how powerful Augmentations are, the technology behind them is kept private and secret by the corporations and organizations that create them.
-Therefore, the only way for the player to obtain Augmentations is through [Factions](factions.md).
-After joining a [Faction](factions.md) and earning enough [Reputation](reputation.md) in it, you will be able to purchase its Augmentations.
-Different [Factions](factions.md) offer different Augmentations.
-Augmentations must be purchased in order to be installed, and they are fairly expensive.
-They also require [Reputation](reputation.md) with a [Faction](factions.md) before they will let you purchase their Augmentations.
+由于强化十分强大，制造它们的公司和组织会将背后的技术严格保密。
+因此，玩家获得强化的唯一途径是通过[派系](factions.md)。
+加入一个[派系](factions.md)并在其中积累足够的[声望](reputation.md)后，你就能购买它提供的强化。
+不同的[派系](factions.md)提供不同的强化。
+强化必须先购买才能安装，而且价格相当昂贵。
+它们还要求你拥有与[派系](factions.md)的足够[声望](reputation.md)，对方才会允许你购买其强化。
 
-## Installing Augmentations
+## 安装强化
 
-You will not gain the benefits of your purchased Augmentations until you install them.
-You can choose to install Augmentations through the `Augmentations` menu tab, found under `Character`.
+购买强化后，必须安装才能获得增益。
+你可以通过 `Character` 下的 `Augmentations` 菜单页签选择安装强化。
 
-Unfortunately, installing Augmentations has side effects.
-You will lose most of the progress you've made, including your skills, stats, and money.
-You will have to start over, but you will have all of the Augmentations you have installed to help you progress.
-This is the game's "soft reset" or "prestige" mechanic.
+遗憾的是，安装强化有副作用。
+你会失去已完成的大部分进度，包括技能、属性和金钱。
+你必须重新开始，但已安装的所有强化都会帮助你推进。
+这就是游戏的“软重置”或“转生”机制。
 
-To summarize, here is a list of everything you will **LOSE** when you install an Augmentation:
+总结一下，以下是你安装强化时会**失去**的所有内容：
 
-- Stats/Skills
-- Money
-- [Scripts](scripts.md) on all [servers](servers.md) EXCEPT your home computer
-- Cloud [servers](servers.md)
-- [Hacknet Nodes](hacknet_nodes.md)
-- [Company](companies.md) / [Faction](factions.md) [Reputation](reputation.md), but you gain [Favor](reputation.md).
-- Jobs and [Faction](factions.md) memberships
-- Programs
-- [Stocks](stockmarket.md)
-- TOR router
+- 属性/技能
+- 金钱
+- 除 home 计算机之外所有[服务器](servers.md)上的[脚本](scripts.md)
+- 云[服务器](servers.md)
+- [Hacknet 节点](hacknet_nodes.md)
+- [公司](companies.md) / [派系](factions.md)的[声望](reputation.md)，但你会获得[人脉](reputation.md)
+- 工作和[派系](factions.md)成员资格
+- 程序
+- [股票](stockmarket.md)
+- TOR 路由器
 
-Here is everything you will **KEEP** when you install an Augmentation:
+以下是你安装强化时会**保留**的所有内容：
 
-- Every Augmentation you have previously installed
-- [Scripts](scripts.md) on your home computer
-- [RAM](ram.md) / Core Upgrades on your home computer
-- [World Stock Exchange account](stockmarket.md) and [TIX API](../../../../../markdown/bitburner.stock.md) Access
+- 你之前安装过的所有强化
+- home 计算机上的[脚本](scripts.md)
+- home 计算机上的 [RAM](ram.md) / 核心升级
+- [世界证券交易所账户](stockmarket.md)和 [TIX API](../../../../../markdown/bitburner.stock.md) 权限
 
-## Purchasing Multiple Augmentations
+## 购买多个强化
 
-You do not have to install an Augmentation right after you purchase it.
-You can purchase as many Augmentations as you'd like before you choose to install them.
-When you install your purchased Augmentations they will **ALL** get installed at once.
+购买强化后不必立即安装。
+你可以在决定安装之前购买任意数量的强化。
+安装时，已购买的强化会**全部**一次性安装。
 
-There are a few drawbacks to this, however.
-First, obviously, you won't gain the benefits of your purchased Augmentations until after you install them.
-Second, purchasing multiple Augmentations before installing them will cause the Augmentations to get progressively more expensive.
-When you purchase an Augmentation, the price of purchasing another Augmentation doubles.
-This multiplier stacks for each Augmentation you purchase.
-Once you install your purchased Augmentations, their costs are reset back to the original prices.
-You can only purchase each augmentation once, with the exception of `NeuroFlux Governor`, which can be purchased infinitely at increasing cost.
+不过，这样做有一些缺点。
+首先，显然在安装之前你无法获得已购强化的增益。
+其次，在安装之前购买多个强化会使强化价格逐渐上涨。
+每购买一个强化，再购买下一个强化时的价格就会翻倍。
+这个倍率会随你购买的每个强化叠加。
+一旦安装已购买的强化，其价格就会重置回原始价格。
+每种强化只能购买一次，例外是 `NeuroFlux Governor`，它可以无限购买，但价格会不断上涨。

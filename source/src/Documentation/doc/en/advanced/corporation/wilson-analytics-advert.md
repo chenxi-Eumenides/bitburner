@@ -1,26 +1,26 @@
-# Wilson Analytics - Advert
+# Wilson Analytics 与广告
 
-## Awareness and popularity
+## 知名度与人气
 
-Wilson and Advert increase 2 important stats: awareness and popularity. These 2 stats affect initial demand and maximum sellable number of product units. I'll show formulas for them in later sections.
+Wilson 和 Advert 会提高 2 项重要属性：awareness（知名度）和 popularity（人气）。这 2 项属性会影响产品的初始需求和可销售的单位数量上限。我会在后面小节给出它们的公式。
 
-Awareness and popularity are capped at `Number.MAX_VALUE` (~1.7976931348623157E+308).
+Awareness 和 popularity 的上限是 `Number.MAX_VALUE`（约 1.7976931348623157E+308）。
 
-Raw values of those stats are crucial, but their ratio is also important. We want to have high ratio of popularity/awareness, check this [section](./optimal-selling-price-market-ta2.md) for formulas.
+这些属性的原始值很关键，但它们的比例也很重要。我们希望 popularity/awareness 的比值较高，公式请查看这一[节](./optimal-selling-price-market-ta2.md)。
 
 ## Wilson Analytics
 
-Wilson is a multiplier that is applied on Advert's benefits when we buy Advert, so it's not retroactive. Therefore, we need to buy it as soon as possible. However, there are cases that Wilson is too expensive and it does not bring much benefits. Round 1 and 2 are those cases.
+Wilson 是我们在购买 Advert 时作用于 Advert 收益的倍率，因此它不会追溯生效。所以，我们需要尽快购买它。不过，有些情况下 Wilson 太贵且收益不大。第 1 轮和第 2 轮就是这种情况。
 
-Wilson has `priceMult` of 2, so its price is doubled every time we buy it. The exponentiation of Advert's cost function uses base of 1.06, so its price increases much slower.
+Wilson 的 `priceMult` 为 2，因此每购买一次价格就翻倍。Advert 成本函数的指数底数是 1.06，所以它的价格上涨慢得多。
 
 ## Advert
 
-Advert is a special upgrade. It affects only the division that buys it.
+Advert 是一种特殊升级。它只影响购买它的部门。
 
-Cost: use the formulas in this [section](./unlocks-upgrade-research.md) with `BasePrice` = 1e9 and `PriceMult` = 1.06.
+成本：使用这一[节](./unlocks-upgrade-research.md)中的公式，`BasePrice` = 1e9，`PriceMult` = 1.06。
 
-Benefit:
+收益：
 
 $$
 AdvertMultiplier = WilsonUpgradeBenefit\ast ResearchAdvertisingMultiplier
@@ -34,10 +34,10 @@ $$
 Popularity = (Popularity + AdvertMultiplier)\ast(1 + {Random(1,3)}\ast{0.005})\ast AdvertMultiplier
 $$
 
-## Advice
+## 建议
 
-Buying Advert without Wilson is a valid strategy in extremely low-budget situations like round 1 and 2.
+在第 1 轮和第 2 轮这种预算极低的情况下，只买 Advert 而不买 Wilson 是有效策略。
 
-Wilson becomes extremely important in big-budget situations. Wilson is usually good investment in late phases.
+在大预算情况下，Wilson 变得极其重要。后期阶段 Wilson 通常是不错的投资。
 
-In round 3+, we usually improve the divisions continuously with relatively small budget (profit of a few cycles). In this case, we should buy Wilson as soon as we can afford it.
+在第 3 轮及以后，我们通常用相对较少的预算（几个周期的利润）持续改进部门。这种情况下，一旦买得起 Wilson 就应该立刻购买。

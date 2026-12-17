@@ -1,60 +1,55 @@
-# Division raw production
+# 部门基础产量
 
-## Definition
+## 定义
 
-Each industry requires different input materials. Each required material has its own coefficient. This value is not the same as the boost material's coefficient; they are different things. For example:
+每个行业需要不同的输入材料。每种所需材料都有自己的系数。这个值不同于增产材料的系数，两者是不同的东西。例如：
 
-- Agriculture: { Water: 0.5, Chemicals: 0.2 }
-- Chemical: { Plants: 1, Water: 0.5 }
-- Tobacco: { Plants: 1 }
+- 农业：{ Water: 0.5, Chemicals: 0.2 }
+- 化工：{ Plants: 1, Water: 0.5 }
+- 烟草：{ Plants: 1 }
 
-Each division has a number that I call "Division raw production". This raw value is the division's production capability. Let's call it `RawProduction`. It's used for:
+每个部门都有一个我称为“部门基础产量”的数值。这个基础值是部门的生产能力，我们称它为 `RawProduction`。它用于：
 
-- Calculating how much input material that we need. It's multiplied by the input material's coefficient to find the required quantity of that input material.
-- Calculating how much material/product that division can produce. It's multiplied by `ProducibleFrac`. `ProducibleFrac` starts at 1 and is reduced if there are not enough input materials.
+- 计算我们需要多少输入材料：它乘以输入材料的系数，得到该输入材料所需的数量。
+- 计算该部门可以产出多少材料/产品：它乘以 `ProducibleFrac`。`ProducibleFrac` 从 1 开始，如果输入材料不足则会降低。
 
-For example, with Agriculture, Suppose `RawProduction` is 1000, we consume 500 units of Water and 200 units of Chemicals
-and produce 1000 units of Plants and 1000 units of Food.
+例如，对于农业，假设 `RawProduction` 为 1000，我们会消耗 500 单位水和 200 单位化学品，并生产 1000 单位植物和 1000 单位食物。
 
-## Production scaling due to insufficient storage space
+## 仓储空间不足时的产量缩减
 
-`RawProduction` will be scaled down if there is insufficient free space in the warehouse. The game calculates the net
-change in storage space, then scales down `RawProduction` based on the net change and the free space.
+如果仓库中空闲空间不足，`RawProduction` 会被缩减。游戏会计算仓储空间的净变化，然后根据净变化和空闲空间缩减 `RawProduction`。
 
-For example, with Agriculture, for each unit of `RawProduction`, we consume 0.5 units of Water and 0.2 units of Chemicals
-to produce 1 unit of Plants and 1 unit of Food. The sizes of these materials:
+例如，对于农业，每 1 单位 `RawProduction` 会消耗 0.5 单位水和 0.2 单位化学品，生产 1 单位植物和 1 单位食物。这些材料的体积为：
 
-- Water: 0.05
-- Chemicals: 0.05
-- Plants: 0.05
-- Food: 0.03
+- 水：0.05
+- 化学品：0.05
+- 植物：0.05
+- 食物：0.03
 
-The net change in storage is: `0.05 + 0.03 - (0.5 * 0.05 + 0.2 * 0.05) = 0.045`.
+仓储空间的净变化为：`0.05 + 0.03 - (0.5 * 0.05 + 0.2 * 0.05) = 0.045`。
 
-This means for each unit of `RawProduction`, we need 0.045 units of free space. Suppose `RawProduction` is 1000 and
-free space is 22.5. We need 45 units of free space for 1000 units of `RawProduction`, but there are only 22.5 units of
-free space, so the effective `RawProduction` is scaled down to 500.
+这意味着每 1 单位 `RawProduction` 需要 0.045 单位空闲空间。假设 `RawProduction` 为 1000，空闲空间为 22.5。1000 单位 `RawProduction` 需要 45 单位空闲空间，但实际只有 22.5 单位空闲空间，因此有效的 `RawProduction` 会被缩减到 500。
 
-## Formula
+## 公式
 
-`RawProduction` is the product of 4 multipliers:
+`RawProduction` 是 4 个倍率的乘积：
 
-- Office multiplier:
-  - Employee production in 3 jobs (Operations, Engineer, Management) and their sum:
+- 办公室倍率：
+  - 3 个职位（Operations、Engineer、Management）的员工产出及其总和：
     - `OperationsProd = office.employeeProductionByJob.Operations`
     - `EngineerProd = office.employeeProductionByJob.Engineer`
     - `ManagementProd = office.employeeProductionByJob.Management`
     - $TotalEmployeesProd = OperationsProd + EngineerProd + ManagementProd$
-  - Management factor:
+  - 管理因子：
     $$ManagementFactor = 1 + \frac{ManagementProd}{1.2\ast TotalEmployeesProd}$$
-  - Employee production multiplier:
+  - 员工生产倍率：
     $$EmployeeProductionMultiplier = \left( (OperationsProd)^{0.4} + (EngineerProd)^{0.3} \right)\ast ManagementFactor$$
-  - Balancing multiplier:
+  - 平衡倍率：
     $$BalancingMultiplier = 0.05$$
-  - If output is material:
+  - 如果产出是材料：
     $$OfficeMultiplier = BalancingMultiplier\ast EmployeeProductionMultiplier$$
-  - If output is product:
+  - 如果产出是产品：
     $$OfficeMultiplier = 0.5\ast BalancingMultiplier\ast EmployeeProductionMultiplier$$
-- Division production multiplier: see previous [section](./boost-material.md).
-- Upgrade multiplier: multiplier from [Smart Factories](./unlocks-upgrade-research.md).
-- Research multiplier: multiplier from [research](./unlocks-upgrade-research.md).
+- 部门生产倍率：见上一[节](./boost-material.md)。
+- 升级倍率：来自 [Smart Factories](./unlocks-upgrade-research.md) 的倍率。
+- 研究倍率：来自[研究](./unlocks-upgrade-research.md)的倍率。

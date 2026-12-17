@@ -44,15 +44,16 @@ if (existsSync(distDir)) {
 }
 check("web-client/favicon.ico exists", existsSync(join(webClient, "favicon.ico")));
 
-// 2. index.html: zh userscript + lang + bundle reference
+// 2. index.html: native localization (no dynamic userscript injection) + lang + bundle reference
 if (indexHtml) {
-  check("index.html references /zh/bitburner-zh-cn.user.js", indexHtml.includes("/zh/bitburner-zh-cn.user.js"));
+  check("index.html does not inject /zh userscript", !indexHtml.includes("/zh/bitburner-zh-cn.user.js"));
   check('index.html has lang="zh-CN"', /lang=['"]?zh-CN['"]?/.test(indexHtml));
   check("index.html references dist bundle", /dist\/[a-z]+\.bundle\.js/.test(indexHtml));
 }
 
-// 3. zh userscript exists at project root (gateway serves it at /zh)
-check("zh/bitburner-zh-cn.user.js exists", existsSync(join(root, "zh", "bitburner-zh-cn.user.js")));
+// 3. Native Chinese source: page labels mapped in-sidebar; legacy zh asset retained on disk
+check("sidebar page labels are mapped to Chinese", existsSync(join(source, "src", "Sidebar", "ui", "PageLabels.ts")));
+check("legacy zh/ asset is kept on disk", existsSync(join(root, "zh", "bitburner-zh-cn.user.js")));
 
 // 4. Client sources do not boot the engine or IndexedDB
 const loadingScreen = readIfExists(join(source, "src", "ui", "LoadingScreen.tsx")) ?? "";
@@ -128,8 +129,8 @@ try {
   const body = await page.text();
   const zh = await fetch(`${gateway}/zh/bitburner-zh-cn.user.js`);
   console.log(`\nGateway ${gateway}: GET / -> ${page.status}, GET /zh/... -> ${zh.status}`);
-  if (page.ok && body.includes("bitburner-zh-cn.user.js") && zh.ok) {
-    console.log("Gateway static serving: PASS");
+  if (page.ok && !body.includes("bitburner-zh-cn.user.js") && zh.ok) {
+    console.log("Gateway static serving: PASS (native UI; legacy /zh asset still served)");
   } else {
     console.log("Gateway static serving: INCOMPLETE (gateway may not be running yet)");
   }

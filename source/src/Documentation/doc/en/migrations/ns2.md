@@ -1,24 +1,24 @@
-# "Netscript 2" Migration Guide
+# “Netscript 2”迁移指南
 
-In previous versions, the game supported two script formats:
+在之前的版本中，游戏支持两种脚本格式：
 
-- `.script` (also sometimes called "Netscript 1" or "NS1") files are ran through an interpreter that is based on a version of Javascript from 2009 (ES5).
+- `.script`（有时也称为“Netscript 1”或“NS1”）文件由基于 2009 年版本 Javascript（ES5）的解释器运行。
 
-- `.js` (also sometimes called "Netscript 2" or "NS2") files are native javascript that is ran directly by the web browser. Modern features of javascript that are supported by your web browser are supported in `.js` files, because they are run as native js.
+- `.js`（有时也称为“Netscript 2”或“NS2”）文件是原生 javascript，由网页浏览器直接运行。你的网页浏览器支持的现代 javascript 特性在 `.js` 文件中都受支持，因为它们作为原生 js 运行。
 
-Support for running `.script` files was removed in version 3.0.
+运行 `.script` 文件的支持在 3.0 版本中已移除。
 
-## Why do I have to change anything?
+## 为什么我需要进行修改？
 
-Since all ES5 code is still valid Javascript, you may be wondering why the old code doesn't just work when renamed to `.js`. In this section, some key differences are explained.
+由于所有 ES5 代码仍然是合法的 Javascript，你可能会疑惑，为什么把旧代码重命名为 `.js` 后不能直接运行。本节将解释一些关键差异。
 
-- **API access method**: In `.script` files, the game API is available at top-level scope within the file, as if they were at global scope. In `.js` files, the game API is passed as an argument into a script's `main` function, and is not available at top-level scope.
-- **Execution differences**: Running a `.script` file begins code execution at the top of the file. Running a `.js` file launches the `main` function (passing the game API in as the first argument, typically named `ns`).
-- **Timing differences**: In `.script` files, code execution contains automatic delays between every statement. In `.js` files, the code is being run natively so there are no builtin delays, so any needed delays must be added manually.
+- **API 访问方式**：在 `.script` 文件中，游戏 API 可在文件的顶层作用域中直接使用，就像它们处于全局作用域中一样。在 `.js` 文件中，游戏 API 作为参数传入脚本的 `main` 函数，顶层作用域中不可用。
+- **执行方式差异**：运行 `.script` 文件时，代码从文件顶部开始执行。运行 `.js` 文件时，则调用 `main` 函数（将游戏 API 作为第一个参数传入，通常命名为 `ns`）。
+- **计时差异**：在 `.script` 文件中，代码执行会在每条语句之间自动延迟。在 `.js` 文件中，代码原生运行，没有内置延迟，因此任何需要的延迟都必须手动添加。
 
-## Basic steps for script migration
+## 脚本迁移的基本步骤
 
-1. Wrap the entire script inside of an exported main function, like so:
+1. 将整个脚本包裹在一个导出的 main 函数内，如下所示：
 
 ```js
 /** @param {NS} ns */
@@ -27,14 +27,14 @@ export async function main(ns) {
 }
 ```
 
-2. Add `ns.` as a prefix to all game functions or objects (such as `ns.hack()` or `ns.args`).
-3. If a function returns a `Promise`, you need to put the `await` keyword before it (With the JSDoc comment you can hover over the function to see the return type). Note that only functions declared as `async` are allowed to `await` anything, and typically you should also await the calls to your own `async` functions.
-4. Because there are no forced delays, an infinite loop will cause the game to hang if a delay is not manually added. Such loops should `await` a function (usually `ns.sleep()`) at least once to avoid this.
-5. The `var` keyword is rarely used in modern js for declaring variables. `let` or `const` (if the variable is never reassigned) keywords are preferred. This change is not required.
+2. 为所有游戏函数或对象添加 `ns.` 前缀（例如 `ns.hack()` 或 `ns.args`）。
+3. 如果函数返回 `Promise`，你需要在它前面加上 `await` 关键字（借助 JSDoc 注释，你可以将鼠标悬停在函数上查看返回类型）。注意，只有声明为 `async` 的函数才允许 `await` 任何内容，而且通常你也应该 await 对你自己 `async` 函数的调用。
+4. 由于没有强制延迟，如果不手动添加延迟，无限循环会导致游戏卡死。此类循环应至少 `await` 一次函数（通常是 `ns.sleep()`）以避免这种情况。
+5. `var` 关键字在现代 js 中很少用于声明变量。更推荐使用 `let` 或 `const` 关键字（如果变量从不重新赋值）。此更改并非必需。
 
-## Example migration
+## 迁移示例
 
-Original (`early-hacking-template.script`):
+原始（`early-hacking-template.script`）：
 
 ```js
 var target = "n00dles";
@@ -52,7 +52,7 @@ while (true) {
 }
 ```
 
-Migrated (`early-hacking-template.js`):
+迁移后（`early-hacking-template.js`）：
 
 ```js
 /** @param {NS} ns */
@@ -73,6 +73,6 @@ export async function main(ns) {
 }
 ```
 
-## Additional problems or edge cases
+## 其他问题或边界情况
 
-To get additional help with the migration, please join the [official Discord server](https://discord.gg/TFc3hKD).
+如需获得有关迁移的更多帮助，请加入[官方 Discord 服务器](https://discord.gg/TFc3hKD)。

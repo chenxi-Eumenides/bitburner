@@ -1,21 +1,21 @@
-## Programs
+## 程序
 
-In Bitburner "Programs" refer specifically to the list of `.exe` files found in the Programs tab of the side menu.
+在 Bitburner 中，“程序”特指侧边菜单“程序”页签中的 `.exe` 文件列表。
 
-Unlike [scripts](scripts.md) you write for yourself with JavaScript, Programs are supplied to you by Bitburner and are only "programs" in name; they do not require or allow you to access actual lines of code. Instead once you have a Program you will be able to use it directly as a function in the [Terminal](terminal.md) or scripts.
+与你用 JavaScript 自己编写的[脚本](scripts.md)不同，程序由 Bitburner 提供，只是名义上的“程序”；它们不要求也不允许你访问实际代码。拥有程序后，你就可以直接在[终端](terminal.md)或脚本中将其作为函数使用。
 
 ```text
 [n00dles /]>  run BruteSSH.exe
 [n00dles /]>  scan-analyze 10
 ```
 
-or
+或
 
 ```js
 ns.sqlinject("n00dles");
 ```
 
-After meeting a Program's [Hacking Skill level](stats.md) threshold, you have the option to `Create Program` as a focused or unfocused activity. The time needed to create a Program increases with their level requirement, and creation speed scales with your [stats](stats.md).
+达到程序所示的[入侵技能等级](stats.md)门槛后，你可以选择 `Create Program`，将其作为专注或非专注活动进行。创建程序所需的时间会随其等级要求提高而增加，创建速度则随你的[属性](stats.md)提升。
 
-Alternatively, you can find the same Programs available for purchase via TOR's access to the Dark Web.
-The TOR [("The Onion Router")](<https://en.wikipedia.org/wiki/Tor_(network)>) router can be purchased in any city's tech store, and utilized in the Terminal through the `buy` command.
+另外，你也可以通过 TOR 访问暗网，购买相同的程序。
+TOR [（“洋葱路由器”）](<https://en.wikipedia.org/wiki/Tor_(network)>) 路由器可在任意城市的技术商店购买，并在终端中通过 `buy` 命令使用。

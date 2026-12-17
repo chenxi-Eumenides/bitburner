@@ -8,7 +8,7 @@ type FlagsRet = Record<string, unknown> & { _: ScriptArg[] };
 export function Flags(ctx: NetscriptContext | string[], permissive: boolean): (data: unknown) => FlagsRet {
   const vargs = Array.isArray(ctx) ? ctx : ctx.workerScript.scriptRef.args;
   return (schema: unknown): FlagsRet => {
-    if (!Array.isArray(schema)) throw new Error("flags schema passed in is invalid.");
+    if (!Array.isArray(schema)) throw new Error("传入的 flags schema 无效。");
     const args: Record<string, FlagType> = {};
 
     for (const d of schema as Schema) {

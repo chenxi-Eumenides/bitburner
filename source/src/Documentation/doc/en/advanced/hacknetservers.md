@@ -1,17 +1,17 @@
-# Hacknet Servers
+# Hacknet 服务器
 
-This is a very powerful upgrade to [Hacknet Nodes](../basic/hacknet_nodes.md). It is unlocked in BitNode 9.
+这是对 [Hacknet 节点](../basic/hacknet_nodes.md) 的一项非常强大的升级。它在 BitNode 9 中解锁。
 
-Instead of producing money, Hacknet servers produce `hash`. This currency can be exchanged for a variety of upgrades that boost most other mechanics of the game.
+Hacknet 服务器不产生金钱，而是产生 `hash`。这种货币可以兑换多种升级，强化游戏中的大多数其他机制。
 
-We can run scripts on them, but it reduces the amount of `hash` produced.
+我们可以在它们上面运行脚本，但会降低产生的 `hash` 数量。
 
-There are 5 multipliers that affect them:
+有 5 个倍率会影响它们：
 
-- `hacknet_node_money` affects the hash production rate.
-- `hacknet_node_purchase_cost` affects the cost of purchasing a server.
-- `hacknet_node_ram_cost` affects the cost of upgrading RAM.
-- `hacknet_node_core_cost` affects the cost of upgrading core.
-- `hacknet_node_level_cost` affects the cost of upgrading level.
+- `hacknet_node_money` 影响哈希产出速率。
+- `hacknet_node_purchase_cost` 影响购买服务器的成本。
+- `hacknet_node_ram_cost` 影响升级 RAM 的成本。
+- `hacknet_node_core_cost` 影响升级核心的成本。
+- `hacknet_node_level_cost` 影响升级等级的成本。
 
-There is no multiplier that affects the cost of upgrading cache.
+没有任何倍率会影响升级缓存的成本。

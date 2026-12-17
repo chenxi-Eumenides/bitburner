@@ -236,7 +236,7 @@ function LogWindow({ hidden, script, onClose }: LogWindowProps): React.ReactElem
     if (IS_CLIENT) {
       const result = tryCommand("script.kill", { pid: activeScript.pid });
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? "Failed to kill script");
+        dialogBoxCreate(result.error ?? "终止脚本失败");
       }
       rerender();
       return;
@@ -259,7 +259,7 @@ function LogWindow({ hidden, script, onClose }: LogWindowProps): React.ReactElem
         },
       ]);
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? `Could not rerun ${activeScript.filename}`);
+        dialogBoxCreate(result.error ?? `无法重新运行 ${activeScript.filename}`);
         return;
       }
       const newPid = (result.result as { pid?: number } | undefined)?.pid;
@@ -268,7 +268,7 @@ function LogWindow({ hidden, script, onClose }: LogWindowProps): React.ReactElem
       if (newScript) {
         LogBoxEvents.emit(newScript);
       } else {
-        dialogBoxCreate(`Could not find the restarted script (pid ${String(newPid ?? "unknown")}).`);
+        dialogBoxCreate(`找不到重新启动的脚本（pid ${String(newPid ?? "未知")}）。`);
       }
       return;
     }
@@ -279,12 +279,12 @@ function LogWindow({ hidden, script, onClose }: LogWindowProps): React.ReactElem
       const baseScript = server.scripts.get(activeScript.filename);
       if (!baseScript) {
         return dialogBoxCreate(
-          `Could not launch script. The script ${activeScript.filename} no longer exists on the server ${server.hostname}.`,
+          `无法启动脚本。脚本 ${activeScript.filename} 已不存在于服务器 ${server.hostname} 上。`,
         );
       }
       const ramUsage = baseScript.getRamUsage(server.scripts);
       if (!ramUsage) {
-        return dialogBoxCreate(`Could not calculate ram usage for ${activeScript.filename} on ${server.hostname}.`);
+        return dialogBoxCreate(`无法计算 ${activeScript.filename} 在 ${server.hostname} 上的 RAM 用量。`);
       }
       // Reset some things, because we're reusing the RunningScript instance
       activeScript.ramUsage = ramUsage;
@@ -415,23 +415,23 @@ function LogWindow({ hidden, script, onClose }: LogWindowProps): React.ReactElem
 
               <span style={{ minWidth: "fit-content", height: `${minWindowSize[1]}px` }}>
                 {!workerScripts.has(activeScript.pid) ? (
-                  <IconButton title="Re-run script" className={classes.titleButton} onClick={run} onTouchEnd={run}>
+                  <IconButton title="重新运行脚本" className={classes.titleButton} onClick={run} onTouchEnd={run}>
                     <PlayCircleIcon />
                   </IconButton>
                 ) : (
-                  <IconButton title="Stop script" className={classes.titleButton} onClick={kill} onTouchEnd={kill}>
+                  <IconButton title="停止脚本" className={classes.titleButton} onClick={kill} onTouchEnd={kill}>
                     <StopCircleIcon color="error" />
                   </IconButton>
                 )}
                 <IconButton
-                  title={propsRef.current.minimized ? "Expand" : "Minimize"}
+                  title={propsRef.current.minimized ? "展开" : "最小化"}
                   className={classes.titleButton}
                   onClick={minimize}
                   onTouchEnd={minimize}
                 >
                   {propsRef.current.minimized ? <ExpandMoreIcon /> : <ExpandLessIcon />}
                 </IconButton>
-                <IconButton title="Close window" className={classes.titleButton} onClick={onClose} onTouchEnd={onClose}>
+                <IconButton title="关闭窗口" className={classes.titleButton} onClick={onClose} onTouchEnd={onClose}>
                   <CloseIcon />
                 </IconButton>
               </span>

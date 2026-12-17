@@ -103,12 +103,12 @@ function emitSavedFile(hostname: string, filePath: ContentFilePath): void {
 export function saveScript(scriptToSave: OpenScript): boolean {
   const server = GetServer(scriptToSave.hostname);
   if (!server) {
-    dialogBoxCreate(`Server ${scriptToSave.hostname} does not exist.`);
+    dialogBoxCreate(`服务器 ${scriptToSave.hostname} 不存在。`);
     return false;
   }
   // Show a warning message if the file is on a non-home server.
   if (scriptToSave.hostname !== SpecialServers.Home) {
-    SnackbarEvents.emit("You saved a file on a non-home server!", ToastVariant.WARNING, 3000);
+    SnackbarEvents.emit("你将文件保存到了非家用电脑的服务器上！", ToastVariant.WARNING, 3000);
   }
   if (IS_CLIENT) {
     /**
@@ -125,7 +125,7 @@ export function saveScript(scriptToSave: OpenScript): boolean {
     });
     if (!result.ok) {
       dialogBoxCreate(
-        `Failed to save ${scriptToSave.path} on ${scriptToSave.hostname}: ${result.error ?? "unknown error"}`,
+        `无法将 ${scriptToSave.path} 保存到 ${scriptToSave.hostname}：${result.error ?? "未知错误"}`,
       );
       return false;
     }
@@ -139,7 +139,7 @@ export function saveScript(scriptToSave: OpenScript): boolean {
     server.writeToContentFile(scriptToSave.path, scriptToSave.code);
   } catch (error) {
     dialogBoxCreate(
-      `Failed to save ${scriptToSave.path} on ${scriptToSave.hostname}: ${
+      `无法将 ${scriptToSave.path} 保存到 ${scriptToSave.hostname}：${
         error instanceof Error ? error.message : String(error)
       }`,
     );

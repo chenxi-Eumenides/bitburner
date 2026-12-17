@@ -49,7 +49,7 @@ export function MainBoard(props: IProps): React.ReactElement {
     if (IS_CLIENT) {
       const result = tryAction("stanek.removeFragment", [f.x, f.y]);
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? "Failed to remove fragment");
+        dialogBoxCreate(result.error ?? "移除碎片失败");
         return false;
       }
       return result.result !== false;
@@ -70,7 +70,7 @@ export function MainBoard(props: IProps): React.ReactElement {
     if (IS_CLIENT) {
       const result = tryAction("stanek.placeFragment", [worldX, worldY, rotation, selectedFragment.id]);
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? "Failed to place fragment");
+        dialogBoxCreate(result.error ?? "放置碎片失败");
       }
       return;
     }
@@ -81,7 +81,7 @@ export function MainBoard(props: IProps): React.ReactElement {
     if (IS_CLIENT) {
       const result = tryAction("stanek.clearGift");
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? "Failed to clear grid");
+        dialogBoxCreate(result.error ?? "清空网格失败");
       }
       return;
     }
@@ -135,12 +135,12 @@ export function MainBoard(props: IProps): React.ReactElement {
       <Tooltip
         title={
           <Typography>
-            WARNING : This will remove all active fragment from the grid. <br />
-            All cumulated charges will be lost.
+            警告：这会移除网格上所有已放置的碎片。<br />
+            所有累计的充能都会丢失。
           </Typography>
         }
       >
-        <Button onClick={clear}>Clear grid</Button>
+        <Button onClick={clear}>清空网格</Button>
       </Tooltip>
     </>
   );

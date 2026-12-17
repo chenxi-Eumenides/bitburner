@@ -1,39 +1,39 @@
-# Unlocks - Upgrade - Research
+# 解锁项、升级与研究
 
-## Unlocks
+## 解锁项
 
-| **Name**                  | **Price** | **Description**                                                                                                                                            |
+| **名称**                  | **价格**   | **描述**                                                                                                                                            |
 | ------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Export                    | 20e9      | Allow exporting material between different divisions. Extremely important. Buy it at the start of round 2.                                                 |
-| Smart Supply              | 25e9      | Enable "Smart Supply" feature. Only buy it if you don't implement your custom [Smart Supply](./smart-supply.md) script.                                    |
-| Market Research - Demand  | 5e9       | Grant access to [Demand](./demand-competition.md) data. You need it to implement a custom [Market-TA2](./optimal-selling-price-market-ta2.md) script.      |
-| Market Data - Competition | 5e9       | Grant access to [Competition](./demand-competition.md) data. You need it to implement a custom [Market-TA2](./optimal-selling-price-market-ta2.md) script. |
-| Shady Accounting          | 500e12    | Reduce [TributeModifier](./financial-statement.md) by 0.05                                                                                                 |
-| Government Partnership    | 2e15      | Reduce [TributeModifier](./financial-statement.md) by 0.1                                                                                                  |
+| Export                    | 20e9      | 允许在不同部门之间导出材料。极其重要。在第 2 轮开始时购买。                                                 |
+| Smart Supply              | 25e9      | 启用“Smart Supply”功能。只有在你没有实现自定义 [Smart Supply](./smart-supply.md) 脚本时才购买。                                    |
+| Market Research - Demand  | 5e9       | 解锁 [Demand](./demand-competition.md) 数据。实现自定义 [Market-TA2](./optimal-selling-price-market-ta2.md) 脚本时需要它。      |
+| Market Data - Competition | 5e9       | 解锁 [Competition](./demand-competition.md) 数据。实现自定义 [Market-TA2](./optimal-selling-price-market-ta2.md) 脚本时需要它。 |
+| Shady Accounting          | 500e12    | 将 [TributeModifier](./financial-statement.md) 降低 0.05                                                                                                 |
+| Government Partnership    | 2e15      | 将 [TributeModifier](./financial-statement.md) 降低 0.1                                                                                                  |
 
 &nbsp;
 
-## Upgrade
+## 升级
 
-Each upgrade has different `BasePrice`, `PriceMult`, `Benefit.
+每个升级都有不同的 `BasePrice`、`PriceMult`、`Benefit`。
 
-Most upgrades affect all divisions.
+大多数升级会影响所有部门。
 
-There are 3 special upgrades. These upgrades only affect its division and have different formulas for cost/benefits.
+有 3 种特殊升级。这些升级只影响所属部门，并且成本和收益公式不同。
 
-- Warehouse. Check this [part](./warehouse.md).
-- Office. Check this [part](./office.md).
-- Advert. Check this [part](./wilson-analytics-advert.md).
+- 仓库。查看这一[部分](./warehouse.md)。
+- 办公室。查看这一[部分](./office.md)。
+- Advert。查看这一[部分](./wilson-analytics-advert.md)。
 
-Normal upgrade's formulas:
+普通升级的公式：
 
-- Upgrade cost:
+- 升级成本：
 
 $$
 UpgradeCost = BasePrice\ast{PriceMult}^{CurrentLevel}
 $$
 
-- Upgrade cost from level 0 to level n:
+- 从等级 0 升级到等级 n 的成本：
 
 $$
 UpgradeCost_{From\ 0\ to\ n} = \sum_{k = 0}^{n - 1}{BasePrice\ast {PriceMult}^k}
@@ -51,7 +51,7 @@ $$
 UpgradeCost_{From\ 0\ to\ n} = BasePrice\ast\left( \frac{{PriceMult}^{n} - 1}{PriceMult - 1} \right)
 $$
 
-- Upgrade cost level a to level b:
+- 从等级 a 升级到等级 b 的成本：
 
 $$
 UpgradeCost_{From\ a\ to\ b} = \sum_{k = 0}^{b - 1}{BasePrice\ast {PriceMult}^k} - \sum_{k = 0}^{a - 1}{BasePrice\ast {PriceMult}^k}
@@ -69,126 +69,126 @@ $$
 UpgradeCost_{From\ a\ to\ b} = BasePrice\ast\left( \frac{{PriceMult}^{b} - {PriceMult}^{a}}{PriceMult - 1} \right)
 $$
 
-- Maximum upgrade level with a given `MaxCost`:
+- 给定 `MaxCost` 时的最大升级等级：
 
 $$
 MaxUpgradeLevel = \log_{PriceMult}\left( MaxCost\ast\frac{PriceMult - 1}{BasePrice} + (PriceMult)^{CurrentLevel} \right)
 $$
 
-- Benefit: All benefits are multipliers. `BaseBenefit` is 1.
+- 收益：所有收益都是倍率。`BaseBenefit` 为 1。
 
 $$
 Benefit = BaseBenefit + Benefit\ast CurrentLevel
 $$
 
 &nbsp;  
-Normal upgrades:
+普通升级：
 
-| **Name**                           | **Base price** | **Price multiplier** | **Benefit** | **Type**                |
+| **名称**                           | **基础价格** | **价格倍率**         | **收益**    | **类型**                |
 | ---------------------------------- | -------------- | -------------------- | ----------- | ----------------------- |
-| SmartFactories                     | 2e9            | 1.06                 | 0.03        | Production              |
-| SmartStorage                       | 2e9            | 1.06                 | 0.1         | Storage                 |
-| WilsonAnalytics                    | 4e9            | 2                    | 0.005       | Advert's benefits       |
-| NuoptimalNootropicInjectorImplants | 1e9            | 1.06                 | 0.1         | Employee's creativity   |
-| SpeechProcessorImplants            | 1e9            | 1.06                 | 0.1         | Employee's charisma     |
-| NeuralAccelerators                 | 1e9            | 1.06                 | 0.1         | Employee's intelligence |
-| FocusWires                         | 1e9            | 1.06                 | 0.1         | Employee's efficiency   |
-| ABCSalesBots                       | 1e9            | 1.07                 | 0.01        | Sales                   |
+| SmartFactories                     | 2e9            | 1.06                 | 0.03        | 生产              |
+| SmartStorage                       | 2e9            | 1.06                 | 0.1         | 仓储                |
+| WilsonAnalytics                    | 4e9            | 2                    | 0.005       | Advert 收益       |
+| NuoptimalNootropicInjectorImplants | 1e9            | 1.06                 | 0.1         | 员工创造力   |
+| SpeechProcessorImplants            | 1e9            | 1.06                 | 0.1         | 员工魅力     |
+| NeuralAccelerators                 | 1e9            | 1.06                 | 0.1         | 员工智力 |
+| FocusWires                         | 1e9            | 1.06                 | 0.1         | 员工效率   |
+| ABCSalesBots                       | 1e9            | 1.07                 | 0.01        | 销售                   |
 | ProjectInsight                     | 5e9            | 1.07                 | 0.05        | RP                      |
 
 &nbsp;  
-Special upgrades:
+特殊升级：
 
-| **Name**  | **Base price** | **Price multiplier** | **Type**             |
+| **名称**  | **基础价格** | **价格倍率** | **类型**             |
 | --------- | -------------- | -------------------- | -------------------- |
-| Warehouse | 1e9            | 1.07                 | Storage              |
-| Office    | 4e9            | 1.09                 | Office's size        |
+| Warehouse | 1e9            | 1.07                 | 仓储              |
+| Office    | 4e9            | 1.09                 | 办公室大小        |
 | Advert    | 1e9            | 1.06                 | Awareness/Popularity |
 
 &nbsp;  
-Advice:
+建议：
 
-- Round 1:
-  - SmartStorage and Warehouse are the most important upgrades in this round.
-  - Only buy 1 or 2 Advert level(s).
-- Round 2:
-  - SmartFactories, SmartStorage and Warehouse are the most important upgrades in this round.
-  - Only buy 1 Office level and a couple of Advert levels for Agriculture division.
-  - Do not buy Office/Advert for Chemical division.
-- Check this [section](./general-advice.md) for more advice, especially for round 3+.
+- 第 1 轮：
+  - SmartStorage 和 Warehouse 是这一轮最重要的升级。
+  - 只购买 1 或 2 级 Advert。
+- 第 2 轮：
+  - SmartFactories、SmartStorage 和 Warehouse 是这一轮最重要的升级。
+  - 只为农业部门购买 1 级 Office 和几级 Advert。
+  - 不要为化工部门购买 Office/Advert。
+- 查看更多建议请查看这一[节](./general-advice.md)，尤其是第 3 轮及以后。
 
-## Research
+## 研究
 
-Each research has a set of multipliers. For example: `sciResearchMult`, `productionMult`, etc.
+每项研究都有一组倍率。例如：`sciResearchMult`、`productionMult` 等。
 
-Benefit of research type is the product of all research's multiplier of the same type.
+某一类型研究的收益是所有同类型研究倍率的乘积。
 
-| **Type**              | **Research**                                  | **Multiplier** | **Effect**              |
+| **类型**              | **研究**                                  | **倍率**       | **效果**              |
 | --------------------- | --------------------------------------------- | -------------- | ----------------------- |
-| advertisingMult       | No research                                   | 1              | Advert's benefits       |
-| employeeChaMult       | CPH4 Injections                               | 1.1            | Employee's charisma     |
-| employeeCreMult       | CPH4 Injections                               | 1.1            | Employee's creativity   |
-| employeeEffMult       | CPH4 Injections, Overclock                    | 1.1\*1.25      | Employee's efficiency   |
-| employeeIntMult       | CPH4 Injections, Overclock                    | 1.1\*1.25      | Employee's intelligence |
-| productionMult        | Drones -- Assembly Self-Correcting Assemblers | 1.2\*1.1       | Production              |
-| productProductionMult | uPgrade: Fulcrum                              | 1.05           | Product's production    |
-| salesMult             | No research                                   | 1              | Sales                   |
+| advertisingMult       | 无研究                                   | 1              | Advert 收益       |
+| employeeChaMult       | CPH4 Injections                               | 1.1            | 员工魅力     |
+| employeeCreMult       | CPH4 Injections                               | 1.1            | 员工创造力   |
+| employeeEffMult       | CPH4 Injections, Overclock                    | 1.1\*1.25      | 员工效率   |
+| employeeIntMult       | CPH4 Injections, Overclock                    | 1.1\*1.25      | 员工智力 |
+| productionMult        | Drones -- Assembly Self-Correcting Assemblers | 1.2\*1.1       | 生产              |
+| productProductionMult | uPgrade: Fulcrum                              | 1.05           | 产品产量    |
+| salesMult             | 无研究                                   | 1              | 销售                   |
 | sciResearchMult       | Hi-Tech R&D Laboratory                        | 1.1            | RP                      |
-| storageMult           | Drones - Transport                            | 1.5            | Storage                 |
+| storageMult           | Drones - Transport                            | 1.5            | 仓储                 |
 
 &nbsp;  
-Research list:
+研究列表：
 
-| **Name**                      | **Cost** | **Description**                                                                                                                               |
+| **名称**                      | **成本**   | **描述**                                                                                                                               |
 | ----------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hi-Tech R&D Laboratory        | 5000     | Top priority. Increase RP gain rate. It is the prerequisite of all other research upgrades.                                                   |
-| Market-TA.I                   | 20000    | Useless. It is the prerequisite of Market-TA.II.                                                                                              |
-| Market-TA.II                  | 50000    | Top priority if you don't write custom script. Check this [section](./optimal-selling-price-market-ta2.md) to see how to write custom script. |
-| Automatic Drug Administration | 10000    | It is the prerequisite of Go-Juice and CPH4 Injections.                                                                                       |
-| Go-Juice                      | 25000    | Useful. Increase maximum energy.                                                                                                              |
-| CPH4 Injections               | 25000    | Useful. Increase employee's stats.                                                                                                            |
-| Overclock                     | 15000    | Useful. Increase employee's stats. It is the prerequisite of Sti.mu.                                                                          |
-| Sti.mu                        | 30000    | Useful. Increase maximum morale.                                                                                                              |
-| Drones                        | 5000     | It is the prerequisite of Drones - Assembly and Drones - Transport.                                                                           |
-| Drones - Assembly             | 25000    | Useful. Increase all productions.                                                                                                             |
-| Drones - Transport            | 30000    | Useful. Increase warehouse's storage space.                                                                                                   |
-| Self-Correcting Assemblers    | 25000    | Useful. Increase all productions.                                                                                                             |
-| uPgrade: Fulcrum              | 10000    | Useful. Increase product's production.                                                                                                        |
-| uPgrade: Capacity.I           | 20000    | Not useful. The cost is too high for its mediocre benefit. Increase maximum number of products by 1 (from 3 to 4).                            |
-| uPgrade: Capacity.II          | 30000    | Not useful. The cost is too high for its mediocre benefit. Increase maximum number of products by 1 (from 4 to 5).                            |
-| uPgrade: Dashboard            | 5000     | Useless.                                                                                                                                      |
-| AutoBrew                      | 12000    | Useless.                                                                                                                                      |
-| AutoPartyManager              | 15000    | Useless.                                                                                                                                      |
-| HRBuddy-Recruitment           | 15000    | Useless.                                                                                                                                      |
-| HRBuddy-Training              | 20000    | Useless.                                                                                                                                      |
+| Hi-Tech R&D Laboratory        | 5000     | 最高优先级。提高 RP 获取速率。它是所有其他研究升级的前置条件。                                                   |
+| Market-TA.I                   | 20000    | 无用。它是 Market-TA.II 的前置条件。                                                                                              |
+| Market-TA.II                  | 50000    | 如果你不写自定义脚本，则为最高优先级。查看这一[节](./optimal-selling-price-market-ta2.md)了解如何编写自定义脚本。 |
+| Automatic Drug Administration | 10000    | 它是 Go-Juice 和 CPH4 Injections 的前置条件。                                                                                       |
+| Go-Juice                      | 25000    | 有用。提高最大精力。                                                                                                              |
+| CPH4 Injections               | 25000    | 有用。提高员工属性。                                                                                                          |
+| Overclock                     | 15000    | 有用。提高员工属性。它是 Sti.mu 的前置条件。                                                                          |
+| Sti.mu                        | 30000    | 有用。提高最大士气。                                                                                                              |
+| Drones                        | 5000     | 它是 Drones - Assembly 和 Drones - Transport 的前置条件。                                                                           |
+| Drones - Assembly             | 25000    | 有用。提高所有产量。                                                                                                             |
+| Drones - Transport            | 30000    | 有用。提高仓库的仓储空间。                                                                                                    |
+| Self-Correcting Assemblers    | 25000    | 有用。提高所有产量。                                                                                                             |
+| uPgrade: Fulcrum              | 10000    | 有用。提高产品产量。                                                                                                        |
+| uPgrade: Capacity.I           | 20000    | 没用。成本相对平庸的收益太高。将产品数量上限提高 1（从 3 提高到 4）。                            |
+| uPgrade: Capacity.II          | 30000    | 没用。成本相对平庸的收益太高。将产品数量上限提高 1（从 4 提高到 5）。                            |
+| uPgrade: Dashboard            | 5000     | 无用。                                                                                                                                      |
+| AutoBrew                      | 12000    | 无用。                                                                                                                                      |
+| AutoPartyManager              | 15000    | 无用。                                                                                                                                      |
+| HRBuddy-Recruitment           | 15000    | 无用。                                                                                                                                      |
+| HRBuddy-Training              | 20000    | 无用。                                                                                                                                      |
 
 &nbsp;  
-Advice:
+建议：
 
-- Do not deplete entire RP pool to buy research. You should only buy research if it costs less than half of the RP pool. Personally, my conditions for buying research upgrades are:
-  - For energy/morale and employee's stats: if it costs less than 20% of RP pool.
-  - For production: if it costs less than 10% of RP pool.
-- If you don't have a custom Market-TA2 script, you must prioritize Market-TA1 and Market-TA2. Market-TA1 is useless, the only reason to buy it is because it's the prerequisite of Market-TA2. If you buy them, you should stock up on RP and buy them together. However, I recommend implementing a custom Market-TA2 ASAP. Market-TA1 and Market-TA2 cost 70000 RP, that's a huge number of RP at the start of round 3+. **Implementing a custom Market-TA2 script is the best optimization in round 3+.**
-- After that, you should prioritize research upgrades for higher maximum energy/morale and employee's stats over production. Research upgrades for production are nice to have, but it's much less important than energy/morale/employee's stats.
-- My research order for higher maximum energy/morale and employee's stats: Overclock → Sti.mu → Automatic Drug Administration → Go-Juice → CPH4 Injections.
-- Do not buy these useless ones:
+- 不要为了购买研究而耗尽整个 RP 池。只有当研究的成本低于 RP 池的一半时才应该购买。就我个人而言，我购买研究升级的条件是：
+  - 对于精力/士气和员工属性：如果成本低于 RP 池的 20%。
+  - 对于生产：如果成本低于 RP 池的 10%。
+- 如果你没有自定义 Market-TA2 脚本，必须优先考虑 Market-TA1 和 Market-TA2。Market-TA1 无用，购买它的唯一原因是它是 Market-TA2 的前置条件。如果需要购买它们，应该先囤积 RP 再一起购买。不过，我建议尽快实现自定义 Market-TA2。Market-TA1 和 Market-TA2 共需 70000 RP，在第 3 轮及以后开始时这是一笔巨大的 RP。**实现自定义 Market-TA2 脚本是第 3 轮及以后最好的优化。**
+- 之后，应该优先购买提高最大精力/士气和员工属性的研究升级，而不是生产类研究。生产类研究有则更好，但远不如精力/士气/员工属性重要。
+- 我购买提高最大精力/士气和员工属性的研究顺序：Overclock → Sti.mu → Automatic Drug Administration → Go-Juice → CPH4 Injections。
+- 不要购买这些无用的研究：
   - uPgrade: Dashboard
   - AutoBrew
   - AutoPartyManager
   - HRBuddy-Recruitment
   - HRBuddy-Training
-- In most cases, uPgrade: Capacity.I and uPgrade: Capacity.II are useless. New products are usually much better than the old ones, so there is no point in increasing the maximum number of products. The only exception is when you reach the endgame. In the endgame, new products are only marginally better than the old ones, so having more product slots may be beneficial. However, even in the endgame, those research upgrades may do more harm than good. In the endgame, the warehouse's size and high-quality input materials are serious bottlenecks. Having more product slots means that you need more free space in the warehouse and more units of input materials. In some cases, increasing product slots actually reduces the overall profit. You need to fine-tune it per use case.
+- 在大多数情况下，uPgrade: Capacity.I 和 uPgrade: Capacity.II 都没用。新产品通常比旧产品好得多，因此提高产品数量上限没有意义。唯一的例外是达到终局时。在终局中，新产品只比旧产品略好一点，因此拥有更多产品槽位可能有好处。不过，即使在终局中，这些研究升级也可能弊大于利。在终局中，仓库大小和高质量输入材料是严重瓶颈。拥有更多产品槽位意味着你需要更多仓库空闲空间和更多输入材料单位。在某些情况下，提高产品槽位实际上会降低总利润。你需要根据具体使用情况微调。
 
-You can exchange hashes for RP if you have SF9. This number of RP is added to all divisions.
+如果你有 SF9，可以用哈希兑换 RP。这些 RP 会加到所有部门。
 
-RP gain rate:
+RP 获取速率：
 
-- RP is increased in 4 states: PURCHASE, PRODUCTION, EXPORT and SALE.
-- RP gain per city per state:
+- RP 在 4 个状态中增加：PURCHASE、PRODUCTION、EXPORT 和 SALE。
+- 每座城市每个状态的 RP 获取量：
   - `RnDProduction = office.employeeProductionByJob["Research & Development"]`
 
 $$
 RPGain = 0.004\ast(RnDProduction)^{0.5}\ast UpgradeMultiplier\ast ResearchMultiplier
 $$
 
-- Industry's `ScienceFactor` does not affect RP gain rate.
+- 行业的 `ScienceFactor` 不影响 RP 获取速率。

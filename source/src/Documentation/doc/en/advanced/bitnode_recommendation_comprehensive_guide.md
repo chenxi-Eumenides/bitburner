@@ -1,253 +1,253 @@
-# Introduction
+# 引言
 
-After a player destroys their first [BitNode](./bitnodes.md), they are usually overwhelmed and do not know which BitNode they should do next. Some BitNodes even have peculiarities that tend to catch newbies off guard and ruin their run.
+在玩家摧毁第一个 [BitNode](./bitnodes.md) 后，他们通常会不知所措，不知道该做哪个 BitNode。有些 BitNode 甚至有一些奇特之处，容易让新手措手不及并毁掉整局流程。
 
-At first, we need to make this clear: There is no "perfect" BitNode order. Everybody has their own preferred play style, so a good order for this player may be a bad order for other players. This is why this guide does not show a single specific order.
+首先，我们需要明确一点：不存在“完美”的 BitNode 顺序。每个人都有自己偏好的游玩风格，因此适合某个玩家的好顺序可能不适合其他玩家。这就是本指南不给出单一特定顺序的原因。
 
-Doing BitNodes in chronological order (BN1->BN2->BN3->BN4->BN5->etc.) is a classic mistake. Don't do that.
+按时间顺序做 BitNode（BN1->BN2->BN3->BN4->BN5->……）是一个经典错误。不要这样做。
 
-# BitNode characteristic
+# BitNode 特性
 
-With each BitNode, you need to consider:
+对于每个 BitNode，你需要考虑：
 
-- Does it unlock a new mechanic?
-- Is the new mechanic a new "gameplay" or a "utility" one (a mechanic that helps other mechanics)?
-- How does this new mechanic interact with other mechanics?
-- Are there peculiarities that I should know beforehand?
-- How harsh are the BitNode's multipliers?
+- 它是否解锁了新机制？
+- 新机制是新的“玩法”还是“辅助”机制（即帮助其他机制的机制）？
+- 这个新机制如何与其他机制交互？
+- 是否有一些我应该事先了解的奇特之处？
+- 该 BitNode 的倍率有多严苛？
 
-Some BitNodes unlock new mechanics, while others improve or change original mechanics in BitNode 1. This is a very rough introduction:
+有些 BitNode 解锁新机制，而另一些则改进或改变 BitNode 1 中的原有机制。这里做一个非常粗略的介绍：
 
-- New gameplay:
-  - Gang (BitNode 2): Simple and useful.
-  - Corporation (BitNode 3): Extremely complicated, extremely powerful, and extremely fast.
-  - Bladeburner (BitNode 6, BitNode7): Relatively simple, slow, and not be nerfed too much in most BitNodes.
-- Utility mechanics:
-  - Singularity (BitNode 4): Automation APIs.
-  - Intelligence (BitNode 5): Permanent stat that buffs many things and permanent access to `Formulas.exe`.
-  - HackNet server (BitNode 9): Replace HackNet Node with HackNet Server. Buff many mechanics.
-  - Sleeves + Grafting (BitNode 10): Help other mechanics.
-  - Stanek's Gift (BitNode 13): Buff many mechanics.
-- Other:
-  - BitNode 8: Enhance the stock market.
-  - BitNode 11: It gives some rewards, but they are not very interesting.
-  - BitNode 12: Grant free NeuroFlux Governor (NFG) based on the Source-File level.
-  - BitNode 14: Enhance IPvGO.
-  - BitNode 15: Enhanced darknet.
+- 新玩法：
+  - 帮派（BitNode 2）：简单且实用。
+  - 企业（BitNode 3）：极其复杂、极其强大、极其快速。
+  - Bladeburner（BitNode 6、BitNode 7）：相对简单、缓慢，并且在大多数 BitNode 中不会被削弱太多。
+- 辅助机制：
+  - Singularity（BitNode 4）：自动化 API。
+  - 智力（BitNode 5）：强化多种事物的永久属性，并永久访问 `Formulas.exe`。
+  - HackNet 服务器（BitNode 9）：用 HackNet 服务器替换 HackNet 节点。强化许多机制。
+  - 分身 + 移植（BitNode 10）：帮助其他机制。
+  - Stanek 的礼物（BitNode 13）：强化许多机制。
+- 其他：
+  - BitNode 8：增强股票市场。
+  - BitNode 11：给予一些奖励，但并不是很有趣。
+  - BitNode 12：根据源文件等级授予免费的 NeuroFlux Governor（NFG）。
+  - BitNode 14：增强 IPvGO。
+  - BitNode 15：增强暗网。
 
-Some mechanics synergize well with other mechanics. For example, in order to create a gang outside of BitNode 2, you need to "farm karma" (more about this later), and Sleeves can help you do it faster.
+有些机制能与其他机制很好地协同。例如，要在 BitNode 2 之外创建帮派，你需要“刷业力”（稍后会详细说明），而分身可以帮你更快做到。
 
-Some mechanics have peculiarities that you should know beforehand. For example, enabling territory clashes too soon will make the player lose all territory and ruin their gang.
+有些机制有一些你应该事先了解的奇特之处。例如，过早启用地盘冲突会导致玩家失去所有地盘并毁掉帮派。
 
-All BitNodes have a unique set of multipliers that affect the difficulty of that BitNode. You can see these multipliers when choosing a BitNode in the BitVerse. [Source-File](./sourcefiles.md) 5 gives you access to these multipliers when you are already in a BitNode. Some BitNodes are much harder than others. It's recommended to unlock other Source-Files before trying to beat these hard BitNodes.
+所有 BitNode 都有一套独特的倍率，会影响该 BitNode 的难度。在 BitVerse 中选择 BitNode 时，你可以看到这些倍率。[源文件](./sourcefiles.md) 5 让你在已经进入 BitNode 时也能查看这些倍率。有些 BitNode 比其他难得多。建议在尝试攻克这些困难 BitNode 之前先解锁其他源文件。
 
-# BitNode analysis
+# BitNode 分析
 
 ## BitNode 1
 
-This is the easiest BitNode, and its Source-File gives a very strong buff to most multipliers. You should repeat this BitNode to get its powerful buff.
+这是最简单的 BitNode，其源文件对大多数倍率提供非常强的加成。你应该重复此 BitNode 以获得其强大的加成。
 
 ## BitNode 2
 
-This BitNode unlocks [Gang](./gang.md). Gang is a simple and useful mechanic.
+这个 BitNode 解锁 [帮派](./gang.md)。帮派是一种简单而实用的机制。
 
-- Its benefits do not reset when you install augmentations or soft reset.
-- Good income.
-- Give you access to most augmentations. If you are in BitNode 2, your Gang will offer The Red Pill. This is arguably the biggest benefit of Gang. Farming reputation with factions to get access to their augmentations is the most time-consuming thing of a run. With Gang, you have access to most augmentations, so you only need to join 1 more faction to get NFG.
+- 安装强化或软重置时，其效果不会重置。
+- 收入良好。
+- 让你可以使用大多数强化。如果你在 BitNode 2 中，你的帮派会提供 The Red Pill。这可以说是帮派最大的好处。为获取派系强化而刷派系声望是一局游戏中最耗时的事情。有了帮派，你就可以使用大多数强化，因此只需再加入 1 个派系就能获得 NFG。
 
-In order to create a gang, you need to "farm karma". Committing crimes reduces your karma, and Gang is unlocked when your karma is less than or equal to 54000 (this is a constant in all BitNodes). Farming karma is very slow, and Sleeves (BitNode 10) speed it up tremendously. Sleeves are copies of yourself, and you can let them do many tasks. When you set them to "Commit Crime", their action also reduces your karma as if you do it yourself.
+要创建帮派，你需要“刷业力”。犯罪会降低你的业力，当业力小于或等于 54000 时即可解锁帮派（这是所有 BitNode 中的常量）。刷业力非常慢，而分身（BitNode 10）能极大地加速。分身是你自己的复制品，你可以让它们做许多任务。当你把它们设为“犯罪”时，它们的行动也会像你亲自犯罪一样降低你的业力。
 
-When you enter this BitNode, there are two things that you need to keep in mind:
+进入这个 BitNode 时，有两件事需要牢记：
 
-- There is no karma requirement in BitNode 2, but creating a gang too soon is a mistake. Having an adequate income boosts the early stage of Gang significantly. Outside BitNode 2, this is not a problem. When you finish farming karma, you usually have a decent income.
-- Territory is important. Enabling territory clashes when your gang is still too weak is a serious mistake. You may lose all territory. On the other hand, enabling territory clashes too late is also bad. You need to find a balance here. In short, do it soon, but not too soon.
+- BitNode 2 中没有业力要求，但过早创建帮派是个错误。充足的收入会显著提升帮派前期阶段。在 BitNode 2 之外，这不是问题。当你刷完业力时，通常已经有不错的收入。
+- 地盘很重要。在帮派仍然太弱时启用地盘冲突是一个严重错误。你可能会失去所有地盘。另一方面，过晚启用地盘冲突也不好。你需要在这里找到平衡。简而言之，要尽快，但不要太快。
 
 ## BitNode 3
 
-This BitNode unlocks [Corporation](./corporations.md). Corporation is one of the most controversial mechanics in Bitburner. As I said before, it's extremely complicated, extremely powerful, and extremely fast. If you have a good corporation script, you can ignore all other mechanics and speedrun most BitNodes. However, "having a good corporation script" is a serious challenge. Writing that "good script" may take days or weeks, assuming that you read the documentation carefully and have good advice from other experienced players (please join our [Discord](https://discord.gg/TFc3hKD) server and discuss there). If you try to do it blindly, Corporation is the worst mechanic.
+这个 BitNode 解锁 [企业](./corporations.md)。企业是 Bitburner 中最具争议的机制之一。正如我之前所说，它极其复杂、极其强大、极其快速。如果你有一个好的企业脚本，你可以无视所有其他机制，快速通关大多数 BitNode。然而，“拥有一个好的企业脚本”是一个严峻挑战。编写那个“好脚本”可能需要数天或数周，前提是你仔细阅读文档并得到其他经验丰富玩家的好建议（请加入我们的 [Discord](https://discord.gg/TFc3hKD) 服务器并参与讨论）。如果你盲目尝试，企业是最糟糕的机制。
 
-If you want to try this mechanic, you must remember this advice: When in doubt, check the in-game documentation. Corporation has the most extensive documentation in Bitburner. Note that you do not have to read all of them in one go. I recommend that you read the first 4 sections. They are the most important sections for newbies. After that, you can read the following sections at your leisure.
+如果你想尝试这个机制，你必须记住这个建议：有疑问时，查看游戏内文档。企业在 Bitburner 中拥有最详尽的文档。注意，你不必一次读完所有内容。我建议先读前 4 节，它们对新手最重要。之后，你可以按自己的节奏阅读其余章节。
 
 ## BitNode 4
 
-This BitNode unlocks Singularity APIs in the `singularity` namespace (`ns.singularity`). Do you hate doing things manually (e.g., buying TOR, buying programs, connecting servers, installing backdoor)? These APIs let you do all of them programmatically.
+这个 BitNode 解锁 `singularity` 命名空间（`ns.singularity`）中的 Singularity API。你是否讨厌手动做事（例如购买 TOR、购买程序、连接服务器、安装后门）？这些 API 让你能以编程方式完成所有这些事情。
 
-If you use these APIs outside BitNode 4 and do not have Source-File 4.2 or Source-File 4.3, the RAM cost is multiplied by 4 or 16, respectively. This means that if you want to use this Source-File in other BitNodes, you have to complete this BitNode three times in one go. Otherwise, you will have to pay the massive RAM cost.
+如果你在 BitNode 4 之外使用这些 API，并且没有源文件 4.2 或源文件 4.3，RAM 成本会分别乘以 4 或 16。这意味着如果你想在其他 BitNode 中使用此源文件，就必须一口气完成这个 BitNode 三次。否则，你将不得不支付高昂的 RAM 成本。
 
-This BitNode's multipliers are a bit harsh, especially if you only have Source-File 1. Keep this in mind if you choose it as the second BitNode after completing BitNode 1.
+这个 BitNode 的倍率有些严苛，特别是如果你只有源文件 1。如果你把它作为完成 BitNode 1 后的第二个 BitNode，请记住这一点。
 
 ## BitNode 5
 
-This BitNode unlocks:
+这个 BitNode 解锁：
 
-- [Intelligence](./intelligence.md): It's a permanent stat that buffs many things.
-- BitNode's multiplier data in UI and NS APIs.
-- Permanent access to `Formulas.exe`. Formulas APIs are useful for many mechanics, not just hacking. Having free access to them is a very good benefit.
+- [智力](./intelligence.md)：一项强化许多事物的永久属性。
+- UI 和 NS API 中的 BitNode 倍率数据。
+- 永久访问 `Formulas.exe`。Formulas API 对许多机制都很有用，不仅仅是黑客。免费访问它们是非常好的收益。
 
-Source-File 5 also buffs hacking-related multipliers. Hacking is a core mechanic, so it's always good to have higher hacking-related multipliers.
+源文件 5 还会增强与黑客相关的倍率。黑客是核心机制，所以更高的黑客相关倍率总是好的。
 
-## BitNode 6 and BitNode 7
+## BitNode 6 与 BitNode 7
 
-These BitNodes unlock [Bladeburner](./bladeburners.md). Bladeburner gives you an alternative way to destroy WD. In Bladeburner, you can do many actions (General, Contracts, Operations, Black Operations) to get money, experience, Bladeburner's rank, etc. You can destroy WD after completing the last Black Operation.
+这些 BitNode 解锁 [Bladeburner](./bladeburners.md)。Bladeburner 为你提供摧毁 WD 的另一种方式。在 Bladeburner 中，你可以执行许多行动（General、Contracts、Operations、Black Operations）来获得金钱、经验、Bladeburner 等级等。完成最后一个黑色行动后，你就能摧毁 WD。
 
-Bladeburner is a slow mechanic, but it's rarely nerfed in other BitNodes. Even when it's nerfed, the nerf is not too severe. This is why Bladeburner is a good choice in extremely hard BitNodes (e.g., BitNode 9, BitNode 13).
+Bladeburner 是一个缓慢的机制，但它在其他 BitNode 中很少被削弱。即使被削弱，幅度也不太大。这就是为什么 Bladeburner 是应对极其困难的 BitNode（例如 BitNode 9、BitNode 13）的好选择。
 
-Both BitNodes grant Bladeburner access outside these BitNodes. The differences are:
+这两个 BitNode 都授予在这些 BitNode 之外使用 Bladeburner 的权限。区别在于：
 
-- BitNode 6 does not have Bladeburner's penalty modifiers. Its Source-File buffs combat stats' multipliers.
-- BitNode 7 has Bladeburner's penalty modifiers. Its Source-File buffs Bladeburner's multipliers. Source-File 7.3 gives you free access to "The Blade's Simulacrum" augmentation. You will immediately receive this augmentation after joining the Bladeburner division.
+- BitNode 6 没有 Bladeburner 的惩罚修正。其源文件增强战斗属性的倍率。
+- BitNode 7 有 Bladeburner 的惩罚修正。其源文件增强 Bladeburner 的倍率。源文件 7.3 让你免费获得“The Blade's Simulacrum”强化。加入 Bladeburner 部门后，你会立即收到该强化。
 
-When you are performing Bladeburner action, you cannot do other actions (working, committing crimes, etc.). It's a downside of Bladeburner. "The Blade's Simulacrum" augmentation removes this restriction by allowing you to perform Bladeburner actions and other actions at the same time.
+当你执行 Bladeburner 行动时，不能执行其他行动（工作、犯罪等）。这是 Bladeburner 的一个缺点。“The Blade's Simulacrum”强化消除了这一限制，让你可以同时执行 Bladeburner 行动和其他行动。
 
-This mechanic is time-gated by the slow generation speed of contracts/operations. Sleeves speed it up a lot.
+这个机制受限于合约/行动的缓慢生成速度。分身可以大幅加快速度。
 
-You must be careful with chaos and Synthoid population. The UI shows you many hints about the effect of dangerous actions on chaos and Synthoid population. You should keep an eye on those hints. Generally, you must keep the chaos level low and not kill too much Synthoid population.
+你必须小心混乱度和合成人人口。UI 会显示许多关于危险行动对混乱度和合成人人口影响的提示。你应该留意这些提示。通常，你必须保持混乱度较低，并且不要杀死太多合成人人口。
 
 ## BitNode 8
 
-This BitNode unlocks 2 new features for the stock market: short stock and limit/stop order.
+这个 BitNode 为股票市场解锁 2 项新功能：做空股票和限价/止损订单。
 
-This is a very challenging BitNode. It disables most normal ways to earn money so that you have to use the stock market as your source of income. Before having access to 4S Market Data, finding good stocks to invest in is pretty hard. You need to have a good pre-4S stock market script; otherwise, it's a slow run. You should take a look at stock manipulation. Hacking does not give you money, but hacking and growing a server that has a corresponding stock still influence that stock's price.
+这是一个非常有挑战性的 BitNode。它禁用了大多数正常赚钱方式，因此你必须把股票市场作为收入来源。在获得 4S Market Data 之前，找到值得投资的好股票相当困难。你需要有一个好的 4S 前股票市场脚本；否则流程会很慢。你应该研究一下股票操纵。黑客不会给你钱，但入侵和增长具有对应股票的服务器仍会影响该股票的价格。
 
-Grafting is very useful in this BitNode. Losing capital after each reset sets you back a lot. Grafting allows you to continuously install augmentations without resetting.
+移植在这个 BitNode 中非常有用。每次重置后失去资本会让你倒退很多。移植允许你在不重置的情况下持续安装强化。
 
 ## BitNode 9
 
-This BitNode replaces HackNet Node with [HackNet Server](./hacknetservers.md).
+这个 BitNode 用 [HackNet 服务器](./hacknetservers.md) 替换 HackNet 节点。
 
-HackNet Servers generate `hash`. You can sell `hash` for money or a variety of upgrades that boost other mechanics. You can also run scripts on these servers, but doing it reduces the amount of `hash` produced.
+HackNet 服务器产生 `hash`。你可以出售 `hash` 换取金钱，或兑换各种强化其他机制的升级。你也可以在这些服务器上运行脚本，但这样做会减少产生的 `hash` 数量。
 
-Among the benefits of its Source-File, 2 most important ones are:
+在其源文件的好处中，最重要的两个是：
 
-- Source-File 9.2: Start with 128GB of RAM on your home computer when entering a new BitNode.
-- Source-File 9.3: Grant a highly upgraded Hacknet Server when entering a new BitNode. This effect only applies when entering a new BitNode, not when installing augmentations.
+- 源文件 9.2：进入新的 BitNode 时，家用电脑初始拥有 128GB RAM。
+- 源文件 9.3：进入新的 BitNode 时，授予一台高度升级的 Hacknet 服务器。此效果仅在进入新的 BitNode 时生效，安装强化时不生效。
 
-This BitNode's multipliers are extremely harsh. You should prepare carefully before entering it.
+这个 BitNode 的倍率极其严苛。进入前应仔细准备。
 
-This BitNode disables private servers and significantly raises the RAM cost of your home computer. It also heavily nerfs hacking-related multipliers. You must find a way to properly utilize HackNet servers and their variety of upgrades. Inside this BitNode, you get the effect of Source-File 9.3 even before getting that Source-File. The free highly upgraded Hacknet Server is an extremely important asset at the start of the run.
+这个 BitNode 禁用了私有服务器，并大幅提高家用电脑的 RAM 成本。它还严重削弱与黑客相关的倍率。你必须找到一种方法来妥善利用 HackNet 服务器及其各种升级。在这个 BitNode 内部，甚至在你获得源文件 9.3 之前就能享受其效果。开局时，免费的高度升级 Hacknet 服务器是极其重要的资产。
 
 ## BitNode 10
 
-This BitNode unlocks [Sleeves](./sleeves.md) and [Grafting](./grafting.md).
+这个 BitNode 解锁 [分身](./sleeves.md) 和 [移植](./grafting.md)。
 
-Sleeves are your "copies", so they can do most things that you can do (studying, working, committing crimes, etc.). This mechanic synergizes well with mechanics involving slow tasks that can be boosted by doing things simultaneously (e.g., farming karma for Gang, generating contracts/operations for Bladeburner). You can buy up to 5 Sleeves from "The Covenant" faction. Each Source-File level grants you a Sleeve.
+分身是你的“复制品”，因此它们可以完成你能做的大多数事情（学习、工作、犯罪等）。该机制与那些可以通过同时进行多项操作来加速的缓慢任务机制很好地协同（例如为帮派刷业力、为 Bladeburner 生成合约/行动）。你可以从“The Covenant”派系购买最多 5 个分身。每一级源文件会授予你一个分身。
 
-Grafting is a special way of installing augmentations.
+移植是一种安装强化的特殊方式。
 
-- Grafting bypasses the need of resetting the main body and farming faction reputation.
-  - The augmentation is installed immediately after the grafting process finishes.
-  - The requirement of faction reputation is ignored when grafting.
-- Grafting gives you a debuff that decreases many multipliers. This debuff can be removed by installing a special augmentation.
+- 移植绕过了重置主体和刷派系声望的需要：
+  - 移植过程结束后，强化会立即安装。
+  - 移植时会忽略派系声望要求。
+- 移植会给你一个降低许多倍率的减益。该减益可以通过安装特殊强化来移除。
 
-You should keep these things in mind:
+你应该记住以下几点：
 
-- You cannot buy Sleeves and their memory upgrades outside this BitNode.
-- Sleeves are expensive. The last Sleeve costs 100e15 (100q). You will need a [batcher](../programming/hackingalgorithms.md) or a corporation.
-- Due to the debuff, grafting is sometimes underestimated and underutilized. When grafting, you need to choose the augmentations carefully. If you choose appropriate ones, grafting is a very strong mechanic.
+- 你无法在这个 BitNode 之外购买分身及其记忆升级。
+- 分身很昂贵。最后一个分身需要 100e15（100q）。你需要一个 [批处理脚本](../programming/hackingalgorithms.md) 或一家企业。
+- 由于这个减益，移植有时被低估和利用不足。移植时，你需要谨慎选择强化。如果选得合适，移植是一个非常强大的机制。
 
-This BitNode's multipliers are fairly harsh. You will need a source of high income for the last Sleeve anyway, so harsh multipliers should not be a big problem. Utilizing the grafting mechanic properly lessens the harsh multipliers.
+这个 BitNode 的倍率相当严苛。反正你购买最后一个分身时都需要高收入来源，所以严苛的倍率不应成为大问题。妥善利用移植机制可以减轻严苛倍率的影响。
 
 ## BitNode 11
 
-This BitNode does not unlock or enhance any mechanics.
+这个 BitNode 不解锁也不增强任何机制。
 
-Its Source-File's rewards:
+其源文件的奖励：
 
-- Company favor increases the player's salary and reputation gain.
-- Increase the player's company salary and reputation gain multipliers.
-- Reduce the price increase for every augmentation bought.
+- 公司人脉提高玩家的薪水和声望获取。
+- 提高玩家的公司薪水和声望获取倍率。
+- 降低每购买一个强化的价格涨幅。
 
-This BitNode's multipliers are harsh, but its rewards are mediocre, especially when comparing them to rewards in other BitNodes.
+这个 BitNode 的倍率很严苛，但奖励平平，特别是与其他 BitNode 的奖励相比。
 
 ## BitNode 12
 
-This is a special BitNode. In other BitNodes, the BitNode's multipliers are always the same, regardless of how many times you enter it, and the rewards only scale up to Source-File level 3. In BitNode 12, the BitNode's multipliers and the rewards scale to the Source File level, and the Source File level does not have a theoretical upper limit. For example, if you complete BitNode 12 one hundred times, you will have Source-File 12.100, and both the BitNode's multipliers and the rewards scale up to that level.
+这是一个特殊的 BitNode。在其他 BitNode 中，无论进入多少次，BitNode 的倍率始终相同，奖励最多只随源文件等级提升到 3 级。在 BitNode 12 中，BitNode 的倍率和奖励会随源文件等级提升，而源文件等级理论上没有上限。例如，如果你完成 BitNode 12 一百次，你将拥有源文件 12.100，BitNode 的倍率和奖励都会提升到该等级。
 
-Source-File 12 grants free NFG levels based on the Source-File's level.
+源文件 12 根据源文件等级授予免费的 NFG 等级。
 
-In this BitNode, you need to constantly change your strategy, depending on the current BitNode's multipliers. These multipliers become increasingly harsher when you go higher. It's recommended to unlock all mechanics before trying high levels.
+在这个 BitNode 中，你需要根据当前 BitNode 的倍率不断改变策略。等级越高，这些倍率就越严苛。建议在尝试高等级之前解锁所有机制。
 
-Note that, although there is no limit in theory, there is still a practical limit to how high you can go. You won't need to worry about that limit for a long time, though.
+注意，虽然理论上没有上限，但实际上你能达到的高度仍有实际上限。不过，在很长时间内你都不必担心那个上限。
 
 ## BitNode 13
 
-This BitNode unlocks [Stanek's Gift](./stanek.md). Stanek's Gift is a grid that you can freely put fragments on. There are many types of fragments, and each type boosts a different mechanic.
+这个 BitNode 解锁 [Stanek 的礼物](./stanek.md)。Stanek 的礼物是一个你可以自由放置碎片的网格。碎片有很多类型，每种类型强化一种不同的机制。
 
-This mechanic is versatile. It can boost many different mechanics. You can freely decide how to boost them by choosing appropriate fragments and arranging those fragments on the grid as you like.
+这个机制用途广泛。它可以强化许多不同的机制。你可以通过选择合适的碎片并按自己的喜好将它们排列在网格上，自由决定如何强化它们。
 
-Stanek's Gift decreases many multipliers by 10%. "Church of the Machine God" faction offers 2 augmentations to gradually remove this penalty.
+Stanek 的礼物会将许多倍率降低 10%。“机械神教”派系提供 2 个强化，可逐步移除此惩罚。
 
-You must accept Stanek's Gift before purchasing any augmentations. NFG is the only exception. Due to the effect of Source-File 7.3, you must accept Stanek's Gift before joining the Bladeburner division if you have that Source-File.
+你必须在购买任何强化之前接受 Stanek 的礼物。NFG 是唯一的例外。由于源文件 7.3 的效果，如果你拥有该源文件，你必须在加入 Bladeburner 部门之前接受 Stanek 的礼物。
 
-This BitNode's multipliers are extremely harsh. You should prepare carefully before entering it. Utilizing the Gift's bonuses is crucial to lessen the harsh multipliers.
+这个 BitNode 的倍率极其严苛。进入前应仔细准备。利用礼物的加成对于减轻严苛倍率至关重要。
 
 ## BitNode 14
 
-This BitNode's Source-File buffs IPvGO's benefits and unlocks the ability to use cheat APIs. Cheat APIs may help you tremendously if you use them strategically, especially when playing against hard opponents. The Source-File's rewards:
+这个 BitNode 的源文件会增强 IPvGO 的收益，并解锁使用作弊 API 的能力。如果策略性地使用作弊 API，它们可能会极大地帮助你，尤其是在对抗强敌时。该源文件的奖励：
 
-- Higher stat multipliers from Node Power.
-- Unlock `ns.go.cheat` APIs.
-- Higher maximum favor that you can gain for each faction from IPvGO.
+- 节点能量提供更高的属性倍率。
+- 解锁 `ns.go.cheat` API。
+- 从 IPvGO 中每个派系可获得的最高人脉更高。
 
-The last reward is pretty interesting. If you can consistently win several games in a row and get a higher favor bonus, you will cut down the time to reach 150 favor points with IPvGO factions and have access to their augmentations much sooner.
+最后一项奖励相当有趣。如果你能连续赢下多局并获得更高的人脉加成，你就能缩短用 IPvGO 达到 150 点人脉的时间，并更快获得这些派系的强化。
 
-This BitNode's multipliers are fairly harsh, but IPvGO's multipliers are buffed significantly. If you use IPvGO, even a slightly improved version of the tutorial script will help you complete this BitNode without much trouble.
+这个 BitNode 的倍率相当严苛，但 IPvGO 的倍率被显著增强。如果你使用 IPvGO，即使只是教程脚本的稍微改进版，也能帮助你毫无大碍地完成这个 BitNode。
 
 ## BitNode 15
 
-This BitNode increases the size and depth of the dark net. This increases the reward potential from the darknet in general. Since there are more servers, there are more opportunities for reward caches and more ram to run `phishingAttack` for money and `promoteStock` for boosting a stock with a good forecast. The Source-File's rewards:
+这个 BitNode 增加了暗网的规模和深度。这总体上提高了暗网的奖励潜力。由于服务器更多，获得奖励缓存的机会更多，也有更多 RAM 可用于运行 `phishingAttack` 赚钱，以及在预测良好时用 `promoteStock` 推高股票。该源文件的奖励：
 
-- Permanently unlock the TOR router and `DarkscapeNavigator.exe`, and unlock the full dark web on all BitNodes.
-- Your charisma level increases job salary and rep gain; increased authentication speed.
-- Your charisma level increases faction work rep gain; increased xp and money gained from .caches.
+- 永久解锁 TOR 路由器和 `DarkscapeNavigator.exe`，并在所有 BitNode 中解锁完整暗网。
+- 你的魅力等级提高工作薪水和声望获取；身份验证速度提高。
+- 你的魅力等级提高派系工作声望获取；从 .cache 文件获得的经验和金钱提高。
 
-The first Source-File level also allows the use of the dark net to get The Red Pill from the final lab in all BitNodes (except for BN8), which in some cases may be quicker than unlocking it via Daedalus.
+源文件的第一级还允许使用暗网在所有 BitNode（BN8 除外）中从最终实验室获取 The Red Pill，在某些情况下这可能比通过 Daedalus 解锁更快。
 
-However, the complexity of dealing with the deep dark net and the number of different puzzles to solve make BN15 not a simple BitNode to approach. Before tackling BN15, you will want to experiment with the basic version in other nodes to get a feel for it.
+然而，应对深层暗网的复杂性以及需要解决的许多不同谜题，使得 BN15 不是一个容易上手的 BitNode。在攻克 BN15 之前，你会想在其他节点中先用基础版本进行实验，感受一下。
 
-# Order advice
+# 顺序建议
 
-## The first choice
+## 第一个选择
 
-Repeating BitNode 1 is the best choice.
+重复 BitNode 1 是最佳选择。
 
-- There is no penalty modifier in BitNode 1. It's the best place for you to improve your scripts and prepare for harder BitNodes.
-- The buff is huge. When you upgrade Source-File 1.1 to Source-File 1.2, you get a buff equivalent to 8 levels of NFG.
+- BitNode 1 中没有惩罚修正。它是你改进脚本、为更难的 BitNode 做准备的最佳场所。
+- 加成效用巨大。当你将源文件 1.1 升级到源文件 1.2 时，获得的加成相当于 8 级 NFG。
 
-You should repeat it at least once to get Source-File 1.2. Most people complete this BitNode in one go and get Source-File 1.3.
+你应该至少重复一次以获得源文件 1.2。大多数人会一口气完成这个 BitNode，并获得源文件 1.3。
 
-## Early BitNodes
+## 早期 BitNode
 
-If you want to try different gameplay, BitNode 2 is a good choice. Gang is simple and useful in most BitNodes.
+如果你想尝试不同的玩法，BitNode 2 是个好选择。帮派在大多数 BitNode 中简单且实用。
 
-BitNode 5 is another good choice. Intelligence boosts many things, and it's permanent. Free access to Formulas APIs is very nice. A buff to hacking-related multipliers is useful in all BitNodes.
+BitNode 5 是另一个好选择。智力能强化许多事物，而且是永久的。免费访问 Formulas API 非常不错。对黑客相关倍率的加成在所有 BitNode 中都有用。
 
-## Situational BitNodes and Hard BitNodes
+## 情境型 BitNode 与困难 BitNode
 
-If you hate doing things manually and want to automate everything, you will have to use Singularity APIs of BitNode 4. Note that this BitNode is not easy. Its multipliers are harsh, especially if you skip early BitNodes and only have Source-File 1. You also need to complete it entirely and get Source-File 4.3. Otherwise, you will have to pay the massive RAM cost. If you don't mind doing things manually, Source-File 4 is not really important.
+如果你讨厌手动做事并想自动化一切，你就必须使用 BitNode 4 的 Singularity API。注意这个 BitNode 并不简单。它的倍率很严苛，特别是如果你跳过了早期 BitNode 而只有源文件 1。你还需要完整完成它并获得源文件 4.3。否则，你将不得不支付高昂的 RAM 成本。如果你不介意手动做事，源文件 4 其实不太重要。
 
-Both BitNode 6 and BitNode 7 unlock Bladeburner. It's slow, but it's a good choice to beat extremely hard BitNodes (BitNode 9, BitNode 13). Ideally, you should complete both of them. However, if you decide to only use Bladeburner when needed and do not want to spend too much time doing both BitNodes, you can choose to complete only one of them. BitNode 6 is easier than BitNode 7, but Source-File 7 buffs Bladeburner's multipliers and gives you free access to "The Blade's Simulacrum" augmentation.
+BitNode 6 和 BitNode 7 都解锁 Bladeburner。它很慢，但它是攻克极其困难的 BitNode（BitNode 9、BitNode 13）的好选择。理想情况下，你应该完成两者。然而，如果你决定只在需要时使用 Bladeburner，并且不想花太多时间完成两个 BitNode，你可以只选择完成其中一个。BitNode 6 比 BitNode 7 更容易，但源文件 7 会增强 Bladeburner 的倍率，并让你免费获得“The Blade's Simulacrum”强化。
 
-BitNode 10 unlocks 2 strong mechanics at the same time. Sleeves synergize well with many mechanics, especially Gang and Bladeburner. Grafting is useful in all BitNodes. Most people complete this BitNode in one go to get 8 Sleeves, but if you are in a rush, you can complete it once and get only Source-File 10.1. If you buy all 5 Sleeves from "The Covenant" faction, you will have 6 Sleeves and access to Grafting. That's not ideal, but still good enough.
+BitNode 10 同时解锁 2 个强大的机制。分身与许多机制都能很好地协同，尤其是帮派和 Bladeburner。移植在所有 BitNode 中都有用。大多数人会一口气完成这个 BitNode 以获得 8 个分身，但如果你赶时间，也可以只完成一次，仅获得源文件 10.1。如果你从“The Covenant”派系购买全部 5 个分身，你将拥有 6 个分身并能使用移植。这不算理想，但仍然足够好。
 
-BitNode 14 enhances IPvGO. IPvGO is _not_ locked behind this BitNode. It's available at the start of the game. You can play it by going to CIA (Sector-12) or using APIs in `ns.go`. If you have not touched that mechanic, you should do it now. IPvGO is tuned so that it still gives adequate benefits even if your script is only a slightly improved version of the tutorial script. Source-File 14 improves IPvGO's benefits and unlocks cheat APIs, which you can use to improve your win rate.
+BitNode 14 增强 IPvGO。IPvGO 并**不**锁定在这个 BitNode 后面。它在游戏开始时就可用。你可以前往 CIA（Sector-12）或使用 `ns.go` 中的 API 来玩。如果你还没有接触过这个机制，现在就应该去试试。IPvGO 经过了调整，即使你的脚本只是教程脚本的略微改进版，也能提供足够的收益。源文件 14 提高 IPvGO 的收益并解锁作弊 API，你可以用它们来提高胜率。
 
-BitNode 9 and BitNode 13 unlock HackNet server and Stanek's Gift, respectively. They are powerful mechanics that buff other mechanics, but these BitNodes are extremely hard. You should prepare carefully before entering them.
+BitNode 9 和 BitNode 13 分别解锁 HackNet 服务器和 Stanek 的礼物。它们是强化其他机制的强大机制，但这些 BitNode 极其困难。进入前应仔细准备。
 
-BitNode 15 enhances the dark net. Darknet is _not_ locked behind this BitNode. It's available at the start of the game. You can unlock it by buying the `DarkscapeNavigator.exe` from the terminal once you have a TOR router. If you haven't experimented with the mechanic, you should do so before entering BN15. You _can_ complete BN15 with a simple script that only solves a few of the basic server puzzle types to get passwords and copies itself around, but it will be much slower than going through and solving a good fraction of the authentication puzzles.
+BitNode 15 增强暗网。暗网并**不**锁定在这个 BitNode 后面。它在游戏开始时就可用。一旦你拥有 TOR 路由器，就可以从终端购买 `DarkscapeNavigator.exe` 来解锁它。如果你还没有试验过该机制，应在进入 BN15 之前先试一试。你**可以**用一个只解开少数基础服务器谜题类型来获取密码并在各处复制自身的简单脚本完成 BN15，但会比逐步解决相当一部分身份验证谜题慢得多。
 
-## Challenging BitNodes
+## 有挑战性的 BitNode
 
-It's hard to recommend the priority of these BitNodes. They offer unique challenges. Some people can tackle them as early BitNodes without any problems. Some people complete them at the end, for the sake of completion. Some people despise and never touch them.
+很难为这些 BitNode 推荐优先级。它们提供独特的挑战。有些人可以把它们当作早期 BitNode 攻克而毫无问题。有些人为了完成度而在最后完成它们。有些人厌恶它们，从不碰它们。
 
-BitNode 3: This BitNode is not exactly hard. You can avoid the Corporation mechanic and complete it without any problems by using any mechanics that you have. Many people use Gang or just hacking scripts to beat it. However, that is not the point of BitNode 3. This BitNode unlocks Corporation, which is one of the most controversial mechanics in Bitburner. You either love it or hate it. Feel free to choose your path.
+BitNode 3：这个 BitNode 其实不算太难。你可以避开企业机制，使用你拥有的任何机制毫无问题地完成它。很多人用帮派或单纯的黑客脚本就能通关。然而，那不是 BitNode 3 的重点。这个 BitNode 解锁企业，而企业是 Bitburner 中最具争议的机制之一。你要么爱它，要么恨它。请随意选择你的道路。
 
-BitNode 8: You are forced to engage the stock market in this BitNode. The hardest part is to write a good (or at least usable) pre-4S stock market script. Even with good scripts, it still takes a long time to complete this BitNode. This is an interesting challenge.
+BitNode 8：在这个 BitNode 中你被迫参与股票市场。最难的部分是编写一个好的（或至少可用的）4S 前股票市场脚本。即使有好的脚本，完成这个 BitNode 仍然需要很长时间。这是一个有趣的挑战。
 
-## Special BitNodes
+## 特殊 BitNode
 
-BitNode 12 is a unique BitNode. In the first dozen levels, it's an easy one, and you can beat it with any mechanics. When the difficulty ramps up due to increasingly harsher multipliers, you have to constantly change your strategy and use different mechanics. Thinking outside the box and exploiting oversights in the interaction of mechanics are the keys to success. You should try this BitNode after unlocking all mechanics.
+BitNode 12 是一个独特的 BitNode。在前十几级，它很简单，你可以用任何机制通关。当难度因越来越严苛的倍率而上升时，你必须不断改变策略并使用不同机制。跳出框架思考并利用机制交互中的疏漏是成功的关键。你应该在解锁所有机制后再尝试这个 BitNode。
 
-## Bad BitNodes
+## 糟糕的 BitNode
 
-BitNode 11 is hard, but its rewards are mediocre. You should only do it at the end, for the sake of completion.
+BitNode 11 很难，但奖励平平。你应该只在最后为了完成度而做它。

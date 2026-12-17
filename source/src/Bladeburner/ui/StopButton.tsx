@@ -15,7 +15,7 @@ export function StopButton({ bladeburner, rerender }: StopButtonProps): React.Re
     if (IS_CLIENT) {
       const result = tryAction("bladeburner.stopAction");
       if (!result.ok) {
-        dialogBoxCreate(result.error ?? "Failed to stop Bladeburner action.");
+        dialogBoxCreate(result.error ?? "停止 Bladeburner 行动失败。");
         return;
       }
       rerender();
@@ -27,7 +27,7 @@ export function StopButton({ bladeburner, rerender }: StopButtonProps): React.Re
 
   return (
     <Button style={{ marginLeft: "1rem" }} onClick={onClick}>
-      Stop
+      停止
     </Button>
   );
 }

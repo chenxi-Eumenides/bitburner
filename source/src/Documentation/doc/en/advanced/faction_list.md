@@ -1,73 +1,73 @@
-# List of Factions and their Requirements
+# 派系列表及加入要求
 
-### Early Game Factions
+### 前期派系
 
-| Faction Name       | Requirements                                                                                                            |
+| 派系名称           | 要求                                                                                                                    |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| CyberSec           | \* Install a backdoor on the `CSEC` server                                                                              |
-| Tian Di Hui        | \* \$1m<br />\* Hacking Level 50<br />\* Be in Chongqing, New Tokyo, or Ishima                                          |
-| Netburners         | \* Hacking Level 80<br />\* Total Hacknet Levels of 100<br />\* Total Hacknet RAM of 8<br />\* Total Hacknet Cores of 4 |
-| Shadows of Anarchy | \* Successfully infiltrate a company                                                                                    |
+| CyberSec           | \* 在 `CSEC` 服务器上安装后门                                                                                           |
+| Tian Di Hui        | \* \$1m<br />\* 黑客等级 50<br />\* 位于Chongqing、New Tokyo或Ishima                                                                  |
+| Netburners         | \* 黑客等级 80<br />\* Hacknet 总等级 100<br />\* Hacknet 总 RAM 8<br />\* Hacknet 总核心数 4                            |
+| Shadows of Anarchy | \* 成功潜入一家公司                                                                                                      |
 
-### City Factions
+### 城市派系
 
-| Faction Name | Requirements                     | Cannot join if you are working for:                                           |
-| ------------ | -------------------------------- | ----------------------------------------------------------------------------- |
-| Sector-12    | \* Be in Sector-12<br />\* \$15m | \* Chongqing<br />\* New Tokyo<br />\* Ishima<br />\* Volhaven                |
-| Chongqing    | \* Be in Chongqing<br />\* \$20m | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
-| New Tokyo    | \* Be in New Tokyo<br />\* \$20m | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
-| Ishima       | \* Be in Ishima<br />\* \$30m    | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
-| Aevum        | \* Be in Aevum<br />\* \$40m     | \* Chongqing<br />\* New Tokyo<br />\* Ishima<br />\* Volhaven                |
-| Volhaven     | \* Be in Volhaven<br />\* \$50m  | \* Sector-12<br />\* Aevum<br />\* Chongqing<br />\* New Tokyo<br />\* Ishima |
+| 派系名称 | 要求                             | 如果你正在为以下公司工作则无法加入：                                          |
+| -------- | -------------------------------- | ----------------------------------------------------------------------------- |
+| Sector-12    | \* 位于 Sector-12<br />\* \$15m | \* Chongqing<br />\* New Tokyo<br />\* Ishima<br />\* Volhaven                             |
+| Chongqing         | \* 位于Chongqing<br />\* \$20m       | \* Sector-12<br />\* Aevum<br />\* Volhaven                                     |
+| New Tokyo       | \* 位于New Tokyo<br />\* \$20m     | \* Sector-12<br />\* Aevum<br />\* Volhaven                                     |
+| Ishima         | \* 位于Ishima<br />\* \$30m       | \* Sector-12<br />\* Aevum<br />\* Volhaven                                     |
+| Aevum       | \* 位于Aevum<br />\* \$40m     | \* Chongqing<br />\* New Tokyo<br />\* Ishima<br />\* Volhaven                             |
+| Volhaven       | \* 位于Volhaven<br />\* \$50m     | \* Sector-12<br />\* Aevum<br />\* Chongqing<br />\* New Tokyo<br />\* Ishima           |
 
-### Hacking Groups
+### 黑客团体
 
-| Faction Name   | Requirements                                                            |
-| -------------- | ----------------------------------------------------------------------- |
-| CyberSec       | \* Install a backdoor on the `CSEC` server (Hacking Level 51+)          |
-| NiteSec        | \* Install a backdoor on the `avmnite-02h` server (Hacking Level 202+)  |
-| The Black Hand | \* Install a backdoor on the `I.I.I.I` server (Hacking Level 340+)      |
-| BitRunners     | \* Install a backdoor on the `run4theh111z` server (Hacking Level 505+) |
+| 派系名称       | 要求                                                                     |
+| -------------- | ------------------------------------------------------------------------ |
+| CyberSec       | \* 在 `CSEC` 服务器上安装后门（黑客等级 51+）                            |
+| NiteSec        | \* 在 `avmnite-02h` 服务器上安装后门（黑客等级 202+）                    |
+| The Black Hand | \* 在 `I.I.I.I` 服务器上安装后门（黑客等级 340+）                        |
+| BitRunners     | \* 在 `run4theh111z` 服务器上安装后门（黑客等级 505+）                   |
 
-### Megacorporations
+### 巨型企业
 
-If you install a backdoor on a company's server, the required reputation of that company faction is reduced by 25%.
+如果你在公司服务器上安装后门，该公司派系所需的声望会降低 25%。
 
-| Faction Name                | Requirements                                                                                          |
-| --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| ECorp                       | \* Have 400k reputation with the Corporation                                                          |
-| MegaCorp                    | \* Have 400k reputation with the Corporation                                                          |
-| KuaiGong International      | \* Have 400k reputation with the Corporation                                                          |
-| Four Sigma                  | \* Have 400k reputation with the Corporation                                                          |
-| NWO                         | \* Have 400k reputation with the Corporation                                                          |
-| Blade Industries            | \* Have 400k reputation with the Corporation                                                          |
-| OmniTek Incorporated        | \* Have 400k reputation with the Corporation                                                          |
-| Bachman & Associates        | \* Have 400k reputation with the Corporation                                                          |
-| Clarke Incorporated         | \* Have 400k reputation with the Corporation                                                          |
-| Fulcrum Secret Technologies | \* Have 400k reputation with the Corporation<br />\* Install a backdoor on the `fulcrumassets` server |
+| 派系名称                    | 要求                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------ |
+| ECorp                       | \* 与该公司有 400k 声望                                                                                |
+| MegaCorp                    | \* 与该公司有 400k 声望                                                                                |
+| KuaiGong International      | \* 与该公司有 400k 声望                                                                                |
+| Four Sigma                  | \* 与该公司有 400k 声望                                                                                |
+| NWO                         | \* 与该公司有 400k 声望                                                                                |
+| Blade Industries            | \* 与该公司有 400k 声望                                                                                |
+| OmniTek Incorporated        | \* 与该公司有 400k 声望                                                                                |
+| Bachman & Associates        | \* 与该公司有 400k 声望                                                                                |
+| Clarke Incorporated         | \* 与该公司有 400k 声望                                                                                |
+| Fulcrum Secret Technologies | \* 与该公司有 400k 声望<br />\* 在 `fulcrumassets` 服务器上安装后门                                    |
 
-### Criminal Organizations
+### 犯罪组织
 
-| Faction Name          | Requirements                                                                                                           | Cannot join if you are working for: |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Slum Snakes           | \* All Combat Stats of 30<br />\* \$1m<br />\* -9 Karma                                                                |                                     |
-| Tetrads               | \* Be in Chongqing, New Tokyo, or Ishima<br />\* All Combat Stats of 75<br />\* -18 Karma                              |                                     |
-| Silhouette            | \* CTO, CFO, or CEO of a company<br />\* \$15m<br />\* -22 Karma                                                       |                                     |
-| Speakers for the Dead | \* Hacking Level 100<br />\* All Combat Stats of 300<br />\* 30 People Killed<br />\* -45 Karma                        | \* CIA<br />\* NSA                  |
-| The Dark Army         | \* Hacking Level 300<br />\* All Combat Stats of 300<br />\* Be in Chongqing<br />\* 5 People Killed<br />\* -45 Karma | \* CIA<br />\* NSA                  |
-| The Syndicate         | \* Hacking Level 200<br />\* All Combat Stats of 200<br />\* Be in Aevum or Sector-12<br />\* \$10m<br />\* -90 Karma  | \* CIA<br />\* NSA                  |
+| 派系名称              | 要求                                                                                                                   | 如果你正在为以下机构工作则无法加入： |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Slum Snakes           | \* 所有战斗属性达到 30<br />\* \$1m<br />\* -9 业力                                                                     |                                      |
+| Tetrads               | \* 位于Chongqing、New Tokyo或Ishima<br />\* 所有战斗属性达到 75<br />\* -18 业力                                                    |                                      |
+| Silhouette            | \* 担任一家公司的 CTO、CFO 或 CEO<br />\* \$15m<br />\* -22 业力                                                       |                                      |
+| Speakers for the Dead | \* 黑客等级 100<br />\* 所有战斗属性达到 300<br />\* 杀死 30 人<br />\* -45 业力                                        | \* CIA<br />\* NSA                   |
+| The Dark Army         | \* 黑客等级 300<br />\* 所有战斗属性达到 300<br />\* 位于Chongqing<br />\* 杀死 5 人<br />\* -45 业力                       | \* CIA<br />\* NSA                   |
+| The Syndicate         | \* 黑客等级 200<br />\* 所有战斗属性达到 200<br />\* 位于Aevum或 Sector-12<br />\* \$10m<br />\* -90 业力            | \* CIA<br />\* NSA                   |
 
-### Lategame Factions
+### 后期派系
 
-| Faction Name | Requirements                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------- |
-| The Covenant | \* 20 Augmentations<br />\* \$75b<br />\* Hacking Level of 850<br />\* All Combat Stats of 850    |
-| Illuminati   | \* 30 Augmentations<br />\* \$150b<br />\* Hacking Level of 1500<br />\* All Combat Stats of 1200 |
-| Daedalus     | \* 30 Augmentations<br />\* \$100b<br />\* Hacking Level of 2500 OR All Combat Stats of 1500      |
+| 派系名称     | 要求                                                                                   |
+| ------------ | -------------------------------------------------------------------------------------- |
+| The Covenant | \* 20 个强化<br />\* \$75b<br />\* 黑客等级 850<br />\* 所有战斗属性达到 850            |
+| Illuminati   | \* 30 个强化<br />\* \$150b<br />\* 黑客等级 1500<br />\* 所有战斗属性达到 1200        |
+| Daedalus     | \* 30 个强化<br />\* \$100b<br />\* 黑客等级 2500 或所有战斗属性达到 1500              |
 
-### Endgame Factions
+### 终局派系
 
-| Faction Name              | Requirements                                                                                                   |
+| 派系名称                  | 要求                                                                                                           |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Bladeburners              | \* Be in BitNode 6 or 7 or have Source-File 6 or 7<br />\* Join Bladeburner Division<br />\* Have 25 Rank      |
-| Church of the Machine God | \* Be in BitNode 13 or have Source-File 13<br />\* Have not installed any augmentations in the current BitNode |
+| Bladeburners              | \* 位于 BitNode 6 或 7，或拥有源文件 6 或 7<br />\* 加入 Bladeburner 部门<br />\* 拥有 25 级                 |
+| 机械神教                  | \* 位于 BitNode 13 或拥有源文件 13<br />\* 在当前 BitNode 中尚未安装任何强化                                   |

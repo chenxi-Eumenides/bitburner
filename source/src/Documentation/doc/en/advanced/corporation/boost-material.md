@@ -1,28 +1,28 @@
-# Boost material
+# 增产材料
 
-## Division production multiplier
+## 部门生产倍率
 
-Each industry has a different set of boost material's coefficients. For example:
+每个行业的增产材料系数组合都不同。例如：
 
-- Agriculture:
-  - AI Cores: 0.3
-  - Hardware: 0.2
-  - Real Estate: 0.72
-  - Robots: 0.3
-- Chemical:
-  - AI Cores: 0.2
-  - Hardware: 0.2
-  - Real Estate: 0.25
-  - Robots: 0.25
-- Tobacco:
-  - AI Cores: 0.15
-  - Hardware: 0.15
-  - Real Estate: 0.15
-  - Robots: 0.25
+- 农业：
+  - AI Cores：0.3
+  - Hardware：0.2
+  - Real Estate：0.72
+  - Robots：0.3
+- 化工：
+  - AI Cores：0.2
+  - Hardware：0.2
+  - Real Estate：0.25
+  - Robots：0.25
+- 烟草：
+  - AI Cores：0.15
+  - Hardware：0.15
+  - Real Estate：0.15
+  - Robots：0.25
 
-The division production multiplier is used for calculating [division raw production](./division-raw-production.md) in the PRODUCTION state. It's sum of each warehouse's `cityMult`, and `cityMult` is calculated by combining the quantity of each boost material with the boost material's coefficient.
+部门生产倍率用于在 PRODUCTION 状态下计算[部门基础产量](./division-raw-production.md)。它是每个仓库的 `cityMult` 之和，而 `cityMult` 由每种增产材料的数量与对应系数组合计算得出。
 
-This multiplier is `this.productionMult` in `Division.ts`.
+该倍率即 `Division.ts` 中的 `this.productionMult`。
 
 ```typescript
 calculateProductionFactors(): void {
@@ -42,58 +42,58 @@ calculateProductionFactors(): void {
 }
 ```
 
-This is the reason we must expand to all 6 cities. More cities → Higher `this.productionMult` → Higher raw production → More produced materials/products → Higher profit per city → Higher total profit.
+这就是我们必须扩展到全部 6 座城市的原因。城市更多 → `this.productionMult` 更高 → 基础产量更高 → 产出的材料/产品更多 → 每座城市利润更高 → 总利润更高。
 
-Expanding to 6 cities means `this.productionMult` is multiplied by 6, and we have 6 cities, so effectively production is multiplied by 36. This is not exactly true because there are more things that affect the raw production value of each city, but x36 can be seen as a rough estimate of benefit, especially in early rounds. In those rounds, division production multiplier is the most important thing.
+扩展到 6 座城市意味着 `this.productionMult` 乘以 6，而我们又有 6 座城市，因此实际上产量乘以了 36。严格来说这并不完全准确，因为还有其他因素会影响每座城市的基础产量，但 x36 可以看作收益的粗略估计，在早期轮次尤其如此。在那些轮次中，部门生产倍率是最重要的东西。
 
-## Optimizer
+## 优化器
 
-In order to increase `this.productionMult`, we need to buy boost materials. The problem is how much we should buy each material, given a specific constraint on storage space.
+为了提升 `this.productionMult`，我们需要购买增产材料。问题在于，在给定的仓储空间约束下，每种材料应该买多少。
 
-Each boost material has a coefficient ("factor" in source code) and a base size (size for 1 unit in storage).
+每种增产材料都有一个系数（源代码中称“factor”）和一个基础体积（每单位占用的仓储空间）。
 
-Let's define:
+我们定义：
 
-- 4 coefficients: ${c_{1}}$, ${c_{2}}$, ${c_{3}}$, ${c_{4}}$
-- 4 base sizes: ${s_{1}}$, ${s_{2}}$, ${s_{3}}$, ${s_{4}}$
-- Quantities of each boost materials: x, y, z, w
+- 4 个系数：${c_{1}}$、${c_{2}}$、${c_{3}}$、${c_{4}}$
+- 4 个基础体积：${s_{1}}$、${s_{2}}$、${s_{3}}$、${s_{4}}$
+- 每种增产材料的数量：x、y、z、w
 
-Assuming the same warehouse setup in all cities, the division production multiplier is:
+假设每座城市的仓库配置相同，部门生产倍率为：
 
 $$
 F(x,y,z,w) = \sum_{i = 1}^{6}\left( (1 + 0.002\ast x)^{c_{1}}\ast(1 + 0.002\ast y)^{c_{2}}{\ast(1 + 0.002\ast z)}^{c_{3}}{\ast(1 + 0.002\ast w)}^{c_{4}} \right)^{0.73}
 $$
 
-In order to find the maximum of the function above, we can find the maximum of this function:
+为了求上述函数的最大值，我们可以改为求下面的函数的最大值：
 
 $$
 F(x,y,z,w) = (1 + 0.002\ast x)^{c_{1}}\ast(1 + 0.002\ast y)^{c_{2}}{\ast(1 + 0.002\ast z)}^{c_{3}}{\ast(1 + 0.002\ast w)}^{c_{4}}
 $$
 
-Constraint function (S is storage space):
+约束函数（S 为仓储空间）：
 
 $$
 G(x,y,z,w) = s_{1}\ast x + s_{2}\ast y + s_{3}\ast z + s_{4}\ast w = S
 $$
 
-Problem: Find the maximum of $F(x,y,z,w)$ with constraint $G(x,y,z,w)$.
+问题：在约束 $G(x,y,z,w)$ 下求 $F(x,y,z,w)$ 的最大值。
 
-## Solution
+## 解法
 
-### Lagrange multiplier method
+### 拉格朗日乘数法
 
-Disclaimer: This is based on discussion between \@Jesus and \@yichizhng on Discord. All credit goes to them.
+免责声明：本节基于 \@Jesus 和 \@yichizhng 在 Discord 上的讨论，功劳全部归他们。
 
-By using the [Lagrange multiplier](https://en.wikipedia.org/wiki/Lagrange_multiplier) method, we have this system:
+使用[拉格朗日乘数](https://en.wikipedia.org/wiki/Lagrange_multiplier)法，我们得到如下方程组：
 
 $$
 \begin{cases} \frac{\partial F}{\partial x} &= \lambda\frac{\partial G}{\partial x} \newline \frac{\partial F}{\partial y} &= \lambda\frac{\partial G}{\partial y} \newline \frac{\partial F}{\partial z} &= \lambda\frac{\partial G}{\partial z} \newline \frac{\partial F}{\partial w} &= \lambda\frac{\partial G}{\partial w} \newline G(x,y,z,w) &= S\end{cases}
 $$
 
-In order to solve this system, we have 2 choices:
+要解这个方程组，我们有两种选择：
 
-- Solve that system with [Ceres Solver](./miscellany.md).
-- Do the hard work with basic calculus and algebra. This is the optimal way in both accuracy and performance, so we'll focus on it. In the following sections, I'll show the proof for this solution.
+- 使用 [Ceres Solver](./miscellany.md) 求解该方程组。
+- 用基础微积分和代数手工推导。这在精度和性能上都是最优方式，因此我们将重点讨论它。在接下来的小节中，我会给出该解的证明。
 
 $$
 x\ast s_{1} = \frac{S - 500\ast\left( \frac{s_{1}}{c_{1}}\ast\left( c_{2} + c_{3} + c_{4} \right) - \left( s_{2} + s_{3} + s_{4} \right) \right)}{\frac{c_{1} + c_{2} + c_{3} + c_{4}}{c_{1}}}
@@ -111,9 +111,9 @@ $$
 w\ast s_{4} = \frac{S - 500\ast\left( \frac{s_{4}}{c_{4}}\ast\left( c_{1} + c_{2} + c_{3} \right) - \left( s_{1} + s_{2} + s_{3} \right) \right)}{\frac{c_{1} + c_{2} + c_{3} + c_{4}}{c_{4}}}
 $$
 
-## Proof
+## 证明
 
-Define: $k = 0.002$
+定义：$k = 0.002$
 
 $$
 \begin{cases}\frac{\partial F}{\partial x} = \left( k\ast c_{1}\ast(1 + k\ast x)^{c_{1} - 1} \right)\ast(1 + k\ast y)^{c_{2}}\ast(1 + k\ast z)^{c_{3}}\ast(1 + k\ast w)^{c_{4}} = \lambda\ast s_{1} \newline \frac{\partial F}{\partial y} = (1 + k\ast x)^{c_{1}}\ast\left( k\ast c_{2}\ast(1 + k\ast y)^{c_{2} - 1} \right)\ast(1 + k\ast z)^{c_{3}}\ast(1 + k\ast w)^{c_{4}} = \lambda\ast s_{2} \end{cases}
@@ -167,7 +167,7 @@ $$
 y\ast s_{2} = \frac{c_{2}}{c_{1}}\ast x\ast s_{1} + 500\ast\frac{c_{2}\ast s_{1} - c_{1}\ast s_{2}}{c_{1}}
 $$
 
-Repeating the above steps, we have:
+重复以上步骤，可得：
 
 $$
 z\ast s_{3} = \frac{c_{3}}{c_{1}}\ast x\ast s_{1} + 500\ast\frac{c_{3}\ast s_{1} - c_{1}\ast s_{3}}{c_{1}}
@@ -177,7 +177,7 @@ $$
 w\ast s_{4} = \frac{c_{4}}{c_{1}}\ast x\ast s_{1} + 500\ast\frac{c_{4}\ast s_{1} - c_{1}\ast s_{4}}{c_{1}}
 $$
 
-Substituting into the constraint function:
+代入约束函数：
 
 $$
 x\ast s_{1} + y\ast s_{2} + z\ast s_{3} + w\ast s_{4} = S
@@ -213,8 +213,8 @@ $$
 x\ast s_{1} = \frac{S - 500\ast\left( \frac{s_{1}}{c_{1}}\ast\left( c_{2} + c_{3} + c_{4} \right) - \left( s_{2} + s_{3} + s_{4} \right) \right)}{\frac{c_{1} + c_{2} + c_{3} + c_{4}}{c_{1}}}
 $$
 
-We can do the same steps for y,z,w.
+对 y、z、w 可以重复相同步骤。
 
-## Handle low storage space
+## 处理仓储空间不足
 
-With small S, any variable (x,y,z,w) can be negative. In that case, we remove the variable that ends up being negative and then redo the steps above. When implementing this solution, we can use a recursive function to handle those cases.
+当 S 较小时，任意变量（x、y、z、w）都可能为负。此时，我们移除那个结果为负的变量，然后重新执行上述步骤。在实现该解法时，可以使用递归函数来处理这些情况。

@@ -1,66 +1,66 @@
-# Industry - Supply chain
+# 行业与供应链
 
-## Basic term
+## 基础术语
 
-Industry consumes input materials and produces output materials/products. Most industries produce either materials or products, some industries produce both of them.
+行业消耗输入材料并产出输出材料/产品。大多数行业只产出材料或只产出产品，有些行业两者都产出。
 
-- Material industries are simple to bootstrap. We use them as starting/support industries.
-- Product industries are hard to bootstrap, but they generate massive profits.
+- 材料行业容易起步，我们将其用作起始/支援行业。
+- 产品行业起步困难，但能产生巨额利润。
 
-Each industry has different values of "factor":
+每个行业都有不同的“因子”值：
 
-- `AICoreFactor`, `HardwareFactor`, `RealEstateFactor`, `RobotFactor`: boost material's coefficient. They are used for calculating [division production multiplier](./boost-material.md).
-- `ScienceFactor`:
-  - With material industry: affect the output material's [quality](./quality.md).
-  - With product industry: affect the output product's [markup and rating](./product.md).
-- `AdvertisingFactor`: affect the number of units that we can sell ([AdvertFactor](./optimal-selling-price-market-ta2.md)).
+- `AICoreFactor`、`HardwareFactor`、`RealEstateFactor`、`RobotFactor`：增产材料的系数。它们用于计算[部门生产倍率](./boost-material.md)。
+- `ScienceFactor`：
+  - 对材料行业：影响输出材料的[质量](./quality.md)。
+  - 对产品行业：影响输出产品的[加价系数与评级](./product.md)。
+- `AdvertisingFactor`：影响我们能卖出的单位数量（[AdvertFactor](./optimal-selling-price-market-ta2.md)）。
 
-"Support industry" is the industry that provides high-quality input materials for other industries.
+“支援行业”是指为其他行业提供高质量输入材料的行业。
 
-"Endgame" is the very late phase after the division passes the exponential growth. In this phase, the new product is only marginally better than the old products, and the profit increases slowly. For example, the endgame of Tobacco is when profit reaches ~1e98/s.
+“终局”（Endgame）是指部门通过指数增长后的非常后期阶段。在这个阶段，新产品只比旧产品略好一点，利润增长缓慢。例如，烟草的终局是利润达到约 1e98/s 时。
 
-## Criterion
+## 选择标准
 
-In order to choose good industries for our supply chain, we must consider many criteria:
+为了给供应链选择好的行业，我们必须考虑许多标准：
 
-- Good synergy between industries. Industries must be able to support each other with the "Export" feature. After the reworking in 2.3, the quality of input material becomes crucial, and importing high-quality materials from other industries is mandatory.
-- Must have an easy-to-start material industry for early rounds. This industry must have good combinations of boost materials' coefficients and boost materials' sizes. This ensures a high division product multiplier that is the most crucial factor in early rounds. In 4 boost materials, Real Estate (material, not industry) should be noticed because of its tiny size.
-- High `ScienceFactor` is a bonus for the support industry because its output material's quality can be boosted without much investment in early rounds.
-- Must have a highly profitable product industry for late phases.
-  - It's preferred to require material from the starting industry rather than to expand into another support industry.
-  - High `ScienceFactor`. This is necessary for a high product's rating.
-  - High `AdvertisingFactor`. This means our product's selling price can be boosted greatly by Wilson and Advert. This is the most important factor for the endgame. `AdvertisingFactor` scales tremendously well when you reach high advert bonuses (Awareness and Popularity). These bonuses are capped at ~1.7977e308.
-- Any worthy industry must have at least 1 input material. Having no input material may look convenient at first glance, but it's a trap for newbies. Without input materials, the quality/rating of the output material/product is always capped at the square root of its maximum value.
+- 行业之间要有良好的协同效应。各行业必须能通过“Export”功能互相支持。2.3 版本重做之后，输入材料的质量变得至关重要，从其他行业进口高质量材料是必须的。
+- 必须有一个容易起步的材料行业用于早期轮次。该行业需要良好的增产材料系数组合和增产材料体积组合。这能保证较高的部门生产倍率，而它是早期轮次最关键的因素。在 4 种增产材料中，Real Estate（是材料，不是行业）因其体积很小而值得注意。
+- 高 `ScienceFactor` 对支援行业是加分项，因为它的输出材料质量可以在早期轮次无需太多投入就能提升。
+- 必须有一个高利润的产品行业用于后期阶段。
+  - 最好只要求来自起始行业的材料，而不是再扩展另一个支援行业。
+  - 高 `ScienceFactor`。这是获得高产品评级的必要条件。
+  - 高 `AdvertisingFactor`。这意味着我们的产品售价可以被 Wilson 和 Advert 大幅提高。这是终局最重要的因素。当你获得很高的广告加成（Awareness 和 Popularity）时，`AdvertisingFactor` 的收益会变得极其巨大。这些加成的上限约为 1.7977e308。
+- 任何值得选的行业都必须至少有 1 种输入材料。没有输入材料乍看之下很方便，但这是新手的陷阱。没有输入材料时，输出材料/产品的质量/评级始终被限制在其最大值的平方根。
 
-## Agriculture + Chemical + Tobacco
+## 农业 + 化工 + 烟草
 
-Agriculture is inarguably the best starting industry. Its `realEstateFactor` is highest among all industries (0.72), and real estate's size is tiny (0.005). It means we can stock up on a huge number of real estate and increase the division product multiplier to an extremely high value in early rounds.
+农业毫无疑问是最好的起始行业。它的 `realEstateFactor` 是所有行业中最高的（0.72），而 Real Estate 的体积很小（0.005）。这意味着在早期轮次，我们可以囤积大量 Real Estate，把部门生产倍率提升到极高的数值。
 
-Chemical is the best support industry if we choose Agriculture as the starting industry. It has the highest `ScienceFactor` among all material industries (0.75). As you can see in round 2's strategy, we only need to invest a minimal budget in the Chemical division and it can still adequately boost the Agriculture division (after waiting for some RP).
+如果我们选择农业作为起始行业，化工是最好的支援行业。它的 `ScienceFactor` 是所有材料行业中最高的（0.75）。正如第 2 轮策略中所示，我们只需要在化工部门投入极少的预算，它仍然能充分提升农业部门（等待一段时间获得 RP 后）。
 
-Agriculture and Chemical have great synergy. Agriculture needs `Chemicals` from Chemical and produces `Plants`. Chemical needs `Plants` from Agriculture and produces `Chemicals`.
+农业和化工有很强的协同效应。农业需要化工生产的 `Chemicals`，并产出 `Plants`。化工需要农业生产的 `Plants`，并产出 `Chemicals`。
 
-Tobacco is an excellent product industry:
+烟草是非常优秀的产品行业：
 
-- It requires only Plants, and Plants come from Agriculture. Therefore, the quality of input material is not a problem with this industry if we choose Agriculture as the starting industry.
-- High `ScienceFactor` (0.75), only below Pharmaceutical.
-- High `AdvertisingFactor` (0.2), only below Restaurant and Real Estate.
+- 它只需要 Plants，而 Plants 来自农业。因此，如果我们选择农业作为起始行业，这个行业的输入材料质量就不成问题。
+- 高 `ScienceFactor`（0.75），仅次于 Pharmaceutical。
+- 高 `AdvertisingFactor`（0.2），仅次于 Restaurant 和 Real Estate。
 
-## Other product industries
+## 其他产品行业
 
-All other product industries always have some kind of flaws in them and not be as versatile as Tobacco. For example:
+其他所有产品行业总有一些缺陷，不如烟草那样全面。例如：
 
-- Pharmaceutical has the highest `ScienceFactor` (0.8) but a low `AdvertisingFactor` (0.16).
-  - Its products are potentially better than Tobacco's ones. This sounds good in theory, but not in practice. Pharmaceutical requires Chemicals. Chemicals can only be produced by the Chemical industry, and that industry has bad production capability. The early products' effective rating will be low because the Chemical division cannot produce enough high-quality material units. In the end, the offers of round 3 and round 4 are much lower than Tobacco's ones.
-  - It is worse than Tobacco in the endgame.
-- Healthcare has the same `ScienceFactor` as Tobacco (0.75) but the lowest `AdvertisingFactor` (0.11).
-  - It requires 4 input materials instead of 1 or 2. Those materials include Robots with a coefficient of 10 (the highest value of all industries), and the size of Robots is the biggest among boost materials. This means the required materials take up huge space in the warehouse.
-  - This industry is the worst one in the endgame due to its extremely low `AdvertisingFactor`.
-- Restaurant has the highest `AdvertisingFactor` (0.25) but very low `ScienceFactor` (0.12).
-  - Its products are significantly worse than Tobacco's ones. It takes too long to hit the exponential growth (due to worse products) and surpass Tobacco in profit.
-  - It's fine to expand into this industry after Tobacco to have a better endgame.
-- Real Estate has the same `AdvertisingFactor` as Restaurant but the lowest `ScienceFactor` (0.05). It requires 4 input materials instead of 1 or 2. This industry has the same potential and problem as Restaurant with its high `AdvertisingFactor` and low `ScienceFactor`. The only difference is that its `ScienceFactor` is even lower than the Restaurant's one.
+- Pharmaceutical 有最高的 `ScienceFactor`（0.8），但 `AdvertisingFactor` 较低（0.16）。
+  - 它的产品在潜力上优于烟草的产品。理论上听起来不错，但实践中并非如此。Pharmaceutical 需要 Chemicals。Chemicals 只能由化工行业生产，而那个行业的生产能力很差。早期产品的有效评级会很低，因为化工部门无法产出足够多的高质量材料单位。最终，第 3 轮和第 4 轮的报价远低于烟草。
+  - 它在终局阶段也不如烟草。
+- Healthcare 的 `ScienceFactor` 与烟草相同（0.75），但 `AdvertisingFactor` 最低（0.11）。
+  - 它需要 4 种输入材料，而不是 1 或 2 种。这些材料包括系数为 10 的 Robots（所有行业中的最高值），而 Robots 的大小是增产材料中最大的。这意味着所需材料会占据仓库的大量空间。
+  - 由于 `AdvertisingFactor` 极低，这个行业在终局阶段是最差的。
+- Restaurant 有最高的 `AdvertisingFactor`（0.25），但 `ScienceFactor` 非常低（0.12）。
+  - 它的产品明显比烟草的差。由于产品较差，需要太长时间才能进入指数增长并在利润上超越烟草。
+  - 在烟草之后扩展到该行业以获得更好的终局是没问题的。
+- Real Estate 的 `AdvertisingFactor` 与 Restaurant 相同，但 `ScienceFactor` 最低（0.05）。它需要 4 种输入材料，而不是 1 或 2 种。由于高 `AdvertisingFactor` 和低 `ScienceFactor`，这个行业的潜力与问题和 Restaurant 相同。唯一的区别是它的 `ScienceFactor` 比 Restaurant 还低。
 
-## Conclusion
+## 结论
 
-Agriculture + Chemical + Tobacco is the most balanced supply chain. It's very easy to bootstrap in early rounds and reaches high profit in late phases for practical purposes.
+农业 + 化工 + 烟草是最平衡的供应链。它在早期轮次非常容易起步，并在实际意义上能在后期阶段达到高利润。

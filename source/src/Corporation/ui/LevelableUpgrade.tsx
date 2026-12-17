@@ -38,7 +38,7 @@ export function LevelableUpgrade({ upgradeName, mult, rerender }: IProps): React
     if (IS_CLIENT) {
       const rpc = tryAction("corp.purchaseUpgrade", [upgradeName, amount]);
       if (!rpc.ok) {
-        dialogBoxCreate(rpc.error ?? `Could not upgrade ${upgradeName} ${amount} times.`);
+        dialogBoxCreate(rpc.error ?? `无法将 ${upgradeName} 升级 ${amount} 级。`);
         return;
       }
       result = rpc.result as Result;
@@ -46,7 +46,7 @@ export function LevelableUpgrade({ upgradeName, mult, rerender }: IProps): React
       result = corp.purchaseUpgrade(upgradeName, amount);
     }
     if (!result.success) {
-      dialogBoxCreate(`Could not upgrade ${upgradeName} ${amount} times:\n${result.message}`);
+      dialogBoxCreate(`无法将 ${upgradeName} 升级 ${amount} 级：\n${result.message}`);
     }
     rerender();
   }
@@ -55,14 +55,14 @@ export function LevelableUpgrade({ upgradeName, mult, rerender }: IProps): React
     <Grid item xs={4}>
       <Box display="flex" alignItems="center" flexDirection="row-reverse">
         <ButtonWithTooltip
-          disabledTooltip={corp.funds < cost || amount === 0 ? "Insufficient corporation funds" : ""}
+          disabledTooltip={corp.funds < cost || amount === 0 ? "企业资金不足" : ""}
           onClick={onClick}
         >
           +{amount} -&nbsp; <MoneyCost money={cost} corp={corp} />
         </ButtonWithTooltip>
         <Tooltip title={tooltip}>
           <Typography>
-            {data.name} - lvl {level}
+            {data.name} - {level}级
           </Typography>
         </Tooltip>
       </Box>

@@ -1,6 +1,6 @@
 # Bitburner 服务端单引擎项目
 
-Bitburner v3.0.2（官方源码基线 `5b36fe2`）服务端权威单实例：Node 引擎持续运行游戏循环、全部玩法模块与 Netscript；浏览器只打开原版 React 中文界面并渲染服务端镜像；多客户端共享读取、写操作经服务端 FIFO 顺序执行并广播；无账号/房间/权限/锁。
+Bitburner v3.0.2（官方源码基线 `5b36fe2`）服务端权威单实例：Node 引擎持续运行游戏循环、全部玩法模块与 Netscript；浏览器只打开原版 React 界面并渲染服务端镜像（简体中文为源码原生翻译，不加载动态注入脚本）；多客户端共享读取、写操作经服务端 FIFO 顺序执行并广播；无账号/房间/权限/锁。
 
 > 本项目为可信局域网内的共享单实例设计：`/api`、`/ws`、`/remote-api` 默认无账号鉴权，Netscript 在服务端宿主进程中执行；不要直接暴露到公网。文件服务器的可选令牌只保护 `/dav` 与 `/files`。
 
@@ -35,7 +35,7 @@ tools/build-client.sh        # 浏览器客户端 -> web-client/（约 80 秒；
 
 ## 接口
 
-- 浏览器：`http://127.0.0.1:8000/`（原版 React UI + 中文脚本）。
+- 浏览器：`http://127.0.0.1:8000/`（原版 React UI，简体中文原生渲染）。
 - WebSocket 同步：`ws://127.0.0.1:8000/ws`（连接即全量 `snapshot`，之后 `patch` + `events`，客户端发 `command` 收 `ack`；慢客户端发送积压超过阈值会被断开）。
 - HTTP 代理接口：
   - `GET /api/version`、`GET /api/status`、`GET /api/state`、`GET /api/snapshots`
@@ -78,6 +78,7 @@ node tools/tests/verify-ws-slow.mjs             # 慢 WebSocket 客户端发送�
 | `docs/DEVELOPMENT.md` | 开发约束、环境与构建说明 |
 | `docs/NOTES.md` | 当前状态、实测记录、已知限制 |
 | `docs/AUDIT.md` | 代码审计发现、修复结果、残留风险与结构整理记录 |
+| `docs/LOCALIZATION.md` | 原生简体中文翻译规范、术语表（源自社区 PR #3068，界面/文档直接写入源码中文） |
 | `source/` | Bitburner v3.0.2 上游源码基线 `5b36fe2` + 本项目修改（单根 Git 仓库统一跟踪） |
 | `source/src/headless/` | 服务端引擎适配、存档、快照/同步、命令与 action 注册表（actions 按领域拆分） |
 | `source/src/mirror/` | 客户端镜像连接、hydration、事件桥接、action 调用、HTML 净化 |
@@ -90,5 +91,5 @@ node tools/tests/verify-ws-slow.mjs             # 慢 WebSocket 客户端发送�
 | `data/legacy-import/` | 旧存档迁移输入（只读保留、已提交） |
 | `data/runtime/` | 当前服务端存档、3 份快照、日志、pid（运行时生成，已 `.gitignore`） |
 | `data/workspace/` | 文件服务器非服务器工作区（本地用户数据，已 `.gitignore`） |
-| `zh/` | 中文汉化脚本资源（保留，原样加载） |
+| `zh/` | 旧版社区油猴汉化资源（保留在磁盘、不再注入页面；当前中文为源码原生翻译） |
 | `artifacts/` | 验收截图、导出的存档、源码基线 patch（测试运行日志 `artifacts/test-results/` 已 `.gitignore`） |

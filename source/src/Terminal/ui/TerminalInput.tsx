@@ -274,7 +274,7 @@ export function TerminalInput(): React.ReactElement {
             resetSearch();
           }
         } else {
-          const errorMessage = result.error ?? `Failed to execute command: ${submittedCommand}`;
+          const errorMessage = result.error ?? `执行命令失败：${submittedCommand}`;
           SnackbarEvents.emit(errorMessage, ToastVariant.ERROR, 5000);
           if (command === inputAtSubmit) {
             terminalInput.current?.focus();
@@ -512,7 +512,7 @@ export function TerminalInput(): React.ReactElement {
       >
         <Paper sx={{ m: 1, p: 2 }}>
           <Typography classes={{ root: classes.preformatted }} color={"primary"} paragraph={false}>
-            Possible autocomplete candidates:
+            可能的自动补全候选：
           </Typography>
           <Typography classes={{ root: classes.preformatted }} color={"primary"} paragraph={false}>
             {possibilities.join(" ")}

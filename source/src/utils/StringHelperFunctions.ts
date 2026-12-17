@@ -1,10 +1,9 @@
 import { Settings } from "../Settings/Settings";
-import { pluralize } from "./I18nUtils";
 
 /*
-Converts a date representing time in milliseconds to a string with the format H hours M minutes and S seconds
-e.g.    10000 -> "10 seconds"
-        120000 -> "2 minutes and 0 seconds"
+将表示毫秒的时长转换为“H 小时 M 分钟 S 秒”形式的中文字符串
+例如：10000 -> "10 秒"
+     120000 -> "2 分钟 0 秒"
 */
 export function convertTimeMsToTimeElapsedString(time: number, showMilli = false): string {
   const negFlag = time < 0;
@@ -38,15 +37,15 @@ export function convertTimeMsToTimeElapsedString(time: number, showMilli = false
 
   let res = "";
   if (days > 0) {
-    res += `${pluralize(days, "day")} `;
+    res += `${days} 天 `;
   }
   if (hours > 0 || (Settings.ShowMiddleNullTimeUnit && res != "")) {
-    res += `${pluralize(hours, "hour")} `;
+    res += `${hours} 小时 `;
   }
   if (minutes > 0 || (Settings.ShowMiddleNullTimeUnit && res != "")) {
-    res += `${pluralize(minutes, "minute")} `;
+    res += `${minutes} 分钟 `;
   }
-  res += `${seconds} second${!showMilli && secTruncMinutes === 1 ? "" : "s"}`;
+  res += `${seconds} 秒`;
 
   return negFlag ? `-(${res})` : res;
 }

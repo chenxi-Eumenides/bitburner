@@ -29,7 +29,7 @@ export function HospitalLocation(): React.ReactElement {
     if (IS_CLIENT) {
       const actionResult = tryAction("world.hospitalHeal", []);
       if (!actionResult.ok) {
-        dialogBoxCreate(actionResult.error ?? "Failed to get treatment.");
+        dialogBoxCreate(actionResult.error ?? "治疗失败。");
         return;
       }
       const result = actionResult.result as { healed: boolean; cost?: number } | undefined;
@@ -40,7 +40,7 @@ export function HospitalLocation(): React.ReactElement {
       rerender();
       dialogBoxCreate(
         <>
-          You were healed to full health! The hospital billed you for <Money money={result.cost ?? 0} />
+          你的生命值已完全恢复！医院向你收取了 <Money money={result.cost ?? 0} />
         </>,
       );
       return;
@@ -62,14 +62,14 @@ export function HospitalLocation(): React.ReactElement {
 
     dialogBoxCreate(
       <>
-        You were healed to full health! The hospital billed you for <Money money={cost} />
+        你的生命值已完全恢复！医院向你收取了 <Money money={cost} />
       </>,
     );
   }
 
   return (
     <Button onClick={getHealed} style={btnStyle}>
-      Get treatment for wounds - <Money money={getHospitalizationCost()} forPurchase={true} />
+      治疗伤口 - <Money money={getHospitalizationCost()} forPurchase={true} />
     </Button>
   );
 }

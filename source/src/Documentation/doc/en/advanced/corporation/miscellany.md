@@ -1,111 +1,111 @@
-# Miscellany
+# 杂项
 
-## Corporation's state
+## 企业状态
 
-Corporation continuously transitions between 5 states: START → PURCHASE → PRODUCTION → EXPORT → SALE → START. 1 cycle of these transitions takes 10 seconds. If you have enough bonus time, it takes 1 second.
+企业在 5 个状态之间持续循环：START → PURCHASE → PRODUCTION → EXPORT → SALE → START。一轮这些状态转换需要 10 秒。如果你有足够的奖励时间，则只需要 1 秒。
 
-START:
+START：
 
-- Division:
-  - Office:
-    - Calculate: energy, morale, total experience, salary, employee production by jobs.
-    - Set employees' jobs: copy data from `employeeNextJobs` to `employeeJobs`.
-  - Material market: update `demand`, `competition`, `marketPrice`.
-  - Product market: decrease `demand` and increase `competition`.
-- Calculate corporation's financial statements: revenue, expenses, profit, dividend, total assets, valuation, share price.
+- 部门：
+  - 办公室：
+    - 计算：精力、士气、总经验、薪水、各职位员工产出。
+    - 设置员工职位：把 `employeeNextJobs` 的数据复制到 `employeeJobs`。
+  - 材料市场：更新 `demand`、`competition`、`marketPrice`。
+  - 产品市场：降低 `demand` 并提高 `competition`。
+- 计算企业财务报表：收入、支出、利润、股息、总资产、估值、股价。
 
-PURCHASE:
+PURCHASE：
 
-- Buy input materials.
-- If we have unlocked "Smart Supply", it's used for calculating optimal quantity of input material units.
+- 购买输入材料。
+- 如果已解锁“Smart Supply”，会用它计算输入材料单位的最优数量。
 
-PRODUCTION:
+PRODUCTION：
 
-- Produce output materials and products.
-- If new product's `developmentProgress` is greater than or equal to 100, it's finished. New finished product's stats are calculated in this state.
+- 生产输出材料和产品。
+- 如果新产品的 `developmentProgress` 大于或等于 100，则产品完成。新完成产品的属性在此状态下计算。
 
-EXPORT: export output materials.
+EXPORT：导出输出材料。
 
-SALE:
+SALE：
 
-- Sell output materials and product.
-- If we have unlocked "Market-TA1" / "Market-TA2", it's used for calculating selling price.
+- 出售输出材料和产品。
+- 如果已解锁“Market-TA1” / “Market-TA2”，会用它们计算售价。
 
-Special cases: RP and salary expense are increased in 4 states: PURCHASE, PRODUCTION, EXPORT, SALE.
+特殊情况：RP 和薪水支出在 4 个状态中增加：PURCHASE、PRODUCTION、EXPORT、SALE。
 
-## Import and export
+## 进口与出口
 
-Importing/exporting material is done in EXPORT state.
+材料导入/导出在 EXPORT 状态进行。
 
-EXPORT state is before SALE state. It means you sell the material units remained after being exported.
+EXPORT 状态在 SALE 状态之前。这意味着你出售的是导出后剩余的材料单位。
 
-Export string can use "MAX", "EINV", "IINV", "EPROD" and "IPROD". Read the description in export popup for the meaning of these values.
+导出字符串可以使用“MAX”、“EINV”、“IINV”、“EPROD”和“IPROD”。这些值的含义请阅读导出弹窗中的说明。
 
-The optimal export string is `(IPROD+IINV/10)*(-1)`. For example: export "Chemicals" from Chemical division to Agriculture division:
+最优导出字符串是 `(IPROD+IINV/10)*(-1)`。例如：把“Chemicals”从化工部门导出到农业部门：
 
-- Agriculture division needs 100 Chemicals/s and has 700 Chemicals in warehouse.
-  - IPROD = -100 ("Consumption is negative production")
+- 农业部门每秒需要 100 Chemicals，并且仓库中有 700 Chemicals。
+  - IPROD = -100（“消耗是负的生产”）
   - IINV = 700
-- "Export" is expressed by number of units per second, so we want to export:
+- “Export”以每秒单位数表示，因此我们想要导出：
 
 $$
 \left(100-\frac{700}{10}\right)=\left(-100+\frac{700}{10}\right)\ast(-1)=\left(IPROD+\frac{IINV}{10}\right)\ast(-1)
 $$
 
-Export route is FIFO. You can remove an export route by using `cancelExportMaterial` NS API.
+导出路线是 FIFO 的。你可以使用 `cancelExportMaterial` NS API 移除一条导出路线。
 
-Export data is in `material.exports`.
+导出数据位于 `material.exports`。
 
-## Use mathematical library
+## 使用数学库
 
-I use the JavaScript ports of these libraries. They don't support JavaScript.
+我使用了这些库的 JavaScript 移植版。它们本身不支持 JavaScript。
 
-I use the default setting without any tuning. If you tune their parameters properly, their accuracy and performance will be improved.
+我使用默认设置，未做任何调参。如果适当调整参数，它们的精度和性能会更好。
 
 ### Ceres Solver
 
-Quote from <http://ceres-solver.org/>
+引用自 <http://ceres-solver.org/>：
 
-> Ceres Solver is an open source C++ library for modeling and solving large, complicated optimization problems. It can be used to solve Non-linear Least Squares problems with bounds constraints and general unconstrained optimization problems.
+> Ceres Solver 是一个开源 C++ 库，用于建模和求解大型复杂优化问题。它可用于求解带边界约束的非线性最小二乘问题以及一般的无约束优化问题。
 
-JavaScript port: <https://github.com/Pterodactylus/Ceres.js>
+JavaScript 移植版：<https://github.com/Pterodactylus/Ceres.js>
 
-We can use it to solve the non-linear systems in these cases:
+我们可以用它求解以下情况中的非线性方程组：
 
-- Case 1: Find the optimal quantities of boost materials.
-- Case 2: Find `CreationJobFactors[JobName]` when calculating product markup.
+- 情况 1：求增产材料的最优数量。
+- 情况 2：计算产品加价系数时求 `CreationJobFactors[JobName]`。
 
-The accuracy and performance are acceptable, so we employ it case 2. We don't use it in case 1 because there is another optimal solution, it's better in both accuracy and performance.
+精度和性能都可以接受，因此我们在情况 2 中使用它。情况 1 不使用它，因为那里有另一个最优解，在精度和性能上都更好。
 
-Quick test for case 2 shows that the accuracy is pretty good:
+对情况 2 的快速测试显示精度相当好：
 
-- `creationJobFactors`:
-  - Business: 420.103620358641
-  - Engineer: 29666.47672073447
-  - Management: 40466.091598191015
-  - Operations: 25760.399443536793
-- Solver's result:
-  - Business: 420.08121628008024
-  - Engineer: 29664.894610028987
-  - Management: 40463.933544920386
-  - Operations: 25759.025643594476
+- `creationJobFactors`：
+  - Business：420.103620358641
+  - Engineer：29666.47672073447
+  - Management：40466.091598191015
+  - Operations：25760.399443536793
+- 求解器结果：
+  - Business：420.08121628008024
+  - Engineer：29664.894610028987
+  - Management：40463.933544920386
+  - Operations：25759.025643594476
 
-## Noodles trick
+## Noodles 技巧
 
-There is a place called "Noodle Bar" in New Tokyo. After going there, there is a button that says "Eat noodles". Eating noodles gives you multiple benefits. Each benefit is miniscule, but you can press that button programmatically. With Corporation, the benefit is:
+新东京有一个叫“Noodle Bar”的地方。去那里之后，有一个按钮写着“Eat noodles”。吃面能带来多种增益。每项增益都微乎其微，但你可以用程序反复按那个按钮。对企业来说，增益是：
 
 ```typescript
 Player.corporation.gainFunds(Player.corporation.revenue * 0.000001, "glitch in reality");
 ```
 
-In previous versions, the revenue is multiplied by 0.01. If you do it fast enough, it'll raise the investment offer by a considerable amount. Nowadays, this trick is useless.
+在之前的版本中，收入乘以 0.01。如果你按得足够快，能可观的提高投资报价。如今这个技巧已经没用了。
 
-## Dummy division
+## 占位部门
 
-Dummy division is the division that you create only to increase the [valuation](./financial-statement.md) and the [investment offer](./financial-statement.md).
+占位部门是指你仅为了增加[估值](./financial-statement.md)和[投资报价](./financial-statement.md)而创建的部门。
 
-Use Restaurant industry for dummy division. Its starting cost is only 10e9.
+使用 Restaurant 行业作为占位部门。它的初始成本只有 10e9。
 
-For dummy division, you only need to expand to 6 cities and buy 6 warehouses. Don't invest in other things (Warehouse/Office/Advert upgrades).
+对于占位部门，你只需要扩展到 6 座城市并购买 6 个仓库。不要投入其他东西（仓库/办公室/Advert 升级）。
 
-If you start round 3 with large budget, you can create dummy divisions immediately to simplify the script's logic. It's not optimal but still acceptable. However, if the budget is tight, you should not create them at the start of round 3. After completing first product, profit will be high enough to get enough funds to create them without any problem.
+如果你在第 3 轮开始时预算充足，可以立即创建占位部门来简化脚本逻辑。这不是最优做法，但可以接受。不过，如果预算紧张，就不应该在第 3 轮开始时创建它们。完成第一个产品后，利润会高到足以轻松获得创建它们所需的资金。

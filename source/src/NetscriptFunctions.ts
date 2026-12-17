@@ -176,7 +176,7 @@ export const ns: InternalAPI<NSFull> = {
   vsprintf: (ctx, _format, _args) => {
     const format = helpers.string(ctx, "format", _format);
     if (!Array.isArray(_args)) {
-      throw helpers.errorMessage(ctx, `args must be an array.`);
+      throw helpers.errorMessage(ctx, `参数必须是数组。`);
     }
     return vsprintf(format, _args);
   },
@@ -192,7 +192,7 @@ export const ns: InternalAPI<NSFull> = {
       if (neighborServer === null) {
         throw helpers.errorMessage(
           ctx,
-          `${neighborHostname} is on the network of ${server.hostname}, but we cannot find its data`,
+          `${neighborHostname} 位于 ${server.hostname} 的网络中，但无法找到其数据`,
         );
       }
       if (neighborServer instanceof DarknetServer) continue;
@@ -200,7 +200,7 @@ export const ns: InternalAPI<NSFull> = {
       if (entry === null) continue;
       out.push(entry);
     }
-    helpers.log(ctx, () => `returned ${out.length} connections for ${host}`);
+    helpers.log(ctx, () => `为 ${host} 返回了 ${out.length} 个连接`);
     return out;
   },
   hasTorRouter: () => Player.hasTorRouter(),
@@ -215,7 +215,7 @@ export const ns: InternalAPI<NSFull> = {
     if (isNaN(hackAmount)) {
       throw helpers.errorMessage(
         ctx,
-        `Invalid hackAmount argument passed into hackAnalyzeThreads: ${hackAmount}. Must be numeric.`,
+        `传入 hackAnalyzeThreads 的 hackAmount 参数无效：${hackAmount}。必须是数字。`,
       );
     }
 
@@ -260,14 +260,14 @@ export const ns: InternalAPI<NSFull> = {
   },
   sleep: (ctx, _time = 0) => {
     const time = helpers.number(ctx, "time", _time);
-    helpers.log(ctx, () => `Sleeping for ${convertTimeMsToTimeElapsedString(time, true)}.`);
+    helpers.log(ctx, () => `睡眠 ${convertTimeMsToTimeElapsedString(time, true)}。`);
     return helpers.netscriptDelay(ctx, time).then(function () {
       return Promise.resolve(true);
     });
   },
   asleep: (ctx, _time = 0) => {
     const time = helpers.number(ctx, "time", _time);
-    helpers.log(ctx, () => `Sleeping for ${convertTimeMsToTimeElapsedString(time, true)}.`);
+    helpers.log(ctx, () => `睡眠 ${convertTimeMsToTimeElapsedString(time, true)}。`);
     return new Promise((resolve) => setTimeout(() => resolve(true), time));
   },
   grow: (ctx, _host, opts?) => {
@@ -285,15 +285,15 @@ export const ns: InternalAPI<NSFull> = {
     helpers.log(
       ctx,
       () =>
-        `Executing on '${server.hostname}' in ${convertTimeMsToTimeElapsedString(
+        `正在 '${server.hostname}' 上执行，耗时 ${convertTimeMsToTimeElapsedString(
           growTime * 1000,
           true,
-        )} (t=${formatThreads(threads)}).`,
+        )}（t=${formatThreads(threads)}）。`,
     );
     return helpers.netscriptDelay(ctx, growTime * 1000).then(function () {
       const scripthost = GetServer(ctx.workerScript.hostname);
       if (scripthost === null) {
-        throw helpers.errorMessage(ctx, `Cannot find host of WorkerScript. Hostname: ${ctx.workerScript.hostname}.`);
+        throw helpers.errorMessage(ctx, `无法找到 WorkerScript 的主机。主机名：${ctx.workerScript.hostname}。`);
       }
       const moneyBefore = server.moneyAvailable;
       const growth = processSingleServerGrowth(server, threads, scripthost.cpuCores);
@@ -303,9 +303,9 @@ export const ns: InternalAPI<NSFull> = {
       helpers.log(
         ctx,
         () =>
-          `Available money on '${server.hostname}' grown by ${formatPercent(growth - 1, 6)}. Gained ${formatExp(
+          `'${server.hostname}' 的可用资金增长了 ${formatPercent(growth - 1, 6)}。获得 ${formatExp(
             expGain,
-          )} hacking exp (t=${formatThreads(threads)}).`,
+          )} 黑客经验（t=${formatThreads(threads)}）。`,
       );
       ctx.workerScript.scriptRef.onlineExpGained += expGain;
       Player.gainHackingExp(expGain);
@@ -322,7 +322,7 @@ export const ns: InternalAPI<NSFull> = {
     // Check argument validity
     const server = helpers.getNormalServer(ctx, _host);
     if (!Number.isFinite(mult) || mult < 1) {
-      throw helpers.errorMessage(ctx, `Invalid argument: multiplier must be finite and >= 1, is ${mult}.`);
+      throw helpers.errorMessage(ctx, `无效参数：multiplier 必须是有限数且 >= 1，当前为 ${mult}。`);
     }
 
     return numCycleForGrowth(server, mult, cores);
@@ -357,15 +357,15 @@ export const ns: InternalAPI<NSFull> = {
     helpers.log(
       ctx,
       () =>
-        `Executing on '${server.hostname}' in ${convertTimeMsToTimeElapsedString(
+        `正在 '${server.hostname}' 上执行，耗时 ${convertTimeMsToTimeElapsedString(
           weakenTime * 1000,
           true,
-        )} (t=${formatThreads(threads)})`,
+        )}（t=${formatThreads(threads)}）`,
     );
     return helpers.netscriptDelay(ctx, weakenTime * 1000).then(function () {
       const scripthost = GetServer(ctx.workerScript.hostname);
       if (scripthost === null) {
-        throw helpers.errorMessage(ctx, `Cannot find host of WorkerScript. Hostname: ${ctx.workerScript.hostname}.`);
+        throw helpers.errorMessage(ctx, `无法找到 WorkerScript 的主机。主机名：${ctx.workerScript.hostname}。`);
       }
       const weakenAmt = getWeakenEffect(threads, scripthost.cpuCores);
       const securityBeforeWeaken = server.hackDifficulty;
@@ -377,9 +377,9 @@ export const ns: InternalAPI<NSFull> = {
       helpers.log(
         ctx,
         () =>
-          `'${server.hostname}' security level weakened to ${server.hackDifficulty}. Gained ${formatExp(
+          `'${server.hostname}' 的安全等级已削弱至 ${server.hackDifficulty}。获得 ${formatExp(
             expGain,
-          )} hacking exp (t=${formatThreads(threads)})`,
+          )} 黑客经验（t=${formatThreads(threads)}）`,
       );
       ctx.workerScript.scriptRef.onlineExpGained += expGain;
       Player.gainHackingExp(expGain);
@@ -395,10 +395,10 @@ export const ns: InternalAPI<NSFull> = {
   share: (ctx) => {
     const threads = ctx.workerScript.scriptRef.threads;
     const hostname = ctx.workerScript.hostname;
-    helpers.log(ctx, () => `Sharing ${threads} threads on ${hostname}.`);
+    helpers.log(ctx, () => `正在 ${hostname} 上共享 ${threads} 个线程。`);
     const end = startSharing(threads, ctx.workerScript.getServer().cpuCores);
     return helpers.netscriptDelay(ctx, ShareBonusTime).finally(function () {
-      helpers.log(ctx, () => `Finished sharing ${threads} threads on ${hostname}.`);
+      helpers.log(ctx, () => `已完成在 ${hostname} 上共享 ${threads} 个线程。`);
       end();
     });
   },
@@ -407,20 +407,20 @@ export const ns: InternalAPI<NSFull> = {
   },
   print: (ctx, ...args) => {
     if (args.length === 0) {
-      throw helpers.errorMessage(ctx, "Takes at least 1 argument.");
+      throw helpers.errorMessage(ctx, "至少需要 1 个参数。");
     }
     ctx.workerScript.print(helpers.argsToString(args));
   },
   printf: (ctx, _format, ...args) => {
     const format = helpers.string(ctx, "format", _format);
     if (typeof format !== "string") {
-      throw helpers.errorMessage(ctx, "First argument must be string for the format.");
+      throw helpers.errorMessage(ctx, "第一个参数必须是格式字符串。");
     }
     ctx.workerScript.print(vsprintf(format, args));
   },
   tprint: (ctx, ...args) => {
     if (args.length === 0) {
-      throw helpers.errorMessage(ctx, "Takes at least 1 argument.");
+      throw helpers.errorMessage(ctx, "至少需要 1 个参数。");
     }
     const str = helpers.argsToString(args);
     const color = helpers.getTextColor(str);
@@ -462,7 +462,7 @@ export const ns: InternalAPI<NSFull> = {
   disableLog: (ctx, _fn) => {
     const fn = helpers.string(ctx, "fn", _fn);
     if (possibleLogs[fn] === undefined) {
-      throw helpers.errorMessage(ctx, `Invalid argument: ${fn}.`);
+      throw helpers.errorMessage(ctx, `无效参数：${fn}。`);
     }
     if (fn === "ALL") {
       ctx.workerScript.disableLogs = allDisabled;
@@ -471,18 +471,18 @@ export const ns: InternalAPI<NSFull> = {
       // We don't track individual log entries when all are disabled.
       if (!ctx.workerScript.disableLogs["ALL"]) {
         ctx.workerScript.disableLogs[fn] = true;
-        helpers.log(ctx, () => `Disabled logging for ${fn}`);
+        helpers.log(ctx, () => `已禁用 ${fn} 的日志`);
       }
     }
   },
   enableLog: (ctx, _fn) => {
     const fn = helpers.string(ctx, "fn", _fn);
     if (possibleLogs[fn] === undefined) {
-      throw helpers.errorMessage(ctx, `Invalid argument: ${fn}.`);
+      throw helpers.errorMessage(ctx, `无效参数：${fn}。`);
     }
     if (fn === "ALL") {
       ctx.workerScript.disableLogs = {};
-      helpers.log(ctx, () => `Enabled logging for all functions`);
+      helpers.log(ctx, () => `已启用所有函数的日志`);
     } else {
       if (ctx.workerScript.disableLogs["ALL"]) {
         // As an optimization, we normally store only that key, but we have to
@@ -492,13 +492,13 @@ export const ns: InternalAPI<NSFull> = {
       } else {
         ctx.workerScript.disableLogs[fn] = false;
       }
-      helpers.log(ctx, () => `Enabled logging for ${fn}`);
+      helpers.log(ctx, () => `已启用 ${fn} 的日志`);
     }
   },
   isLogEnabled: (ctx, _fn) => {
     const fn = helpers.string(ctx, "fn", _fn);
     if (possibleLogs[fn] === undefined) {
-      throw helpers.errorMessage(ctx, `Invalid argument: ${fn}.`);
+      throw helpers.errorMessage(ctx, `无效参数：${fn}。`);
     }
     return ctx.workerScript.shouldLog(fn);
   },
@@ -515,93 +515,93 @@ export const ns: InternalAPI<NSFull> = {
   nuke: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
     if (server.hasAdminRights) {
-      helpers.log(ctx, () => `Already have root access to '${server.hostname}'.`);
+      helpers.log(ctx, () => `已拥有 '${server.hostname}' 的 root 访问权限。`);
       return true;
     }
     if (!Player.hasProgram(CompletedProgramName.nuke)) {
-      helpers.log(ctx, () => "You do not have the NUKE.exe virus!");
+      helpers.log(ctx, () => "你没有 NUKE.exe 病毒！");
       return false;
     }
     if (server.openPortCount < server.numOpenPortsRequired) {
-      helpers.log(ctx, () => "Not enough ports opened to use NUKE.exe virus.");
+      helpers.log(ctx, () => "打开的端口不足，无法使用 NUKE.exe 病毒。");
       return false;
     }
     server.hasAdminRights = true;
-    helpers.log(ctx, () => `Executed NUKE.exe virus on '${server.hostname}' to gain root access.`);
+    helpers.log(ctx, () => `已在 '${server.hostname}' 上执行 NUKE.exe 病毒以获得 root 访问权限。`);
     return true;
   },
   brutessh: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
     if (!Player.hasProgram(CompletedProgramName.bruteSsh)) {
-      helpers.log(ctx, () => "You do not have the BruteSSH.exe program!");
+      helpers.log(ctx, () => "你没有 BruteSSH.exe 程序！");
       return false;
     }
     if (!server.sshPortOpen) {
-      helpers.log(ctx, () => `Executed BruteSSH.exe on '${server.hostname}' to open SSH port (22).`);
+      helpers.log(ctx, () => `已在 '${server.hostname}' 上执行 BruteSSH.exe 以打开 SSH 端口（22）。`);
       server.sshPortOpen = true;
       ++server.openPortCount;
     } else {
-      helpers.log(ctx, () => `SSH Port (22) already opened on '${server.hostname}'.`);
+      helpers.log(ctx, () => `'${server.hostname}' 上的 SSH 端口（22）已经打开。`);
     }
     return true;
   },
   ftpcrack: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
     if (!Player.hasProgram(CompletedProgramName.ftpCrack)) {
-      helpers.log(ctx, () => "You do not have the FTPCrack.exe program!");
+      helpers.log(ctx, () => "你没有 FTPCrack.exe 程序！");
       return false;
     }
     if (!server.ftpPortOpen) {
-      helpers.log(ctx, () => `Executed FTPCrack.exe on '${server.hostname}' to open FTP port (21).`);
+      helpers.log(ctx, () => `已在 '${server.hostname}' 上执行 FTPCrack.exe 以打开 FTP 端口（21）。`);
       server.ftpPortOpen = true;
       ++server.openPortCount;
     } else {
-      helpers.log(ctx, () => `FTP Port (21) already opened on '${server.hostname}'.`);
+      helpers.log(ctx, () => `'${server.hostname}' 上的 FTP 端口（21）已经打开。`);
     }
     return true;
   },
   relaysmtp: (ctx, _host) => {
     const server = helpers.getNormalServer(ctx, _host);
     if (!Player.hasProgram(CompletedProgramName.relaySmtp)) {
-      helpers.log(ctx, () => "You do not have the relaySMTP.exe program!");
+      helpers.log(ctx, () => "你没有 relaySMTP.exe 程序！");
       return false;
     }
     if (!server.smtpPortOpen) {
-      helpers.log(ctx, () => `Executed relaySMTP.exe on '${server.hostname}' to open SMTP port (25).`);
+      helpers.log(ctx, () => `已在 '${server.hostname}' 上执行 relaySMTP.exe 以打开 SMTP 端口（25）。`);
       server.smtpPortOpen = true;
       ++server.openPortCount;
     } else {
-      helpers.log(ctx, () => `SMTP Port (25) already opened on '${server.hostname}'.`);
+      helpers.log(ctx, () => `'${server.hostname}' 上的 SMTP 端口（25）已经打开。`);
     }
     return true;
   },
   httpworm: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
     if (!Player.hasProgram(CompletedProgramName.httpWorm)) {
-      helpers.log(ctx, () => "You do not have the HTTPWorm.exe program!");
+      helpers.log(ctx, () => "你没有 HTTPWorm.exe 程序！");
       return false;
     }
     if (!server.httpPortOpen) {
-      helpers.log(ctx, () => `Executed HTTPWorm.exe on '${server.hostname}' to open HTTP port (80).`);
+      helpers.log(ctx, () => `已在 '${server.hostname}' 上执行 HTTPWorm.exe 以打开 HTTP 端口（80）。`);
       server.httpPortOpen = true;
       ++server.openPortCount;
     } else {
-      helpers.log(ctx, () => `HTTP Port (80) already opened on '${server.hostname}'.`);
+      helpers.log(ctx, () => `'${server.hostname}' 上的 HTTP 端口（80）已经打开。`);
     }
     return true;
   },
   sqlinject: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
     if (!Player.hasProgram(CompletedProgramName.sqlInject)) {
-      helpers.log(ctx, () => "You do not have the SQLInject.exe program!");
+      helpers.log(ctx, () => "你没有 SQLInject.exe 程序！");
       return false;
     }
     if (!server.sqlPortOpen) {
-      helpers.log(ctx, () => `Executed SQLInject.exe on '${server.hostname}' to open SQL port (1433).`);
+      helpers.log(ctx, () => `已在 '${server.hostname}' 上执行 SQLInject.exe 以打开 SQL 端口（1433）。`);
       server.sqlPortOpen = true;
       ++server.openPortCount;
     } else {
-      helpers.log(ctx, () => `SQL Port (1433) already opened on '${server.hostname}'.`);
+      helpers.log(ctx, () => `'${server.hostname}' 上的 SQL 端口（1433）已经打开。`);
     }
     return true;
   },
@@ -636,12 +636,12 @@ export const ns: InternalAPI<NSFull> = {
     const args = helpers.scriptArgs(ctx, _args);
     const spawnCb = () => {
       if (Router.page() === Page.BitVerse) {
-        helpers.log(ctx, () => `Script execution is canceled because you are in Bitverse.`);
+        helpers.log(ctx, () => `由于你位于 Bitverse，脚本执行已取消。`);
         return;
       }
       const scriptServer = GetServer(ctx.workerScript.hostname);
       if (scriptServer == null) {
-        throw helpers.errorMessage(ctx, `Cannot find server ${ctx.workerScript.hostname}`);
+        throw helpers.errorMessage(ctx, `无法找到服务器 ${ctx.workerScript.hostname}`);
       }
 
       return runScriptFromScript("spawn", scriptServer, path, args, ctx.workerScript, runOpts);
@@ -649,14 +649,14 @@ export const ns: InternalAPI<NSFull> = {
 
     if (runOpts.spawnDelay !== 0) {
       setTimeout(spawnCb, runOpts.spawnDelay);
-      helpers.log(ctx, () => `Will execute '${path}' in ${runOpts.spawnDelay} milliseconds`);
+      helpers.log(ctx, () => `将在 ${runOpts.spawnDelay} 毫秒后执行 '${path}'`);
     }
 
-    helpers.log(ctx, () => "About to exit...");
+    helpers.log(ctx, () => "即将退出...");
     killWorkerScript(ctx.workerScript);
 
     if (runOpts.spawnDelay === 0) {
-      helpers.log(ctx, () => `Executing '${path}' immediately`);
+      helpers.log(ctx, () => `立即执行 '${path}'`);
       spawnCb();
     }
     // This prevents error messages about statements after the spawn()
@@ -665,7 +665,7 @@ export const ns: InternalAPI<NSFull> = {
   },
   self: (ctx) => {
     const runningScript = helpers.getRunningScript(ctx, ctx.workerScript.pid);
-    if (runningScript == null) throw helpers.errorMessage(ctx, "Cannot find running script. This is a bug.");
+    if (runningScript == null) throw helpers.errorMessage(ctx, "无法找到正在运行的脚本。这是一个 bug。");
     return helpers.createPublicRunningScript(runningScript, ctx.workerScript);
   },
   kill: (ctx, scriptID, _host?, ...scriptArgs) => {
@@ -678,7 +678,7 @@ export const ns: InternalAPI<NSFull> = {
     } else {
       // Kill by filename/host
       if (scriptID === undefined) {
-        throw helpers.errorMessage(ctx, "Usage: kill(scriptname, server, [arg1], [arg2]...)");
+        throw helpers.errorMessage(ctx, "用法：kill(scriptname, server, [arg1], [arg2]...)");
       }
 
       const byPid = helpers.getRunningScriptsByArgs(ctx, ident.scriptname, ident.host, ident.args);
@@ -695,18 +695,18 @@ export const ns: InternalAPI<NSFull> = {
 
     if (res) {
       if (killByPid) {
-        helpers.log(ctx, () => `Killing script with PID ${ident}`);
+        helpers.log(ctx, () => `正在杀死 PID 为 ${ident} 的脚本`);
       } else {
-        helpers.log(ctx, () => `Killing '${scriptID}' on '${ident.host}' with args: ${arrayToString(scriptArgs)}.`);
+        helpers.log(ctx, () => `正在杀死 '${ident.host}' 上的 '${scriptID}'，参数：${arrayToString(scriptArgs)}。`);
       }
       return true;
     } else {
       if (killByPid) {
-        helpers.log(ctx, () => `No script with PID ${ident}`);
+        helpers.log(ctx, () => `没有 PID 为 ${ident} 的脚本`);
       } else {
         helpers.log(
           ctx,
-          () => `Internal error killing '${scriptID}' on '${ident.host}' with args: ${arrayToString(scriptArgs)}`,
+          () => `内部错误：杀死 '${ident.host}' 上的 '${scriptID}' 失败，参数：${arrayToString(scriptArgs)}`,
         );
       }
       return false;
@@ -725,12 +725,12 @@ export const ns: InternalAPI<NSFull> = {
         ++scriptsKilled;
       }
     }
-    helpers.log(ctx, () => `Killing all scripts on '${host}'.`);
+    helpers.log(ctx, () => `正在杀死 '${host}' 上的所有脚本。`);
 
     return scriptsKilled > 0;
   },
   exit: (ctx) => {
-    helpers.log(ctx, () => "Exiting...");
+    helpers.log(ctx, () => "正在退出...");
     killWorkerScript(ctx.workerScript);
     throw new ScriptDeath(ctx.workerScript);
   },
@@ -763,7 +763,7 @@ export const ns: InternalAPI<NSFull> = {
       if (!path.endsWith(".lit")) {
         throw helpers.errorMessage(
           ctx,
-          `Cannot transfer ${path}: scp only can be used with script, text, and .lit files`,
+          `无法传输 ${path}：scp 只能用于脚本、文本和 .lit 文件`,
         );
       }
       litFiles.push(path);
@@ -774,15 +774,15 @@ export const ns: InternalAPI<NSFull> = {
     for (const contentFilePath of contentFiles) {
       const sourceContentFile = sourceServer.getContentFile(contentFilePath);
       if (!sourceContentFile) {
-        helpers.log(ctx, () => `File '${contentFilePath}' does not exist.`);
+        helpers.log(ctx, () => `文件 '${contentFilePath}' 不存在。`);
         noFailures = false;
         continue;
       }
       // Overwrite script if it already exists
       const result = destServer.writeToContentFile(contentFilePath, sourceContentFile.content);
-      helpers.log(ctx, () => `Copied file ${contentFilePath} from ${sourceServer.hostname} to ${destServer.hostname}`);
+      helpers.log(ctx, () => `已将文件 ${contentFilePath} 从 ${sourceServer.hostname} 复制到 ${destServer.hostname}`);
       if (result.overwritten) {
-        helpers.log(ctx, () => `Warning: ${contentFilePath} was overwritten on ${destServer.hostname}`);
+        helpers.log(ctx, () => `警告：${contentFilePath} 已在 ${destServer.hostname} 上被覆盖`);
       }
     }
 
@@ -790,20 +790,20 @@ export const ns: InternalAPI<NSFull> = {
     for (const litFilePath of litFiles) {
       const sourceMessage = sourceServer.messages.find((message) => message === litFilePath);
       if (!sourceMessage) {
-        helpers.log(ctx, () => `File '${litFilePath}' does not exist.`);
+        helpers.log(ctx, () => `文件 '${litFilePath}' 不存在。`);
         noFailures = false;
         continue;
       }
 
       const destMessage = destServer.messages.find((message) => message === litFilePath);
       if (destMessage) {
-        helpers.log(ctx, () => `File '${litFilePath}' was already on '${destServer.hostname}'.`);
+        helpers.log(ctx, () => `文件 '${litFilePath}' 已经存在于 '${destServer.hostname}' 上。`);
         continue;
       }
 
       // It exists in sourceServer.messages, so it's a valid name.
       destServer.messages.push(litFilePath as LiteratureName);
-      helpers.log(ctx, () => `File '${litFilePath}' copied over to '${destServer.hostname}'.`);
+      helpers.log(ctx, () => `文件 '${litFilePath}' 已复制到 '${destServer.hostname}'。`);
       continue;
     }
     return noFailures;
@@ -862,7 +862,7 @@ export const ns: InternalAPI<NSFull> = {
   },
   getHackingLevel: (ctx) => {
     Player.updateSkillLevels();
-    helpers.log(ctx, () => `returned ${Player.skills.hacking}`);
+    helpers.log(ctx, () => `返回了 ${Player.skills.hacking}`);
     return Player.skills.hacking;
   },
   getHackingMultipliers: () => {
@@ -884,12 +884,12 @@ export const ns: InternalAPI<NSFull> = {
   },
   getBitNodeMultipliers: (ctx, _n = Player.bitNodeN, _lvl = Player.activeSourceFileLvl(Player.bitNodeN) + 1) => {
     if (!canAccessBitNodeFeature(5)) {
-      throw helpers.errorMessage(ctx, "Requires Source-File 5 to run.");
+      throw helpers.errorMessage(ctx, "需要源文件 5 才能运行。");
     }
     const n = helpers.positiveInteger(ctx, "n", _n);
     const lvl = helpers.positiveInteger(ctx, "lvl", _lvl);
     if (!validBitNodes.includes(n)) {
-      throw new Error(`Invalid BitNode: ${n}.`);
+      throw new Error(`无效的 BitNode：${n}。`);
     }
 
     return Object.assign({}, getBitNodeMultipliers(n, lvl));
@@ -951,7 +951,7 @@ export const ns: InternalAPI<NSFull> = {
     }
     // Throw if it's an isolated non-dnet server (e.g., pre-TOR darkweb, pre-TRP WD).
     if (server.serversOnNetwork.length === 0) {
-      throw helpers.errorMessage(ctx, `Server ${host} does not exist.`);
+      throw helpers.errorMessage(ctx, `服务器 ${host} 不存在。`);
     }
     return result;
   },
@@ -959,57 +959,57 @@ export const ns: InternalAPI<NSFull> = {
     const server = helpers.getNormalServer(ctx, _host);
     if (server.hostname == "home") {
       // Return player's money
-      helpers.log(ctx, () => `returned player's money: ${formatMoney(Player.money)}`);
+      helpers.log(ctx, () => `返回了玩家的金钱：${formatMoney(Player.money)}`);
       return Player.money;
     }
-    helpers.log(ctx, () => `returned ${formatMoney(server.moneyAvailable)} for '${server.hostname}'`);
+    helpers.log(ctx, () => `返回了 '${server.hostname}' 的 ${formatMoney(server.moneyAvailable)}`);
     return server.moneyAvailable;
   },
   getServerSecurityLevel: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
-    helpers.log(ctx, () => `returned ${formatSecurity(server.hackDifficulty)} for '${server.hostname}'`);
+    helpers.log(ctx, () => `返回了 '${server.hostname}' 的安全等级 ${formatSecurity(server.hackDifficulty)}`);
     return server.hackDifficulty;
   },
   getServerBaseSecurityLevel: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
-    helpers.log(ctx, () => `returned ${formatSecurity(server.baseDifficulty)} for '${server.hostname}'`);
+    helpers.log(ctx, () => `返回了 '${server.hostname}' 的基础安全等级 ${formatSecurity(server.baseDifficulty)}`);
     return server.baseDifficulty;
   },
   getServerMinSecurityLevel: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
-    helpers.log(ctx, () => `returned ${formatSecurity(server.minDifficulty)} for ${server.hostname}`);
+    helpers.log(ctx, () => `返回了 ${server.hostname} 的最低安全等级 ${formatSecurity(server.minDifficulty)}`);
     return server.minDifficulty;
   },
   getServerRequiredHackingLevel: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
-    helpers.log(ctx, () => `returned ${formatNumberNoSuffix(server.requiredHackingSkill, 0)} for '${server.hostname}'`);
+    helpers.log(ctx, () => `返回了 '${server.hostname}' 所需的黑客等级 ${formatNumberNoSuffix(server.requiredHackingSkill, 0)}`);
     return server.requiredHackingSkill;
   },
   getServerMaxMoney: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
-    helpers.log(ctx, () => `returned ${formatMoney(server.moneyMax)} for '${server.hostname}'`);
+    helpers.log(ctx, () => `返回了 '${server.hostname}' 的最大金钱 ${formatMoney(server.moneyMax)}`);
     return server.moneyMax;
   },
   getServerGrowth: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
-    helpers.log(ctx, () => `returned ${server.serverGrowth} for '${server.hostname}'`);
+    helpers.log(ctx, () => `返回了 '${server.hostname}' 的服务器成长值 ${server.serverGrowth}`);
     return server.serverGrowth;
   },
   getServerNumPortsRequired: (ctx, _host?) => {
     const server = helpers.getNormalServer(ctx, _host);
-    helpers.log(ctx, () => `returned ${server.numOpenPortsRequired} for '${server.hostname}'`);
+    helpers.log(ctx, () => `返回了 '${server.hostname}' 所需的端口数 ${server.numOpenPortsRequired}`);
     return server.numOpenPortsRequired;
   },
   getServerMaxRam: (ctx, _host?) => {
     const [server] = helpers.getServer(ctx, _host);
     if (!server) return 0;
-    helpers.log(ctx, () => `returned ${formatRam(server.maxRam)}`);
+    helpers.log(ctx, () => `返回了最大 RAM ${formatRam(server.maxRam)}`);
     return server.maxRam;
   },
   getServerUsedRam: (ctx, _host?) => {
     const [server] = helpers.getServer(ctx, _host);
     if (!server) return 0;
-    helpers.log(ctx, () => `returned ${formatRam(server.ramUsed)}`);
+    helpers.log(ctx, () => `返回了已用 RAM ${formatRam(server.ramUsed)}`);
     return server.ramUsed;
   },
   dnsLookup: (ctx, _host?) => {
@@ -1041,7 +1041,7 @@ export const ns: InternalAPI<NSFull> = {
     return helpers.getRunningScript(ctx, ident) !== null;
   },
   writePort: (ctx, _portNumber, data) => {
-    deprecationWarning("ns.writePort", "Use ns.port.write instead.");
+    deprecationWarning("ns.writePort", "请改用 ns.port.write。");
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- This API intentionally returns any.
     return ns.port.write(ctx, _portNumber, data);
   },
@@ -1063,7 +1063,7 @@ export const ns: InternalAPI<NSFull> = {
       return;
     }
     if (!hasTextExtension(filepath)) {
-      throw helpers.errorMessage(ctx, `File path should be a text file or script. ${filepath} is invalid.`);
+      throw helpers.errorMessage(ctx, `文件路径应为文本文件或脚本。${filepath} 无效。`);
     }
     if (mode === "w") {
       server.writeToTextFile(filepath, data);
@@ -1074,15 +1074,15 @@ export const ns: InternalAPI<NSFull> = {
     server.writeToTextFile(filepath, mode === "w" ? data : existingText + data);
   },
   tryWritePort: (ctx, _portNumber, data) => {
-    deprecationWarning("ns.tryWritePort", "Use ns.port.tryWrite instead.");
+    deprecationWarning("ns.tryWritePort", "请改用 ns.port.tryWrite。");
     return ns.port.tryWrite(ctx, _portNumber, data);
   },
   nextPortWrite: (ctx, _portNumber) => {
-    deprecationWarning("ns.nextPortWrite", "Use ns.port.nextWrite instead.");
+    deprecationWarning("ns.nextPortWrite", "请改用 ns.port.nextWrite。");
     return ns.port.nextWrite(ctx, _portNumber);
   },
   readPort: (ctx, _portNumber) => {
-    deprecationWarning("ns.readPort", "Use ns.port.read instead.");
+    deprecationWarning("ns.readPort", "请改用 ns.port.read。");
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- This API intentionally returns any.
     return ns.port.read(ctx, _portNumber);
   },
@@ -1093,7 +1093,7 @@ export const ns: InternalAPI<NSFull> = {
     const isMessage = path.endsWith(".msg");
     if (isLiterature || isMessage) {
       if (!server.messages.includes(path as LiteratureName | MessageFilename)) {
-        helpers.log(ctx, () => `${path} does not exist on ${server.hostname}.`);
+        helpers.log(ctx, () => `${server.hostname} 上不存在 ${path}。`);
         return "";
       }
       return isLiterature
@@ -1102,7 +1102,7 @@ export const ns: InternalAPI<NSFull> = {
     }
 
     if (!hasScriptExtension(path) && !hasTextExtension(path)) {
-      helpers.log(ctx, () => `${path} does not exist on ${server.hostname}.`);
+      helpers.log(ctx, () => `${server.hostname} 上不存在 ${path}。`);
       return "";
     }
     return server.getContentFile(path)?.content ?? "";
@@ -1110,7 +1110,7 @@ export const ns: InternalAPI<NSFull> = {
   getFileMetadata: (ctx, _filename, _host?) => {
     const path = helpers.filePath(ctx, "filename", _filename);
     if (!hasScriptExtension(path) && !hasTextExtension(path)) {
-      throw new Error(`Invalid path: ${_filename}. It must be a text file or a script.`);
+      throw new Error(`无效路径：${_filename}。它必须是文本文件或脚本。`);
     }
     const [server] = helpers.getServer(ctx, _host);
     const contentFile = server?.getContentFile(path);
@@ -1120,27 +1120,27 @@ export const ns: InternalAPI<NSFull> = {
     return contentFile.metadata.plain();
   },
   peek: (ctx, _portNumber) => {
-    deprecationWarning("ns.peek", "Use ns.port.peek instead.");
+    deprecationWarning("ns.peek", "请改用 ns.port.peek。");
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- This API intentionally returns any.
     return ns.port.peek(ctx, _portNumber);
   },
   clear: (ctx, _file) => {
     const path = helpers.filePath(ctx, "file", _file);
     if (!hasScriptExtension(path) && !hasTextExtension(path)) {
-      throw helpers.errorMessage(ctx, `Invalid file path or extension: ${_file}`);
+      throw helpers.errorMessage(ctx, `无效的文件路径或扩展名：${_file}`);
     }
     const server = ctx.workerScript.getServer();
     const file = server.getContentFile(path);
-    if (!file) throw helpers.errorMessage(ctx, `${path} does not exist on ${server.hostname}`);
+    if (!file) throw helpers.errorMessage(ctx, `${server.hostname} 上不存在 ${path}`);
     // The content setter handles invalidating script modules where applicable.
     file.content = "";
   },
   clearPort: (ctx, _portNumber) => {
-    deprecationWarning("ns.clearPort", "Use ns.port.clear instead.");
+    deprecationWarning("ns.clearPort", "请改用 ns.port.clear。");
     return ns.port.clear(ctx, _portNumber);
   },
   getPortHandle: (ctx, _portNumber) => {
-    deprecationWarning("ns.getPortHandle", "Use ns.port.getHandle instead.");
+    deprecationWarning("ns.getPortHandle", "请改用 ns.port.getHandle。");
     return ns.port.getHandle(ctx, _portNumber);
   },
   rm: (ctx, _fn, _host?) => {
@@ -1148,7 +1148,7 @@ export const ns: InternalAPI<NSFull> = {
     const [s] = helpers.getServer(ctx, _host);
     if (!s) return false;
     if (!filepath) {
-      helpers.log(ctx, () => `Error while parsing filepath ${filepath}`);
+      helpers.log(ctx, () => `解析文件路径 ${filepath} 时出错`);
       return false;
     }
 
@@ -1190,7 +1190,7 @@ export const ns: InternalAPI<NSFull> = {
     if (!script) return 0;
     const ramUsage = script.getRamUsage(server.scripts);
     if (!ramUsage) {
-      helpers.log(ctx, () => `Could not calculate ram usage for ${path} on ${host}.`);
+      helpers.log(ctx, () => `无法计算 ${host} 上 ${path} 的 RAM 用量。`);
       return 0;
     }
     return ramUsage;
@@ -1221,7 +1221,7 @@ export const ns: InternalAPI<NSFull> = {
     if (newServerRamUsed <= 0) {
       throw helpers.errorMessage(
         ctx,
-        `Game error: Calculated impossible new server ramUsed ${newServerRamUsed} from new limit of ${_ram}`,
+        `游戏错误：根据新上限 ${_ram} 计算出了不可能的新服务器已用 RAM ${newServerRamUsed}`,
       );
     }
     server.updateRamUsed(newServerRamUsed);
@@ -1283,7 +1283,7 @@ export const ns: InternalAPI<NSFull> = {
   },
   alert: (ctx, ...args) => {
     if (args.length === 0) {
-      throw helpers.errorMessage(ctx, "Takes at least 1 argument.");
+      throw helpers.errorMessage(ctx, "至少需要 1 个参数。");
     }
     const message = helpers.argsToString(args);
     dialogBoxCreate(message, { html: true, canBeDismissedEasily: true });
@@ -1299,25 +1299,25 @@ export const ns: InternalAPI<NSFull> = {
     _options ??= options;
     const txt = helpers.string(ctx, "txt", _txt);
     assert(_options, assertObject, (type) =>
-      helpers.errorMessage(ctx, `Invalid type for options: ${type}. Should be object.`, "TYPE"),
+      helpers.errorMessage(ctx, `options 的类型无效：${type}。应为对象。`, "TYPE"),
     );
     if (_options.type !== undefined) {
       assert(_options.type, assertString, (type) =>
-        helpers.errorMessage(ctx, `Invalid type for options.type: ${type}. Should be string.`, "TYPE"),
+        helpers.errorMessage(ctx, `options.type 的类型无效：${type}。应为字符串。`, "TYPE"),
       );
       options.type = _options.type;
       const validTypes = ["boolean", "text", "select"];
       if (!validTypes.includes(options.type)) {
         throw helpers.errorMessage(
           ctx,
-          `Invalid value for options.type: ${options.type}. Must be one of ${validTypes.join(", ")}.`,
+          `options.type 的值无效：${options.type}。必须是 ${validTypes.join(", ")} 之一。`,
         );
       }
       if (options.type === "select") {
         assert(_options.choices, assertArray, (type) =>
           helpers.errorMessage(
             ctx,
-            `Invalid type for options.choices: ${type}. If options.type is "select", options.choices must be an array.`,
+            `options.choices 的类型无效：${type}。如果 options.type 为 "select"，options.choices 必须是数组。`,
             "TYPE",
           ),
         );
@@ -1337,7 +1337,7 @@ export const ns: InternalAPI<NSFull> = {
     const target = helpers.filePath(ctx, "target", _target);
     const [server, host] = helpers.getServer(ctx, _host);
     if (!target || (!hasTextExtension(target) && !hasScriptExtension(target))) {
-      helpers.log(ctx, () => `Invalid target file: '${target}'. Must be a script or text file.`);
+      helpers.log(ctx, () => `无效的目标文件：'${target}'。必须是脚本或文本文件。`);
       return false;
     }
     if (!server) {
@@ -1360,14 +1360,14 @@ export const ns: InternalAPI<NSFull> = {
       return false;
     }
     if (response.status !== 200) {
-      helpers.log(ctx, () => `wget failed. HTTP code: ${response.status}.`);
+      helpers.log(ctx, () => `wget 失败。HTTP 状态码：${response.status}。`);
       return false;
     }
     const writeResult = server.writeToContentFile(target, await response.text());
     if (writeResult.overwritten) {
-      helpers.log(ctx, () => `Successfully retrieved content and overwrote '${target}' on '${host}'`);
+      helpers.log(ctx, () => `成功获取内容并覆盖了 '${host}' 上的 '${target}'`);
     } else {
-      helpers.log(ctx, () => `Successfully retrieved content to new file '${target}' on '${host}'`);
+      helpers.log(ctx, () => `成功将内容获取到 '${host}' 上的新文件 '${target}'`);
     }
     return true;
   },
@@ -1417,31 +1417,31 @@ export const ns: InternalAPI<NSFull> = {
     ) {
       throw helpers.errorMessage(
         ctx,
-        `'mv' can only be used on scripts (.js, .jsx, .ts, .tsx) and text files (.txt, .json, .css)`,
+        `'mv' 只能用于脚本（.js、.jsx、.ts、.tsx）和文本文件（.txt、.json、.css）`,
       );
     }
     if (sourcePath === destinationPath) {
-      helpers.log(ctx, () => "WARNING: Did nothing, source and destination paths were the same.");
+      helpers.log(ctx, () => "警告：未执行任何操作，源路径和目标路径相同。");
       return;
     }
     const sourceContentFile = server.getContentFile(sourcePath);
     if (!sourceContentFile) {
-      throw helpers.errorMessage(ctx, `Source text file ${sourcePath} does not exist on ${host}`);
+      throw helpers.errorMessage(ctx, `${host} 上不存在源文件 ${sourcePath}`);
     }
     const success = sourceContentFile.deleteFromServer(server);
     if (!success) {
       helpers.log(
         ctx,
         () =>
-          `ERROR: Failed. Was unable to remove file ${sourcePath} from its original location. If ${sourcePath} is a script, make sure that it is NOT running before trying to use 'mv' on it.`,
+          `错误：失败。无法从原始位置移除文件 ${sourcePath}。如果 ${sourcePath} 是脚本，请确保在对它使用 'mv' 之前脚本未在运行。`,
       );
       return;
     }
     const { overwritten } = server.writeToContentFile(destinationPath, sourceContentFile.content);
     if (overwritten) {
-      helpers.log(ctx, () => `WARNING: Overwriting file ${destinationPath} on ${host}`);
+      helpers.log(ctx, () => `警告：正在覆盖 ${host} 上的文件 ${destinationPath}`);
     }
-    helpers.log(ctx, () => `Moved ${sourcePath} to ${destinationPath} on ${host}`);
+    helpers.log(ctx, () => `已将 ${host} 上的 ${sourcePath} 移动到 ${destinationPath}`);
   },
   getResetInfo: () => ({
     lastAugReset: Player.lastAugReset,
@@ -1476,7 +1476,7 @@ export const ns: InternalAPI<NSFull> = {
     const server = ctx.workerScript.getServer();
     const script = server.getContentFile(path);
 
-    if (!script) throw helpers.errorMessage(ctx, `Script was not found\nPath: ${path}`);
+    if (!script) throw helpers.errorMessage(ctx, `未找到脚本\n路径：${path}`);
 
     //We validated the path as ScriptFilePath and made sure script is not null
     //Script **must** be a script at this point
@@ -1489,10 +1489,10 @@ export const ns: InternalAPI<NSFull> = {
 
 // Removed functions
 setRemovedFunctions(ns, {
-  getServerRam: { version: "2.2.0", replacement: "getServerMaxRam and getServerUsedRam" },
+  getServerRam: { version: "2.2.0", replacement: "getServerMaxRam 和 getServerUsedRam" },
   nFormat: {
     version: "3.0.0",
-    replacement: "ns.format.number(), ns.format.ram(), ns.format.percent(), or JS built-in objects/functions",
+    replacement: "ns.format.number()、ns.format.ram()、ns.format.percent()，或 JS 内置对象/函数",
   },
   getTimeSinceLastAug: {
     version: "3.0.0",

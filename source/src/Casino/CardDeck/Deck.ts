@@ -14,7 +14,7 @@ export class Deck {
   }
 
   drawCard(): Card {
-    if (this.cards.length == 0) throw new Error("Tried to draw card from empty deck");
+    if (this.cards.length == 0) throw new Error("尝试从空牌堆中抽牌");
     // Guaranteed to return a Card since we throw an Error if array is empty
     return this.cards.shift() as Card;
   }

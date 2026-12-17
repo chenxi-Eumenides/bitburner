@@ -57,7 +57,7 @@ export function compile(script: Script, scripts: Map<ScriptFilePath, Script>): P
   try {
     script.mod = generateLoadedModule(script, scripts, []);
   } catch (error) {
-    throw new Error(`Cannot generate module ${script.filename}`, { cause: error });
+    throw new Error(`无法生成模块 ${script.filename}`, { cause: error });
   }
   return script.mod.module;
 }
@@ -68,7 +68,7 @@ export function compile(script: Script, scripts: Map<ScriptFilePath, Script>): P
  *
  * This should only be called once the script has a LoadedModule. */
 function addDependencyInfo(script: Script, seenStack: Script[]) {
-  if (!script.mod) throw new Error(`addDependencyInfo called without a LoadedModule (${script.filename})`);
+  if (!script.mod) throw new Error(`在缺少 LoadedModule 的情况下调用了 addDependencyInfo（${script.filename}）`);
   if (seenStack.length) {
     script.dependents.add(seenStack[seenStack.length - 1]);
     for (const dependent of seenStack) dependent.dependencies.set(script.mod.url, script);
@@ -91,7 +91,7 @@ function generateLoadedModule(script: Script, scripts: Map<ScriptFilePath, Scrip
   }
 
   if (script.code === "") {
-    throw new Error(`Script content is an empty string. Filename: ${script.filename}, server: ${script.server}.`);
+    throw new Error(`脚本内容为空字符串。文件名：${script.filename}，服务器：${script.server}。`);
   }
   let scriptCode;
   let sourceMap;
@@ -106,10 +106,10 @@ function generateLoadedModule(script: Script, scripts: Map<ScriptFilePath, Scrip
       ({ scriptCode, sourceMap } = transformScript(script.code, fileType));
       break;
     default:
-      throw new Error(`Invalid file type: ${fileType}. Filename: ${script.filename}, server: ${script.server}.`);
+      throw new Error(`无效的文件类型：${fileType}。文件名：${script.filename}，服务器：${script.server}。`);
   }
   if (!scriptCode) {
-    throw new Error(`Cannot transform script. Filename: ${script.filename}, server: ${script.server}.`);
+    throw new Error(`无法转换脚本。文件名：${script.filename}，服务器：${script.server}。`);
   }
 
   // Inspired by: https://stackoverflow.com/a/43834063/91401
@@ -176,8 +176,8 @@ function generateLoadedModule(script: Script, scripts: Map<ScriptFilePath, Scrip
     for (const scriptInSeenStack of seenStack) {
       if (scriptInSeenStack.filename === script.filename) {
         throw new Error(
-          `Circular dependencies detected. ${script.filename} imports ${importedScript.filename}, but ` +
-            `${importedScript.filename} or its dependencies import ${script.filename}.`,
+          `检测到循环依赖。${script.filename} 导入了 ${importedScript.filename}，但 ` +
+            `${importedScript.filename} 或其依赖导入了 ${script.filename}。`,
         );
       }
     }

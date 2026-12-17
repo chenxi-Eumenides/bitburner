@@ -1,76 +1,76 @@
-# Product
+# 产品
 
-## Overview
+## 概述
 
-The product industry is much better than the material industry in the late phases because we can sell products at ridiculously high prices.
+在后期阶段，产品行业比材料行业好得多，因为我们可以用高得离谱的价格出售产品。
 
-Market-TA2 automatically sets the optimal prices for products. Check this [section](./optimal-selling-price-market-ta2.md) to see how to implement a custom Market-TA2 script. Implementing a custom Market-TA2 script is the best optimization in round 3+.
+Market-TA2 会自动为产品设置最优价格。查看这一[节](./optimal-selling-price-market-ta2.md)了解如何实现自定义 Market-TA2 脚本。实现自定义 Market-TA2 脚本是第 3 轮及以后最好的优化。
 
-Products need to be developed before being produced. We can put multiple products in the development queue, but only one product can be developed at a time.
+产品需要先开发再生产。我们可以把多个产品放入开发队列，但一次只能开发一个产品。
 
-There is a limit on how many products a division can have. The default limit is 3. There are 2 research upgrades that increase that limit. However, those research upgrades are nearly useless because, in most cases, there is no point in increasing the maximum number of products. Check this [section](./unlocks-upgrade-research.md) for details. When we reach the limit, we need to discontinue a product before developing a new one.
+每个部门拥有的产品数量有上限。默认上限为 3。有 2 个研究升级可以提高该上限。不过这些研究升级几乎没用，因为在大多数情况下，增加产品数量上限没有意义。详情请查看这一[节](./unlocks-upgrade-research.md)。达到上限后，我们需要停产一个产品才能开发新产品。
 
-We need to continuously develop new products. New products are almost always better than the old ones and generate much more profit.
+我们需要持续开发新产品。新产品几乎总是比旧产品更好，并能产生多得多的利润。
 
-The product's markup and effective rating are extremely important because they are part of [MaxSalesVolume](./optimal-selling-price-market-ta2.md)'s calculation.
+产品的加价系数和有效评级极其重要，因为它们是 [MaxSalesVolume](./optimal-selling-price-market-ta2.md) 计算的一部分。
 
-The product's effective rating is based on the product's rating and the input material's quality. Check this [section](./quality.md) to see how input material's quality affects the product's rating and effective rating. This is why we need a support division that produces high-quality material for the product division.
+产品的有效评级基于产品评级和输入材料质量。查看这一[节](./quality.md)了解输入材料质量如何影响产品评级和有效评级。这就是我们需要一个为产品部门生产高质量材料的支援部门的原因。
 
-The product's markup and rating are based on:
+产品的加价系数和评级基于：
 
-- `CreationJobFactors[JobName]`. More about this in the next part.
-- RP. This is why we should stock up on RP.
-- `ResearchFactor`. It is the industry's `scienceFactor`.
-- Design investment and advertising investment. Game UI shows them as "Design investment" and "Marketing investment". These two investments are not too important because their exponents in the formulas are very low. It's fine to use only 1% of current funds for them.
+- `CreationJobFactors[JobName]`。下一部分会详细说明。
+- RP。这就是我们应该囤积 RP 的原因。
+- `ResearchFactor`。它是行业的 `scienceFactor`。
+- Design investment 和 advertising investment。游戏界面将它们显示为“Design investment”和“Marketing investment”。这两项投资不太重要，因为它们在公式中的指数很低。只用当前资金的 1% 投入即可。
 
-Office's upgrade and employee stats' upgrades are very important for products because they increase employee production. High employee production means high `CreationJobFactors` and RP. Those upgrades and products create a powerful loop: More upgrades → Better product → Higher profit → More upgrades.
+办公室升级和员工属性升级对产品非常重要，因为它们能提高员工产出。高员工产出意味着高 `CreationJobFactors` 和高 RP。这些升级与产品形成强大的循环：更多升级 → 更好的产品 → 更高利润 → 更多升级。
 
-Office setup is important to efficiently develop new products. Check this [section](./general-advice.md) for advice on how to set up the office.
+办公室配置对于高效开发新产品很重要。设置办公室的建议请查看这一[节](./general-advice.md)。
 
-## Formula
+## 公式
 
-`CreationJobFactors[JobName]` are values accumulated over the time that product was developed. `DevelopmentProgress` starts at 0. In each cycle:
+`CreationJobFactors[JobName]` 是产品开发期间累积的值。`DevelopmentProgress` 从 0 开始。每个周期：
 
-- Total employee production:
+- 员工总产出：
 
 $$
 TotalEmployeeProd = OperationsProd + EngineerProd + ManagementProd
 $$
 
-- Management factor:
+- 管理因子：
 
 $$
 ManagementFactor = 1 + \frac{ManagementProd}{1.2\ast TotalEmployeeProd}
 $$
 
-- Product development multiplier:
+- 产品开发倍率：
 
 $$
 ProductDevelopmentMultiplier = \left( (EngineerProd)^{0.34} + (OperationsProd)^{0.2} \right)\ast ManagementFactor
 $$
 
-- Progress:
+- 进度：
 
 $$
 Progress = 0.01\ast ProductDevelopmentMultiplier
 $$
 
-- Development progress:
+- 开发进度：
 
 $$
 DevelopmentProgress = DevelopmentProgress + Progress
 $$
 
-- `CreationJobFactors[JobName]`:
+- `CreationJobFactors[JobName]`：
 
 $$
 CreationJobFactors\lbrack JobName\rbrack = CreationJobFactors\lbrack JobName\rbrack + {\lbrace EmployeeJob\rbrace Prod\ast Progress}\ast{0.01}
 $$
 
 &nbsp;  
-When `DevelopmentProgress` reaches 100, product is finished.
+当 `DevelopmentProgress` 达到 100 时，产品完成。
 
-- Define:
+- 定义：
 
 $$
 A = \ CreationJobFactors\lbrack Engineer\rbrack
@@ -96,7 +96,7 @@ $$
 TotalCreationJobFactors = A + B + C + D + E
 $$
 
-- {JobName}Ratio:
+- {JobName}Ratio：
 
 $$
 EngineerRatio = \frac{A}{TotalCreationJobFactors}
@@ -118,119 +118,119 @@ $$
 BusinessRatio = \frac{E}{TotalCreationJobFactors}
 $$
 
-- Design investment multiplier:
+- 设计投资倍率：
 
 $$
 DesignInvestMult = 1 + {(DesignInvestment)^{0.1}}\ast{0.01}
 $$
 
-- Science multiplier:
+- 科学倍率：
 
 $$
 ScienceMult = 1 + {(RP)^{ResearchFactor}}\ast{0.00125}
 $$
 
-- Balance multiplier:
+- 平衡倍率：
 
 $$
 BalanceMult = 1.2\ast EngineerRatio + 0.9\ast ManagementRatio + 1.3\ast RnDRatio + 1.5\ast OperationsRatio + BusinessRatio
 $$
 
-- Total multiplier:
+- 总倍率：
 
 $$
 TotalMult = BalanceMult\ast DesignInvestMult\ast ScienceMult
 $$
 
-- Product's quality:
+- 产品质量：
 
 $$
 TotalMult\ast (0.1\ast A + 0.05\ast B + 0.05\ast C + 0.02\ast D + 0.02\ast E)
 $$
 
-- Product's performance:
+- 产品性能：
 
 $$
 TotalMult\ast (0.15\ast A + 0.02\ast B + 0.02\ast C + 0.02\ast D + 0.02\ast E)
 $$
 
-- Product's durability:
+- 产品耐用度：
 
 $$
 TotalMult\ast (0.05\ast A + 0.02\ast B + 0.08\ast C + 0.05\ast D + 0.05\ast E)
 $$
 
-- Product's reliability:
+- 产品可靠性：
 
 $$
 TotalMult\ast (0.02\ast A + 0.08\ast B + 0.02\ast C + 0.05\ast D + 0.08\ast E)
 $$
 
-- Product's aesthetics:
+- 产品美观度：
 
 $$
 TotalMult\ast (0.08\ast B + 0.05\ast C + 0.02\ast D + 0.1\ast E)
 $$
 
-- Product's features:
+- 产品功能：
 
 $$
 TotalMult\ast (0.08\ast A + 0.05\ast B + 0.02\ast C + 0.05\ast D + 0.05\ast E)
 $$
 
-- Product's rating:
-  - If an industry produces product, it has its own `RatingWeights` for its product. `RatingWeights` contains coefficients of 6 stats: quality, performance, durability, reliability, aesthetics, features. For example: Tobacco's `RatingWeights`:
-    - Quality's coefficient: 0.7.
-    - Durability's coefficient: 0.1.
-    - Aesthetics' coefficient: 0.2.
-  - `RatingWeights` is `industryData.product.ratingWeights`.
-  - Formula:
+- 产品评级：
+  - 如果行业生产产品，它有自己的产品 `RatingWeights`。`RatingWeights` 包含 6 项属性的系数：quality、performance、durability、reliability、aesthetics、features。例如：烟草的 `RatingWeights`：
+    - Quality 系数：0.7。
+    - Durability 系数：0.1。
+    - Aesthetics 系数：0.2。
+  - `RatingWeights` 即 `industryData.product.ratingWeights`。
+  - 公式：
 
 $$
 ProductRating = \sum_{i = 1}^{6}{{ProductStat}_i\ast{StatCoefficient}_i}
 $$
 
-- Advertising investment multiplier:
+- 广告投资倍率：
 
 $$
 AdvertInvestMult = 1 + {(AdvertisingInvestment)^{0.1}}\ast{0.01}
 $$
 
-- Business-Management ratio:
+- Business-Management 比例：
 
 $$
 BusinessManagementRatio = Max\left( BusinessRatio + ManagementRatio,\ \left( \frac{1}{TotalCreationJobFactors} \right) \right)
 $$
 
-- Product's markup:
+- 产品加价系数：
 
 $$
 ProductMarkup = \frac{100}{AdvertInvestMult\ast(ProductQuality + 0.001)^{0.65}\ast BusinessManagementRatio}
 $$
 
-- Product's demand:
+- 产品需求：
 
 $$
 Demand = \begin{cases}Min(100,AdvertInvestMult\ast(100\ast(Popularity/Awareness))), & Awareness \neq 0 \newline 20, & Awareness = 0 \end{cases}
 $$
 
-- Product's competition:
+- 产品竞争：
 
 $$
 Competition = Random(0,70)
 $$
 
-- Product's size:
-  - It's `product.size`.
-  - Formula:
+- 产品体积：
+  - 即 `product.size`。
+  - 公式：
 
 $$
 ProductSize = \sum_{i = 1}^{NumberOfInputMaterials}{{InputMaterialSize}_i\ast{InputMaterialCoefficient}_i}
 $$
 
-## Approximation value of product markup
+## 产品加价系数的近似值
 
-In order to calculate product markup, we need:
+为了计算产品加价系数，我们需要：
 
 - `CreationJobFactors[JobName]`
 - `RP`
@@ -238,7 +238,7 @@ In order to calculate product markup, we need:
 - `DesignInvestment`
 - `AdvertisingInvestment`
 
-Product markup is calculated when product is finished. At that time, there is one thing that we cannot get: `CreationJobFactors[JobName]`, because there is not any NS API to query it. There are 2 approaches for this problem:
+产品加价系数在产品完成时计算。那时我们无法获得一样东西：`CreationJobFactors[JobName]`，因为没有任何 NS API 可以查询它。针对这个问题有两种方法：
 
-- Manually record them. This means that we simulate `product.creationJobFactors`. This approach is simple, but it has a big problem: if we miss any cycle, the data is invalid.
-- Calculate them directly. Product's stats are public data, so with above formulas, we have a system of 6 functions with only 5 variables. We can use [Ceres Solver](./miscellany.md) to find its solution.
+- 手动记录它们。这意味着我们模拟 `product.creationJobFactors`。这种方法简单，但有个大问题：如果漏掉任何一个周期，数据就失效了。
+- 直接计算它们。产品的属性是公开数据，因此结合上述公式，我们得到一个包含 6 个函数、只有 5 个变量的方程组。我们可以使用 [Ceres Solver](./miscellany.md) 求其解。

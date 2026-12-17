@@ -10,7 +10,7 @@
  *         patch broadcast to two clients / ordered command acks
  *   RFA   Remote API on the dedicated port and on /remote-api
  *         (getFileNames / pushFile / getFile / error envelope)
- *   static  / (built client or 503 hint), /zh/..., SPA fallback rules
+ *   static  / (built client or 503 hint), legacy /zh asset, SPA fallback rules
  *   daemon  engine SIGKILL → auto restart → new session snapshot broadcast;
  *           SIGTERM shutdown leaves no orphan engine processes
  *
@@ -587,7 +587,7 @@ async function main() {
     const zh = await fetch(`${BASE}/zh/bitburner-zh-cn.user.js`);
     const zhText = await zh.text();
     assert(
-      "GET /zh/... serves localization script",
+      "GET /zh/... serves legacy localization asset",
       zh.status === 200 && (zh.headers.get("content-type") ?? "").includes("text/javascript") && zhText.length > 1000,
       `${zh.status}, ${zhText.length} bytes`,
     );

@@ -1,14 +1,14 @@
-# Reputation
+# 声望
 
-In order to acquire [Augmentations](augmentations.md) from [Factions](factions.md), you need to earn their trust.
+为了从[派系](factions.md)获得[强化](augmentations.md)，你需要赢得它们的信任。
 
-This can be done in a variety of ways, but the most common is offering your services to a [Faction](factions.md).
-Another option is to give them intel from [Infiltrations](infiltration.md).
+这可以通过多种方式实现，最常见的是为[派系](factions.md)提供服务。
+另一种方式是把从[潜入](infiltration.md)中获取的情报交给它们。
 
-When installing [Augmentations](augmentations.md), all your reputation gets converted to favor.
-Favor increases the rate at which reputation is gained with that faction.
+安装[强化](augmentations.md)时，你的所有声望都会转化为人脉。
+人脉会提高你在该派系获取声望的速度。
 
-With enough favor, donations are unlocked.
-Donations allow you to spend money to acquire reputation directly.
-Without working for the faction.
-This feature is particularly useful when a very large amount of reputation is needed for an augmentation.
+人脉足够后，会解锁捐赠功能。
+捐赠让你可以直接花钱购买声望。
+无需为派系工作。
+当某个强化需要大量声望时，这个功能尤其有用。

@@ -131,13 +131,13 @@ export class HashManager {
   upgrade(upgName: HacknetServerHashUpgrade, count = 1): Result {
     const upg = HashUpgrades[upgName];
     if (upg == null) {
-      return { success: false, message: `Invalid Upgrade Name given to HashManager.upgrade(): ${upgName}` };
+      return { success: false, message: `传给 HashManager.upgrade() 的升级名称无效：${upgName}` };
     }
 
     const cost = this.getUpgradeCost(upgName, count);
 
     if (this.hashes < cost) {
-      return { success: false, message: "Not enough hashes" };
+      return { success: false, message: "哈希不足" };
     }
 
     this.hashes -= cost;

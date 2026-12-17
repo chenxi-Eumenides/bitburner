@@ -1,90 +1,90 @@
-# Infiltration
+# 潜入
 
-Infiltration is a gameplay mechanic that allows you to infiltrate a [Company](companies.md)'s facility to try and steal the [Company](companies.md)'s classified secrets.
-These secrets can be sold for money or for [Reputation](reputation.md) with a [Faction](factions.md).
+潜入是一种玩法机制，让你潜入某家[公司](companies.md)的设施，试图窃取该[公司](companies.md)的机密。
+这些机密可以换取金钱，或换取某个[派系](factions.md)的[声望](reputation.md)。
 
-## Overview
+## 概览
 
-Many companies have facilities that you can attempt to infiltrate.
-By infiltrating, you can steal classified [Company](companies.md) secrets and then sell these for money or for [Faction](factions.md) [Reputation](reputation.md).
-To try and infiltrate a [Company](companies.md), visit a [Company](companies.md) through the [World](world.md) menu.
-There will be an option that says 'Infiltrate [Company](companies.md)'.
+许多公司都有可供你尝试潜入的设施。
+通过潜入，你可以窃取[公司](companies.md)机密，然后把这些机密换取金钱或[派系](factions.md)[声望](reputation.md)。
+要尝试潜入一家[公司](companies.md)，请通过[世界](world.md)菜单访问一家[公司](companies.md)。
+那里会有一个写着“潜入[公司](companies.md)”的选项。
 
-When infiltrating a [Company](companies.md), you will be presented with short active challenges.
+潜入一家[公司](companies.md)时，你会面对一系列简短的操作挑战。
 
-- None of the challenges uses the mouse.
-- Most challenges use spacebar as the `action`.
-- Some challenges use WASD or arrows interchangeably.
-- A few others use the rest of the keyboard.
+- 没有任何挑战使用鼠标。
+- 大多数挑战使用空格键作为 `action`。
+- 部分挑战可以互换使用 WASD 或方向键。
+- 还有少数挑战会使用键盘的其他按键。
 
-Each location that can be infiltrated has 3 important values:
+每个可潜入的地点都有 3 个重要数值：
 
-- Difficulty: It affects how difficult the challenges are. This value depends on your "common" stats (combat stats and charisma). It's reduced when you improve your stats. It is not recommended to attempt infiltrations when the difficulty is above normal. You will not be able to infiltrate a location if the difficulty of that location is "Impossible" (100 in UI; 3.5 in NS API).
-- Max clearance level: It is the number of challenges you need to pass to receive the infiltration reward.
-- Starting security level: It affects the difficulty and rewards.
+- 难度：影响挑战的难易程度。该数值取决于你的“常规”属性（战斗属性和魅力）。提升属性会降低难度。不建议在难度高于“普通”时尝试潜入。如果某地点难度为“不可能”（UI 中为 100；NS API 中为 3.5），则无法潜入该地点。
+- 最高通行等级：获得潜入奖励需要通过的挑战数量。
+- 初始安全等级：影响难度和奖励。
 
-Every time you successfully complete an infiltration challenge and go to the higher clearance level, the "effective" difficulty is increased. The difficulty value in the introduction screen is the initial value for the first clearance level. When you go to higher levels, this value will be increased, so the challenges will become harder.
+每次成功完成一项潜入挑战并进入更高的通行等级时，“实际”难度都会上升。介绍界面显示的难度是第一个通行等级的初始值。进入更高等级后，该值会提高，因此挑战会变得更难。
 
-Every time you fail an infiltration challenge, you will take damage based on the starting security level of the location.
-If your HP is reduced to 0, you will be hospitalized, and the infiltration will immediately end.
+每次潜入挑战失败，你都会根据该地点的初始安全等级受到伤害。
+如果生命值降至 0，你将被送进医院，潜入会立即结束。
 
-Infiltration rewards depend on:
+潜入奖励取决于：
 
-- Max clearance level. Higher max clearance level = Higher rewards.
-- Starting security level. Higher starting security level = Higher rewards.
-- "SoA - phyzical WKS harmonizer" augmentation.
-- Market demand. This is a multiplier.
-- An endgame stat. You will know what it is when you reach the endgame.
-- An endgame multiplier. You will know what it is when you reach the endgame.
+- 最高通行等级。最高通行等级越高，奖励越高。
+- 初始安全等级。初始安全等级越高，奖励越高。
+- “SoA - phyzical WKS harmonizer”强化。
+- 市场需求。这是一个倍率。
+- 一项后期属性。到达游戏后期时你就会知道它是什么。
+- 一项后期倍率。到达游戏后期时你就会知道它是什么。
 
-Every time you complete an infiltration, the market demand reduces, so you receive fewer rewards. The market demand naturally recovers over time. The effective value of this multiplier is always in the range of [0, 1]. The UI may show a negative value to indicate how low it currently is.
+每次完成潜入，市场需求都会下降，因此获得的奖励会减少。市场需求会随时间自然恢复。该倍率的实际值始终在 [0, 1] 范围内。UI 可能显示负值，以表示当前需求有多低。
 
-The most common misconception of infiltration rewards is that they depend on your skill levels. This is wrong. The rewards do **NOT** depend on your skill levels.
+关于潜入奖励，最常见的误解是认为它取决于你的技能等级。这是错误的。奖励**不**取决于你的技能等级。
 
-Tips for increasing the infiltration rewards:
+提高潜入奖励的建议：
 
-- Improve stats. Having higher stats does not increase the rewards, but it allows you to infiltrate harder locations. Training at gyms, committing crimes, and working for companies/factions are good and easy ways to improve stats. After getting higher stats, you can infiltrate harder locations (higher max clearance level, higher starting security level) to get higher rewards.
-- Increase the endgame stat mentioned above.
-- Buy SoA augmentations (especially "SoA - phyzical WKS harmonizer").
+- 提升属性。更高的属性不会增加奖励，但能让你潜入更难的地点。在健身房锻炼、犯罪以及为公司/派系工作，都是提升属性的良好且简单的途径。获得更高属性后，你可以潜入更难的地点（更高的最高通行等级、更高的初始安全等级），以获得更高的奖励。
+- 提高上述后期属性。
+- 购买 SoA 强化（尤其是“SoA - phyzical WKS harmonizer”）。
 
-## Challenge list
+## 挑战列表
 
-### Attack the distracted sentinel
+### 攻击分心的哨兵
 
-Press space bar to attack when the sentinel drops his guard and is distracted. Do not alert him!
+当哨兵放松警惕并分心时，按空格键攻击。不要惊动他！
 
-There are 3 phases:
+共有 3 个阶段：
 
-1. Guarding - The sentinel is guarding. Attacking will result in a failure.
-2. Distracted - The sentinel is distracted. Attacking will result in a victory.
-3. Alerted - The sentinel is alerted. Attacking will result in a failure.
+1. 警戒——哨兵正在守卫。此时攻击会失败。
+2. 分心——哨兵分心了。此时攻击会成功。
+3. 警觉——哨兵已警觉。此时攻击会失败。
 
-### Close the brackets
+### 闭合括号
 
-Enter all the matching brackets in reverse order.
+按相反顺序输入所有匹配的括号。
 
-### Type it backward
+### 反向输入
 
-Type the words that are written backward.
+输入倒着写的单词。
 
-### Say something nice about the guard.
+### 夸赞守卫
 
-Use the arrows to find a compliment for the guard.
+使用方向键为守卫挑选一句赞美。
 
-### Enter the Code!
+### 输入密码！
 
-Match the arrows as they appear.
+按箭头出现的顺序进行匹配。
 
-### Match the symbols!
+### 匹配符号！
 
-Move the cursor to the matching symbol and press space to confirm.
+将光标移到相同的符号上，按空格确认。
 
-### Remember all the mines!
+### 记住所有地雷！
 
-At first, the cursor cannot be moved - remember the positions of the mines.  
-Next, move the cursor and press space to mark the mines on the board.
+开始时无法移动光标——请记住地雷的位置。  
+然后移动光标并按空格标记棋盘上的地雷。
 
-### Cut the wires
+### 剪断电线
 
-Follow the instructions and press the numbers `1` through `9` to cut the appropriate
-wires.
+按照指示，按数字 `1` 到 `9` 剪断相应的
+电线。

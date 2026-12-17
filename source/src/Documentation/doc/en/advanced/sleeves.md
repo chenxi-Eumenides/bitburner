@@ -1,87 +1,87 @@
-# Sleeves
+# 分身
 
-When VitaLife unveiled their Persona Core technology that allowed people to digitize and transfer their consciousness into other vessels, human bodies became nothing more than 'sleeves' for the human consciousness.
-This technology thus became known as "Sleeve technology".
+当 VitaLife 发布 Persona Core 技术，使人们能够将意识数字化并转移到其他载体中时，人体就只剩下人类意识的“外壳”这一作用。
+这项技术因此被称为“分身技术”。
 
-Sleeve technology unlocks two different gameplay features:
+分身技术解锁两种不同的玩法功能：
 
-- Duplicate Sleeves
-- [Grafting](grafting.md)
+- 复制分身
+- [移植](grafting.md)
 
-Sleeve technology is unlocked in [BitNode-10](bitnodes.md).
+分身技术在 [BitNode-10](bitnodes.md) 中解锁。
 
-## Duplicate Sleeves
+## 复制分身
 
-Duplicate Sleeves are MK-V Synthoids (synthetic androids) into which your consciousness has been copied.
-In other words, these Synthoids contain a perfect duplicate of your mind.
+复制分身是 MK-V 合成人（人造仿生人），你的意识已被复制到其中。
+换句话说，这些合成人包含你心智的完美复制品。
 
-Duplicate Sleeves are essentially clones which you can use to perform work-type actions, such as working for a [Company](../basic/companies.md) / [Faction](../basic/factions.md) or committing a [Crime](../basic/crimes.md).
-When sleeves perform these tasks, they will earn money, experience, and [Reputation](../basic/reputation.md).
+复制分身体质上是克隆体，你可以用它们执行工作类行动，例如为 [公司](../basic/companies.md) / [派系](../basic/factions.md) 工作，或实施 [犯罪](../basic/crimes.md)。
+当分身执行这些任务时，它们会赚取金钱、经验和 [声望](../basic/reputation.md)。
 
-Sleeves are their own individuals, which means they each have their own experience and stats.
+分身是独立的个体，这意味着它们各自拥有独立的经验和属性。
 
-When a sleeve earns experience, it earns experience for itself, the player's original consciousness, as well as all of the player's other sleeves.
+当分身获得经验时，它会为自己、玩家的原始意识以及玩家的所有其他分身都获得经验。
 
-Duplicate Sleeves are **not** reset when installing [Augmentations](../basic/augmentations.md), but they are reset when switching [BitNodes](bitnodes.md).
+安装 [强化](../basic/augmentations.md) 时，复制分身**不会**重置，但在切换 [BitNode](bitnodes.md) 时会重置。
 
-## Obtaining Duplicate Sleeves
+## 获得复制分身
 
-There are two methods of obtaining Duplicate Sleeves:
+获得复制分身有两种方式：
 
-- Destroy [BitNode-10](bitnodes.md).
-  Each completion gives you one additional Duplicate Sleeve.
-- Purchase Duplicate Sleeves from The Covenant.
-  This is only available in [BitNode-10](bitnodes.md).
-  Sleeves purchased this way are **permanent** (they persist through [BitNodes](bitnodes.md)).
-  You can purchase up to 5 Duplicate Sleeves from The Covenant.
+- 摧毁 [BitNode-10](bitnodes.md)。
+  每次通关会额外获得一个复制分身。
+- 从 The Covenant 购买复制分身。
+  此方式仅在 [BitNode-10](bitnodes.md) 中可用。
+  以此方式购买的分身是**永久的**（会跨 [BitNode](bitnodes.md) 保留）。
+  你最多可以从 The Covenant 购买 5 个复制分身。
 
-## Synchronization
+## 同步
 
-Synchronization is a measure of how aligned your consciousness is with that of your Duplicate Sleeves.
-It is a numerical value between `1` and `100`, and it affects how much experience is earned when the sleeve is performing a task.
+同步衡量你的意识与复制分身意识的契合程度。
+它是一个介于 `1` 和 `100` 之间的数值，会影响分身执行任务时获得的经验量。
 
-Synchronization can be increased by assigning sleeves to the `Synchronize` task.
+可以通过将分身分配至 `Synchronize` 任务来提高同步。
 
-## Sleeve Shock
+## 分身冲击
 
-Sleeve shock is a measure of how much trauma the sleeve has due to being placed in a new body.
-It is a numerical value between `0` and `100`, where `100` indicates full shock and `0` indicates no shock.
-Shock affects the amount of experience earned by the sleeve.
+分身冲击衡量分身因被放入新身体而受到的创伤程度。
+它是一个介于 `0` 和 `100` 之间的数值，`100` 表示完全冲击，`0` 表示没有冲击。
+冲击会影响分身获得的经验量。
 
-Sleeve shock slowly decreases over time.
-You can further increase the rate at which it decreases by assigning sleeves to the `Shock Recovery` task.
+分身冲击会随时间缓慢降低。
+你可以通过将分身分配至 `Shock Recovery` 任务来进一步加快其降低速度。
 
-Let `X` be the sleeve's recovery ratio (calculated as `(100 - shock) / 100`), and `Y` be the sleeve's synchronization ratio (calculated as `synchronize / 100`).
-When performing a task would give you `A` experience normally, the sleeve gains `A * X` experience instead.
+设 `X` 为分身的恢复比例（计算为 `(100 - shock) / 100`），`Y` 为分身的同步比例（计算为 `synchronize / 100`）。
+当执行某项任务通常能给你 `A` 经验时，分身获得的经验为 `A * X`。
 
-The player’s original host consciousness earns a fraction of the experience the sleeve gained, namely `A * X * Y`.
+玩家的原始主体意识会获得分身所获经验的一部分，即 `A * X * Y`。
 
-Other sleeves also earn the experience. However, their own shock affects this gain.
-Let `Z` be the receiving sleeve's recovery ratio. It earns `A * X * Y * Z` experience.
+其他分身也会获得经验。不过，它们自身的冲击会影响这一收益。
+设 `Z` 为接收分身的恢复比例，则它获得 `A * X * Y * Z` 经验。
 
-## Augmentations
+## 强化
 
-You can purchase [Augmentations](../basic/augmentations.md) for your Duplicate Sleeves.
-In order to do this, the sleeve's shock must be at `0`.
-Any [Augmentation](../basic/augmentations.md) that is currently available to you through a faction is also available for your Duplicate Sleeves.
-There are a few [Augmentations](../basic/augmentations.md), such as NeuroFlux Governor and [Bladeburner](bladeburners.md)-specific ones, that cannot be purchased for a Duplicate Sleeve.
+你可以为复制分身购买 [强化](../basic/augmentations.md)。
+为此，分身的冲击必须为 `0`。
+任何当前可通过派系为你提供的 [强化](../basic/augmentations.md)，也可为你的复制分身购买。
+有少数 [强化](../basic/augmentations.md)，例如 NeuroFlux Governor 和 [Bladeburner](bladeburners.md) 专属强化，无法为复制分身购买。
 
-The "Unstable Circadian Modulator" augmentation's effect is randomized when you load the game or prestige, so different sleeves with this augmentation can have different multipliers. This also means that this augmentation is sometimes not purchasable, depending on the current randomized effect.
+“Unstable Circadian Modulator”强化的效果会在你加载游戏或转生时随机化，因此安装此强化的不同分身可能拥有不同的倍率。这也意味着，根据当前随机的效果，该强化有时无法购买。
 
-When you purchase an [Augmentation](../basic/augmentations.md) for a Duplicate Sleeve, it is instantly installed.
-When this happens, the sleeve's stats are instantly reset back to 0, similar to when you normally install [Augmentations](../basic/augmentations.md).
+当你为复制分身购买 [强化](../basic/augmentations.md) 时，它会立即安装。
+此时，分身的属性会立即重置回 0，类似于你正常安装 [强化](../basic/augmentations.md) 时的情况。
 
-The cost of purchasing an [Augmentation](../basic/augmentations.md) for a Duplicate Sleeve is **not** affected by how many [Augmentations](../basic/augmentations.md) you have purchased for yourself, and vice versa.
+为复制分身购买 [强化](../basic/augmentations.md) 的成本**不受**你为自己购买了多少 [强化](../basic/augmentations.md) 的影响，反之亦然。
 
-## Memory
+## 记忆
 
-Sleeve memory dictates what a sleeve's synchronization will be when it is reset by switching [BitNodes](bitnodes.md).
-For example, if a sleeve has a memory of `10`, then when you switch [BitNodes](bitnodes.md) its synchronization will initially be set to `10`, rather than 1.
+分身记忆决定了分身因切换 [BitNode](bitnodes.md) 而被重置时的同步值。
+例如，如果一个分身的记忆为 `10`，那么当你切换 [BitNode](bitnodes.md) 时，它的同步初始会被设为 `10`，而不是 1。
 
-Memory can only be increased by purchasing upgrades from The Covenant.
-Just like the ability to purchase additional sleeves, this is only available in [BitNode-10](bitnodes.md).
+记忆只能通过向 The Covenant 购买升级来提高。
+与购买额外分身的能力一样，此功能仅在 [BitNode-10](bitnodes.md) 中可用。
 
-Memory is a persistent stat, meaning it never gets reset back to `1`.
-The maximum possible value for a sleeve's memory is `100`.
+记忆是永久属性，意味着它永远不会重置回 `1`。
+分身记忆的最大可能值为 `100`。
 
-Buying memory has no instant affect on synchronization - memory affects only the starting synchronization upon entering a [BitNode](bitnodes.md).
+购买记忆不会立即影响同步——记忆只影响进入 [BitNode](bitnodes.md) 时的初始同步。

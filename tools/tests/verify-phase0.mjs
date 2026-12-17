@@ -201,7 +201,12 @@ export async function main(ns) {
   );
   assert(
     "script changed game state (ns.hack invoked)",
-    scriptLogs.some((line) => line.includes("hacked n00dles") || /hack: Executing on 'n00dles'/.test(line)),
+    scriptLogs.some(
+      (line) =>
+        line.includes("hacked n00dles") ||
+        /hack: Executing on 'n00dles'/.test(line) ||
+        /hack: 正在入侵 'n00dles'/.test(line),
+    ),
   );
   const stateC = server.getState();
   assert("home stores written script", stateC.servers.find((s) => s.hostname === "home").scriptCount >= 1);

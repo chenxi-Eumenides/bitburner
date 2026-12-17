@@ -1,25 +1,25 @@
-# Crimes
+# 犯罪
 
-Committing crimes is an active gameplay mechanic that allows the player to train their [Stats](stats.md) and potentially earn money. It also reduces your karma, and having low karma is a requirement of some factions.
+实施犯罪是一种主动玩法，可以让玩家训练自己的[属性](stats.md)，并有机会赚取金钱。它还会降低你的业力，而部分派系对低业力有要求。
 
-The player can attempt to commit crimes by visiting `The Slums` through the `City` tab (Alt + w).
-`The Slums` is available in every city.
+玩家可以通过 `City` 页签（Alt + w）前往 `The Slums` 来尝试犯罪。
+`The Slums` 在每座城市都可进入。
 
-## Basic Mechanics
+## 基本机制
 
-When you visit `The Slums` you will see a list of buttons that show all of the available crimes.
-Simply select one of the options to begin attempting that crime.
-Attempting to commit a crime takes a certain amount of time.
-This time varies between crimes.
+前往 `The Slums` 时，你会看到一组按钮，列出所有可用的犯罪。
+选择其中一项即可开始尝试该犯罪。
+尝试犯罪需要一定时间。
+不同犯罪的耗时不同。
 
-While doing crimes, you can click `Do something else simultaneously` to be able to do things while you continue to do crimes in the background.
-There is a 20% penalty to the related gains.
-Clicking the `Focus` button under the overview will return you to the current task.
+犯罪期间，你可以点击 `Do something else simultaneously`，在后台继续犯罪的同时处理其他事情。
+相关收益会降低 20%。
+点击概览下方的 `Focus` 按钮，可返回当前任务。
 
-Crimes are not always successful.
-Your rate of success is determined by your [Stats](stats.md) and [Augmentations](augmentations.md).
-The odds can be seen on the crime-selection page.
-If you are unsuccessful at committing a crime you will gain EXP, but you will not earn money.
-If you are successful at committing the crime you will gain extra EXP (4x of what an unsuccessful attempt would give) and earn money.
+犯罪并非总能成功。
+成功率由你的[属性](stats.md)和[强化](augmentations.md)决定。
+概率可在犯罪选择页面查看。
+犯罪失败时，你会获得经验，但不会获得金钱。
+犯罪成功时，你会获得额外经验（失败时的 4 倍）和金钱。
 
-Harder crimes are typically more profitable, and also give more EXP.
+更难的犯罪通常收益更高，提供的经验也更多。

@@ -116,7 +116,7 @@ export class HacknetNode implements IHacknetNode {
     this.moneyGainRatePerSecond = calculateMoneyGainRate(this.level, this.ram, this.cores, prodMult);
     if (isNaN(this.moneyGainRatePerSecond)) {
       this.moneyGainRatePerSecond = 0;
-      dialogBoxCreate("Error in calculating Hacknet Node production. Please report to game developer");
+      dialogBoxCreate("计算 Hacknet 节点产出时出错，请向游戏开发者报告。");
     }
   }
 

@@ -32,10 +32,10 @@ import { getRecordKeys } from "../Types/Record";
 
 export enum RecruitmentResult {
   Success = "Success",
-  EmptyName = "Member name cannot be an empty string",
-  DuplicatedName = "This name was used",
-  ExceedMaxNumber = "Your gang recruited maximum number of members",
-  NotEnoughRespect = "Your gang does not have enough respect to recruit more members",
+  EmptyName = "成员名称不能为空",
+  DuplicatedName = "该名称已被使用",
+  ExceedMaxNumber = "你的帮派已达到成员数量上限",
+  NotEnoughRespect = "你的帮派尊重不足，无法招募更多成员",
 }
 
 export const GangPromise: PromisePair<number> = { promise: null, resolve: null };
@@ -148,9 +148,9 @@ export class Gang {
     const gangFaction = Factions[this.facName];
     if (!gangFaction) {
       dialogBoxCreate(
-        "ERROR: Could not get Faction associates with your gang. This is a bug, please report to game dev",
+        "错误：无法获取与你帮派关联的派系。这是一个 bug，请向游戏开发者报告",
       );
-      throw new Error("Could not find the faction associated with this gang.");
+      throw new Error("无法找到与此帮派关联的派系。");
     }
 
     gangFaction.playerReputation += calculateReputationGain(
@@ -388,7 +388,7 @@ export class Gang {
 
     // Notify of death
     if (this.notifyMemberDeath) {
-      dialogBoxCreate(`${member.name} was killed in a gang clash! You lost ${lostRespect} respect`);
+      dialogBoxCreate(`${member.name} 在帮派冲突中阵亡！你失去了 ${lostRespect} 尊重`);
     }
   }
 
@@ -397,7 +397,7 @@ export class Gang {
       const res = member.ascend();
       this.respect = Math.max(1, this.respect - res.respect);
       if (workerScript) {
-        workerScript.log("gang.ascendMember", () => `Ascended Gang member ${member.name}`);
+        workerScript.log("gang.ascendMember", () => `已飞升帮派成员 ${member.name}`);
       }
       return res;
     } catch (e: unknown) {

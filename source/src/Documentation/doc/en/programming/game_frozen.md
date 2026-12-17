@@ -1,21 +1,21 @@
-# Game Frozen or Stuck?
+# 游戏冻结或卡住了？
 
-## Infinite Loop in Scripts
+## 脚本中的无限循环
 
-### Overview
+### 概述
 
-If your game is frozen or stuck in any way, then the most likely culprit is an infinite loop in your script.
-To recover from the freeze, run the game with `?noScripts` in the URL:
+如果你的游戏以任何方式冻结或卡住，最可能的原因就是脚本中的无限循环。
+要从冻结中恢复，请在 URL 中附加 `?noScripts` 来运行游戏：
 
-[Link to no freeze](https://bitburner-official.github.io?noScripts)
+[无冻结启动链接](https://bitburner-official.github.io?noScripts)
 
-If you are playing the Steam version, you can reload the game without running scripts by using the menu option: Reloads => Reload & Kill All Scripts.
+如果你玩的是 Steam 版本，可以通过菜单选项重新加载游戏而不运行脚本：重新加载 => 重新加载并终止所有脚本。
 
-If you run the executable file from the command line, you can use the `--no-scripts` parameter.
+如果你从命令行运行可执行文件，可以使用 `--no-scripts` 参数。
 
-### Fix the infinite loop
+### 修复无限循环
 
-Then, to fix your script, make sure you have a `sleep()` or any other timed function like `hack()` or `grow()` in any infinite loops:
+然后，要修复你的脚本，请确保任何无限循环中都包含 `sleep()` 或任何其他计时函数，例如 `hack()` 或 `grow()`：
 
 ```js
 // This is an infinite loop that does something
@@ -27,7 +27,7 @@ while (true) {
 }
 ```
 
-Also make sure that each while loop gets to the `await`ed function or `break`, for example the next snippet has a `sleep()` function, but it nor any possible conditional breaks are never reached and therefore will crash the game:
+还要确保每个 while 循环都能到达被 `await` 的函数或 `break`，例如下面这段代码虽然有一个 `sleep()` 函数，但永远无法到达它，也无法到达任何可能的条件 break，因此会导致游戏崩溃：
 
 ```js
 while (true) {
@@ -42,10 +42,10 @@ while (true) {
 }
 ```
 
-If `n00dles` current money is, for example, 75% of the maximum money, the script will reach neither `grow()` nor `break` and the game will crash.
-Adding a sleep like in the first example, or changing the code so that the `awaited` function or `break` is always reached, would prevent the crash.
+如果 `n00dles` 的当前金钱是比如最大金钱的 75%，脚本既不会到达 `grow()` 也不会到达 `break`，游戏就会崩溃。
+像第一个例子那样添加一个 sleep，或修改代码使被 `await` 的函数或 `break` 总能被到达，就能避免崩溃。
 
-Common infinite loop when translating the server purchasing script in starting guide to scripts is to have a while loop, where the condition's change is conditional:
+将新手指南中的服务器购买脚本文本翻译成脚本时，一个常见的无限循环是使用 while 循环，而条件的改变却是有条件的：
 
 ```js
 const ram = 8;
@@ -61,39 +61,39 @@ while (i < ns.cloud.getServerLimit()) {
 }
 ```
 
-If the player does not currently have enough money to purchase a server, the `if`'s condition will be false and `++i` will not be reached.
-Since the script doesn't have `sleep()` and value `i` will not change without the `if` being true, this will crash the game.
-Adding a `sleep()` that is always reached would prevent the crash.
+如果玩家当前没有足够的钱购买服务器，`if` 的条件将为 false，`++i` 就不会被执行。
+由于脚本没有 `sleep()`，且 `if` 不为 true 时 `i` 的值不会改变，这会导致游戏崩溃。
+添加一个总能到达的 `sleep()` 就能避免崩溃。
 
-### Use a debugger
+### 使用调试器
 
-If you cannot find where the infinite loop is, you can use the Pause button in the debugger.
+如果你找不到无限循环在哪里，可以使用调试器中的暂停按钮。
 
-The first step is to open the built-in developer tools of your browser:
+第一步是打开浏览器的内置开发者工具：
 
-- Web version:
-  - Windows/Linux: Ctrl + Shift + I or F12
-  - macOS: Cmd + Option + I
-- Steam version:
-  - Menu: Debug => Activate
-  - Shortcut:
-    - Windows/Linux: F12
-    - macOS: Cmd + Option + I
+- 网页版：
+  - Windows/Linux：Ctrl + Shift + I 或 F12
+  - macOS：Cmd + Option + I
+- Steam 版：
+  - 菜单：调试 => 激活
+  - 快捷键：
+    - Windows/Linux：F12
+    - macOS：Cmd + Option + I
 
-In the developer tools:
+在开发者工具中：
 
-- Open the Sources tab (Chrome/Safari) or the Debugger tab (Firefox).
-- Click the Pause button. It usually looks like this: ⏸ and is located on the right side of the Sources/Debugger tab.
+- 打开“Sources”标签页（Chrome/Safari）或“Debugger”标签页（Firefox）。
+- 点击暂停按钮。它通常看起来像这样：⏸，位于“Sources/Debugger”标签页的右侧。
 
-This pauses execution so you can debug the infinite loop. The call stack is also very useful.
+这会暂停执行，让你可以调试无限循环。调用栈也非常有用。
 
-## Black screen
+## 黑屏
 
-If the game window becomes a black screen without the game itself crashing, this is caused by the game running too many concurrent scripts (the game runs on a browser and each tab can only use so much ram until it crashes).
-Depending on which scripts are running and your hardware, this number can vary between 50000 to 100000 instances (in version 2.0.2. In prior versions this number was about 1/5th of that).
-To prevent this from happening make sure to multithread the scripts as much as possible.
+如果游戏窗口变成黑屏但游戏本身没有崩溃，这是因为游戏同时运行了太多并发脚本（游戏运行在浏览器上，每个标签页能使用的内存有限，超出就会崩溃）。
+取决于正在运行的脚本和你的硬件，这个数量在 50000 到 100000 个实例之间变化（在 2.0.2 版本中。更早版本中这个数字大约是其 1/5）。
+为了防止这种情况，请确保尽可能对脚本进行多线程化。
 
 ## Bug
 
-Otherwise, the game is probably frozen/stuck due to a bug.
-To report a bug, follow the guidelines [here](../../../../../CONTRIBUTING.md#reporting-bugs).
+否则，游戏可能是因为某个 bug 而冻结/卡住。
+要报告 bug，请遵循[此处](../../../../../CONTRIBUTING.md#reporting-bugs)的指南。

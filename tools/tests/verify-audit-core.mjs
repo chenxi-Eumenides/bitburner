@@ -300,7 +300,10 @@ async function main() {
   await wait(1400);
   const snapAfterTerm = await ht.request("getSnapshot");
   const outputText = snapAfterTerm.result.snapshot.terminal.output.map(o => o.text ?? "").join("\n");
-  check("original analyze action completed", outputText.includes("Total money available"));
+  check(
+    "original analyze action completed",
+    outputText.includes("Total money available") || outputText.includes("可用资金总额"),
+  );
   check("rejected command was not printed/executed", !outputText.includes("> ls"), outputText.split("\n").filter(l => l.includes("ls") || l.includes("> ")).join(" | ").slice(0, 200));
   await ht.kill("SIGTERM");
 

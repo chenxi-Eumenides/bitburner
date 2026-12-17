@@ -1,12 +1,12 @@
 # 当前工作区状态（2026-12-17）
 
-阶段 0→1→2→3 已实现并实测；玩家代理与教程代理均已实际游玩。之后完成了改动代码审计、问题修复、代码/目录结构整理、项目清理与单根 Git 仓库提交。当前正式实例仍运行在 **`http://127.0.0.1:8000/`**（`0.0.0.0:8000`，读根目录 `config.json`），**本次整理未停止、重启或修改该运行进程及其 `data/runtime`**；当前存档仍是按新手指南需求清理后的全新新档，已完成 `PLAY_GUIDE.md` 阶段 0+1（`first-hack.js` 3 线程运行中，PID 1）。代码与构建产物已更新，正式实例将在下次人工重启后加载新服务端逻辑与客户端构建（本次验证全部使用临时数据/独立端口与 `/tmp` 临时客户端构建）。
+阶段 0→1→2→3 已实现并实测；玩家代理与教程代理均已实际游玩。之后完成了改动代码审计、问题修复、代码/目录结构整理、项目清理与单根 Git 仓库提交。当前磁盘上的本地 `config.json` 为 `port=9990`、`fileServer.enabled=true`（运行时本地配置，已忽略不提交），已有服务进程 **pid 2912164** 监听 `0.0.0.0:9990`；本次中文化未停止、重启或修改该运行进程及其 `data/runtime`。正式 `web-client/` 与 `source/server-build/` 已重新构建为最新原生简体中文代码（`web-client/index.html` 不再加载 `/zh` 动态注入脚本）：网关静态服务即时读取到新的 `web-client/`，服务端引擎/网关新构建在下次人工重启（`tools/bitburner.sh restart`）后生效。当前 runtime 仍是全新新档状态，已完成 `PLAY_GUIDE.md` 阶段 0+1（`first-hack.js` 3 线程，PID 1）。
 
 ## 当前运行实例
 
 - 启动/管理：`tools/bitburner.sh start|status|restart|stop`（默认读 `config.json` 的 `port`/`dataDir`）。
-- 本地配置：`config.json`（缺失自动生成；**已加入 `.gitignore` 不提交**）：`port=8000`、`host=0.0.0.0`、`dataDir=data/runtime`、`remoteApiPort=0`（关闭独立端口，`/remote-api` 同 8000）、`noLegacyImport=false`、`fileServer.enabled=false`、`fileServer.token=""`、`fileServer.workspaceDir=data/workspace`。
-- 网络监听：仅 `0.0.0.0:8000`（页面、`/ws`、`/api/*`、`/remote-api`、可选 `/dav` `/files`）；`8080`/`12525` 不再监听。
+- 本地配置：`config.json`（缺失自动生成；**已加入 `.gitignore` 不提交**）：新生成默认值为 `port=8000`、`host=0.0.0.0`、`dataDir=data/runtime`、`remoteApiPort=0`（关闭独立端口，`/remote-api` 同主端口）、`noLegacyImport=false`、`fileServer.enabled=false`、`fileServer.token=""`、`fileServer.workspaceDir=data/workspace`；当前本地文件被改为 `port=9990`、`fileServer.enabled=true`（未提交）。
+- 网络监听：当前实例监听 `0.0.0.0:9990`（`/dav` `/files` 已启用）；默认配置为 `0.0.0.0:8000`；`8080`/`12525` 不监听。页面、`/ws`、`/api/*`、`/remote-api`、可选 `/dav` `/files` 始终同主端口。
 - 当前存档：`data/runtime/bitburnerSave.json.gz`（干净新档，identifier `12c7dbd958dcae`，起始约 $1,262、Hacking 1、home 8GB、仅 `NUKE.exe`）。
 - 教程代理完成后状态：`n00dles` 已 root，`home/first-hack.js` 已保存并运行（PID 1、3 线程、2.40GB/线程共 7.20GB）；Hacking 经验/等级增长（实测从 0 → 10.7+，等级 1→2 并继续），n00dles 金钱经 grow 从 $70,000 → $95,869；资金保持 $1,262（符合 n00dles 初始仅 4% 金钱、先 grow 再 weaken 的机制）。进程在服务重启后自动恢复运行。
 - 旧档迁移验证：功能已在早期实测（`data/legacy-import/bitburner-save-v3.0.2.json.gz`，sha256 `d1d5aeb4d86d30763ca43223b2dd15062bcb02a2547b9673586b4f5c8065ae32` 始终只读未改；导入后 identifier `15c681442b98b8`、72 台服务器、金钱/等级一致），之后按用户要求清空运行时存档用于干净教程验收；删除 `data/runtime/.legacy-seed-done` 并清空 runtime 后不带 `BITBURNER_NO_LEGACY_IMPORT=1` 启动即可重新验证旧档导入。
@@ -25,6 +25,7 @@
 | `docs/PLAY_GUIDE.md` | 中文新手指南/教学：游戏目标、界面地图、系统图鉴、阶段路线图与完成标准、常见卡点、Milestones、v3 差异、官方/社区来源 |
 | `docs/NOTES.md` | 当前状态、实测记录、已知限制、复现命令 |
 | `docs/DEVELOPMENT.md` | 开发目标/约束、环境、构建与忽略项 |
+| `docs/LOCALIZATION.md` | 原生简体中文翻译规范与术语表（源自社区 PR #3068，已合入源码） |
 
 ## 已完成的关键实现
 
@@ -38,6 +39,7 @@
    - **REST `/files`**：`?server=` 直连读写删列表；`tools/game-files.mjs ls/get/put/rm` CLI。`/files` 与 `/dav` 共用 `server/lib/file-auth.mjs` 的可选 token 校验（HTTP Bearer、Basic 密码=令牌、`X-Bitburner-File-Token`）。
    - 文件服务器启用后同 `8000` 端口提供，不新开端口；静态资源处理器使用安全解码 + realpath containment 检查；WS 慢客户端超过发送积压阈值被断开（`BITBURNER_WS_MAX_BUFFERED_BYTES`，默认 8MB）。
 7. **修复历史**：`HeadlessServer.runScript` 现在应用 `threads`（此前 `script.run`/`-t` 被忽略，已由教程代理 `-t 3` 验证 3 线程 7.2GB）；网关新连接/重同步始终取最新快照（修复旧快照+新版本错配、resync 循环）；审计修复详见 `docs/AUDIT.md`。
+8. **原生简体中文化（2026-12-17）**：移除 `index.html` 对 `zh/bitburner-zh-cn.user.js` 的动态注入（旧资源文件保留磁盘但不加载）；三方合并上游原生源码汉化 PR #3068（500 文件）并保留 fork 逻辑；新增 `Sidebar/ui/PageLabels.ts` 原生映射页面标签（不改路由枚举值）；补译所有残留界面/设置/开发菜单/客户端 fallback/脚本运行日志与时间格式（`convertTimeMsToTimeElapsedString` 输出“天/小时/分钟/秒”）；63 个游戏内非 changelog 文档原地译为中文并保持 Markdown 结构；`artifacts/final-ui-terminal-zh.png`、`artifacts/final-ui-settings-zh.png` 已更新为无动态浮层的原生中文界面截图。
 
 ## 实测记录
 
@@ -50,16 +52,16 @@
 | `node tools/tests/verify-phase0.mjs --skip-build` | 26/26 PASS |
 | `node tools/tests/verify-phase1-engine.mjs --skip-build` | 93/93 PASS（真实 fork IPC、视图/补丁/命令/导入导出/快照回退/杀进程恢复） |
 | `node tools/tests/verify-gateway.mjs --port 18180 --remote-port 18181` | 58/58 PASS（真实 engine-host，HTTP/WS/Remote API/守护/静态） |
-| `BITBURNER_WEB_CLIENT_DIR=/tmp/... node tools/tests/verify-client-static.mjs` | 39/39 PASS（针对临时客户端构建） |
+| `node tools/tests/verify-client-static.mjs`（隔离网关） | 40/40 PASS（原生中文入口检查） |
 | `BITBURNER_GATEWAY=http://127.0.0.1:18280 node tools/tests/test-ws-clients.mjs` | 24/24 PASS（隔离临时网关双 WS 客户端） |
-| `BITBURNER_URL=http://127.0.0.1:18280 BITBURNER_ARTIFACTS=/tmp/... node tools/tests/verify-browser.mjs` | 8/8 PASS（真实 Chromium 双页中文 UI/终端广播/设置双向同步/nano 路由本地化/编辑器保存与自动刷新；未触碰 live `web-client`） |
+| `node tools/tests/verify-browser.mjs`（隔离临时实例 18293） | 9/9 PASS（真实 Chromium 双页：原生中文 UI 且无动态注入脚本/浮层、终端广播、设置双向同步、nano 路由本地化、编辑器保存与自动刷新） |
 | `node tools/tests/verify-audit-core.mjs` | 48/48 PASS（文本/gzip 导入、损坏/缺失档恢复、轮转失败、import/reset 重启屏障、settings 原子、script.run 校验、busy terminal） |
 | `node tools/tests/verify-webdav.mjs` | 104/104 PASS（隔离 mock 网关：token、WebDAV 全方法、symlink 逃逸、MOVE/COPY 保护与回滚、静态边界、慢 WS） |
 | `node tools/tests/verify-ws-slow.mjs` | PASS（慢 WS 单元检查） |
 
 ### 历史真实浏览器与交互实测（整理前）
 
-- 中文界面：Chromium 打开 `http://127.0.0.1:8000/` 无异常；DOM 含“概览/黑客/终端/脚本编辑器/运行中的脚本/世界/城市/旅行/设置”等中文；截图 `artifacts/final-ui-terminal-zh.png` 等。
+- 中文界面：Chromium 打开 `http://127.0.0.1:8000/` 无异常；DOM 含“概览/黑客/终端/脚本编辑器/运行中的脚本/世界/城市/旅行/设置”等中文；历史截图 `artifacts/final-ui-terminal-zh.png` 等已在原生中文化后更新为无动态浮层的版本。
 - 双端操作：终端输出广播、Settings 开关 A/B/服务端双向同步、脚本编辑器 A 保存后 B Monaco 自动刷新、`nano` 仅打开发起端、ns.prompt 弹窗应答 `PROMPT_RESULT=true`（`artifacts/ui-prompt.png`）。
 - UI 购买：城市 → Alpha Enterprises → 买云服务器成功并同步（`artifacts/ui-purchase-a/b.png`）。
 - 崩溃/重启/离线：SIGKILL 引擎后网关自动重启新 session、页面继续可操作、购机/文件/脚本恢复（`artifacts/ui-after-engine-crash.png`）；服务停机 3 秒重启离线日志 `offlineForMs=3000 hackingIncome=16`；重启后页面不刷新自动重连。
@@ -83,7 +85,8 @@
 6. Settings 顶层赋值由 Proxy 捕获；嵌套对象写入已改为整对象提交；新增嵌套写法需同步改命令。
 7. 文件服务器 `workspace/` 与游戏服务器目录之间不支持服务端跨区 MOVE/COPY（本地复制即可）；`workspace` 空目录真实存在，游戏服务器空目录是进程内临时虚拟目录；WebDAV `LOCK` 仅最小应答不做强制跨端锁（服务端按超时清理记录，遵循后写覆盖设计）；`workspace/` 不支持符号链接。
 8. 当前运行环境未安装 `davfs2`，因此 WebDAV 用隔离脚本/HTTP 完整验证协议响应与读写行为，未实际执行内核挂载；支持 WebDAV 的系统可用 Finder/资源管理器/davfs2 挂载 `/dav/`。
-9. **审计残留风险**：见 `docs/AUDIT.md` 末节（存档轮转非整体事务、损坏 current 不自动回退、workspace 跨文件系统 MOVE/崩溃间隙临时项、sanitizer 有意丢弃任意 CSS/外链资源、部分编辑器边界场景仅单测/类型检查/既有 8 项浏览器 e2e 覆盖）。
+9. **审计残留风险**：见 `docs/AUDIT.md` 末节（存档轮转非整体事务、损坏 current 不自动回退、workspace 跨文件系统 MOVE/崩溃间隙临时项、sanitizer 有意丢弃任意 CSS/外链资源、部分编辑器边界场景仅单测/类型检查/既有 9 项浏览器 e2e 覆盖）。
+10. **中文化边界**：4 个历史 changelog（`source/src/Documentation/doc/en/changelog*.md`）与自动生成的 Netscript API 参考 `source/markdown/bitburner.*.md` 保留英文原文；专有名词/API 命令/枚举标识与城市 ASCII 地图标签按规范保留英文，以保证脚本、存档与协议兼容。
 
 ## 复现构建与回归
 

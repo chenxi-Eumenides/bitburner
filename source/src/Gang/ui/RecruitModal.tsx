@@ -30,7 +30,7 @@ export function RecruitModal(props: IRecruitPopupProps): React.ReactElement {
     if (IS_CLIENT) {
       const rpc = tryAction("gang.recruitMember", [name]);
       if (!rpc.ok) {
-        dialogBoxCreate(rpc.error ?? "Failed to recruit gang member.");
+        dialogBoxCreate(rpc.error ?? "招募帮派成员失败。");
         return;
       }
       result = String(rpc.result);
@@ -57,19 +57,19 @@ export function RecruitModal(props: IRecruitPopupProps): React.ReactElement {
 
   return (
     <Modal open={props.open} onClose={props.onClose}>
-      <Typography>Enter a name for your new Gang Member:</Typography>
+      <Typography>为你的新帮派成员起一个名字：</Typography>
       <br />
       <TextField
         autoFocus
         onKeyUp={onKeyUp}
         onChange={onChange}
         type="text"
-        placeholder="unique name"
+        placeholder="独一无二的名字"
         spellCheck="false"
         InputProps={{
           endAdornment: (
             <Button disabled={disabled} onClick={recruit}>
-              Recruit
+              招募
             </Button>
           ),
         }}

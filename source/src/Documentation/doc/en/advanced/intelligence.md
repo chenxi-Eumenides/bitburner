@@ -1,58 +1,58 @@
-# Intelligence
+# 智力
 
-Intelligence is a skill available to you either:
+智力是一项可通过以下方式获得的技能：
 
-- Permanently, after having obtained [Source-File 5.1](sourcefiles.md) from completing [BitNode-5](bitnodes.md) the first time.
-- Temporarily, during [BitNode-5](bitnodes.md) before completing it and getting the first Source-File level.
+- 永久获得：首次通关 [BitNode-5](bitnodes.md) 并取得 [源文件 5.1](sourcefiles.md) 后。
+- 临时获得：在 [BitNode-5](bitnodes.md) 中、尚未通关并获得第一级源文件之前。
 
-Intelligence is unique in that once fully unlocked, it will persist across BitNodes and never be reset back to 1. The only exception to this would be during BitNode-5, _before_ getting Source-File 5.1. If you leave at any point to enter another BitNode that is not BitNode-5 without first getting Source-File 5.1, then any Intelligence gained will be reset to 0. Conversely, any Intelligence gained during time spent in BitNode-5 that is followed up with completing the BitNode will be retained, as from that point onward, Intelligence is fully unlocked and is now a permanent skill.
+智力独特之处在于，一旦完全解锁，它会跨 BitNode 保留，永远不会重置回 1。唯一的例外是在 BitNode-5 中、获得源文件 5.1 之前。如果你在任何时候离开并进入非 BitNode-5 的其他 BitNode，且尚未取得源文件 5.1，那么获得的任何智力都会被重置为 0。相反，在 BitNode-5 中获得的智力，如果在之后完成了该 BitNode，就会保留；从那时起，智力完全解锁，成为永久技能。
 
-Another unique trait of Intelligence is, due to its persistent nature and variety of bonuses provided, how much slower you gain experience for it compared to other skills.
+智力的另一个独特之处在于，由于其永久性和提供的多种加成，它获取经验的速度远比其他技能慢。
 
-## What Intelligence Improves
-
-- Bladeburner
-  - Action success chance
-  - Field Analysis effectiveness
-- Crime success chance
-- Darknet
-  - `authenticate()` speed
-  - `heartBleed()` speed
-  - `labradar()` speed
-  - `labreport()` speed
-- Faction and company work reputation bonus
-- Grafting speed
-- Hacking
-  - `hack()`, `grow()`, and `weaken()` speed
-  - `hack()` success chance
-- Infiltration
-  - Infiltration difficulty reduction
-  - Infiltration rewards
-- Program creation
-  - Creation speed
-  - Hacking skill level required
-- `share()` effective thread count multiplier
-- Sleeves
-  - Shock Recovery speed (per sleeve)
-  - Synchronization speed (per sleeve)
-
-## Sources of Intelligence Experience
+## 智力提升的内容
 
 - Bladeburner
-  - Contracts
-  - Operations
-  - Black Ops
-- Crime
-  - Rob Store
-  - Larceny
-  - Bond Forgery
-  - Grand Theft Auto
-  - Kidnap
-  - Assassination
-  - Heist
-- Destroying a BitNode
-- Grafting
-- Program creation
+  - 行动成功几率
+  - 现场分析（Field Analysis）效果
+- 犯罪成功几率
+- 暗网
+  - `authenticate()` 速度
+  - `heartBleed()` 速度
+  - `labradar()` 速度
+  - `labreport()` 速度
+- 派系与公司工作的声望加成
+- 移植速度
+- 黑客
+  - `hack()`、`grow()` 和 `weaken()` 速度
+  - `hack()` 成功几率
+- 潜入
+  - 潜入难度降低
+  - 潜入奖励
+- 程序创建
+  - 创建速度
+  - 所需黑客技能等级
+- `share()` 有效线程数倍率
+- 分身
+  - 冲击恢复速度（每个分身）
+  - 同步速度（每个分身）
+
+## 智力经验来源
+
+- Bladeburner
+  - 合约
+  - 行动
+  - 黑色行动
+- 犯罪
+  - 抢劫商店
+  - 盗窃
+  - 伪造债券
+  - 偷车
+  - 绑架
+  - 暗杀
+  - 抢劫银行
+- 摧毁 BitNode
+- 移植
+- 程序创建
 - Singularity API
   - `goToLocation()`
   - `installAugmentations()`
@@ -64,24 +64,24 @@ Another unique trait of Intelligence is, due to its persistent nature and variet
   - `travelToCity()`
   - `upgradeHomeCores()`
   - `upgradeHomeRam()`
-- Studying
-- Terminal `hack` command
+- 学习
+- 终端 `hack` 命令
 
-## Source-File 5 Overrides
+## 源文件 5 覆盖
 
-When entering a BitNode, you have options to override the level of Source-File 5 if already owned. If Source-File 5 is ever set to level 0, this will _not_ reset any progress made on Intelligence experience gained nor will it remove the ability to gain experience for it.
+进入 BitNode 时，你可以选择覆盖已拥有的源文件 5 等级。如果源文件 5 被设为 0 级，这**不会**重置任何已获得的智力经验进度，也不会移除获取智力经验的能力。
 
-## Intelligence Overrides
+## 智力覆盖
 
-When entering a BitNode, you have options to override the level of their Intelligence skill. When assigning a value with this feature, your Intelligence and your Sleeves' Intelligence will be temporarily set to this value if it is lower than their current values. For example:
+进入 BitNode 时，你可以选择覆盖智力技能的等级。当你使用此功能设置某个值时，如果你的智力或分身的智力高于该值，则不会被改变；如果低于该值，则会被临时设为该值。例如：
 
-- If your Intelligence is 1000 and you set this value to 500, your Intelligence will be temporarily set to 500.
-- If a Sleeve's Intelligence is 200 and you set this value to 500, that Sleeve's Intelligence is still 200.
+- 如果你的智力为 1000，而你将此值设为 500，你的智力会被临时设为 500。
+- 如果某个分身的智力为 200，而你将此值设为 500，该分身的智力仍然是 200。
 
-Note that you still gain Intelligence experience as normal.
+注意，你仍会正常获得智力经验。
 
-For example, suppose you have 1e6 Intelligence exp (Intelligence skill = 242) and set the Intelligence override to 100. At the start of the BitNode, your Intelligence skill will be set to 100 (equivalent to ~11255.318 Intelligence exp).
+例如，假设你有 1e6 智力经验（智力技能 = 242），并将智力覆盖设为 100。进入 BitNode 时，你的智力技能会被设为 100（约等于 11255.318 智力经验）。
 
-If you gain 500e3 Intelligence exp during the BitNode, your Intelligence skill will increase to 220 (total Intelligence exp = 11255 + 500e3 = 511255). After performing bitflume, the exp gained during the BitNode is added to your original exp. Your Intelligence skill will then become 255 (total Intelligence exp = 1e6 + 500e3 = 1.5e6).
+如果你在 BitNode 期间获得了 500e3 智力经验，你的智力技能会提升到 220（总智力经验 = 11255 + 500e3 = 511255）。执行 bitflume 后，BitNode 期间获得的经验会加到你原本的经验上。你的智力技能随后会变为 255（总智力经验 = 1e6 + 500e3 = 1.5e6）。
 
-The overridden Intelligence will be shown in the character overview. You can hover your mouse over it to see the original value.
+被覆盖的智力会显示在角色概览中。你可以将鼠标悬停其上查看原始数值。

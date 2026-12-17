@@ -64,7 +64,7 @@
 
 ### 5.2 客户端（浏览器原生原版 UI）
 
-- 原版 React 页面、组件、路由、样式保留；中文汉化脚本仍加载（资源在 `zh/`）。
+- 原版 React 页面、组件、路由、样式保留；简体中文采用源码原生翻译（直接写入 `source/`，页面不再加载 `zh/` 油猴脚本）。
 - 启动流程改为：连接服务端 → 应用全量快照 → 挂载原版 UI；不再读 IndexedDB、不初始化本地引擎/脚本（原流程见 `src/ui/LoadingScreen.tsx:37/50`）。
 - 客户端保留原版全局对象作为镜像容器；把服务端快照/增量写入这些对象；视图状态（Player、服务器、文件、终端、设置等）由镜像驱动。
 - 原版组件本来就基于全局对象 + 事件/钩子重渲染（`src/ui/React/hooks.ts:7` 的 `useCycleRerender` 订阅 `GameCycleEvents`，`hooks.ts:24` 的 `useRerender` 轮询）；客户端增加“服务端状态版本”事件，更新镜像后触发同样的重渲染。
@@ -204,7 +204,7 @@ bitburner/
 │   ├── runtime/           # 运行态（忽略）
 │   └── workspace/         # 非服务器工作区（忽略）
 ├── artifacts/             # 验证证据、导出存档、源码 patch（test-results 忽略）
-├── zh/                    # 中文汉化脚本资源（提交）
+├── zh/                    # 旧版社区油猴汉化资源（保留不加载；原生中文在 source/）
 └── .gitignore
 ```
 
@@ -220,7 +220,7 @@ bitburner/
 - 命令层：核心命令（terminal/script/file/settings/import/export/restore/reset/remoteApi 等）之外，阶段 2 新增白名单 `action` 命令注册表 `source/src/headless/actions/*.ts`，按领域分文件合并（`helpers` + `world`/`faction`/`trading`/`script`/`corp`/`gang`/`bladeburner`/`sleeve`/`go`/`stanek`），未知/重复 action 拒绝。UI helper 在 `IS_CLIENT` 分支通过 `source/src/mirror/actions.ts` 发送可序列化参数；客户端同步 XHR 命令立即回灌服务端快照并返回原版结果语义。审计修复后：`settings.update` 先整体校验再应用；`script.run` 校验 threads 正整数/上界、ramOverride 下限与 `preventDuplicates`；`terminal.execute` 在已有计时动作时返回 busy 错误而不取消原任务。
 - 路由与事件：服务端 `Router.toPage` 发 `navigate` 事件；网关按命令来源 WS 连接 id 定向投递，路由仍是各客户端本地状态（`nano` 只打开发起端编辑器）。Toast/Alert/Dialog/Offline/FileChanged/ScriptLog 经事件流广播；`PromptEvent` 经 `interaction` + `script.respond` 往返，无客户端 10 秒后按原版默认值放行。
 - 编辑器多端同步：`OpenScript.serverCode` 记录服务端基准；另一客户端保存触发 `fileChanged` 后，无本地草稿的已打开文件自动刷新 Monaco；有本地未保存草稿时保留并提示冲突，保存后按“后写覆盖”处理。
-- 中文界面：`source/src/index.html` 加载 `/zh/bitburner-zh-cn.user.js`（保留 `zh/` 资源），真实 Chromium DOM 验证侧边栏/设置/终端/地点等中文标签。
+- 中文界面：采用源码原生简体中文翻译（合并 PR #3068 原生源码翻译、补全残留界面文案、翻译 63 个游戏内非 changelog 文档、页面标签经 `Sidebar/ui/PageLabels.ts` 原生渲染）；`source/src/index.html` 不再加载 `zh/` 动态注入脚本，旧 `zh/` 资源仅保留磁盘；真实 Chromium DOM 验证侧边栏/设置/终端/地点等中文标签。
 - 默认网络端口：统一使用 `8000`（页面、`/ws`、`/api/*`、`/remote-api` 同端口）；独立 `REMOTE_API_PORT` 默认关闭（`0`）。
 - 配置文件：项目根目录 `config.json`（缺失自动生成；默认值 < config.json < 环境变量），集中配置端口/数据目录/文件服务器/工作区/旧档导入等；`tools/bitburner.sh` 同步读取其 `port`/`dataDir`。
 - 可选外部文件服务器：`fileServer.enabled`（或环境变量 `BITBURNER_FILE_SERVER=1`）启用同端口 WebDAV `/dav/`（根目录只读，按游戏状态动态提供已 root 服务器文件夹，文件夹内可写、路径与游戏文件 1:1；另含非服务器 `workspace/` 映射宿主 `data/workspace`，任意文件跨游戏重置保留）和 REST `/files`，默认关闭无令牌；写入仍进入引擎 FIFO 队列，不引入第二份状态。`tools/game-files.mjs` 提供 `ls/get/put/rm` CLI。审计修复后 WebDAV 拆分为 `server/lib/webdav/{index,game-tree,workspace,shared}.mjs`；工作区路径逐组件拒绝符号链接与越界，MOVE/COPY 拒绝同路径/目录到自身子路径、写作失败不丢源/旧目标，锁定表按超时清理；静态资源校验 realpath containment；`file-auth.mjs` 共享 `/files` 与 `/dav` 令牌鉴权；WS 慢客户端发送积压超阈值（默认 8MB）被断开。终端 RawOutput HTML 在引擎与客户端 hydration 均经 `sanitizeHtml` 白名单净化。接口文档见 `docs/API.md`，新手指南见 `docs/PLAY_GUIDE.md`。
@@ -242,9 +242,9 @@ bitburner/
 - `tools/tests/verify-phase0.mjs`：26/26。
 - `tools/tests/verify-phase1-engine.mjs`：93/93（真实 fork IPC，含视图快照/增量事件/命令/导入导出/快照回退/崩溃恢复/离线收益）。
 - `tools/tests/verify-gateway.mjs`：58/58（真实 engine-host，含 WS 快照/补丁/并发 FIFO/导入导出/Remote API/杀引擎自动重启）。
-- `tools/tests/verify-client-static.mjs`：39/39（构建产物、中文脚本、客户端无本地引擎/存档/IndexedDB 违禁调用；支持 `BITBURNER_WEB_CLIENT_DIR` 指向临时构建）。
+- `tools/tests/verify-client-static.mjs`：40/40（构建产物、原生中文化检查、客户端无本地引擎/存档/IndexedDB 违禁调用；支持 `BITBURNER_WEB_CLIENT_DIR` 指向临时构建）。
 - `tools/tests/test-ws-clients.mjs`：24/24（双 WS 客户端镜像同步/命令/文件）。
-- `tools/tests/verify-browser.mjs`：8/8（真实 Chromium 双页：中文界面、终端广播、设置双向同步、nano 路由本地化、编辑器保存与自动刷新），截图在 `artifacts/`。
+- `tools/tests/verify-browser.mjs`：9/9（真实 Chromium 双页：原生中文界面且无动态注入脚本/浮层、终端广播、设置双向同步、nano 路由本地化、编辑器保存与自动刷新），截图在 `artifacts/`。
 - `tools/tests/verify-audit-core.mjs`：48/48（审计回归：gzip/文本导入、损坏/缺失档恢复、轮转失败、import/reset 后重启屏障、settings 原子、script.run 校验、busy terminal）。
 - `tools/tests/verify-webdav.mjs`：104/104（隔离开关/令牌、WebDAV 全方法、workspace/游戏 MOVE/COPY 保护与回滚、symlink 逃逸、静态边界、慢 WS）；`verify-ws-slow.mjs` 单元检查通过。
 - 代码审计与结构整理详见 [`AUDIT.md`](./AUDIT.md)。
