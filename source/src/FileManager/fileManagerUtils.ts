@@ -145,19 +145,26 @@ export function listDirectory(
 export type NewFileValidationResult = { ok: true; filename: string } | { ok: false; error: string };
 
 /**
- * Validate the relative path typed into the create dialog. The input is relative to the current directory. Slashes
- * create nested folders implicitly, but empty folders cannot be created. Extensions are required and never added.
+ * Validate the path typed into the create dialog. A leading "/" resolves from the server root; otherwise the path is
+ * relative to the current directory. Slashes create nested folders implicitly, but empty folders cannot be created.
+ * Extensions are required and never added.
  */
 export function validateNewFileInput(rawInput: string, currentDirectory: string): NewFileValidationResult {
   const input = rawInput.trim();
   if (!input) {
     return { ok: false, error: "请输入文件名" };
   }
-  if (input.startsWith("/") || input.endsWith("/")) {
-    return { ok: false, error: "文件名不能以 / 开头或结尾" };
+  if (input.endsWith("/")) {
+    return { ok: false, error: "文件名不能以 / 结尾" };
   }
 
-  const segments = input.split("/");
+  const fromRoot = input.startsWith("/");
+  const pathWithoutRootMarker = fromRoot ? input.slice(1) : input;
+  if (!pathWithoutRootMarker) {
+    return { ok: false, error: "请输入文件名" };
+  }
+
+  const segments = pathWithoutRootMarker.split("/");
   if (segments.some((segment) => segment.length === 0)) {
     return { ok: false, error: "路径中不能包含空目录段（例如 //）" };
   }
@@ -177,11 +184,18 @@ export function validateNewFileInput(rawInput: string, currentDirectory: string)
     };
   }
 
-  const baseDirectory = currentDirectory ? resolveDirectory(currentDirectory) : root;
-  if (baseDirectory === null) {
-    return { ok: false, error: `当前目录无效：${currentDirectory}` };
+  let filename: string | null;
+  if (fromRoot) {
+    filename = resolveFilePath(input, root);
+  } else {
+    const baseDirectory = currentDirectory ? resolveDirectory(currentDirectory) : root;
+    if (baseDirectory === null) {
+      return { ok: false, error: `当前目录无效：${currentDirectory}` };
+    }
+    // resolveFilePath treats paths without a leading path marker as root-based;
+    // prefix "./" so a bare input is resolved relative to currentDirectory.
+    filename = resolveFilePath(`./${input}`, baseDirectory);
   }
-  const filename = resolveFilePath(input, baseDirectory);
   if (filename === null) {
     return { ok: false, error: "文件名包含非法字符或格式无效" };
   }

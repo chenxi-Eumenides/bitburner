@@ -91,6 +91,7 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
   } = props;
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<DirectoryEntry | null>(null);
+  const [, setDirectoryRevision] = useState(0);
 
   const breadcrumbButtonSx = {
     minWidth: 0,
@@ -464,6 +465,7 @@ export function FilePanel(props: FilePanelProps): React.ReactElement {
           hostname={position.hostname}
           directory={position.path}
           onClose={() => setCreateDialogOpen(false)}
+          onCreated={() => setDirectoryRevision((revision) => revision + 1)}
         />
       )}
       {deleteTarget && position.kind === "directory" && (

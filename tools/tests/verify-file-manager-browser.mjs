@@ -101,6 +101,8 @@ const DST = `${PREFIX}_dst`;
 const DEL = `${PREFIX}_del`;
 const NEW = `${PREFIX}_new`;
 const DST2 = `${PREFIX}_dst2`;
+const LOCAL_FILE = `${PREFIX}_local.js`;
+const ROOT_FILE = `${PREFIX}_root.js`;
 const MOVE_CONTENT = "// move source";
 const COPY_CONTENT = "// copy source";
 const OLD_CONTENT = "old target content";
@@ -564,8 +566,80 @@ try {
     })
   );
 
-  // Open the created file through the file manager -> Script Editor, like nano.
+  // Inside a folder, a bare filename must resolve relative to the current directory, not the server root.
   await clickInlineFolder(0, NEW);
+  await clickPaneButton(0, "新建");
+  await sleepUntil(async () => (await dialogText()).includes("新建文件"), 4000);
+  const localDialogText = await dialogText();
+  await setDialogInput(LOCAL_FILE);
+  await clickDialogButton("创建");
+  const localDialogClosed = await sleepUntil(
+    async () => (await dialogText()) === "",
+    5000
+  );
+  const localFileShown = await waitPaneRow(0, LOCAL_FILE, true, 5000);
+  const snapAfterLocalCreate = await getState();
+  const localEntry = findContentEntry(
+    snapAfterLocalCreate,
+    "home",
+    `${NEW}/${LOCAL_FILE}`
+  );
+  const rootEntry = findContentEntry(snapAfterLocalCreate, "home", LOCAL_FILE);
+  check(
+    "creating a file inside a folder resolves relative to that current directory",
+    localDialogText.includes(`当前目录：home:/${NEW}`) &&
+      localDialogClosed &&
+      localFileShown &&
+      localEntry !== null &&
+      rootEntry === null,
+    JSON.stringify({
+      localDialogText,
+      localDialogClosed,
+      localFileShown,
+      localExists: localEntry !== null,
+      rootExists: rootEntry !== null,
+    })
+  );
+
+  // A leading "/" resolves from the server root even while viewing a subdirectory.
+  await clickPaneButton(0, "新建");
+  await sleepUntil(async () => (await dialogText()).includes("新建文件"), 4000);
+  await setDialogInput(`/${ROOT_FILE}`);
+  await clickDialogButton("创建");
+  const rootDialogClosed = await sleepUntil(
+    async () => (await dialogText()) === "",
+    5000
+  );
+  await sleep(250);
+  const snapAfterRootCreate = await getState();
+  const absoluteEntry = findContentEntry(
+    snapAfterRootCreate,
+    "home",
+    ROOT_FILE
+  );
+  const nestedAbsoluteEntry = findContentEntry(
+    snapAfterRootCreate,
+    "home",
+    `${NEW}/${ROOT_FILE}`
+  );
+  const rootFileInCurrentPane = (await paneRows(0)).some(
+    (row) => row.name === ROOT_FILE
+  );
+  check(
+    "leading-slash path creates at the server root instead of the current directory",
+    rootDialogClosed &&
+      absoluteEntry !== null &&
+      nestedAbsoluteEntry === null &&
+      !rootFileInCurrentPane,
+    JSON.stringify({
+      rootDialogClosed,
+      rootExists: absoluteEntry !== null,
+      nestedRootExists: nestedAbsoluteEntry !== null,
+      rootFileInCurrentPane,
+    })
+  );
+
+  // Open the created file through the file manager -> Script Editor, like nano.
   await clickInlineFolder(0, "nested");
   const clickFileOpened = await clickRow(0, "hello.js");
   const editorOpened = await sleepUntil(

@@ -46,9 +46,15 @@ interface CreateFileDialogProps {
   hostname: string;
   directory: string;
   onClose: () => void;
+  onCreated: () => void;
 }
 
-export function CreateFileDialog({ hostname, directory, onClose }: CreateFileDialogProps): React.ReactElement {
+export function CreateFileDialog({
+  hostname,
+  directory,
+  onClose,
+  onCreated,
+}: CreateFileDialogProps): React.ReactElement {
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [overwriteTarget, setOverwriteTarget] = useState<string | null>(null);
@@ -59,6 +65,7 @@ export function CreateFileDialog({ hostname, directory, onClose }: CreateFileDia
       SnackbarEvents.emit(result.error ?? `无法创建文件 ${filename}`, ToastVariant.ERROR, 5000);
       return;
     }
+    onCreated();
     onClose();
   }
 
@@ -139,8 +146,8 @@ export function CreateFileDialog({ hostname, directory, onClose }: CreateFileDia
             autoFocus
             fullWidth
             margin="dense"
-            label="文件名或相对路径"
-            placeholder="例如 task.js 或 lib/utils.js"
+            label="文件名或路径"
+            placeholder="例如 task.js、lib/utils.js 或 /scripts/a.js"
             value={input}
             onChange={(event) => {
               setInput(event.target.value);
@@ -148,7 +155,8 @@ export function CreateFileDialog({ hostname, directory, onClose }: CreateFileDia
             }}
             error={!!error}
             helperText={
-              error || "可用 / 分隔子目录；仅支持脚本（.js/.jsx/.ts/.tsx/.script）与文本（.txt/.json/.css）文件"
+              error ||
+              "以 / 开头从服务器根目录解析，否则相对当前目录；可用 / 分隔子目录；仅支持脚本（.js/.jsx/.ts/.tsx/.script）与文本（.txt/.json/.css）文件"
             }
             sx={{
               "& .MuiInputBase-root": {
