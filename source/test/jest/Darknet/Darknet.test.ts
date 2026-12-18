@@ -102,7 +102,7 @@ const getLatestResponseTime = (server: DarknetServer) => {
   const lastPasswordResponse = getServerLogs(server, 1, true)[0].message;
   assertPasswordResponse(lastPasswordResponse);
   assertString(lastPasswordResponse.data);
-  const timeMatch = lastPasswordResponse.data.match(/Response time: (\d+\.?\d*)ms/);
+  const timeMatch = lastPasswordResponse.data.match(/响应时间：(\d+\.?\d*)ms/);
   if (!timeMatch) {
     throw new Error(`No response time found in log: ${JSON.stringify(lastPasswordResponse)}`);
   }
@@ -412,11 +412,11 @@ describe("Password Tests", () => {
     assertPasswordResponse(serverLogs[2].message);
     assertPasswordResponse(serverLogs[1].message);
     assertPasswordResponse(serverLogs[0].message);
-    expect(serverLogs[4].message.message).toBe("Found a mismatch while checking each character (0)");
-    expect(serverLogs[3].message.message).toBe("Found a mismatch while checking each character (1)");
-    expect(serverLogs[2].message.message).toBe("Found a mismatch while checking each character (2)");
-    expect(serverLogs[1].message.message).toBe("Found a mismatch while checking each character (3)");
-    expect(serverLogs[0].message.message).toBe("Found a mismatch while checking each character (0)");
+    expect(serverLogs[4].message.message).toBe("在逐个字符检查时发现不匹配（第 0 位）");
+    expect(serverLogs[3].message.message).toBe("在逐个字符检查时发现不匹配（第 1 位）");
+    expect(serverLogs[2].message.message).toBe("在逐个字符检查时发现不匹配（第 2 位）");
+    expect(serverLogs[1].message.message).toBe("在逐个字符检查时发现不匹配（第 3 位）");
+    expect(serverLogs[0].message.message).toBe("在逐个字符检查时发现不匹配（第 0 位）");
 
     const successfulResponse = await ns.dnet.authenticate(server.hostname, server.password, 0);
     expect(successfulResponse.code).toBe(ResponseCodeEnum.Success);
@@ -450,17 +450,17 @@ describe("Password Tests", () => {
 
     const result1 = getAuthResult(server, `${correctChars}%%%%%%`, 1);
     expect(result1.response.code).toBe(ResponseCodeEnum.AuthFailure);
-    expect(result1.response.message).toBe("Not spicy enough");
+    expect(result1.response.message).toBe("辣度还不够");
     expect(result1.response.data).toBe("🌶️🌶️🌶️/10");
 
     const result2 = getAuthResult(server, `%%%%%%%%`, 1);
     expect(result2.response.code).toBe(ResponseCodeEnum.AuthFailure);
-    expect(result2.response.message).toBe("Not spicy enough");
+    expect(result2.response.message).toBe("辣度还不够");
     expect(result2.response.data).toBe("0/10");
 
     const result3 = getAuthResult(server, `${correctChars.slice(0, 2)}%%%%`, 1);
     expect(result3.response.code).toBe(ResponseCodeEnum.AuthFailure);
-    expect(result3.response.message).toBe("Not spicy enough");
+    expect(result3.response.message).toBe("辣度还不够");
     expect(result3.response.data).toBe("🌶️🌶️/10");
 
     const result4 = getAuthResult(server, server.password, 1);
@@ -475,11 +475,11 @@ describe("Password Tests", () => {
 
     const response1 = getAuthResult(server, `${+server.password - 10}`, 1);
     expect(response1.response.code).toBe(ResponseCodeEnum.AuthFailure);
-    expect(response1.response.data).toBe("Higher");
+    expect(response1.response.data).toBe("更大");
 
     const response2 = getAuthResult(server, `${+server.password + 10}`, 1);
     expect(response2.response.code).toBe(ResponseCodeEnum.AuthFailure);
-    expect(response2.response.data).toBe("Lower");
+    expect(response2.response.data).toBe("更小");
 
     const response3 = getAuthResult(server, server.password, 1);
     expect(response3.response.code).toBe(ResponseCodeEnum.Success);
@@ -562,12 +562,12 @@ describe("Password Tests", () => {
     });
     const nonDivisibleResult = getAuthResult(server, `${server.password + 1}`, 1);
     expect(nonDivisibleResult.response.code).toBe(ResponseCodeEnum.AuthFailure);
-    expect(nonDivisibleResult.response.message).toContain("not divisible");
+    expect(nonDivisibleResult.response.message).toContain("不能被");
     const authLog = getMostRecentAuthLog(server.hostname);
     if (!authLog) {
       throw new Error(`Cannot find the most recent auth log in ${server.hostname}`);
     }
-    expect(authLog.message).toContain("not divisible");
+    expect(authLog.message).toContain("不能被");
 
     let factor = 2;
     while (+server.password % factor !== 0) {
@@ -576,7 +576,7 @@ describe("Password Tests", () => {
 
     const divisibleResult = getAuthResult(server, `${factor}`, 1);
     expect(divisibleResult.response.code).toBe(ResponseCodeEnum.AuthFailure);
-    expect(divisibleResult.response.message).toContain("IS divisible");
+    expect(divisibleResult.response.message).toContain("确实能被");
 
     const correctResult = getAuthResult(server, `${server.password}`, 1);
     expect(correctResult.response.code).toBe(ResponseCodeEnum.Success);
@@ -632,7 +632,7 @@ describe("Password Tests", () => {
     }
     const received = "1".padEnd(passwordLength, "ˍ").slice(0, passwordLength);
     const expected = "■".repeat(passwordLength);
-    expect(authLog.message).toBe(`auth failed: received '${received}', expected '${expected}'`);
+    expect(authLog.message).toBe(`认证失败：收到 '${received}'，预期为 '${expected}'`);
     expect(authLog.passwordAttempted).toBe("1".padEnd(passwordLength, "ˍ").slice(0, passwordLength));
 
     const successResult = getAuthResult(bufferOverflowServer, "A".repeat(passwordLength * 2), 1);
@@ -878,7 +878,7 @@ describe("CacheReward", () => {
     const result = getStockReward(difficulty);
 
     // Should have awarded at most `remaining` shares
-    expect(result.message).toContain(`${remaining} shares`);
+    expect(result.message).toContain(`${remaining} 股`);
 
     // Verify the chosen stock was clamped to exactly maxShares
     for (const stockName of Object.keys(StockSymbol)) {
@@ -901,7 +901,7 @@ describe("CacheReward", () => {
     const result = getStockReward(5);
 
     // Should have fallen back to a money reward
-    expect(result.message).toContain("discovered a cache with");
+    expect(result.message).toContain("发现了一个装有");
     expect(Player.money).toBeGreaterThan(moneyBefore);
   });
 

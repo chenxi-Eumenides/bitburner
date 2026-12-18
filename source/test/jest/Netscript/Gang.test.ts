@@ -66,39 +66,39 @@ describe("createGang", () => {
       expect(ns.gang.createGang(FactionName.SlumSnakes)).toBe(true);
 
       expect(ns.gang.createGang(FactionName.SlumSnakes)).toBe(false);
-      expect(ws.scriptRef.logs[0]).toMatch("You already have a gang");
+      expect(ws.scriptRef.logs[0]).toMatch("你已经拥有一个帮派了");
       expect(ns.gang.createGang(FactionName.Tetrads)).toBe(false);
-      expect(ws.scriptRef.logs[1]).toMatch("You already have a gang");
+      expect(ws.scriptRef.logs[1]).toMatch("你已经拥有一个帮派了");
     });
     test("Disabled by advanced options", () => {
       const { ws, ns } = getWorkerScriptAndNS();
       Player.bitNodeOptions.disableGang = true;
       expect(ns.gang.createGang(FactionName.SlumSnakes)).toBe(false);
-      expect(ws.scriptRef.logs[0]).toMatch("Gang is disabled by advanced options");
+      expect(ws.scriptRef.logs[0]).toMatch("帮派已被高级选项禁用");
     });
     test("Not have Source-File 2", () => {
       const { ws, ns } = getWorkerScriptAndNS();
       Player.sourceFiles.set(2, 0);
       expect(ns.gang.createGang(FactionName.SlumSnakes)).toBe(false);
-      expect(ws.scriptRef.logs[0]).toMatch("You do not have Source-File 2");
+      expect(ws.scriptRef.logs[0]).toMatch("你没有源文件 2");
     });
     test("Not enough karma", () => {
       const { ws, ns } = getWorkerScriptAndNS();
       expect(ns.gang.createGang(FactionName.SlumSnakes)).toBe(false);
-      expect(ws.scriptRef.logs[0]).toMatch("Your karma must be less than or equal to");
+      expect(ws.scriptRef.logs[0]).toMatch("你的业力必须小于或等于");
     });
     test("Invalid gang faction", () => {
       const { ws, ns } = getWorkerScriptAndNS();
       Player.karma = GangConstants.GangKarmaRequirement;
       joinFaction(Factions[FactionName.SlumSnakes]);
       expect(ns.gang.createGang(FactionName.Illuminati)).toBe(false);
-      expect(ws.scriptRef.logs[0]).toMatch("does not allow creating a gang");
+      expect(ws.scriptRef.logs[0]).toMatch("不允许创建帮派");
     });
     test("Not a faction member", () => {
       const { ws, ns } = getWorkerScriptAndNS();
       Player.karma = GangConstants.GangKarmaRequirement;
       expect(ns.gang.createGang(FactionName.SlumSnakes)).toBe(false);
-      expect(ws.scriptRef.logs[0]).toMatch("You are not a member of");
+      expect(ws.scriptRef.logs[0]).toMatch("的成员");
     });
   });
 });

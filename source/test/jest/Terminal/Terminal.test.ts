@@ -48,6 +48,6 @@ describe("Terminal timedAction", () => {
     expect(progressBarOutput.text).toBe(`[${"|".repeat(25)}${"-".repeat(25)}]`);
 
     const lastOutput = Terminal.outputHistory[Terminal.outputHistory.length - 1] as Output;
-    expect(lastOutput.text).toContain("Cancelled hack");
+    expect(lastOutput.text).toContain("已取消 hack");
   });
 });

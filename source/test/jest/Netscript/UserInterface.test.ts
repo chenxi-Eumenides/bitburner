@@ -207,19 +207,19 @@ test("alias", () => {
 test("createConnectLink", () => {
   const ns = getNS();
 
-  expect(() => ns.ui.createConnectLink([SpecialServers.Home])).toThrow("Requires AutoLink");
+  expect(() => ns.ui.createConnectLink([SpecialServers.Home])).toThrow("需要 AutoLink.exe");
   Player.getHomeComputer().pushProgram(CompletedProgramName.autoLink);
   ns.ui.createConnectLink([SpecialServers.Home]);
 
-  expect(() => ns.ui.createConnectLink([SpecialServers.WorldDaemon])).toThrow("Invalid host");
+  expect(() => ns.ui.createConnectLink([SpecialServers.WorldDaemon])).toThrow("无效主机");
   connectServers(GetServerOrThrow(SpecialServers.WorldDaemon), GetServerOrThrow(SpecialServers.DaedalusServer));
   ns.ui.createConnectLink([SpecialServers.WorldDaemon]);
 
-  expect(() => ns.ui.createConnectLink([SpecialServers.DarkWeb])).toThrow("Invalid host");
+  expect(() => ns.ui.createConnectLink([SpecialServers.DarkWeb])).toThrow("无效主机");
   ns.singularity.purchaseTor();
   ns.ui.createConnectLink([SpecialServers.DarkWeb]);
 
-  expect(() => ns.ui.createConnectLink(["name of server that does not exist"])).toThrow("Invalid host");
+  expect(() => ns.ui.createConnectLink(["name of server that does not exist"])).toThrow("无效主机");
 });
 
 type Expected =
@@ -240,11 +240,11 @@ type Expected =
 const cases: [string, string[], Expected][] = [
   ["b", ["a", "home", "c"], { success: true, destination: "c" }],
   ["b", ["2.2.2.2", "1.1.1.1", "4.4.4.4"], { success: true, destination: "c" }],
-  ["b", ["c"], { success: false, message: "Cannot directly connect" }],
+  ["b", ["c"], { success: false, message: "直接连接到" }],
   ["b", ["backdoored"], { success: true, destination: "backdoored" }],
-  ["b", ["a", "foo", "c"], { success: false, message: "Invalid host" }],
+  ["b", ["a", "foo", "c"], { success: false, message: "无效主机" }],
   // the path is written as if we are starting from b, but we are actually starting from d
-  ["d", ["a", "home", "c"], { success: false, message: "Cannot directly connect" }],
+  ["d", ["a", "home", "c"], { success: false, message: "直接连接到" }],
   // a path from home works regardless of where we are
   ["d", ["home", "c"], { success: true, destination: "c" }],
   ["b", [], { success: true, destination: "b" }],

@@ -122,7 +122,7 @@ describe("Failure", () => {
     const ns = getNS();
 
     // Not in BN10
-    expect(() => ns.sleeve.purchaseSleeve()).toThrow("You must be in BitNode 10");
+    expect(() => ns.sleeve.purchaseSleeve()).toThrow("你必须处于 BitNode 10");
 
     let result;
     // Not a member of The Covenant
@@ -132,7 +132,7 @@ describe("Failure", () => {
     recalculateNumberOfOwnedSleeves();
     result = ns.sleeve.purchaseSleeve();
     expect(result.success).toStrictEqual(false);
-    expect(result.message).toContain("You must be a member of");
+    expect(result.message).toContain("你必须成为");
 
     // Have max number of purchasable sleeves
     joinFaction(Factions[FactionName.TheCovenant]);
@@ -140,7 +140,7 @@ describe("Failure", () => {
     recalculateNumberOfOwnedSleeves();
     result = ns.sleeve.purchaseSleeve();
     expect(result.success).toStrictEqual(false);
-    expect(result.message).toContain("You already have the maximum amount of sleeves");
+    expect(result.message).toContain("可购买的最大分身数量");
 
     // Not enough money
     Player.sleevesFromCovenant = 0;
@@ -148,13 +148,13 @@ describe("Failure", () => {
     Player.money = 0;
     result = ns.sleeve.purchaseSleeve();
     expect(result.success).toStrictEqual(false);
-    expect(result.message).toContain("You must have at least");
+    expect(result.message).toContain("你至少需要拥有");
   });
   test("purchaseSleeve", () => {
     const ns = getNS();
 
     // Not in BN10
-    expect(() => ns.sleeve.upgradeMemory(0, 1)).toThrow("You must be in BitNode 10");
+    expect(() => ns.sleeve.upgradeMemory(0, 1)).toThrow("你必须处于 BitNode 10");
 
     let result;
     // Not a member of The Covenant
@@ -164,19 +164,19 @@ describe("Failure", () => {
     recalculateNumberOfOwnedSleeves();
     result = ns.sleeve.upgradeMemory(0, 1);
     expect(result.success).toStrictEqual(false);
-    expect(result.message).toContain("You must be a member of");
+    expect(result.message).toContain("你必须成为");
 
     // Purchase too many upgrades
     joinFaction(Factions[FactionName.TheCovenant]);
     result = ns.sleeve.upgradeMemory(0, 100);
     expect(result.success).toStrictEqual(false);
-    expect(result.message).toContain("Invalid amount of upgrade");
+    expect(result.message).toContain("无效的升级数量");
 
     // Not enough money
     Player.money = 0;
     result = ns.sleeve.upgradeMemory(0, 1);
     expect(result.success).toStrictEqual(false);
-    expect(result.message).toContain("You must have at least");
+    expect(result.message).toContain("你至少需要拥有");
   });
 
   test("purchaseSleeveAug", () => {
@@ -189,28 +189,28 @@ describe("Failure", () => {
     // disableSleeveExpAndAugmentation = true
     Player.bitNodeOptions.disableSleeveExpAndAugmentation = true;
     expect(ns.sleeve.purchaseSleeveAug(0, augName)).toStrictEqual(false);
-    expect(ws.scriptRef.logs[0]).toMatch(`The "Disable Sleeves' experience and augmentation" option was enabled`);
+    expect(ws.scriptRef.logs[0]).toMatch(`已启用"禁用分身的经验与强化"选项`);
 
     // shock > 0
     Player.bitNodeOptions.disableSleeveExpAndAugmentation = false;
     expect(ns.sleeve.purchaseSleeveAug(0, augName)).toStrictEqual(false);
-    expect(ws.scriptRef.logs[1]).toMatch("You must reduce the sleeve shock to 0");
+    expect(ws.scriptRef.logs[1]).toMatch("你必须将分身震荡降为 0");
 
     // Not enough money
     Player.sleeves[0].shock = 0;
     Player.money = 0;
     expect(ns.sleeve.purchaseSleeveAug(0, augName)).toStrictEqual(false);
-    expect(ws.scriptRef.logs[2]).toMatch("You must have at least");
+    expect(ws.scriptRef.logs[2]).toMatch("你至少需要拥有");
 
     // Already have the augmentation
     Player.money = 1e15;
     Player.sleeves[0].augmentations.push({ name: augName, level: 1 });
     expect(ns.sleeve.purchaseSleeveAug(0, augName)).toStrictEqual(false);
-    expect(ws.scriptRef.logs[3]).toMatch(`This sleeve already has "${augName}" augmentation`);
+    expect(ws.scriptRef.logs[3]).toMatch(`该分身已经拥有强化"${augName}"`);
 
     // Non-purchasable augmentation
     Player.sleeves[0].augmentations = [];
     expect(ns.sleeve.purchaseSleeveAug(0, augName)).toStrictEqual(false);
-    expect(ws.scriptRef.logs[4]).toMatch(`"${augName}" is not in the list of purchasable augmentations`);
+    expect(ws.scriptRef.logs[4]).toMatch(`"${augName}"不在可购买的强化列表中`);
   });
 });

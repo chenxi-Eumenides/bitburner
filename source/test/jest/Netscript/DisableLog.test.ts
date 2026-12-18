@@ -36,7 +36,7 @@ test("Edge cases of disableLog", function () {
   ns.ftpcrack("home");
   ns.print("before disableLog ALL");
 
-  expect(() => ns.disableLog("all")).toThrow("Invalid argument: all.");
+  expect(() => ns.disableLog("all")).toThrow("无效参数：all。");
   ns.disableLog("ALL");
 
   ns.brutessh("home");
@@ -68,20 +68,20 @@ test("Edge cases of disableLog", function () {
   ns.print("end");
 
   expect(runningScript.logs).toEqual([
-    "brutessh: Executed BruteSSH.exe on 'home' to open SSH port (22).",
-    "ftpcrack: Executed FTPCrack.exe on 'home' to open FTP port (21).",
+    "brutessh: 已在 'home' 上执行 BruteSSH.exe 以打开 SSH 端口（22）。",
+    "ftpcrack: 已在 'home' 上执行 FTPCrack.exe 以打开 FTP 端口（21）。",
     "before disableLog ALL",
-    "disableLog: Invalid argument: all.",
+    "disableLog: 无效参数：all。",
     "after disableLog ALL",
-    "brutessh: SSH Port (22) already opened on 'home'.",
+    "brutessh: 'home' 上的 SSH 端口（22）已经打开。",
     "after enableLog brutessh",
-    "ftpcrack: FTP Port (21) already opened on 'home'.",
+    "ftpcrack: 'home' 上的 FTP 端口（21）已经打开。",
     "after enableLog ftpcrack",
-    "ftpcrack: FTP Port (21) already opened on 'home'.",
+    "ftpcrack: 'home' 上的 FTP 端口（21）已经打开。",
     "after redundant enable",
-    "enableLog: Enabled logging for all functions",
-    "brutessh: SSH Port (22) already opened on 'home'.",
-    "ftpcrack: FTP Port (21) already opened on 'home'.",
+    "enableLog: 已启用所有函数的日志",
+    "brutessh: 'home' 上的 SSH 端口（22）已经打开。",
+    "ftpcrack: 'home' 上的 FTP 端口（21）已经打开。",
     "end",
   ]);
 });

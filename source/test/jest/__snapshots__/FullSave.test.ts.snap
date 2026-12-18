@@ -278,8 +278,8 @@ exports[`Check Save File Continuity PlayerSave continuity 1`] = `
         "city": "Sector-12",
         "consoleHistory": [],
         "consoleLogs": [
-          "Bladeburner Console",
-          "Type 'help' to see console commands",
+          "Bladeburner 控制台",
+          "输入 'help' 查看控制台命令",
         ],
         "contracts": {
           "Bounty Hunter": {

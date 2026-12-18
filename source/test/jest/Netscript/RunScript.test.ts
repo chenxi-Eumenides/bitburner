@@ -131,7 +131,7 @@ test("Netscript execution", async () => {
     new Promise<void>((resolve) => (workerScript.atExit = new Map([["default", resolve]]))),
   ]);
   expect(result).not.toBeDefined();
-  expect(runningScript.logs).toStrictEqual(["false home 8", "Script finished running"]);
+  expect(runningScript.logs).toStrictEqual(["false home 8", "脚本已运行完毕"]);
 });
 
 describe("runScript and runScriptFromScript", () => {
@@ -162,7 +162,7 @@ describe("runScript and runScriptFromScript", () => {
       test("Script does not exist", () => {
         runScript(testScriptPath, [], Player.getHomeComputer());
         expect((Terminal.outputHistory[1] as { text: string }).text).toContain(
-          `Script ${testScriptPath} does not exist on home`,
+          `脚本 ${testScriptPath} 在 home 上不存在。`,
         );
       });
       test("No root access", () => {
@@ -174,7 +174,7 @@ describe("runScript and runScriptFromScript", () => {
         );
         runScript(testScriptPath, [], server);
         expect((Terminal.outputHistory[1] as { text: string }).text).toContain(
-          `You do not have root access on ${server.hostname}`,
+          `你没有 ${server.hostname} 的 root 权限。`,
         );
       });
       test("Cannot calculate RAM", () => {
@@ -186,7 +186,7 @@ describe("runScript and runScriptFromScript", () => {
         );
         runScript(testScriptPath, [], Player.getHomeComputer());
         expect((Terminal.outputHistory[1] as { text: string }).text).toContain(
-          `Cannot calculate RAM usage of ${testScriptPath}`,
+          `无法计算 ${testScriptPath} 的 RAM 用量。`,
         );
       });
       test("Not enough RAM", () => {
@@ -197,7 +197,7 @@ describe("runScript and runScriptFromScript", () => {
            }`,
         );
         runScript(testScriptPath, [], Player.getHomeComputer());
-        expect((Terminal.outputHistory[1] as { text: string }).text).toContain("This script requires 1.02TB of RAM");
+        expect((Terminal.outputHistory[1] as { text: string }).text).toContain("此脚本需要 1.02TB 的 RAM");
       });
       test("Thrown error in main function", async () => {
         const errorMessage = `Test error ${Date.now()}`;
@@ -227,7 +227,7 @@ describe("runScript and runScriptFromScript", () => {
           ],
           testScriptPath,
           errorShown,
-          "Circular dependencies detected",
+          "检测到循环依赖。",
         );
       });
       test("Circular dependencies: Circular import", async () => {
@@ -248,7 +248,7 @@ describe("runScript and runScriptFromScript", () => {
           ],
           testScriptPath,
           errorShown,
-          "Circular dependencies detected",
+          "检测到循环依赖。",
         );
       });
     });
@@ -298,7 +298,7 @@ describe("runScript and runScriptFromScript", () => {
           ...runOptions,
           preventDuplicates: true,
         });
-        expect(parentWorkerScript.scriptRef.logs[0]).toContain("is already running");
+        expect(parentWorkerScript.scriptRef.logs[0]).toContain("已在 'home' 上运行");
       });
     });
   });

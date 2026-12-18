@@ -282,7 +282,7 @@ describe("b1tflum3", () => {
     });
     test("Invalid nextBN", () => {
       const ns = getNS();
-      expect(() => ns.singularity.b1tflum3(-1)).toThrow("Invalid BitNode");
+      expect(() => ns.singularity.b1tflum3(-1)).toThrow("无效的 BitNode");
     });
   });
 });
@@ -394,8 +394,8 @@ describe("destroyW0r1dD43m0n", () => {
     });
     test("Invalid nextBN", () => {
       const ns = getNS();
-      expect(() => ns.singularity.destroyW0r1dD43m0n(0)).toThrow("Invalid BitNode");
-      expect(() => ns.singularity.destroyW0r1dD43m0n(-1)).toThrow("Invalid BitNode");
+      expect(() => ns.singularity.destroyW0r1dD43m0n(0)).toThrow("无效的 BitNode");
+      expect(() => ns.singularity.destroyW0r1dD43m0n(-1)).toThrow("无效的 BitNode");
     });
     test.each([
       ["1", undefined, getDefaultBitNodeOptions()],
@@ -406,7 +406,7 @@ describe("destroyW0r1dD43m0n", () => {
       const ns = getNS();
       const spiedRouterToPage = jest.spyOn(Router, "toPage");
       expect(() => ns.singularity.destroyW0r1dD43m0n(undefined, callbackScript, bitNodeOptions)).toThrow(
-        "When nextBN is nullish, other parameters must be nullish.",
+        "当 nextBN 为空值时，其他参数也必须为空值。",
       );
 
       expectFailToJumpToNextBN();

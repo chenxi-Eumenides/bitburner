@@ -95,7 +95,7 @@ describe("4S Market Data", () => {
   });
   test("purchase4SMarketDataTixApi", () => {
     const ns = getNS();
-    expect(() => ns.stock.purchase4SMarketDataTixApi()).toThrow("You don't have TIX API Access");
+    expect(() => ns.stock.purchase4SMarketDataTixApi()).toThrow("你没有 TIX API 权限");
     ns.stock.purchaseTixApi();
     expect(ns.stock.purchase4SMarketDataTixApi()).toStrictEqual(true);
     expect(Player.has4SDataTixApi).toStrictEqual(true);

@@ -45,9 +45,7 @@ describe("Netscript Go API unit tests", () => {
       Go.currentGame = boardStateFromSimpleBoard(board, GoOpponent.Daedalus, GoColor.white);
       resetAI();
 
-      expect(() => makePlayerMove(mockCtx, 0, 0)).toThrow(
-        "Invalid move: 0 0. That node is already occupied by a piece.",
-      );
+      expect(() => makePlayerMove(mockCtx, 0, 0)).toThrow("无效落子：0 0。该节点已被棋子占据。");
     });
 
     it("should update the board with valid player moves", async () => {
@@ -58,7 +56,7 @@ describe("Netscript Go API unit tests", () => {
 
       await makePlayerMove(mockCtx, 1, 0);
 
-      expect(mockLogger).toHaveBeenCalledWith("Go move played: 1, 0");
+      expect(mockLogger).toHaveBeenCalledWith("已落子：1, 0");
       expect(boardState.board[1]?.[0]?.color).toEqual(GoColor.black);
       expect(boardState.board[0]?.[0]?.color).toEqual(GoColor.empty);
     });
@@ -117,7 +115,7 @@ describe("Netscript Go API unit tests", () => {
       expect(newBoard?.[0].length).toEqual(9);
       expect(Go.currentGame.board.length).toEqual(9);
       expect(Go.currentGame.ai).toEqual(GoOpponent.SlumSnakes);
-      expect(mockLogger).toHaveBeenCalledWith(`New game started: ${GoOpponent.SlumSnakes}, 9x9`);
+      expect(mockLogger).toHaveBeenCalledWith(`新对局开始：${GoOpponent.SlumSnakes}，9x9`);
     });
     it("should throw an error if an invalid opponent is requested", () => {
       const board = ["OXX..", ".....", ".....", ".....", "..###"];
@@ -125,7 +123,7 @@ describe("Netscript Go API unit tests", () => {
       resetAI();
 
       expect(() => resetBoardState(mockCtx, GoOpponent.w0r1d_d43m0n, 9)).toThrow(
-        `Invalid opponent requested (${GoOpponent.w0r1d_d43m0n}), this opponent has not yet been discovered`,
+        `请求的对手无效（${GoOpponent.w0r1d_d43m0n}），该对手尚未被发现`,
       );
     });
     it("should throw an error if an invalid size is requested", () => {
@@ -134,7 +132,7 @@ describe("Netscript Go API unit tests", () => {
       resetAI();
 
       expect(() => resetBoardState(mockCtx, GoOpponent.TheBlackHand, 31337)).toThrow(
-        "Invalid subnet size requested (31337), size must be 5, 7, 9, or 13",
+        "请求的子网大小无效（31337），大小必须为 5、7、9 或 13",
       );
     });
   });
@@ -317,7 +315,7 @@ describe("Netscript Go API unit tests", () => {
           repeat: false,
           suicide: false,
         }),
-      ).toThrow("The point 0,0 is occupied by a router, so you cannot place a router there");
+      ).toThrow("位置 0,0 已有路由器占据，因此无法在此放置路由器");
     });
 
     it("should update the board with both player moves if nodes are unoccupied and cheat is successful", async () => {
@@ -326,7 +324,7 @@ describe("Netscript Go API unit tests", () => {
       resetAI();
 
       await cheatPlayTwoMoves(mockCtx, 4, 3, 3, 4, 0, 0);
-      expect(mockLogger).toHaveBeenCalledWith("Cheat successful. Two go moves played: 4,3 and 3,4");
+      expect(mockLogger).toHaveBeenCalledWith("作弊成功。已连下两手：4,3 和 3,4");
       expect(Go.currentGame.board[4]?.[3]?.color).toEqual(GoColor.black);
       expect(Go.currentGame.board[3]?.[4]?.color).toEqual(GoColor.black);
       expect(Go.currentGame.board[4]?.[4]?.color).toEqual(GoColor.empty);
@@ -338,7 +336,7 @@ describe("Netscript Go API unit tests", () => {
       resetAI();
 
       await cheatPlayTwoMoves(mockCtx, 4, 3, 3, 4, 2, 1);
-      expect(mockLogger).toHaveBeenCalledWith("Cheat failed. Your turn has been skipped.");
+      expect(mockLogger).toHaveBeenCalledWith("作弊失败。你的回合已被跳过。");
       expect(Go.currentGame.board[4]?.[3]?.color).toEqual(GoColor.empty);
       expect(Go.currentGame.board[3]?.[4]?.color).toEqual(GoColor.empty);
       expect(Go.currentGame.board[4]?.[4]?.color).toEqual(GoColor.white);
@@ -351,7 +349,7 @@ describe("Netscript Go API unit tests", () => {
       Go.currentGame.cheatCount = 1;
 
       await cheatPlayTwoMoves(mockCtx, 4, 3, 3, 4, 1, 0);
-      expect(mockLogger).toHaveBeenCalledWith("Cheat failed! You have been ejected from the subnet.");
+      expect(mockLogger).toHaveBeenCalledWith("作弊失败！你已被逐出子网。");
       expect(Go.currentGame.previousBoards).toEqual([]);
     });
   });
@@ -367,7 +365,7 @@ describe("Netscript Go API unit tests", () => {
           repeat: false,
           suicide: false,
         }),
-      ).toThrow("The point 1,0 does not have a router on it, so you cannot clear this point with removeRouter().");
+      ).toThrow("位置 1,0 上没有路由器，因此无法使用 removeRouter() 清除该位置。");
     });
 
     it("should remove the router if the move is valid", async () => {
@@ -377,7 +375,7 @@ describe("Netscript Go API unit tests", () => {
 
       await cheatRemoveRouter(mockCtx, 0, 0, 0, 0);
 
-      expect(mockLogger).toHaveBeenCalledWith("Cheat successful. The point 0,0 was cleared.");
+      expect(mockLogger).toHaveBeenCalledWith("作弊成功。位置 0,0 已被清除。");
       expect(Go.currentGame.board[0][0]?.color).toEqual(GoColor.empty);
     });
 
@@ -388,7 +386,7 @@ describe("Netscript Go API unit tests", () => {
       Go.currentGame.cheatCount = 1;
 
       await cheatRemoveRouter(mockCtx, 0, 0, 1, 0);
-      expect(mockLogger).toHaveBeenCalledWith("Cheat failed! You have been ejected from the subnet.");
+      expect(mockLogger).toHaveBeenCalledWith("作弊失败！你已被逐出子网。");
       expect(Go.currentGame.previousBoards).toEqual([]);
     });
   });
@@ -405,7 +403,7 @@ describe("Netscript Go API unit tests", () => {
           requireOfflineNode: true,
           suicide: false,
         }),
-      ).toThrow("The node 0,0 is not offline, so you cannot repair the node.");
+      ).toThrow("节点 0,0 并未离线，因此无法修复该节点。");
     });
 
     it("should update the board with the repaired node if the cheat is successful", async () => {
@@ -414,7 +412,7 @@ describe("Netscript Go API unit tests", () => {
       resetAI();
 
       await cheatRepairOfflineNode(mockCtx, 4, 4, 0, 0);
-      expect(mockLogger).toHaveBeenCalledWith("Cheat successful. The point 4,4 was repaired.");
+      expect(mockLogger).toHaveBeenCalledWith("作弊成功。位置 4,4 已被修复。");
       expect(Go.currentGame.board[4]?.[4]?.color).toEqual(GoColor.empty);
     });
   });

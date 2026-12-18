@@ -170,7 +170,7 @@ describe("Labyrinth Tests", () => {
     if (labDetails.lab === null) return;
 
     const result = handleLabyrinthPassword("go north", labDetails.lab, -1);
-    expect(result.message).toBe("You cannot go that way. You are still at 1,1.");
+    expect(result.message).toBe("你不能走那个方向。你还停留在 1,1。");
 
     const surroundings = result.data;
     const mazeData = getLabMaze();
@@ -191,7 +191,7 @@ describe("Labyrinth Tests", () => {
     if (labDetails.lab === null) return;
 
     const result = handleLabyrinthPassword("1234", labDetails.lab, -1);
-    expect(result.message).toBe(`You don't know how to do that. Try a command such as "go north"`);
+    expect(result.message).toBe(`你不知道该怎么做。试试诸如 "go north" 这样的命令`);
 
     const surroundings = result.data;
     const mazeData = getLabMaze();
@@ -215,7 +215,7 @@ describe("Labyrinth Tests", () => {
     const [newX, newY] = direction === "east" ? [3, 1] : [1, 3];
 
     const result = getAuthResult(labDetails.lab, direction);
-    expect(result.response.message).toBe(`You have moved to ${newX},${newY}.`);
+    expect(result.response.message).toBe(`你已移动到 ${newX},${newY}。`);
 
     const surroundings = result.response.data;
     expect(surroundings).toEqual(getSurroundingsVisualized(mazeData, newX, newY, 1, true, true));
@@ -413,7 +413,7 @@ describe("Labyrinth Tests", () => {
       expect(currentLabName).toEqual(SpecialServers.NormalLab);
 
       const ns = getNS(SpecialServers.Home);
-      expect(() => ns.dnet.getServerDetails(SpecialServers.CruelLab)).toThrow("Invalid host: 'cru3l_l4byr1nth'");
+      expect(() => ns.dnet.getServerDetails(SpecialServers.CruelLab)).toThrow("无效主机：'cru3l_l4byr1nth'");
     });
 
     it("should not change the current lab when queueing a lab aug, only when installing it", () => {

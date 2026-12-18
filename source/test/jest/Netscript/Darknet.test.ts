@@ -36,7 +36,7 @@ import { assertNonNullish } from "../../../src/utils/TypeAssertion";
 import { roundToTwo } from "../../../src/utils/helpers/roundToTwo";
 
 const hostnameOfNonExistentServer = "fake-server";
-const errorMessageForNonExistentServer = `Invalid host: '${hostnameOfNonExistentServer}'`;
+const errorMessageForNonExistentServer = `无效主机：'${hostnameOfNonExistentServer}'`;
 const hostnameForOfflineServer = "darknet-offline-server";
 const ipForOfflineServer = "0.0.0.0";
 
@@ -170,17 +170,17 @@ describe("home", () => {
     const ns = getNsOnDarkWeb();
     await expect(async () => {
       await ns.dnet.authenticate(SpecialServers.Home, "");
-    }).rejects.toContain("home is not a darknet server");
+    }).rejects.toContain("home 不是一个暗网服务器。");
   });
   test("connectToSession", () => {
     const ns = getNsOnHome();
     expect(() => {
       ns.dnet.connectToSession(SpecialServers.Home, "");
-    }).toThrow("home is not a darknet server");
+    }).toThrow("home 不是一个暗网服务器。");
   });
   test("heartbleed from darkweb", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.heartbleed(SpecialServers.Home)).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.heartbleed(SpecialServers.Home)).toThrow("home 不是一个暗网服务器。");
   });
   test("openCache", () => {
     // Intentionally empty. Caches cannot be spawned on non-darknet servers.
@@ -193,7 +193,7 @@ describe("home", () => {
   });
   test("setStasisLink", () => {
     const ns = getNsOnHome();
-    expect(() => ns.dnet.setStasisLink(true)).toThrow("home is not a darknet server.");
+    expect(() => ns.dnet.setStasisLink(true)).toThrow("home 不是一个暗网服务器。");
   });
   test("getServer", () => {
     const ns = getNsOnHome();
@@ -201,11 +201,11 @@ describe("home", () => {
   });
   test("getServerDetails", () => {
     const ns = getNsOnHome();
-    expect(() => ns.dnet.getServerDetails()).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.getServerDetails()).toThrow("home 不是一个暗网服务器。");
   });
   test("induceServerMigration", () => {
     const ns = getNsOnHome();
-    expect(() => ns.dnet.induceServerMigration("home")).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.induceServerMigration("home")).toThrow("home 不是一个暗网服务器。");
   });
   test("isDarknetServer", () => {
     const ns = getNsOnHome();
@@ -214,28 +214,28 @@ describe("home", () => {
   });
   test("memoryReallocation", () => {
     const ns = getNsOnHome();
-    expect(() => ns.dnet.memoryReallocation()).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.memoryReallocation()).toThrow("home 不是一个暗网服务器。");
   });
   test("getBlockedRam", () => {
     const ns = getNsOnHome();
-    expect(() => ns.dnet.getBlockedRam()).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.getBlockedRam()).toThrow("home 不是一个暗网服务器。");
   });
   test("getDepth", () => {
     const ns = getNsOnHome();
-    expect(() => ns.dnet.getDepth()).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.getDepth()).toThrow("home 不是一个暗网服务器。");
   });
   test("promoteStock", async () => {
     const ns = getNsOnHome();
     expect(ns.stock.purchaseTixApi()).toBe(true);
     await expect(async () => {
       await ns.dnet.promoteStock("ECP");
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("phishingAttack", async () => {
     const ns = getNsOnHome();
     await expect(async () => {
       await ns.dnet.phishingAttack();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("scp to darkweb and exec on darkweb", () => {
     const ns = getNsOnHome();
@@ -316,19 +316,19 @@ describe("home", () => {
     const server = GetServerOrThrow(SpecialServers.Home);
     expect(() => {
       ns.dnet.getServerRequiredCharismaLevel(server.hostname);
-    }).toThrow("home is not a darknet server");
+    }).toThrow("home 不是一个暗网服务器。");
   });
   test("labreport", async () => {
     const ns = getNsOnHome();
     await expect(async () => {
       await ns.dnet.labreport();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("labradar", async () => {
     const ns = getNsOnHome();
     await expect(async () => {
       await ns.dnet.labradar();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
 });
 
@@ -337,17 +337,17 @@ describe("Normal NPC server", () => {
     const ns = getNsOnDarkWeb();
     await expect(async () => {
       await ns.dnet.authenticate(SpecialServers.CyberSecServer, "");
-    }).rejects.toContain("CSEC is not a darknet server");
+    }).rejects.toContain("CSEC 不是一个暗网服务器。");
   });
   test("connectToSession", () => {
     const ns = getNsOnHome();
     expect(() => {
       ns.dnet.connectToSession(SpecialServers.CyberSecServer, "");
-    }).toThrow("CSEC is not a darknet server");
+    }).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("heartbleed from darkweb", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.heartbleed(SpecialServers.CyberSecServer)).toThrow("CSEC is not a darknet server");
+    expect(() => ns.dnet.heartbleed(SpecialServers.CyberSecServer)).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("openCache", () => {
     // Intentionally empty. Caches cannot be spawned on non-darknet servers.
@@ -358,7 +358,7 @@ describe("Normal NPC server", () => {
   });
   test("setStasisLink", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
-    expect(() => ns.dnet.setStasisLink(true)).toThrow("CSEC is not a darknet server.");
+    expect(() => ns.dnet.setStasisLink(true)).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("getServer", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
@@ -366,11 +366,11 @@ describe("Normal NPC server", () => {
   });
   test("getServerDetails", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
-    expect(() => ns.dnet.getServerDetails()).toThrow("CSEC is not a darknet server");
+    expect(() => ns.dnet.getServerDetails()).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("induceServerMigration", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
-    expect(() => ns.dnet.induceServerMigration("CSEC")).toThrow("CSEC is not a darknet server");
+    expect(() => ns.dnet.induceServerMigration("CSEC")).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("isDarknetServer", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
@@ -379,47 +379,47 @@ describe("Normal NPC server", () => {
   });
   test("memoryReallocation", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
-    expect(() => ns.dnet.memoryReallocation()).toThrow("CSEC is not a darknet server");
+    expect(() => ns.dnet.memoryReallocation()).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("getBlockedRam", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
-    expect(() => ns.dnet.getBlockedRam()).toThrow("CSEC is not a darknet server");
+    expect(() => ns.dnet.getBlockedRam()).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("getDepth", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
-    expect(() => ns.dnet.getDepth()).toThrow("CSEC is not a darknet server");
+    expect(() => ns.dnet.getDepth()).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("promoteStock", async () => {
     const ns = getNS(SpecialServers.CyberSecServer);
     expect(ns.stock.purchaseTixApi()).toBe(true);
     await expect(async () => {
       await ns.dnet.promoteStock("ECP");
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("phishingAttack", async () => {
     const ns = getNS(SpecialServers.CyberSecServer);
     await expect(async () => {
       await ns.dnet.phishingAttack();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("getServerRequiredCharismaLevel", () => {
     const ns = getNS(SpecialServers.CyberSecServer);
     const server = GetServerOrThrow(SpecialServers.CyberSecServer);
     expect(() => {
       ns.dnet.getServerRequiredCharismaLevel(server.hostname);
-    }).toThrow("CSEC is not a darknet server");
+    }).toThrow("CSEC 不是一个暗网服务器。");
   });
   test("labreport", async () => {
     const ns = getNS(SpecialServers.CyberSecServer);
     await expect(async () => {
       await ns.dnet.labreport();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("labradar", async () => {
     const ns = getNS(SpecialServers.CyberSecServer);
     await expect(async () => {
       await ns.dnet.labradar();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
 });
 
@@ -428,17 +428,17 @@ describe("Private server", () => {
     const ns = getNsOnDarkWeb();
     await expect(async () => {
       await ns.dnet.authenticate("test-server-1", "");
-    }).rejects.toContain("test-server-1 is not a darknet server");
+    }).rejects.toContain("test-server-1 不是一个暗网服务器。");
   });
   test("connectToSession", () => {
     const ns = getNsOnHome();
     expect(() => {
       ns.dnet.connectToSession("test-server-1", "");
-    }).toThrow("test-server-1 is not a darknet server");
+    }).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("heartbleed from darkweb", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.heartbleed("test-server-1")).toThrow("test-server-1 is not a darknet server");
+    expect(() => ns.dnet.heartbleed("test-server-1")).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("openCache", () => {
     // Intentionally empty. Caches cannot be spawned on non-darknet servers.
@@ -449,7 +449,7 @@ describe("Private server", () => {
   });
   test("setStasisLink", () => {
     const ns = getNS("test-server-1");
-    expect(() => ns.dnet.setStasisLink(true)).toThrow("test-server-1 is not a darknet server.");
+    expect(() => ns.dnet.setStasisLink(true)).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("getServer", () => {
     const ns = getNS("test-server-1");
@@ -457,11 +457,11 @@ describe("Private server", () => {
   });
   test("getServerDetails", () => {
     const ns = getNS("test-server-1");
-    expect(() => ns.dnet.getServerDetails()).toThrow("test-server-1 is not a darknet server");
+    expect(() => ns.dnet.getServerDetails()).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("induceServerMigration", () => {
     const ns = getNS("test-server-1");
-    expect(() => ns.dnet.induceServerMigration("test-server-1")).toThrow("test-server-1 is not a darknet server");
+    expect(() => ns.dnet.induceServerMigration("test-server-1")).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("isDarknetServer", () => {
     const ns = getNS("test-server-1");
@@ -470,47 +470,47 @@ describe("Private server", () => {
   });
   test("memoryReallocation", () => {
     const ns = getNS("test-server-1");
-    expect(() => ns.dnet.memoryReallocation()).toThrow("test-server-1 is not a darknet server");
+    expect(() => ns.dnet.memoryReallocation()).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("getBlockedRam", () => {
     const ns = getNS("test-server-1");
-    expect(() => ns.dnet.getBlockedRam()).toThrow("test-server-1 is not a darknet server");
+    expect(() => ns.dnet.getBlockedRam()).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("getDepth", () => {
     const ns = getNS("test-server-1");
-    expect(() => ns.dnet.getDepth()).toThrow("test-server-1 is not a darknet server");
+    expect(() => ns.dnet.getDepth()).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("promoteStock", async () => {
     const ns = getNS("test-server-1");
     expect(ns.stock.purchaseTixApi()).toBe(true);
     await expect(async () => {
       await ns.dnet.promoteStock("ECP");
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("phishingAttack", async () => {
     const ns = getNS("test-server-1");
     await expect(async () => {
       await ns.dnet.phishingAttack();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("getServerRequiredCharismaLevel", () => {
     const ns = getNS("test-server-1");
     const server = GetServerOrThrow("test-server-1");
     expect(() => {
       ns.dnet.getServerRequiredCharismaLevel(server.hostname);
-    }).toThrow("test-server-1 is not a darknet server");
+    }).toThrow("test-server-1 不是一个暗网服务器。");
   });
   test("labreport", async () => {
     const ns = getNS("test-server-1");
     await expect(async () => {
       await ns.dnet.labreport();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("labradar", async () => {
     const ns = getNS("test-server-1");
     await expect(async () => {
       await ns.dnet.labradar();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
 });
 
@@ -519,17 +519,17 @@ describe("Hashnet server", () => {
     const ns = getNsOnDarkWeb();
     await expect(async () => {
       await ns.dnet.authenticate("hacknet-server-0", "");
-    }).rejects.toContain("hacknet-server-0 is not a darknet server");
+    }).rejects.toContain("hacknet-server-0 不是一个暗网服务器。");
   });
   test("connectToSession", () => {
     const ns = getNsOnHome();
     expect(() => {
       ns.dnet.connectToSession("hacknet-server-0", "");
-    }).toThrow("hacknet-server-0 is not a darknet server");
+    }).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("heartbleed from darkweb", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.heartbleed("hacknet-server-0")).toThrow("hacknet-server-0 is not a darknet server");
+    expect(() => ns.dnet.heartbleed("hacknet-server-0")).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("openCache", () => {
     // Intentionally empty. Caches cannot be spawned on non-darknet servers.
@@ -540,7 +540,7 @@ describe("Hashnet server", () => {
   });
   test("setStasisLink", () => {
     const ns = getNS("hacknet-server-0");
-    expect(() => ns.dnet.setStasisLink(true)).toThrow("hacknet-server-0 is not a darknet server.");
+    expect(() => ns.dnet.setStasisLink(true)).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("getServer", () => {
     const ns = getNS("hacknet-server-0");
@@ -548,11 +548,11 @@ describe("Hashnet server", () => {
   });
   test("getServerDetails", () => {
     const ns = getNS("hacknet-server-0");
-    expect(() => ns.dnet.getServerDetails()).toThrow("hacknet-server-0 is not a darknet server");
+    expect(() => ns.dnet.getServerDetails()).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("induceServerMigration", () => {
     const ns = getNS("hacknet-server-0");
-    expect(() => ns.dnet.induceServerMigration("hacknet-server-0")).toThrow("hacknet-server-0 is not a darknet server");
+    expect(() => ns.dnet.induceServerMigration("hacknet-server-0")).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("isDarknetServer", () => {
     const ns = getNS("hacknet-server-0");
@@ -561,47 +561,47 @@ describe("Hashnet server", () => {
   });
   test("memoryReallocation", () => {
     const ns = getNS("hacknet-server-0");
-    expect(() => ns.dnet.memoryReallocation()).toThrow("hacknet-server-0 is not a darknet server");
+    expect(() => ns.dnet.memoryReallocation()).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("getBlockedRam", () => {
     const ns = getNS("hacknet-server-0");
-    expect(() => ns.dnet.getBlockedRam()).toThrow("hacknet-server-0 is not a darknet server");
+    expect(() => ns.dnet.getBlockedRam()).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("getDepth", () => {
     const ns = getNS("hacknet-server-0");
-    expect(() => ns.dnet.getDepth()).toThrow("hacknet-server-0 is not a darknet server");
+    expect(() => ns.dnet.getDepth()).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("promoteStock", async () => {
     const ns = getNS("hacknet-server-0");
     expect(ns.stock.purchaseTixApi()).toBe(true);
     await expect(async () => {
       await ns.dnet.promoteStock("ECP");
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("phishingAttack", async () => {
     const ns = getNS("hacknet-server-0");
     await expect(async () => {
       await ns.dnet.phishingAttack();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("getServerRequiredCharismaLevel", () => {
     const ns = getNS("hacknet-server-0");
     const server = GetServerOrThrow("hacknet-server-0");
     expect(() => {
       ns.dnet.getServerRequiredCharismaLevel(server.hostname);
-    }).toThrow("hacknet-server-0 is not a darknet server");
+    }).toThrow("hacknet-server-0 不是一个暗网服务器。");
   });
   test("labreport", async () => {
     const ns = getNS("hacknet-server-0");
     await expect(async () => {
       await ns.dnet.labreport();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
   test("labradar", async () => {
     const ns = getNS("hacknet-server-0");
     await expect(async () => {
       await ns.dnet.labradar();
-    }).rejects.toContain("This API can only be used on a darknet server");
+    }).rejects.toContain("该 API 只能在暗网服务器上使用");
   });
 });
 
@@ -661,21 +661,21 @@ describe("darkweb targets home", () => {
     const ns = getNsOnDarkWeb();
     await expect(async () => {
       await ns.dnet.authenticate(SpecialServers.Home, "");
-    }).rejects.toContain("home is not a darknet server");
+    }).rejects.toContain("home 不是一个暗网服务器。");
   });
   test("connectToSession", () => {
     const ns = getNsOnDarkWeb();
     expect(() => {
       ns.dnet.connectToSession(SpecialServers.Home, "");
-    }).toThrow("home is not a darknet server");
+    }).toThrow("home 不是一个暗网服务器。");
   });
   test("heartbleed from darkweb", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.heartbleed(SpecialServers.Home)).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.heartbleed(SpecialServers.Home)).toThrow("home 不是一个暗网服务器。");
   });
   test("induceServerMigration", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.induceServerMigration(SpecialServers.Home)).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.induceServerMigration(SpecialServers.Home)).toThrow("home 不是一个暗网服务器。");
   });
   test("isDarknetServer", () => {
     const ns = getNsOnDarkWeb();
@@ -684,19 +684,19 @@ describe("darkweb targets home", () => {
   });
   test("memoryReallocation", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.memoryReallocation(SpecialServers.Home)).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.memoryReallocation(SpecialServers.Home)).toThrow("home 不是一个暗网服务器。");
   });
   test("getBlockedRam", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.getBlockedRam(SpecialServers.Home)).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.getBlockedRam(SpecialServers.Home)).toThrow("home 不是一个暗网服务器。");
   });
   test("getDepth", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.getDepth(SpecialServers.Home)).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.getDepth(SpecialServers.Home)).toThrow("home 不是一个暗网服务器。");
   });
   test("getServerRequiredCharismaLevel", () => {
     const ns = getNsOnDarkWeb();
-    expect(() => ns.dnet.getServerRequiredCharismaLevel(SpecialServers.Home)).toThrow("home is not a darknet server");
+    expect(() => ns.dnet.getServerRequiredCharismaLevel(SpecialServers.Home)).toThrow("home 不是一个暗网服务器。");
   });
 });
 
@@ -705,7 +705,7 @@ describe("expectRunningOnDarknetServer", () => {
     const logger = jest.fn();
     const ctx = getMockedNetscriptContext(logger);
     ctx.workerScript.scriptRef.server = SpecialServers.Home;
-    expect(() => expectRunningOnDarknetServer(ctx)).toThrow("This API can only be used on a darknet server");
+    expect(() => expectRunningOnDarknetServer(ctx)).toThrow("该 API 只能在暗网服务器上使用");
   });
   test("does not throw when called on darknet server", () => {
     const logger = jest.fn();
@@ -786,7 +786,7 @@ describe("darkweb", () => {
   test("induceServerMigration", () => {
     const ns = getNsOnDarkWeb();
     expect(() => ns.dnet.induceServerMigration(SpecialServers.DarkWeb)).toThrow(
-      "darkweb is not a valid target: it is a stationary server.",
+      "darkweb 不是有效目标：它是一台固定服务器。",
     );
   });
   test("isDarknetServer", () => {
@@ -833,13 +833,13 @@ describe("darkweb", () => {
     const ns = getNsOnDarkWeb();
     const details = (await ns.dnet.labreport()) as Result;
     // darkweb is not connected to lab, so scripts on it cannot navigate the lab
-    expect(details.message).toEqual("You feel disconnected...");
+    expect(details.message).toEqual("你感到断连...");
   });
   test("labradar", async () => {
     const ns = getNsOnDarkWeb();
     const details: Result = (await ns.dnet.labradar()) as Result;
     // darkweb is not connected to lab, so scripts on it cannot navigate the lab
-    expect(details.message).toEqual("You feel disconnected...");
+    expect(details.message).toEqual("你感到断连...");
   });
 });
 
@@ -1271,7 +1271,7 @@ describe("lab location methods", () => {
     await ns.dnet.authenticate(labName, directionToMove);
     const logs = getMostRecentAuthLog(labName);
     assertNonNullish(logs);
-    expect(logs.message).toContain("You have moved to");
+    expect(logs.message).toContain("你已移动到");
     const newDetails = (await ns.dnet.labreport()) as LocationStatus;
     expect(isLocationStatus(newDetails)).toBe(true);
     expect(newDetails.coords).toEqual(directionToMove === "east" ? [3, 1] : [1, 3]);
@@ -1316,7 +1316,7 @@ test.each([
   // serverLogs contain 3 entries: the success response and two noise logs. The heartbleed call returns the success
   // response.
   expect(result.logs.length).toBe(1);
-  expect(result.logs[0]).toBe(`{"code":200,"message":"Success","passwordAttempted":""}`);
+  expect(result.logs[0]).toBe(`{"code":200,"message":"成功","passwordAttempted":""}`);
   // This is similar to the "do not assign a new array to serverState.serverLogs" test in
   // test/jest/Darknet/Darknet.test.ts, but for the heartbleed API.
   expect(serverState.serverLogs).toBe(serverLogs);
