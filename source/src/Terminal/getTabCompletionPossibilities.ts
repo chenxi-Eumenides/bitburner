@@ -3,7 +3,7 @@ import { DarkWebItems } from "../DarkWeb/DarkWebItems";
 import { Player } from "@player";
 import { GetAllServers } from "../Server/AllServers";
 import { parseCommand, parseCommands } from "./Parser";
-import { HelpTexts } from "./HelpText";
+import { visibleHelpTopics } from "./HelpText";
 import { compile } from "../NetscriptJSEvaluator";
 import { Flags } from "../NetscriptFunctions/Flags";
 import type { AutocompleteData } from "@nsdefs";
@@ -217,7 +217,7 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
 
     case "help":
       if (onFirstCommandArg) {
-        addGeneric({ iterable: Object.keys(HelpTexts), usePathing: false });
+        addGeneric({ iterable: visibleHelpTopics(), usePathing: false });
       }
       return possibilities;
 

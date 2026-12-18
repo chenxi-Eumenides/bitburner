@@ -1,3 +1,6 @@
+import { CompletedProgramName } from "@enums";
+import { Programs } from "../Programs/Programs";
+
 export const mkdirHelpText =
   `Bitburner 使用“扁平”文件系统，目录实际上并不存在，它们只是文件路径的一部分。\n\n` +
   "与真实世界的 CLI 命令不同，你不需要先创建目录再操作该路径下的文件。\n" +
@@ -7,62 +10,177 @@ export const mkdirHelpText =
   "例如，ls 会按路径对文件分组，避免输出过于杂乱。\n\n" +
   "mkdir 命令仅用于显示此帮助信息，不会执行任何操作。";
 
-export const TerminalHelpText: string[] = [
-  "输入 'help name' 可查看某条命令的更多信息 ",
-  " ",
-  '    alias [-g] [name="value"]        创建或显示终端别名',
-  "    analyze                          获取当前机器的信息 ",
-  "    backdoor                         在当前机器上安装后门 ",
-  "    buy [-l/-a/program]              通过暗网购买程序",
-  "    cat [file]                       显示文件内容",
-  "    cd [dir]                         切换到新目录",
-  "    changelog                        显示更新日志",
-  "    check [script] [args...]         将脚本的日志打印到终端",
-  "    clear                            清除终端上的所有文本 ",
-  "    cls                              同 'clear' 命令 ",
-  "    connect [hostname]               连接到远程服务器",
-  "    cp [src] [dest]                  复制文件",
-  "    download [script/text file]      将脚本或文本文件下载到你的电脑",
-  "    upload [dir]                     从你的电脑上传脚本或文本文件",
-  "    expr [math expression]           计算数学表达式的值",
-  "    free                             查看机器的内存（RAM）使用情况",
-  "    grep [opts]... pattern [file]... 在每个 FILE 中搜索 PATTERN（字符串/正则表达式）并将结果打印到终端",
-  "         [-O] [target file]",
-  "    grow                             伪造服务器银行账户中的资金，增加可用金额。",
-  "    hack                             入侵当前机器",
-  "    help [command]                   显示本帮助文本，或某条命令的帮助信息",
-  "    history [-c]                     显示终端历史记录",
-  "    home                             连接到家用电脑",
-  "    hostname                         显示机器的主机名",
-  "    ipaddr                           显示机器的 IP 地址",
-  "    kill [script/pid] [args...]      停止当前服务器上指定的脚本 ",
-  "    killall                          停止当前机器上所有运行中的脚本",
-  "    ls [dir] [-l] [-h] [-g pattern]  显示机器上的所有文件",
-  "    lscpu                            显示机器的 CPU 核心数",
-  "    mem [script] [-t n]              显示运行脚本所需的 RAM 大小",
-  "    mkdir                            什么都不做。阅读其帮助文本以了解更多信息。",
-  "    mv [src] [dest]                  移动/重命名文本或脚本文件",
-  "    nano [files...]                  文本编辑器 - 打开并编辑一个或多个脚本或文本文件",
-  "    ps                               显示当前正在运行的所有脚本",
-  "    rm [OPTIONS]... [FILE]...        从服务器上删除文件",
-  "    run [script] [-t n] [--tail]     运行程序、脚本或编程合约",
-  "        [--ram-override n]",
-  "        [--temporary] [args...]",
-  "    scan                             打印所有可直接连接的网络连接",
-  "    scan-analyze [d] [-a]            打印距离最多 d 个节点的所有服务器的信息",
-  "    scp [files...] [server]          将脚本、文本文件或 .lit 文件复制到目标服务器",
-  "    sudov                            显示你对这台电脑是否拥有 root 权限",
-  "    tail [script/pid] [args...]      显示指定脚本的动态日志",
-  "    top                              显示所有运行中的脚本及其 RAM 占用",
-  "    unalias [alias name]             删除指定的别名",
-  "    vim [files...]                   文本编辑器 - 以 vim 模式打开并编辑一个或多个脚本或文本文件",
-  "    weaken                           降低当前机器的安全等级",
-  "    wget [url] [target file]         从网络服务器获取代码/文本",
-  " ",
+/** `help` 概览中的一条命令。新增终端命令时要在下面的分组里登记，测试会检查是否有遗漏。 */
+interface HelpEntry {
+  /** 命令名。多个名字表示同一条命令的别名，例如 clear 与 cls。 */
+  names: readonly [string, ...string[]];
+  /** 参数概要，不含命令名 */
+  args?: string;
+  /** 一句话说明 */
+  desc: string;
+}
+
+interface HelpGroup {
+  title: string;
+  entries: readonly HelpEntry[];
+  /** 只列出命令名、不写说明的命令 */
+  namesOnly?: readonly string[];
+}
+
+const helpGroups: readonly HelpGroup[] = [
+  {
+    title: "入侵",
+    entries: [
+      { names: ["analyze"], desc: "获取当前机器的信息" },
+      { names: ["backdoor"], desc: "在当前机器上安装后门" },
+      { names: ["buy"], args: "[-l/-a/program]", desc: "通过暗网购买程序" },
+      { names: ["grow"], desc: "增加服务器的可用资金" },
+      { names: ["hack"], desc: "入侵当前机器" },
+      { names: ["sudov"], desc: "是否拥有 root 权限" },
+      { names: ["weaken"], desc: "降低当前机器的安全等级" },
+    ],
+  },
+  {
+    // 可以在“创建程序”页面编写的程序，按解锁所需的黑客等级排序。测试会核对程序定义，检查是否有遗漏
+    title: "程序",
+    entries: [
+      { names: [CompletedProgramName.nuke], desc: "端口开够后获取 root 权限" },
+      { names: [CompletedProgramName.autoLink], desc: "scan-analyze 可点击连接" },
+      { names: [CompletedProgramName.bruteSsh], desc: "打开当前机器的 SSH 端口" },
+      { names: [CompletedProgramName.deepScan1], desc: "scan-analyze 深度最高 5" },
+      { names: [CompletedProgramName.serverProfiler], args: "[hostname]", desc: "显示服务器的入侵信息" },
+      { names: [CompletedProgramName.ftpCrack], desc: "打开当前机器的 FTP 端口" },
+      { names: [CompletedProgramName.relaySmtp], desc: "打开当前机器的 SMTP 端口" },
+      { names: [CompletedProgramName.deepScan2], desc: "scan-analyze 深度最高 10" },
+      { names: [CompletedProgramName.httpWorm], desc: "打开当前机器的 HTTP 端口" },
+      { names: [CompletedProgramName.sqlInject], desc: "打开当前机器的 SQL 端口" },
+      { names: [CompletedProgramName.formulas], desc: "解锁 formulas API" },
+      { names: [CompletedProgramName.bitFlume], args: "[-q]", desc: "传送回 BitNode 枢纽" },
+    ],
+  },
+  {
+    title: "服务器",
+    entries: [
+      { names: ["connect"], args: "[hostname]", desc: "连接到远程服务器" },
+      { names: ["free"], desc: "查看内存使用情况" },
+      { names: ["lscpu"], desc: "显示 CPU 核心数" },
+      { names: ["scan"], desc: "列出可直接连接的服务器" },
+      { names: ["scan-analyze"], args: "[d] [-a]", desc: "查看附近服务器的信息" },
+    ],
+  },
+  {
+    title: "文件",
+    entries: [
+      { names: ["cat"], args: "[file]", desc: "显示文件内容" },
+      { names: ["cd"], args: "[dir]", desc: "切换到新目录" },
+      { names: ["cp"], args: "[src] [dest]", desc: "复制文件" },
+      { names: ["download"], args: "[script/text file]", desc: "下载文件到你的电脑" },
+      { names: ["grep"], args: "[opts] pattern [file]", desc: "在文件中搜索内容" },
+      { names: ["ls"], args: "[dir] [-l] [-h] [-g pattern]", desc: "显示机器上的所有文件" },
+      { names: ["mv"], args: "[src] [dest]", desc: "移动或重命名文件" },
+      { names: ["nano", "vim"], args: "[files...]", desc: "打开脚本/文本编辑器" },
+      { names: ["rm"], args: "[OPTIONS]... [FILE]...", desc: "从服务器上删除文件" },
+      { names: ["scp"], args: "[files...] [server]", desc: "复制文件到目标服务器" },
+      { names: ["upload"], args: "[dir]", desc: "从你的电脑上传文件夹" },
+      { names: ["wget"], args: "[url] [target file]", desc: "从网址下载文件" },
+    ],
+  },
+  {
+    title: "脚本",
+    entries: [
+      { names: ["check"], args: "[script] [args...]", desc: "将脚本的日志打印到终端" },
+      { names: ["kill"], args: "[script/pid] [args...]", desc: "停止指定脚本" },
+      { names: ["killall"], desc: "停止所有运行中的脚本" },
+      { names: ["mem"], args: "[script] [-t n]", desc: "显示脚本所需的 RAM" },
+      { names: ["ps"], desc: "列出运行中的脚本" },
+      { names: ["run"], args: "[script] [-t n] [--tail] [args...]", desc: "运行程序、脚本或编程合约" },
+      { names: ["tail"], args: "[script/pid] [args...]", desc: "显示指定脚本的动态日志" },
+      { names: ["top"], desc: "显示脚本线程和 RAM 占用" },
+    ],
+  },
+  {
+    title: "终端",
+    entries: [
+      { names: ["alias"], args: '[-g] [name="value"]', desc: "创建或显示终端别名" },
+      { names: ["clear", "cls"], desc: "清除终端上的所有文本" },
+      { names: ["help"], args: "[command]", desc: "显示帮助信息" },
+      { names: ["history"], args: "[-c]", desc: "显示终端历史记录" },
+      { names: ["unalias"], args: "[alias name]", desc: "删除指定的别名" },
+    ],
+  },
+  { title: "其他", entries: [], namesOnly: ["expr", "home", "hostname", "ipaddr"] },
 ];
 
-const TemplatedHelpTexts: Record<string, (command: string) => string[]> = {
-  scriptEditor: (command) => {
+const HELP_INDENT = "    ";
+/** 用法列与说明列之间的间隔 */
+const HELP_COLUMN_GAP = 2;
+const NAMES_ONLY_HINT = "用 help <命令名> 查看说明";
+
+/**
+ * 满足条件才对玩家公开的名称（键为小写）。条件未满足时，help 概览、help <名称> 和 Tab 补全
+ * 都不显示它。条件直接取自程序定义，与“创建程序”页面的显示规则保持一致。
+ */
+const gatedHelpNames: Readonly<Record<string, () => boolean>> = {
+  // b1t_flum3.exe 会提前透露 BitNode 的存在，玩家知晓 BitNode 后才出现
+  [CompletedProgramName.bitFlume.toLowerCase()]: () => Programs[CompletedProgramName.bitFlume].create?.req() ?? false,
+};
+
+/** 该名称的帮助当前是否对玩家公开。名称不区分大小写 */
+function isHelpVisible(name: string): boolean {
+  const requirement = gatedHelpNames[name.toLowerCase()];
+  return requirement === undefined || requirement();
+}
+
+function usageOf(entry: HelpEntry): string {
+  const names = entry.names.join("/");
+  return entry.args ? `${names} ${entry.args}` : names;
+}
+
+/** 概览中登记的全部命令名，含别名和暂未公开的名称 */
+export function helpOverviewCommands(): string[] {
+  return helpGroups.flatMap((group) => [...group.entries.flatMap((entry) => entry.names), ...(group.namesOnly ?? [])]);
+}
+
+/** 说明列按最长的用法对齐，保证每行的说明从同一列开始 */
+function renderHelpOverview(): string[] {
+  const usages = helpGroups.flatMap((group) => group.entries.map(usageOf));
+  const column = Math.max(...usages.map((usage) => usage.length)) + HELP_COLUMN_GAP;
+  const lines = ["输入 'help name' 可查看某条命令或程序的更多信息", " "];
+  for (const group of helpGroups) {
+    lines.push(`【${group.title}】`);
+    for (const entry of group.entries) {
+      // 别名共用一行说明，只要有一个名字公开就显示整行
+      if (!entry.names.some(isHelpVisible)) continue;
+      lines.push(HELP_INDENT + usageOf(entry).padEnd(column) + entry.desc);
+    }
+    if (group.namesOnly) {
+      lines.push(HELP_INDENT + group.namesOnly.join("  ").padEnd(column) + NAMES_ONLY_HINT);
+    }
+  }
+  lines.push(" ");
+  return lines;
+}
+
+/** `help` 不带参数时打印的概览 */
+export function getHelpOverview(): string[] {
+  return renderHelpOverview();
+}
+
+/** 按名称查找当前公开的帮助主题。名称不区分大小写，与运行程序时的写法一致 */
+export function findHelpTopic(name: string): string[] | undefined {
+  const key = Object.keys(HelpTexts).find((key) => key.toLowerCase() === name.toLowerCase());
+  if (key === undefined || !isHelpVisible(key)) return undefined;
+  return HelpTexts[key];
+}
+
+/** 当前公开的全部帮助主题名，供 Tab 补全使用 */
+export function visibleHelpTopics(): string[] {
+  return Object.keys(HelpTexts).filter(isHelpVisible);
+}
+
+/** 由模板生成的帮助主题，供写法相同的命令和程序共用 */
+const TemplatedHelpTexts = {
+  scriptEditor: (command: string) => {
     return [
       `用法：${command} [file names...] | [glob]`,
       ` `,
@@ -83,6 +201,18 @@ const TemplatedHelpTexts: Record<string, (command: string) => string[]> = {
       ` `,
     ];
   },
+  portOpener: (program: CompletedProgramName, port: string) => [
+    `用法：${program}`,
+    " ",
+    `打开当前服务器的 ${port} 端口。端口开启程序不需要参数，只对当前连接的服务器生效。`,
+    " ",
+  ],
+  passiveProgram: (program: CompletedProgramName, effect: string) => [
+    `用法：${program}`,
+    " ",
+    `${effect}它无需运行，拥有后自动生效；运行它不会有任何效果。`,
+    " ",
+  ],
 };
 
 export const HelpTexts: Record<string, string[]> = {
@@ -175,7 +305,6 @@ export const HelpTexts: Record<string, string[]> = {
     "    cd ../",
     " ",
   ],
-  changelog: ["用法：changelog", " ", "显示更新日志。", " "],
   check: [
     "用法：check [script name] [args...]",
     " ",
@@ -312,36 +441,22 @@ export const HelpTexts: Record<string, string[]> = {
     "更多信息请前往 文档 > 资源 > NS API 文档 > Grow。",
     " ",
   ],
-  hack: [
-    "用法：hack",
-    " ",
-    "更多信息请前往 文档 > 资源 > NS API 文档 > Hack。",
-    " ",
-  ],
+  hack: ["用法：hack", " ", "更多信息请前往 文档 > 资源 > NS API 文档 > Hack。", " "],
   help: [
     "用法：help [command]",
     " ",
-    "显示终端帮助信息。不带参数时，'help' 会打印所有有效终端命令的列表及其功能的简要 ",
-    "说明。你也可以将终端命令名作为参数传给 'help'，以打印有关该终端命令 ",
-    "更详细的信息。示例： ",
+    "显示终端帮助信息。不带参数时，'help' 会按用途分组打印终端命令和程序及其功能的 ",
+    "简要说明。你也可以将命令名或程序名作为参数传给 'help'，以打印更详细的信息。示例：",
     " ",
     "    help alias",
     " ",
     "    help scan-analyze",
     " ",
-  ],
-  history: [
-    "用法：history [-c]",
-    " ",
-    "不带参数时，显示终端命令历史。要清除历史，请传入 '-c' 参数。",
+    "    help NUKE.exe",
     " ",
   ],
-  home: [
-    "用法：home",
-    " ",
-    "连接到你的家用电脑。无论你当前连接的是哪个服务器都可以使用。",
-    " ",
-  ],
+  history: ["用法：history [-c]", " ", "不带参数时，显示终端命令历史。要清除历史，请传入 '-c' 参数。", " "],
+  home: ["用法：home", " ", "连接到你的家用电脑。无论你当前连接的是哪个服务器都可以使用。", " "],
   hostname: ["用法：hostname", " ", "打印当前服务器的主机名", " "],
   ipaddr: ["用法：ipaddr", " ", "打印当前服务器的 IP 地址", " "],
   kill: [
@@ -410,7 +525,6 @@ export const HelpTexts: Record<string, string[]> = {
     "会打印 50 线程运行 'foo.js' 所需的 RAM 大小。",
     " ",
   ],
-  mkdir: [mkdirHelpText],
   mv: [
     "用法：mv [src] [dest]",
     " ",
@@ -535,13 +649,7 @@ export const HelpTexts: Record<string, string[]> = {
     "    tail foo.js 10 50000",
     " ",
   ],
-  top: [
-    "用法：top",
-    " ",
-    "打印当前服务器上所有运行中的脚本列表，以及它们的线程数和总共占用的 ",
-    "RAM 大小。",
-    " ",
-  ],
+  top: ["用法：top", " ", "打印当前服务器上所有运行中的脚本列表，以及它们的线程数和总共占用的 ", "RAM 大小。", " "],
   unalias: [
     "用法：unalias [alias name]",
     "用法：unalias -all",
@@ -579,6 +687,53 @@ export const HelpTexts: Record<string, string[]> = {
     "注意，许多网站不允许跨源资源共享（CORS），因此无法从这些网站下载数据。示例：",
     " ",
     "    wget https://raw.githubusercontent.com/bitburner-official/bitburner-src/master/README.md game_readme.txt",
+    " ",
+  ],
+
+  // 程序不是终端命令，而是像文件一样直接运行的可执行文件（等同 run），所以单独列在最后
+  [CompletedProgramName.nuke]: [
+    "用法：NUKE.exe",
+    " ",
+    "当前服务器打开的端口数达到要求后，获取它的 root 权限。拿到 root 权限后才能 ",
+    "在服务器上运行脚本。可先用 BruteSSH.exe 等程序打开端口，再用 'analyze' 或 ",
+    "'scan-analyze' 查看所需的端口数。",
+    " ",
+  ],
+  [CompletedProgramName.bruteSsh]: TemplatedHelpTexts.portOpener(CompletedProgramName.bruteSsh, "SSH (22)"),
+  [CompletedProgramName.ftpCrack]: TemplatedHelpTexts.portOpener(CompletedProgramName.ftpCrack, "FTP (21)"),
+  [CompletedProgramName.relaySmtp]: TemplatedHelpTexts.portOpener(CompletedProgramName.relaySmtp, "SMTP (25)"),
+  [CompletedProgramName.httpWorm]: TemplatedHelpTexts.portOpener(CompletedProgramName.httpWorm, "HTTP (80)"),
+  [CompletedProgramName.sqlInject]: TemplatedHelpTexts.portOpener(CompletedProgramName.sqlInject, "SQL (1433)"),
+  [CompletedProgramName.deepScan1]: TemplatedHelpTexts.passiveProgram(
+    CompletedProgramName.deepScan1,
+    "让 'scan-analyze' 可用的最大深度从 3 提高到 5。",
+  ),
+  [CompletedProgramName.deepScan2]: TemplatedHelpTexts.passiveProgram(
+    CompletedProgramName.deepScan2,
+    "让 'scan-analyze' 可用的最大深度从 3 提高到 10。",
+  ),
+  [CompletedProgramName.serverProfiler]: [
+    "用法：ServerProfiler.exe [hostname]",
+    " ",
+    "显示指定服务器的安全等级、增长率，以及在它上面执行 Netscript 的 hack()、grow()、 ",
+    "weaken() 所需的时间。必须传入一个服务器的主机名或 IP 作为参数。示例：",
+    " ",
+    "    ServerProfiler.exe n00dles",
+    " ",
+  ],
+  [CompletedProgramName.autoLink]: TemplatedHelpTexts.passiveProgram(
+    CompletedProgramName.autoLink,
+    "让 'scan-analyze' 打印的每个服务器主机名变成可点击的链接，点击即可连接到该服务器。",
+  ),
+  [CompletedProgramName.formulas]: TemplatedHelpTexts.passiveProgram(
+    CompletedProgramName.formulas,
+    "解锁 Netscript 的 formulas API，让脚本可以预估 hack、grow、weaken 等操作的结果。",
+  ),
+  [CompletedProgramName.bitFlume]: [
+    "用法：b1t_flum3.exe [-q]",
+    " ",
+    "前往 BitNode 枢纽，重置当前 BitNode 并选择一个新的。这会失去当前 BitNode 中的 ",
+    "所有进度。传入 '-q' 会跳过确认对话框。",
     " ",
   ],
 };

@@ -1,5 +1,5 @@
 import { Terminal } from "../../Terminal";
-import { TerminalHelpText, HelpTexts } from "../HelpText";
+import { findHelpTopic, getHelpOverview } from "../HelpText";
 
 export function help(args: (string | number | boolean)[]): undefined {
   if (args.length !== 0 && args.length !== 1) {
@@ -7,10 +7,10 @@ export function help(args: (string | number | boolean)[]): undefined {
     return;
   }
   if (args.length === 0) {
-    TerminalHelpText.forEach((line) => Terminal.print(line));
+    getHelpOverview().forEach((line) => Terminal.print(line));
   } else {
     const cmd = args[0] + "";
-    const txt = HelpTexts[cmd];
+    const txt = findHelpTopic(cmd);
     if (txt == null) {
       Terminal.error("没有匹配 '" + cmd + "' 的帮助主题");
       return;
