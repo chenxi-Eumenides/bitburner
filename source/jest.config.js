@@ -22,4 +22,6 @@ module.exports = {
     "@swc/wasm-web": "@swc/core",
   },
   restoreMocks: true,
+  // 每个 worker 是独立进程，约 500MB。多个会话同时跑测试时曾耗尽内存，故限制并发。
+  maxWorkers: 4,
 };
