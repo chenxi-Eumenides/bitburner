@@ -7,16 +7,20 @@
  * - entry is src/headless/index.ts (installs browser shims, boots the engine)
  * - src/db.ts is aliased to src/headless/db.ts (filesystem save, atomic write)
  * - @swc/wasm-web is aliased to @swc/core (native transformSync, no wasm init)
- * - output goes to server-build/ (client dist/ is untouched)
+ * - output goes to <repo>/build/server/server.js (client build is untouched)
  *
  * Usage: from source/ run
  *   node node_modules/webpack/bin/webpack.js --config webpack.server.config.js
- * or use tools/build-server.sh at the project root.
+ * or use source/tools/build-server.sh at the project root.
  */
 const path = require("path");
 const webpack = require("webpack");
 
 const isDevelopment = process.env.NODE_ENV === "development";
+const outputDir = path.resolve(__dirname, "..", "build", "server");
+// The bundle lives outside source/, so a bare "@swc/core" require would not
+// find source/node_modules. Point the external at that package relatively.
+const swcCoreExternal = `commonjs ${path.relative(outputDir, require.resolve("@swc/core"))}`;
 
 let commitHash = "DEV";
 try {
@@ -31,7 +35,7 @@ module.exports = {
   target: "node",
   entry: "./src/headless/index.ts",
   output: {
-    path: path.resolve(__dirname, "server-build"),
+    path: outputDir,
     filename: "server.js",
     library: { type: "commonjs2" },
     globalObject: "globalThis",
@@ -52,7 +56,7 @@ module.exports = {
         },
       },
       // Theme screenshots/fonts/etc. are only data on the server: inline them
-      // so server-build/ contains just the bundle (client dist/ untouched).
+      // so build/server/ contains just the bundle (client dist/ untouched).
       { test: /\.(ttf|woff2|png|jpe?g|gif|jp2|webp|svg|mp3)$/, type: "asset/inline" },
       // Documentation markdown is imported with a ?raw query (client parity).
       { resourceQuery: /raw/, type: "asset/source" },
@@ -81,7 +85,7 @@ module.exports = {
   performance: { hints: false },
   // Native SWC: serve "@swc/wasm-web" imports from the native @swc/core
   // package at runtime (transformSync works in Node without initSwc()).
-  externals: { "@swc/wasm-web": "commonjs @swc/core" },
+  externals: { "@swc/wasm-web": swcCoreExternal },
   plugins: [
     new webpack.DefinePlugin({
       "process.env.NODE_ENV": isDevelopment ? '"development"' : '"production"',

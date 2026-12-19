@@ -2,14 +2,14 @@
 /**
  * Phase-1 engine host child process (PROTOCOL.md sections 1 and 3).
  *
- * Forked by the gateway (server/index.mjs) with Node IPC. Loads the headless
- * bundle (source/server-build/server.js) in library mode and bridges the
+ * Forked by the gateway (source/server/index.mjs) with Node IPC. Loads the headless
+ * bundle (build/server/server.js) in library mode and bridges the
  * engine to the gateway:
  *
  *   gateway -> engine:  { kind: "request", id, method, params }
  *   engine -> gateway:  { kind: "ready" | "response" | "sync", ... }
  *
- * Data directory comes from BITBURNER_DATA_DIR (default: <project>/data/runtime).
+ * Data directory comes from BITBURNER_DATA_DIR (default: <project>/runtime).
  * The session id is regenerated on every start; clients must reset their
  * mirror when it changes.
  */
@@ -19,12 +19,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const bundlePath = path.resolve(here, "../source/server-build/server.js");
+const bundlePath = path.resolve(here, "../../build/server/server.js");
 
 // Must be set before the bundle is required (library mode skips the CLI main).
 process.env.BITBURNER_HEADLESS_LIBRARY = "1";
 if (!process.env.BITBURNER_DATA_DIR) {
-  process.env.BITBURNER_DATA_DIR = path.resolve(here, "../data/runtime");
+  process.env.BITBURNER_DATA_DIR = path.resolve(here, "../../runtime");
 }
 
 const require = createRequire(import.meta.url);

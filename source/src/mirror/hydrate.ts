@@ -16,6 +16,8 @@ import { sanitizeHtml } from "./sanitizeHtml";
 import React from "react";
 
 import { loadPlayer, setPlayer } from "../Player";
+import { initBitNodeMultipliers } from "../BitNode/BitNode";
+import { initSourceFiles } from "../SourceFile/SourceFiles";
 import { GetAllServers, GetServer, loadAllServers } from "../Server/AllServers";
 import { allContentFiles, type ContentFilePath } from "../Paths/ContentFile";
 import { EditorEvents } from "../ScriptEditor/EditorData";
@@ -47,6 +49,20 @@ import { commitHash } from "../utils/helpers/commitHash";
 
 import type { Directory } from "../Paths/Directory";
 
+let clientEngineStaticsInitialized = false;
+
+/**
+ * Initialize module-level statics that Engine.load() normally populates in the
+ * original in-process game. The mirror client never runs Engine.load(), so
+ * BitNodes/SourceFiles would otherwise stay empty and UI code reading them
+ * (e.g. CharacterStats' CurrentBitNode) would crash.
+ */
+function ensureClientEngineStatics(): void {
+  if (clientEngineStaticsInitialized) return;
+  clientEngineStaticsInitialized = true;
+  initSourceFiles();
+}
+
 /**
  * Apply a full snapshot to the local mirror. Any previous state is overwritten;
  * a new engine session therefore resets the mirror without extra work, because
@@ -54,6 +70,7 @@ import type { Directory } from "../Paths/Directory";
  */
 export function hydrateFromSnapshot(snapshot: ViewSnapshot): void {
   const modules = snapshot.modules ?? ({} as ViewSnapshot["modules"]);
+  ensureClientEngineStatics();
   // Capture content files before replacing the server state so editor tabs can
   // detect direct server-side file mutations that bypass fileChanged events
   // (e.g. terminal `cp`/`mv`/`rm` run through Terminal.executeCommands).
@@ -62,6 +79,9 @@ export function hydrateFromSnapshot(snapshot: ViewSnapshot): void {
   beginMirrorHydration();
   try {
     setPlayer(loadPlayer(JSON.stringify(modules.player ?? {})));
+    // Engine.load() does this after loading the save; patches can change
+    // bitNodeN/source files, so recompute it on every hydration.
+    initBitNodeMultipliers();
     loadAllServers(JSON.stringify(modules.servers ?? {}));
 
     loadCompanies(JSON.stringify(modules.companies ?? {}));

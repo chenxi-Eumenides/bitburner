@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const source = join(root, "source");
 const webClient = process.env.BITBURNER_WEB_CLIENT_DIR
   ? resolve(process.env.BITBURNER_WEB_CLIENT_DIR)
-  : join(root, "web-client");
+  : join(root, "build", "web-client");
 
 const failures = [];
 const checks = [];
@@ -35,14 +35,14 @@ function stripComments(code) {
 // 1. Build artifacts exist
 const indexPath = join(webClient, "index.html");
 const indexHtml = readIfExists(indexPath);
-check("web-client/index.html exists", indexHtml !== null);
+check("build/web-client/index.html exists", indexHtml !== null);
 const distDir = join(webClient, "dist");
-check("web-client/dist exists", existsSync(distDir) && statSync(distDir).isDirectory());
+check("build/web-client/dist exists", existsSync(distDir) && statSync(distDir).isDirectory());
 if (existsSync(distDir)) {
   const bundles = readdirSync(distDir).filter((f) => f.endsWith(".bundle.js"));
   check("dist contains bundle files", bundles.length > 0, bundles.join(", "));
 }
-check("web-client/favicon.ico exists", existsSync(join(webClient, "favicon.ico")));
+check("build/web-client/favicon.ico exists", existsSync(join(webClient, "favicon.ico")));
 
 // 2. index.html: native localization (no dynamic userscript injection) + lang + bundle reference
 if (indexHtml) {
@@ -56,9 +56,8 @@ if (indexHtml) {
   );
 }
 
-// 3. Native Chinese source: page labels mapped in-sidebar; legacy zh asset retained on disk
+// 3. Native Chinese source: page labels mapped in-sidebar
 check("sidebar page labels are mapped to Chinese", existsSync(join(source, "src", "Sidebar", "ui", "PageLabels.ts")));
-check("legacy zh/ asset is kept on disk", existsSync(join(root, "zh", "bitburner-zh-cn.user.js")));
 
 // 4. Client sources do not boot the engine or IndexedDB
 const loadingScreen = readIfExists(join(source, "src", "ui", "LoadingScreen.tsx")) ?? "";
@@ -132,10 +131,9 @@ const gateway = process.env.BITBURNER_GATEWAY ?? "http://127.0.0.1:8000";
 try {
   const page = await fetch(`${gateway}/`);
   const body = await page.text();
-  const zh = await fetch(`${gateway}/zh/bitburner-zh-cn.user.js`);
-  console.log(`\nGateway ${gateway}: GET / -> ${page.status}, GET /zh/... -> ${zh.status}`);
-  if (page.ok && !body.includes("bitburner-zh-cn.user.js") && zh.ok) {
-    console.log("Gateway static serving: PASS (native UI; legacy /zh asset still served)");
+  console.log(`\nGateway ${gateway}: GET / -> ${page.status}`);
+  if (page.ok && !body.includes("bitburner-zh-cn.user.js")) {
+    console.log("Gateway static serving: PASS (native UI)");
   } else {
     console.log("Gateway static serving: INCOMPLETE (gateway may not be running yet)");
   }

@@ -3,21 +3,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(here, "..", "..");
+const ROOT = path.resolve(here, "..", "..", "..");
 
 /** Default values written to config.json on first run. */
 export const DEFAULT_CONFIG = {
   port: 8000,
   host: "0.0.0.0",
-  dataDir: "data/runtime",
+  dataDir: "runtime",
   remoteApiPort: 0,
-  legacySavePath: "data/legacy-import/bitburner-save-v3.0.2.json.gz",
+  legacySavePath: "runtime/legacy-import/bitburner-save-v3.0.2.json.gz",
   noLegacyImport: false,
   bodyLimitBytes: 50 * 1024 * 1024,
   fileServer: {
     enabled: false,
     token: "",
-    workspaceDir: "data/workspace",
+    workspaceDir: "runtime/workspace",
   },
 };
 
@@ -114,10 +114,10 @@ export function loadConfig(env = process.env) {
   const remoteApiPort = parseIntStrict(env.REMOTE_API_PORT, "REMOTE_API_PORT", fileRemoteApiPort);
   if (remoteApiPort < 0 || remoteApiPort > 65535) throw new Error("remoteApiPort must be between 0 and 65535");
   const engineHostPath = path.resolve(
-    env.BITBURNER_ENGINE_HOST?.trim() || path.join(root, "server", "engine-host.mjs"),
+    env.BITBURNER_ENGINE_HOST?.trim() || path.join(root, "source", "server", "engine-host.mjs"),
   );
   const webClientDir = path.resolve(
-    env.BITBURNER_WEB_CLIENT_DIR?.trim() || path.join(root, "web-client"),
+    env.BITBURNER_WEB_CLIENT_DIR?.trim() || path.join(root, "build", "web-client"),
   );
   const zhDir = path.resolve(env.BITBURNER_ZH_DIR?.trim() || path.join(root, "zh"));
   const legacySavePath = path.resolve(

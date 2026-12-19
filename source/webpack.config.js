@@ -13,6 +13,9 @@ module.exports = (env, argv) => {
   const isDevelopment = argv.mode === "development";
   const enableReactRefresh = (env || {}).enableReactRefresh === true;
   const outputDirectory = "dist";
+  // Optional override for the whole client output dir (index.html + dist/).
+  const clientOut = process.env.BITBURNER_WEB_CLIENT_OUT ? path.resolve(process.env.BITBURNER_WEB_CLIENT_OUT) : null;
+  const outputPath = clientOut ? path.join(clientOut, "dist") : path.resolve(__dirname, outputDirectory);
   const entry = "./src/index.tsx";
 
   /** @type {webpack.StatsOptions} */
@@ -35,7 +38,7 @@ module.exports = (env, argv) => {
       stats: statsConfig,
     },
     static: {
-      directory: path.join(__dirname, "dist"),
+      directory: outputPath,
       publicPath: "/dist",
     },
   };
@@ -143,7 +146,7 @@ module.exports = (env, argv) => {
     target: "web",
     entry: entry,
     output: {
-      path: path.resolve(__dirname, outputDirectory),
+      path: outputPath,
       filename: "[name].bundle.js",
       assetModuleFilename: "assets/[hash][ext][query]",
     },

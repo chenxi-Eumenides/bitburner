@@ -2,7 +2,7 @@
  * Phase-1 engine host (PROTOCOL.md sections 1 and 3).
  *
  * Wraps the headless engine with the IPC-facing API used by
- * server/engine-host.mjs:
+ * source/server/engine-host.mjs:
  *
  *   const host = createEngineHost({ session, send: (m) => process.send(m) });
  *   process.on("message", (m) => host.handleMessage(m));

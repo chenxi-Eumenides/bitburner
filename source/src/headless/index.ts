@@ -2,7 +2,7 @@
  * Phase-0 CLI entry for the headless Bitburner engine (DESIGN.md section 11).
  *
  * Build:  see webpack.server.config.js / tools/build-server.sh
- * Run:    node server-build/server.js [options]
+ * Run:    node build/server/server.js [options]
  *
  * Options:
  *   --data-dir <dir>        Save directory (default: ./server-data, or BITBURNER_DATA_DIR)
@@ -17,7 +17,7 @@
  *   --quiet                 Do not mirror ServerEvents to the console
  *
  * Library mode: set BITBURNER_HEADLESS_LIBRARY=1 to require this bundle and
- * use createHeadlessServer()/main programmatically (used by tools/verify-phase0.mjs).
+ * use createHeadlessServer()/main programmatically (used by tests).
  */
 
 import "./node-globals";

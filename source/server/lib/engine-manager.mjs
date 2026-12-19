@@ -1,5 +1,5 @@
 /**
- * EngineManager: forks server/engine-host.mjs (PROTOCOL.md sections 1/3),
+ * EngineManager: forks source/server/engine-host.mjs (PROTOCOL.md sections 1/3),
  * owns the request id → Promise map, tracks session/version/ready state,
  * streams engine logs, and restarts the engine with backoff when it dies.
  *

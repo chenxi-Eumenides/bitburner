@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
-# Manage the bitburner gateway/daemon (server/index.mjs).
+# Manage the bitburner gateway/daemon (source/server/index.mjs).
 #   tools/bitburner.sh start|stop|restart|status
 #
 # Runs the gateway in the background with nohup; logs go to <dataDir>/server.log
 # and the engine's own output to <dataDir>/engine.log. A pid file lives in the
-# data dir. `node server/index.mjs` still works for foreground runs.
+# data dir. `node source/server/index.mjs` still works for foreground runs.
 #
 # Defaults come from config.json; env overrides: PORT (8000), HOST (0.0.0.0), BITBURNER_DATA_DIR
-# (<root>/data/runtime), REMOTE_API_PORT (0 = disabled; /remote-api is on PORT),
+# (<root>/runtime), REMOTE_API_PORT (0 = disabled; /remote-api is on PORT),
 # BITBURNER_NO_LEGACY_IMPORT.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Read defaults from config.json (auto-generated if missing); env still wins.
-if [ -f "$ROOT/server/lib/config.mjs" ]; then
+if [ -f "$ROOT/source/server/lib/config.mjs" ]; then
   eval "$(cd "$ROOT" && node --input-type=module -e '
-    import { loadConfig } from "./server/lib/config.mjs";
+    import { loadConfig } from "./source/server/lib/config.mjs";
     const c = loadConfig(process.env);
     const q = JSON.stringify;
     console.log(`CFG_PORT=${q(c.port)}`);
@@ -26,7 +26,7 @@ if [ -f "$ROOT/server/lib/config.mjs" ]; then
 fi
 PORT="${PORT:-${CFG_PORT:-8000}}"
 HOST="${HOST:-0.0.0.0}"
-DATA_DIR="${BITBURNER_DATA_DIR:-${CFG_DATA_DIR:-$ROOT/data/runtime}}"
+DATA_DIR="${BITBURNER_DATA_DIR:-${CFG_DATA_DIR:-$ROOT/runtime}}"
 PID_FILE="$DATA_DIR/bitburner-gateway.pid"
 LOG_FILE="$DATA_DIR/server.log"
 
@@ -39,12 +39,12 @@ pid_alive() {
 }
 
 ensure_builds() {
-  if [ ! -f "$ROOT/source/server-build/server.js" ]; then
-    echo "[bitburner] engine bundle missing (source/server-build/server.js); building (no packages installed)..."
+  if [ ! -f "$ROOT/build/server/server.js" ]; then
+    echo "[bitburner] engine bundle missing (build/server/server.js); building (no packages installed)..."
     "$ROOT/tools/build-server.sh" || echo "[bitburner] WARNING: build failed; gateway will keep retrying and serve 503"
   fi
-  if [ ! -f "$ROOT/web-client/index.html" ]; then
-    echo "[bitburner] NOTE: web-client/ is not built yet; static pages will 503 until built (APIs unaffected)"
+  if [ ! -f "$ROOT/build/web-client/index.html" ]; then
+    echo "[bitburner] NOTE: build/web-client/ is not built yet; static pages will 503 until built (APIs unaffected)"
   fi
 }
 
@@ -64,7 +64,7 @@ start() {
   cd "$ROOT"
   # shellcheck disable=SC2086
   nohup env PORT="$PORT" HOST="$HOST" BITBURNER_DATA_DIR="$DATA_DIR" \
-    node server/index.mjs >> "$LOG_FILE" 2>&1 &
+    node source/server/index.mjs >> "$LOG_FILE" 2>&1 &
   echo $! > "$PID_FILE"
   sleep 1
   if pid_alive; then

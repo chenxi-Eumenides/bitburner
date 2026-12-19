@@ -109,7 +109,7 @@ async function waitFor(desc, fn, timeoutMs = 20000) {
 }
 
 const gwOut = [];
-const gw = spawn("node", [path.join(ROOT, "server", "index.mjs")], {
+const gw = spawn("node", [path.join(ROOT, "source", "server", "index.mjs")], {
   env: {
     ...process.env,
     PORT: String(PORT),

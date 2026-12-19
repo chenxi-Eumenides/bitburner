@@ -3,23 +3,20 @@
 
 # Generated build outputs (rebuild with tools/build-server.sh / tools/build-client.sh)
 # Note: source/dist contains upstream-tracked static assets (favicon/icons/manifest);
-# its generated bundles are ignored by source/.gitignore. The full client build
-# is written to web-client/ (ignored).
-/source/server-build/
-/source/index.html
-/web-client/
+# its generated bundles are ignored by source/.gitignore. All build artifacts
+# (server bundle + browser client) go to build/ (ignored).
+/build/
 
 # Local runtime state, generated config, workspace and logs (do not commit)
 /config.json
-/data/runtime/
-/data/workspace/
+/runtime/
 *.log
 *.pid
 *.tmp
 *.bak
 
-# Generated test logs (regenerate with verification scripts)
-/artifacts/test-results/
+# Generated verification artifacts (screenshots/SaveData exports)
+/artifacts/
 
 # OS / editor metadata
 .DS_Store
