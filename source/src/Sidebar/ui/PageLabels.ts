@@ -33,6 +33,7 @@ const PAGE_LABELS: Record<Page, string> = {
   Loading: "加载中",
   "Stanek's Gift": "Stanek 的赠礼",
   Recovery: "恢复",
+  "Server Panel": "服务器面板",
   Achievements: "成就",
   "Theme Browser": "主题浏览器",
   "Active Scripts": "运行中的脚本",

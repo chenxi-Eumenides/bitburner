@@ -15,6 +15,7 @@ import Typography from "@mui/material/Typography";
 
 import ComputerIcon from "@mui/icons-material/Computer"; // Hacking
 import FolderIcon from "@mui/icons-material/Folder"; // File Manager
+import DnsIcon from "@mui/icons-material/Dns"; // Server Panel
 import LastPageIcon from "@mui/icons-material/LastPage"; // Terminal
 import CreateIcon from "@mui/icons-material/Create"; // Create Script
 import StorageIcon from "@mui/icons-material/Storage"; // Active Scripts
@@ -361,6 +362,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
             { key_: Page.Terminal, icon: LastPageIcon },
             { key_: Page.FileManager, icon: FolderIcon },
             { key_: Page.ScriptEditor, icon: CreateIcon },
+            { key_: Page.ServerPanel, icon: DnsIcon },
             {
               key_: Page.ActiveScripts,
               icon: StorageIcon,

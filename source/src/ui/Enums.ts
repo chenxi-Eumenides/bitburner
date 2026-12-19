@@ -39,6 +39,7 @@ export enum SimplePage {
   Loading = "Loading",
   StaneksGift = "Stanek's Gift",
   Recovery = "Recovery",
+  ServerPanel = "Server Panel",
   Achievements = "Achievements",
   ThemeBrowser = "Theme Browser",
 }
