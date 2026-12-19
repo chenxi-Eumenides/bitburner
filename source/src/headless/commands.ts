@@ -33,8 +33,8 @@ import { actions as serverActions } from "./actions/index";
 /** Protocol events (PROTOCOL.md section 5). */
 export type ProtocolEvent =
   | { type: "toast"; message: string; variant: string; duration: number | null }
-  | { type: "alert"; message: string }
-  | { type: "dialog"; message: string }
+  | { type: "alert"; message: string; origin?: string }
+  | { type: "dialog"; message: string; origin?: string }
   | {
       type: "offlineProgress";
       timeOfflineMs: number;

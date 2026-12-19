@@ -15,6 +15,8 @@ import {
   writeJson,
 } from "./util.mjs";
 
+const PAGE_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
 export function createApiHandler({ engine, config, log, startedAt }) {
   const gatewayInfo = () => ({
     protocol: 1,
@@ -115,6 +117,12 @@ export function createApiHandler({ engine, config, log, startedAt }) {
       includeSnapshot: body.sync === true,
     };
     if (body.baseVersion !== undefined) params.baseVersion = body.baseVersion;
+    // Browser pages identify themselves so modal events can be routed back to
+    // them. External API callers omit the header -> no origin -> their modal
+    // events are delivered to no browser page.
+    const rawPageId = req.headers["x-bitburner-page-id"];
+    const pageId = Array.isArray(rawPageId) ? rawPageId[0] : rawPageId;
+    if (typeof pageId === "string" && PAGE_ID_PATTERN.test(pageId)) params.origin = pageId;
     try {
       const result = await engine.request("command", params);
       const out = {

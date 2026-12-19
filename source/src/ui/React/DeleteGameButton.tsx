@@ -7,12 +7,13 @@ import { Tooltip } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { pushDisableRestore } from "../../Electron";
 import { IS_CLIENT } from "../../mirror/bypass";
+import { getPageId } from "../../mirror/pageId";
 import { dialogBoxCreate } from "./DialogBox";
 
 async function deleteGameOnServer(): Promise<void> {
   const response = await fetch("/api/command", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-Bitburner-Page-Id": getPageId() },
     body: JSON.stringify({ type: "game.reset", payload: {} }),
   });
   const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;

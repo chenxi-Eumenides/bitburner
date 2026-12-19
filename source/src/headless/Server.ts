@@ -44,6 +44,7 @@ import { reactNodeToText } from "./view";
 import { RamCostConstants } from "../Netscript/RamCostGenerator";
 import { roundToTwo } from "../utils/helpers/roundToTwo";
 import { scriptKey } from "../utils/helpers/scriptKey";
+import { getDialogOrigin } from "../utils/dialogOrigin";
 
 export interface HeadlessStartOptions {
   /**
@@ -368,8 +369,11 @@ export class HeadlessServer {
     this.logPumpUnsubscribes.push(
       AlertEvents.subscribe((message) => {
         const text = reactNodeToText(message);
+        const origin = getDialogOrigin();
         console.log(`[alert] ${text}`);
-        ServerEvents.emit(typeof message === "string" ? { type: "alert", message: text } : { type: "dialog", message: text });
+        ServerEvents.emit(
+          typeof message === "string" ? { type: "alert", message: text, origin } : { type: "dialog", message: text, origin },
+        );
       }),
     );
   }

@@ -57,7 +57,7 @@ export class Gateway {
     const { port, host, remoteApiPort } = this.config;
 
     this.wsSyncServer = new this.WSServer({ noServer: true });
-    this.wsSyncServer.on("connection", (ws) => this.syncHub.addClient(ws));
+    this.wsSyncServer.on("connection", (ws, req) => this.syncHub.addClient(ws, req));
     this.wsRemoteServer = new this.WSServer({ noServer: true });
     this.wsRemoteServer.on("connection", (ws) => this.remoteApiHandler(ws));
 

@@ -14,6 +14,7 @@
 import { randomId, wsSend } from "./util.mjs";
 
 const MAX_PENDING_BUFFER = 1000;
+const PAGE_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
 export class SyncHub {
   constructor({ engine, log }) {
@@ -29,8 +30,9 @@ export class SyncHub {
     engine.on("exit", () => this.log.info("engine exited; WS clients keep waiting for a new session snapshot"));
   }
 
-  addClient(ws) {
-    const client = { id: `ws-${++this.clientSeq}`, ws, pending: false, buffer: [], alive: true };
+  addClient(ws, req) {
+    const id = this._resolveClientId(req);
+    const client = { id, ws, pending: false, buffer: [], alive: true };
     this.clients.add(client);
     ws.on("close", () => this._drop(client));
     ws.on("error", () => this._drop(client));
@@ -52,6 +54,31 @@ export class SyncHub {
       if (client.alive) this.log.warn(`initial getSnapshot failed: ${err.message}; waiting for engine ready`);
     });
     return client;
+  }
+
+  _resolveClientId(req) {
+    let pageId = null;
+    try {
+      const rawUrl = typeof req?.url === "string" ? req.url : "";
+      if (rawUrl) pageId = new URL(rawUrl, "http://localhost").searchParams.get("pageId");
+    } catch {
+      pageId = null;
+    }
+    if (typeof pageId === "string" && PAGE_ID_PATTERN.test(pageId)) {
+      let conflict = false;
+      for (const client of this.clients) {
+        if (client.id === pageId) {
+          conflict = true;
+          break;
+        }
+      }
+      if (!conflict) return pageId;
+    }
+    let fallback;
+    do {
+      fallback = `ws-${++this.clientSeq}`;
+    } while ([...this.clients].some((client) => client.id === fallback));
+    return fallback;
   }
 
   _drop(client) {
@@ -89,7 +116,16 @@ export class SyncHub {
     // still reach every client. Send an empty patch to non-target clients so
     // version numbers stay contiguous and they don't trigger a resync.
     const events = (msg.events ?? [])
-      .filter((event) => !event || !event.origin || event.origin === client.id)
+      .filter((event) => {
+        if (!event) return true;
+        // Modal events are strictly point-to-point: only the page that owns
+        // the command (or work) is allowed to display them. Events without an
+        // origin (e.g. from external APIs or game ticks) reach nobody.
+        if (event.type === "alert" || event.type === "dialog") {
+          return event.origin === client.id;
+        }
+        return !event.origin || event.origin === client.id;
+      })
       .map((event) => {
         if (!event || typeof event !== "object" || !("origin" in event)) return event;
         const { origin: _origin, ...rest } = event;

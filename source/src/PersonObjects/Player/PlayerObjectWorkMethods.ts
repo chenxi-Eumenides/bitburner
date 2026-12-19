@@ -3,12 +3,15 @@ import type { PlayerBaseWork } from "../../Work/Work";
 import type { PlayerObject } from "./PlayerObject";
 import { IS_CLIENT } from "../../mirror/bypass";
 import { callAction } from "../../mirror/actions";
+import { getDialogOrigin, getWorkOrigin, setWorkOrigin, withDialogOrigin } from "../../utils/dialogOrigin";
 
 export function startWork(this: PlayerObject, w: PlayerBaseWork): void {
   if (this.currentWork !== null) {
-    this.currentWork.finish(true);
+    const previous = this.currentWork;
+    withDialogOrigin(getWorkOrigin(previous), () => previous.finish(true));
   }
   this.currentWork = w;
+  setWorkOrigin(w, getDialogOrigin());
 }
 export function processWork(this: PlayerObject, cycles = 1): void {
   if (this.currentWork === null) return;
@@ -23,7 +26,8 @@ export function finishWork(this: PlayerObject, cancelled: boolean, suppressDialo
     return;
   }
   if (this.currentWork === null) return;
-  this.currentWork.finish(cancelled, !!suppressDialog);
+  const work = this.currentWork;
+  withDialogOrigin(getWorkOrigin(work), () => work.finish(cancelled, !!suppressDialog));
   this.currentWork = null;
   this.focus = false;
 }

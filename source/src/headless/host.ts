@@ -34,6 +34,7 @@ import type { HeadlessServer } from "./Server";
 import { createHeadlessServer } from "./Server";
 import { captureViewSnapshot, type ViewSnapshot } from "./view";
 import { diffSnapshot, type Patch } from "./sync";
+import { setDialogOrigin } from "../utils/dialogOrigin";
 
 export interface EngineHostOptions {
   /** Transport for engine->gateway messages (usually process.send). */
@@ -174,10 +175,13 @@ export class EngineHost {
       server,
       enqueueEvent: (event) => this.enqueueEvent(event),
       onCommandStart: (command) => {
-        this.currentOrigin = typeof command.origin === "string" ? command.origin : undefined;
+        const origin = typeof command.origin === "string" ? command.origin : undefined;
+        this.currentOrigin = origin;
+        setDialogOrigin(origin);
       },
       onCommandEnd: () => {
         this.currentOrigin = undefined;
+        setDialogOrigin(undefined);
       },
       respondInteraction: (requestId, response) => this.respondInteraction(requestId, response),
     });

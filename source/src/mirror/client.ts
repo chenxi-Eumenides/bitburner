@@ -23,6 +23,7 @@ import type {
 } from "./types";
 import { hydrateFromSnapshot } from "./hydrate";
 import { handleSyncEvent } from "./events";
+import { getPageId } from "./pageId";
 import { GameCycleEvents } from "../GameCycleEvents";
 
 export type MirrorStatus = "connecting" | "connected" | "reconnecting" | "error";
@@ -69,7 +70,7 @@ function connectOnce(): void {
   const protocol = location.protocol === "https:" ? "wss" : "ws";
   let socket: WebSocket;
   try {
-    socket = new WebSocket(`${protocol}://${location.host}/ws`);
+    socket = new WebSocket(`${protocol}://${location.host}/ws?pageId=${encodeURIComponent(getPageId())}`);
   } catch (error) {
     console.error("mirror: failed to open WebSocket:", error);
     scheduleReconnect();
@@ -378,6 +379,7 @@ export function rpcCommand(type: string, payload?: unknown): CommandResult {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/command", false);
     xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.setRequestHeader("X-Bitburner-Page-Id", getPageId());
     xhr.send(body);
     if (xhr.status < 200 || xhr.status >= 300) {
       return { ok: false, error: `HTTP ${xhr.status}: ${xhr.responseText.slice(0, 200)}` };

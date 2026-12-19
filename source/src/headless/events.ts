@@ -34,11 +34,15 @@ export type ServerEvent =
       /** A modal alert (from AlertEvents). Only string payloads are forwarded. */
       type: "alert";
       message: string;
+      /** Originating browser page id; missing means no page should display it. */
+      origin?: string;
     }
   | {
       /** A dialog box (dialogBoxCreate): React nodes are converted to text. */
       type: "dialog";
       message: string;
+      /** Originating browser page id; missing means no page should display it. */
+      origin?: string;
     }
   | {
       /** A line written by a running script to its log (ns.print, ns.tprint, errors). */
