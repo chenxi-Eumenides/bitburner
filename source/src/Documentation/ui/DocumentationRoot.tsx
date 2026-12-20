@@ -85,17 +85,25 @@ export function DocumentationRoot({ docPage }: { docPage?: string }): React.Reac
         paddingTop="8px"
         bgcolor={Settings.theme.backgroundprimary}
         alignItems="center"
+        sx={{ paddingRight: "10px", boxSizing: "border-box" }}
       >
-        <Button onClick={() => history.pop()} disabled={history.pages.length === 0}>
+        <Button onClick={() => history.pop()} disabled={history.pages.length === 0} sx={{ flexShrink: 0 }}>
           返回
         </Button>
-        <Button onClick={() => history.home()} disabled={history.pages.length === 0}>
+        <Button onClick={() => history.home()} disabled={history.pages.length === 0} sx={{ flexShrink: 0 }}>
           主页
         </Button>
         <DocumentationAutocomplete
-          sx={{ marginLeft: "10px" }}
+          sx={{ marginLeft: "10px", flex: "1 1 240px", minWidth: 0, maxWidth: 640 }}
           onChange={(path, external) => {
-            navigator.navigate(path, external);
+            if (external) {
+              openDocExternally(path);
+              return;
+            }
+            // Search results are canonical doc paths relative to the documentation root (e.g. "basic/reputation.md"
+            // or "nsDoc/bitburner.ns.md"), so navigate to them directly instead of resolving them relative to the
+            // current page.
+            history.push(asFilePath(path));
           }}
         />
       </Box>
