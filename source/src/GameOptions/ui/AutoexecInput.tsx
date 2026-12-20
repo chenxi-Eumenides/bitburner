@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, InputAdornment, TextField, Tooltip, Typography } from "@mui/material";
+import { InputAdornment, TextField, Tooltip, Typography } from "@mui/material";
 import { Settings } from "../../Settings/Settings";
 import { parseCommand } from "../../Terminal/Parser";
 import { resolveScriptFilePath } from "../../Paths/ScriptFilePath";
@@ -8,6 +8,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import WarningIcon from "@mui/icons-material/Warning";
 import ErrorIcon from "@mui/icons-material/Error";
 import { Player } from "@player";
+import { SettingsRow, settingsInputSx } from "./SettingsSection";
 
 interface IProps {
   tooltip: React.ReactElement;
@@ -93,18 +94,17 @@ export const AutoexecInput = (props: IProps): React.ReactElement => {
   }
 
   return (
-    <Box>
-      <Tooltip title={<Typography>{props.tooltip}</Typography>}>
-        <Typography>{props.label}</Typography>
-      </Tooltip>
+    <SettingsRow label={props.label} tooltip={props.tooltip} controlFlex controlMaxWidth="560px">
       <TextField
         fullWidth
+        sx={settingsInputSx()}
         InputProps={{
           endAdornment: <InputAdornment position="end">{createTooltip()}</InputAdornment>,
         }}
+        inputProps={{ "aria-label": props.label }}
         value={autoexec}
         onChange={handleAutoexecChange}
       />
-    </Box>
+    </SettingsRow>
   );
 };

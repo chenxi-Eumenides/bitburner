@@ -3,7 +3,7 @@ import { Settings } from "../../Settings/Settings";
 import { GameOptionsPage } from "./GameOptionsPage";
 import { OptionsSlider } from "./OptionsSlider";
 import { AutoexecInput } from "./AutoexecInput";
-import { OptionSwitch } from "../../ui/React/OptionSwitch";
+import { SettingsSection, SettingsSwitchRow } from "./SettingsSection";
 
 export const SystemPage = (): React.ReactElement => {
   // Read values directly from the mirrored Settings object. Keeping local
@@ -34,8 +34,7 @@ export const SystemPage = (): React.ReactElement => {
   }
   return (
     <GameOptionsPage title="系统">
-      {/* Wrap in a React fragment to prevent the sliders from breaking as list items */}
-      <>
+      <SettingsSection title="启动">
         <AutoexecInput
           label="自动执行脚本 + 参数"
           tooltip={
@@ -45,7 +44,8 @@ export const SystemPage = (): React.ReactElement => {
             </>
           }
         />
-        <br />
+      </SettingsSection>
+      <SettingsSection title="日志与容量">
         <OptionsSlider
           label="最近被杀死的脚本数量"
           initialValue={Settings.MaxRecentScriptsCapacity}
@@ -96,16 +96,6 @@ export const SystemPage = (): React.ReactElement => {
           marks
         />
         <OptionsSlider
-          label="自动存档间隔（秒）"
-          initialValue={Settings.AutosaveInterval}
-          callback={handleAutosaveIntervalChange}
-          step={30}
-          min={0}
-          max={600}
-          tooltip={<>两次自动存档之间的时间间隔（秒）。设为 0 可禁用自动存档。</>}
-          marks
-        />
-        <OptionsSlider
           label="Tail 窗口渲染间隔（毫秒）"
           initialValue={Settings.TailRenderInterval}
           callback={handleTailIntervalChange}
@@ -118,50 +108,61 @@ export const SystemPage = (): React.ReactElement => {
             </>
           }
         />
-      </>
-
-      <OptionSwitch
-        checked={Settings.SuppressSavedGameToast}
-        onChange={(newValue) => (Settings.SuppressSavedGameToast = newValue)}
-        text="隐藏自动存档提示"
-        tooltip={<>设置后，自动存档完成后将不会显示“游戏已存档！”提示。</>}
-      />
-      <OptionSwitch
-        checked={Settings.SuppressAutosaveDisabledWarnings}
-        onChange={(newValue) => (Settings.SuppressAutosaveDisabledWarnings = newValue)}
-        text="隐藏自动存档已禁用警告"
-        tooltip={<>设置后，自动存档被禁用（设为 0）时将不会触发警告。</>}
-      />
-      <OptionSwitch
-        checked={Settings.EnableSaveDataBackupReminder}
-        onChange={(newValue) => {
-          Settings.EnableSaveDataBackupReminder = newValue;
-        }}
-        promptOptions={{
-          // Only require confirmation if the player is disabling the reminder.
-          shouldShowPrompt: (switchNewValue) => !switchNewValue,
-          text: "确定要禁用该提醒吗？",
-        }}
-        text="启用存档数据备份提醒"
-        tooltip={<>若禁用，我们将不再提醒你备份存档数据。</>}
-      />
-      <OptionSwitch
-        checked={Settings.SaveGameOnFileSave}
-        onChange={(newValue) => (Settings.SaveGameOnFileSave = newValue)}
-        text="保存文件时自动存档"
-        tooltip={<>在脚本编辑器中每次保存文件时都会保存游戏进度。</>}
-      />
-      <OptionSwitch
-        checked={Settings.ExcludeRunningScriptsFromSave}
-        onChange={(newValue) => (Settings.ExcludeRunningScriptsFromSave = newValue)}
-        text="存档时排除运行中的脚本"
-        tooltip={
-          <>
-            设置后，存档文件将不包含所有运行中的脚本。这仅在存档严重卡顿时有用。每次启动游戏后你都需要重新启动脚本，
-            可以借助“autoexec”选项来实现。
-          </>
-        }
-      />
+      </SettingsSection>
+      <SettingsSection title="自动存档">
+        <OptionsSlider
+          label="自动存档间隔（秒）"
+          initialValue={Settings.AutosaveInterval}
+          callback={handleAutosaveIntervalChange}
+          step={30}
+          min={0}
+          max={600}
+          tooltip={<>两次自动存档之间的时间间隔（秒）。设为 0 可禁用自动存档。</>}
+          marks
+        />
+        <SettingsSwitchRow
+          checked={Settings.SuppressSavedGameToast}
+          onChange={(newValue) => (Settings.SuppressSavedGameToast = newValue)}
+          text="隐藏自动存档提示"
+          tooltip={<>设置后，自动存档完成后将不会显示“游戏已存档！”提示。</>}
+        />
+        <SettingsSwitchRow
+          checked={Settings.SuppressAutosaveDisabledWarnings}
+          onChange={(newValue) => (Settings.SuppressAutosaveDisabledWarnings = newValue)}
+          text="隐藏自动存档已禁用警告"
+          tooltip={<>设置后，自动存档被禁用（设为 0）时将不会触发警告。</>}
+        />
+        <SettingsSwitchRow
+          checked={Settings.EnableSaveDataBackupReminder}
+          onChange={(newValue) => {
+            Settings.EnableSaveDataBackupReminder = newValue;
+          }}
+          promptOptions={{
+            // Only require confirmation if the player is disabling the reminder.
+            shouldShowPrompt: (switchNewValue) => !switchNewValue,
+            text: "确定要禁用该提醒吗？",
+          }}
+          text="启用存档数据备份提醒"
+          tooltip={<>若禁用，我们将不再提醒你备份存档数据。</>}
+        />
+        <SettingsSwitchRow
+          checked={Settings.SaveGameOnFileSave}
+          onChange={(newValue) => (Settings.SaveGameOnFileSave = newValue)}
+          text="保存文件时自动存档"
+          tooltip={<>在脚本编辑器中每次保存文件时都会保存游戏进度。</>}
+        />
+        <SettingsSwitchRow
+          checked={Settings.ExcludeRunningScriptsFromSave}
+          onChange={(newValue) => (Settings.ExcludeRunningScriptsFromSave = newValue)}
+          text="存档时排除运行中的脚本"
+          tooltip={
+            <>
+              设置后，存档文件将不包含所有运行中的脚本。这仅在存档严重卡顿时有用。每次启动游戏后你都需要重新启动脚本，
+              可以借助“autoexec”选项来实现。
+            </>
+          }
+        />
+      </SettingsSection>
     </GameOptionsPage>
   );
 };

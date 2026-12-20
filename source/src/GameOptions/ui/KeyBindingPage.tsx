@@ -1,4 +1,13 @@
-import { Button, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
 import React, { useCallback, useEffect, useState } from "react";
 import { Settings } from "../../Settings/Settings";
 import { getRecordKeys } from "../../Types/Record";
@@ -29,6 +38,7 @@ import { dialogBoxCreate } from "../../ui/React/DialogBox";
 import { knowAboutBitverse } from "../../BitNode/BitNodeUtils";
 import { pageLabel } from "../../Sidebar/ui/PageLabels";
 import type { Page } from "../../ui/Router";
+import { SettingsRow, SettingsSection, settingsButtonSx } from "./SettingsSection";
 
 function keyBindingLabel(keyBindingType: string): string {
   switch (keyBindingType) {
@@ -231,40 +241,67 @@ function SettingUpKeyBindingModal({
     onClose();
   };
 
+  const modalButtonSx = [settingsButtonSx(), { minWidth: "100px" }] as const;
+
   return (
     <Modal open={open} onClose={onClose}>
-      <div style={{ textAlign: "center" }}>
-        <Typography style={{ padding: "10px 20px" }}>请按下你想使用的按键</Typography>
-        <Typography
-          minHeight="100px"
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-          margin="10px 0"
-          border="1px solid"
+      <Box
+        sx={{
+          width: "320px",
+          maxWidth: "70vw",
+          minWidth: 0,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "stretch",
+          gap: 1.5,
+          textAlign: "center",
+        }}
+      >
+        <Typography sx={{ px: 1 }}>请按下你想使用的按键</Typography>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: "100px",
+            px: 2,
+            py: 1.5,
+            border: `1px solid ${Settings.theme.primary}`,
+            borderRadius: "8px",
+            backgroundColor: Settings.theme.well,
+            color: Settings.theme.primary,
+            fontSize: "1.1em",
+            overflowWrap: "anywhere",
+          }}
         >
           {parseKeyCombinationToString(combination)}
-        </Typography>
-        <Typography style={{ margin: "15px 0" }}>
+        </Box>
+        <Typography
+          role="status"
+          sx={{
+            color: conflicts.size > 0 ? Settings.theme.warning : Settings.theme.primary,
+            overflowWrap: "anywhere",
+          }}
+        >
           {conflicts.size === 0 ? "未检测到冲突" : `冲突：${[...conflicts].map(keyBindingLabel).join("、")}`}
         </Typography>
-        <div style={{ margin: "10px 0" }}>
-          <Button style={{ minWidth: "100px" }} onClick={onClickClear}>
+        <Box sx={{ display: "flex", gap: 1, justifyContent: "center", flexWrap: "wrap" }}>
+          <Button onClick={onClickClear} sx={modalButtonSx}>
             清除
           </Button>
-          <Button style={{ marginLeft: "10px", minWidth: "100px" }} onClick={onClickDefault}>
+          <Button onClick={onClickDefault} sx={modalButtonSx}>
             默认
           </Button>
-        </div>
-        <div>
-          <Button style={{ minWidth: "100px" }} onClick={onClickOK}>
+        </Box>
+        <Box sx={{ display: "flex", gap: 1, justifyContent: "center", flexWrap: "wrap" }}>
+          <Button onClick={onClickOK} sx={modalButtonSx}>
             确定
           </Button>
-          <Button style={{ marginLeft: "10px", minWidth: "100px" }} onClick={onClickCancel}>
+          <Button onClick={onClickCancel} sx={modalButtonSx}>
             取消
           </Button>
-        </div>
-      </div>
+        </Box>
+      </Box>
     </Modal>
   );
 }
@@ -304,6 +341,7 @@ export function KeyBindingPage(): React.ReactElement {
     );
   };
 
+  const cellBorder = `1px solid ${Settings.theme.well}`;
   const keyBindingRows = getRecordKeys(CurrentKeyBindings)
     .filter(
       (keyBindingType) =>
@@ -311,46 +349,129 @@ export function KeyBindingPage(): React.ReactElement {
     )
     .map((keyBindingType) => {
       return (
-        <tr key={keyBindingType}>
-          <td>
-            <Typography minWidth="250px">{keyBindingLabel(keyBindingType)}</Typography>
-          </td>
+        <TableRow
+          key={keyBindingType}
+          sx={{
+            transition: "background-color 120ms ease",
+            "&:hover": { backgroundColor: Settings.theme.well },
+            "&:focus-within": { backgroundColor: Settings.theme.well },
+          }}
+        >
+          <TableCell
+            sx={{
+              px: { xs: 1, sm: 1.5 },
+              py: 1,
+              width: "38%",
+              borderBottom: cellBorder,
+              color: Settings.theme.primary,
+              overflowWrap: "anywhere",
+            }}
+          >
+            <Typography component="span" sx={{ fontWeight: 500, overflowWrap: "anywhere" }}>
+              {keyBindingLabel(keyBindingType)}
+            </Typography>
+          </TableCell>
           {[0, 1].map((value) => {
             const isPrimary = value === 0;
+            const custom = isCustomKeyCombination(keyBindingType, isPrimary);
             return (
-              <td key={`${keyBindingType}-${value}`}>
+              <TableCell
+                key={`${keyBindingType}-${value}`}
+                sx={{
+                  px: { xs: 0.75, sm: 1.5 },
+                  py: 1,
+                  width: "31%",
+                  minWidth: 0,
+                  borderBottom: cellBorder,
+                }}
+              >
                 <Button
-                  sx={{
-                    minWidth: "250px",
-                    color: `${
-                      isCustomKeyCombination(keyBindingType, isPrimary)
-                        ? Settings.theme.warning
-                        : Settings.theme.primary
-                    }`,
-                  }}
                   onClick={() => showModal(keyBindingType, isPrimary)}
+                  sx={[
+                    settingsButtonSx(custom ? Settings.theme.warning : undefined),
+                    {
+                      width: "100%",
+                      minWidth: 0,
+                      minHeight: "36px",
+                      px: 1,
+                      py: 0.75,
+                      justifyContent: "center",
+                      overflowWrap: "anywhere",
+                    },
+                  ]}
                 >
                   {CurrentKeyBindings[keyBindingType][value] ? (
                     parseKeyCombinationToString(CurrentKeyBindings[keyBindingType][value])
                   ) : (
-                    // Use a non-breaking space to make the button fit to the parent td element.
+                    // Use a non-breaking space to make the button fit to the parent cell element.
                     <>&nbsp;</>
                   )}
                 </Button>
-              </td>
+              </TableCell>
             );
           })}
-        </tr>
+        </TableRow>
       );
     });
 
   return (
     <GameOptionsPage title="按键绑定">
-      <Button onClick={onClickHowToUse}>使用说明</Button>
-      <br />
-      <table>
-        <tbody>{keyBindingRows}</tbody>
-      </table>
+      <SettingsSection title="使用说明">
+        <SettingsRow
+          label="按键绑定说明"
+          tooltip={
+            <>
+              每个操作最多可分配 2 个按键组合。点击下方表格中的按键即可修改绑定。
+            </>
+          }
+        >
+          <Button
+            onClick={onClickHowToUse}
+            sx={[settingsButtonSx(), { whiteSpace: "nowrap" }]}
+          >
+            使用说明
+          </Button>
+        </SettingsRow>
+      </SettingsSection>
+      <SettingsSection title="按键绑定">
+        <Box sx={{ width: "100%", maxWidth: "100%", minWidth: 0 }}>
+          <Table
+            sx={{
+              width: "100%",
+              maxWidth: "100%",
+              minWidth: 0,
+              tableLayout: "fixed",
+              "& .MuiTableCell-root": { boxSizing: "border-box" },
+            }}
+          >
+            <TableHead>
+              <TableRow>
+                {[
+                  { label: "操作", width: "38%" },
+                  { label: "主按键", width: "31%" },
+                  { label: "备用按键", width: "31%" },
+                ].map((heading) => (
+                  <TableCell
+                    key={heading.label}
+                    sx={{
+                      px: { xs: 1, sm: 1.5 },
+                      py: 1,
+                      width: heading.width,
+                      borderBottom: cellBorder,
+                      color: Settings.theme.secondary,
+                      fontWeight: 600,
+                      fontSize: "0.875rem",
+                    }}
+                  >
+                    {heading.label}
+                  </TableCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>{keyBindingRows}</TableBody>
+          </Table>
+        </Box>
+      </SettingsSection>
       <SettingUpKeyBindingModal
         open={popupOpen}
         onClose={() => setPopupOpen(false)}

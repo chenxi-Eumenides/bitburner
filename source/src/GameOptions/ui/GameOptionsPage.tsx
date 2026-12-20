@@ -1,4 +1,4 @@
-import { Paper, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import React from "react";
 
 interface IProps {
@@ -9,9 +9,25 @@ interface IProps {
 
 export const GameOptionsPage = (props: IProps): React.ReactElement => {
   return (
-    <Paper sx={{ height: "fit-content", p: 1 }}>
-      <Typography variant="h6">{props.title}</Typography>
+    <Box
+      component="section"
+      sx={{
+        minWidth: 0,
+        width: "100%",
+        maxWidth: "100%",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1.5,
+      }}
+    >
+      <Typography
+        variant="h5"
+        component="h2"
+        sx={{ fontWeight: 700, lineHeight: 1.3, overflowWrap: "anywhere" }}
+      >
+        {props.title}
+      </Typography>
       {props.children}
-    </Paper>
+    </Box>
   );
 };
