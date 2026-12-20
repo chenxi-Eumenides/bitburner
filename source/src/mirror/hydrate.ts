@@ -84,6 +84,7 @@ export function hydrateFromSnapshot(snapshot: ViewSnapshot): void {
     // bitNodeN/source files, so recompute it on every hydration.
     initBitNodeMultipliers();
     loadAllServers(JSON.stringify(modules.servers ?? {}));
+    attachPublicServerExtras(modules.servers);
 
     loadCompanies(JSON.stringify(modules.companies ?? {}));
     loadFactions(JSON.stringify(modules.factions ?? {}), Player);
@@ -160,6 +161,26 @@ export function hydrateFromSnapshot(snapshot: ViewSnapshot): void {
 }
 
 let lastFormatSignature = "";
+
+/**
+ * Copy public-only derived fields from the projected server snapshot onto the
+ * revived server instances. These fields are intentionally not part of the
+ * save format / `includedKeys`, so `loadAllServers` cannot restore them itself.
+ */
+function attachPublicServerExtras(rawServers: unknown): void {
+  if (!rawServers || typeof rawServers !== "object") return;
+  for (const [hostname, entry] of Object.entries(rawServers as Record<string, unknown>)) {
+    if (!entry || typeof entry !== "object") continue;
+    const wrapper = entry as { ctor?: unknown; data?: unknown };
+    if (wrapper.ctor !== "DarknetServer" || !wrapper.data || typeof wrapper.data !== "object") continue;
+    const server = GetServer(hostname);
+    if (!server) continue;
+    const data = wrapper.data as Record<string, unknown>;
+    const target = server as unknown as Record<string, unknown>;
+    target.passwordLength = typeof data.passwordLength === "number" ? data.passwordLength : 0;
+    target.passwordFormat = typeof data.passwordFormat === "string" ? data.passwordFormat : "";
+  }
+}
 
 type ServerFileSnapshot = Map<string, Map<string, string>>;
 

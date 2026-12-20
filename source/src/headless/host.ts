@@ -34,6 +34,7 @@ import type { HeadlessServer } from "./Server";
 import { createHeadlessServer } from "./Server";
 import { captureViewSnapshot, type ViewSnapshot } from "./view";
 import { diffSnapshot, type Patch } from "./sync";
+import { runPublicQuery } from "./public/queries";
 import { setDialogOrigin } from "../utils/dialogOrigin";
 
 export interface EngineHostOptions {
@@ -238,6 +239,17 @@ export class EngineHost {
             (error: unknown) => this.reply(id, false, errorMessage(error)),
           );
           break;
+        case "query": {
+          const params = isRecord(message.params) ? message.params : {};
+          const name = typeof params.name === "string" ? params.name : "";
+          try {
+            const result = runPublicQuery(name, params.params);
+            this.reply(id, true, { name, result, version: this.version, session: this.session });
+          } catch (error) {
+            this.reply(id, false, errorMessage(error));
+          }
+          break;
+        }
         case "listSnapshots":
           void listSnapshots().then(
             (snapshots) => this.reply(id, true, { snapshots }),
@@ -364,7 +376,7 @@ export class EngineHost {
     const command: CommandRequest = {
       cmdId,
       type: String(params.type ?? ""),
-      payload: (params.payload ?? {}) as Record<string, unknown>,
+      payload: params.payload ?? {},
       baseVersion: params.baseVersion,
       origin: typeof params.origin === "string" ? params.origin : undefined,
     };
@@ -453,8 +465,7 @@ export class EngineHost {
     const { save, fileName } = await this.server.exportSave();
     const binary = save instanceof Uint8Array;
     // Buffer is available in the Node bundle (webpack target: node).
-    const saveBase64 =
-      binary ? Buffer.from(save as Uint8Array).toString("base64") : (save as string);
+    const saveBase64 = binary ? Buffer.from(save).toString("base64") : String(save);
     return { binary, saveBase64, fileName, playerIdentifier: Player.identifier };
   }
 
@@ -504,6 +515,10 @@ export class EngineHost {
       this.checkpointTimer = null;
     }
   }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function errorMessage(error: unknown): string {

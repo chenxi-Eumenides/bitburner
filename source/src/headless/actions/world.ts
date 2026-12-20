@@ -21,7 +21,6 @@ import {
   ToastVariant,
   UniversityClassType,
 } from "@enums";
-import type { AchievementId } from "../../Achievements/Types";
 import { applyAugmentation } from "../../Augmentation/AugmentationHelpers";
 import { Augmentations } from "../../Augmentation/Augmentations";
 import { canAccessBitNodeFeature, knowAboutBitverse } from "../../BitNode/BitNodeUtils";
@@ -58,7 +57,7 @@ import { CreateProgramWork, isCreateProgramWork } from "../../Work/CreateProgram
 import { GraftingWork } from "../../Work/GraftingWork";
 import { Exploit } from "../../Exploits/Exploit";
 
-export type ActionHandler = (...args: any[]) => unknown | Promise<unknown>;
+export type ActionHandler = (...args: any[]) => unknown;
 
 function requireString(value: unknown, label: string): string {
   if (typeof value !== "string" || value.length === 0) {
@@ -339,16 +338,6 @@ export const actions: Record<string, ActionHandler> = {
     if (Player.corporation) {
       Player.corporation.gainFunds(Player.corporation.revenue * 0.000001, "glitch in reality");
     }
-    return true;
-  },
-  "world.giveAchievement": (achievementId: unknown) => {
-    const id = requireString(achievementId, "achievementId") as AchievementId;
-    Player.giveAchievement(id);
-    return true;
-  },
-  "world.giveExploit": (exploit: unknown) => {
-    const id = requireString(exploit, "exploit") as Exploit;
-    Player.giveExploit(id);
     return true;
   },
 };

@@ -60,14 +60,6 @@ const rawSettings = {
   MaxPortCapacity: 50,
   /** Limit the number of entries in the terminal. */
   MaxTerminalCapacity: 500,
-  /** IP address the Remote File API client will try to connect to. Default localhost . */
-  RemoteFileApiAddress: "localhost",
-  /** Port the Remote File API client will try to connect to. 0 to disable. */
-  RemoteFileApiPort: 0,
-  /** Automatically reconnect to the Remote File API client after this delay. Set it 0 to disable. */
-  RemoteFileApiReconnectionDelay: 0,
-  /** Use wss instead of ws when connecting to RFA clients */
-  UseWssForRemoteFileApi: false,
   /** Whether to save the game when the player saves any file. */
   SaveGameOnFileSave: true,
   /** Whether to hide the confirmation dialog for augmentation purchases. */
@@ -192,7 +184,7 @@ const settingsProxyHandler: ProxyHandler<typeof rawSettings> = {
       // Not a known Settings key: apply locally (server keeps its own keys).
       return Reflect.set(target, property, value, receiver);
     }
-    sendSettingsCommand({ key: property, value });
+    sendSettingsCommand({ key: property, value: value as unknown });
     return true;
   },
   deleteProperty(target, property): boolean {
@@ -205,4 +197,4 @@ const settingsProxyHandler: ProxyHandler<typeof rawSettings> = {
 };
 
 /** The current options the player has customized to their play style. */
-export const Settings = new Proxy(rawSettings, settingsProxyHandler) as typeof rawSettings;
+export const Settings = new Proxy(rawSettings, settingsProxyHandler);

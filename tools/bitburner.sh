@@ -7,8 +7,7 @@
 # data dir. `node source/server/index.mjs` still works for foreground runs.
 #
 # Defaults come from config.json; env overrides: PORT (8000), HOST (0.0.0.0), BITBURNER_DATA_DIR
-# (<root>/runtime), REMOTE_API_PORT (0 = disabled; /remote-api is on PORT),
-# BITBURNER_NO_LEGACY_IMPORT.
+# (<root>/runtime), BITBURNER_NO_LEGACY_IMPORT.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

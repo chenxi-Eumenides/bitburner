@@ -1,7 +1,6 @@
 /**
- * Gateway: HTTP + WebSocket + static pages + dedicated Remote API port
- * (PROTOCOL.md section 6). Owns no game state; everything flows through the
- * EngineManager IPC requests.
+ * Gateway: HTTP + WebSocket + static pages. Owns no game state; everything
+ * flows through the EngineManager IPC requests.
  */
 import http from "node:http";
 import path from "node:path";
@@ -10,7 +9,6 @@ import { corsHeaders } from "./lib/util.mjs";
 import { createApiHandler } from "./lib/http-api.mjs";
 import { createStaticHandler } from "./lib/static-handler.mjs";
 import { SyncHub } from "./lib/sync-hub.mjs";
-import { createRemoteApiHandler } from "./lib/remote-api.mjs";
 import { createFileServerHandler } from "./lib/file-server.mjs";
 import { createWebdavHandler } from "./lib/webdav/index.mjs";
 
@@ -41,25 +39,18 @@ export class Gateway {
     this.syncHub = new SyncHub({ engine, log });
     this.apiHandler = createApiHandler({ engine, config, log, startedAt: this.startedAt });
     this.staticHandler = createStaticHandler({ ...config, log });
-    this.remoteApiHandler = createRemoteApiHandler({ engine, log });
     this.fileHandler = createFileServerHandler({ engine, config, log });
     this.davHandler = createWebdavHandler({ engine, config, log });
 
     this.server = null;
     this.wsSyncServer = null;
-    this.wsRemoteServer = null;
-    this.remoteHttpServer = null;
-    this.remoteWsServer = null;
-    this.remotePortActive = false;
   }
 
   async start() {
-    const { port, host, remoteApiPort } = this.config;
+    const { port, host } = this.config;
 
     this.wsSyncServer = new this.WSServer({ noServer: true });
     this.wsSyncServer.on("connection", (ws, req) => this.syncHub.addClient(ws, req));
-    this.wsRemoteServer = new this.WSServer({ noServer: true });
-    this.wsRemoteServer.on("connection", (ws) => this.remoteApiHandler(ws));
 
     this.server = http.createServer((req, res) => {
       this._onRequest(req, res).catch((err) => {
@@ -73,42 +64,13 @@ export class Gateway {
     this.server.on("upgrade", (req, socket, head) => this._onUpgrade(req, socket, head));
 
     await listen(this.server, port, host);
-    this.log.info(`gateway listening on http://${host}:${port} (ws: /ws, /remote-api; static /)`);
+    this.log.info(`gateway listening on http://${host}:${port} (ws: /ws; static /)`);
     if (this.config.fileServerEnabled) {
       this.log.info(
         `optional file server enabled at http://${host}:${port}/files (REST) and /dav (WebDAV)` +
           ` workspace=${this.config.workspaceDir}` +
           (this.config.fileServerToken ? " (token required)" : " (no token)"),
       );
-    }
-
-    if (Number.isInteger(remoteApiPort) && remoteApiPort > 0) {
-      if (remoteApiPort === port) {
-        this.log.warn(
-          `REMOTE_API_PORT (${remoteApiPort}) equals the main port; dedicated Remote API port disabled (use /remote-api)`,
-        );
-      } else {
-        this.remoteHttpServer = http.createServer((req, res) => {
-          res.writeHead(426, { ...corsHeaders(), "Connection": "close", "Content-Type": "text/plain; charset=utf-8" });
-          res.end("websocket connection required for the Remote API\n");
-        });
-        this.remoteWsServer = new this.WSServer({ server: this.remoteHttpServer });
-        this.remoteWsServer.on("connection", (ws) => this.remoteApiHandler(ws));
-        try {
-          await listen(this.remoteHttpServer, remoteApiPort, host);
-          this.remotePortActive = true;
-          this.log.info(`Remote API (official protocol) listening on ws://${host}:${remoteApiPort}`);
-        } catch (err) {
-          this.log.warn(
-            `Remote API port ${remoteApiPort} unavailable (${err.code ?? err.message}); dedicated port disabled, /remote-api still works`,
-          );
-          this.remoteHttpServer.close();
-          this.remoteHttpServer = null;
-          this.remoteWsServer = null;
-        }
-      }
-    } else {
-      this.log.info("dedicated Remote API port disabled (REMOTE_API_PORT=0); /remote-api still available");
     }
   }
 
@@ -148,7 +110,7 @@ export class Gateway {
       return;
     }
 
-    if (pathname === "/ws" || pathname === "/remote-api") {
+    if (pathname === "/ws") {
       // Plain HTTP hit on a websocket endpoint.
       res.writeHead(426, { ...corsHeaders(), "Content-Type": "text/plain; charset=utf-8" });
       res.end("websocket connection required\n");
@@ -181,8 +143,6 @@ export class Gateway {
     }
     if (pathname === "/ws") {
       this.wsSyncServer.handleUpgrade(req, socket, head, (ws) => this.wsSyncServer.emit("connection", ws, req));
-    } else if (pathname === "/remote-api") {
-      this.wsRemoteServer.handleUpgrade(req, socket, head, (ws) => this.wsRemoteServer.emit("connection", ws, req));
     } else {
       socket.destroy();
     }
@@ -195,8 +155,7 @@ export class Gateway {
     this.syncHub.closeAll();
     const closes = [];
     if (this.server) closes.push(closeServer(this.server));
-    if (this.remoteHttpServer) closes.push(closeServer(this.remoteHttpServer));
-    for (const wsServer of [this.wsSyncServer, this.wsRemoteServer, this.remoteWsServer]) {
+    for (const wsServer of [this.wsSyncServer]) {
       if (wsServer) {
         closes.push(
           new Promise((resolve) => {

@@ -1,18 +1,29 @@
 import React, { useState, useRef } from "react";
 import { Button, Container, Card, TextField, Typography } from "@mui/material";
-import { getPasswordType } from "../controllers/ServerGenerator";
-import { dnetStyles } from "./dnetStyles";
 import type { DarknetResult } from "@nsdefs";
-import { getAuthResult } from "../effects/authentication";
 import { DarknetEvents } from "../models/DarknetState";
 import { LabyrinthSummary } from "./LabyrinthSummary";
 import { getLabyrinthDetails, isLabyrinthServer } from "../effects/labyrinth";
-import { ModelIds } from "../Enums";
+import { ResponseCodeEnum } from "../Enums";
 import { sleep } from "../../utils/Utility";
-import { getSharedChars } from "../utils/darknetAuthUtils";
+import { tryCommand } from "../../mirror/actions";
+import { dnetStyles } from "./dnetStyles";
 import type { DarknetServer } from "../../Server/DarknetServer";
 import { formatObjectWithColoredKeys } from "./uiUtilities";
 import { Settings } from "../../Settings/Settings";
+
+type PublicDarknetFields = {
+  passwordLength?: number;
+  passwordFormat?: string;
+};
+
+function publicDarknetFields(server: DarknetServer): Required<PublicDarknetFields> {
+  const fields = server as DarknetServer & PublicDarknetFields;
+  return {
+    passwordLength: typeof fields.passwordLength === "number" ? fields.passwordLength : 0,
+    passwordFormat: typeof fields.passwordFormat === "string" ? fields.passwordFormat : "",
+  };
+}
 
 export type PasswordPromptProps = {
   server: DarknetServer;
@@ -20,10 +31,11 @@ export type PasswordPromptProps = {
 };
 
 export const PasswordPrompt = ({ server, onClose }: PasswordPromptProps): React.ReactElement => {
-  const [inputPassword, setInputPassword] = useState(server.hasAdminRights ? server.password : "");
+  const [inputPassword, setInputPassword] = useState("");
   const [isAuthenticating, setIsAuthenticating] = useState(false);
   const [lastDarknetResultFromAuth, setLastDarknetResultFromAuth] = useState<DarknetResult | null>(null);
   const { classes } = dnetStyles({});
+  const publicFields = publicDarknetFields(server);
 
   const passwordInput = useRef<HTMLInputElement>(null);
   const isLabServer = isLabyrinthServer(server.hostname);
@@ -59,26 +71,41 @@ export const PasswordPrompt = ({ server, onClose }: PasswordPromptProps): React.
   async function attemptPassword(passwordAttempted: string): Promise<void> {
     setIsAuthenticating(true);
 
-    const sharedChars =
-      server.modelId === ModelIds.TimingAttack ? getSharedChars(server.password, passwordAttempted) : 0;
-    const responseTime = 500 + sharedChars * 150;
-    await sleep(responseTime);
+    const rpc = tryCommand("darknet.authenticate", {
+      hostname: server.hostname,
+      password: passwordAttempted,
+    });
+    if (!rpc.ok) {
+      setIsAuthenticating(false);
+      setLastDarknetResultFromAuth({
+        success: false,
+        code: ResponseCodeEnum.AuthFailure,
+        message: rpc.error ?? "认证失败",
+      });
+      return;
+    }
+    const payload = rpc.result as { result: DarknetResult; responseTime?: number } | undefined;
+    const authResult: DarknetResult = payload?.result ?? {
+      success: false,
+      code: ResponseCodeEnum.AuthFailure,
+      message: "认证失败",
+    };
+    const responseTime = typeof payload?.responseTime === "number" ? payload.responseTime : 0;
+    if (responseTime > 0) await sleep(responseTime);
     // Cancel if the component unmounted while waiting
     if (passwordInput.current === null) {
       return;
     }
 
-    // Manual password entry counts as having two threads, to increase the cha xp slightly during early exploration
-    const authResult = getAuthResult(server, passwordAttempted, 2, responseTime);
-
     // Do NOT carelessly move these setters, especially when moving them to after DarknetEvents.emit().
     // DarknetEvents.emit() makes the parent component rerender, so this component may be unmounted. In that case,
     // these calls will set the states of an unmounted component.
     setIsAuthenticating(false);
-    setLastDarknetResultFromAuth(authResult.result);
+    setLastDarknetResultFromAuth(authResult);
 
-    if (authResult.result.success) {
+    if (authResult.success) {
       DarknetEvents.emit();
+      onClose();
     } else {
       // This selects the text inside the password input field so that the player can immediately start typing a new
       // guess without needing to clear out the old one.
@@ -166,9 +193,9 @@ export const PasswordPrompt = ({ server, onClose }: PasswordPromptProps): React.
                       <br />
                     </>
                   )}
-                  <span className={classes.serverDetailsText}>长度：</span> {server.password.length}
+                  <span className={classes.serverDetailsText}>长度：</span> {publicFields.passwordLength}
                   <br />
-                  <span className={classes.serverDetailsText}>格式：</span> {getPasswordType(server.password)}
+                  <span className={classes.serverDetailsText}>格式：</span> {publicFields.passwordFormat}
                   <br />
                   <span className={classes.serverDetailsText}>型号：</span> {server.modelId}
                   <br />

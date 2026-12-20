@@ -12,11 +12,10 @@
 
 import { Player } from "@player";
 import { CONSTANTS } from "../Constants";
-import { GetAllServers, saveAllServers } from "../Server/AllServers";
+import { GetAllServers } from "../Server/AllServers";
 import { getCompaniesSave } from "../Company/Companies";
 import { getFactionsSave } from "../Faction/Factions";
 import { Aliases, GlobalAliases } from "../Alias";
-import { StockMarket } from "../StockMarket/StockMarket";
 import { Settings } from "../Settings/Settings";
 import { AllGangs } from "../Gang/AllGangs";
 import { staneksGift } from "../CotMG/Helper";
@@ -25,9 +24,10 @@ import { getDarkNetSave } from "../DarkNet/effects/SaveLoad";
 import { InfiltrationState } from "../Infiltration/formulas/game";
 import { Terminal } from "../Terminal";
 import { ITutorial } from "../InteractiveTutorial";
-import { Link, Output, RawOutput } from "../Terminal/OutputTypes";
+import { Link, Output } from "../Terminal/OutputTypes";
 import { workerScripts } from "../Netscript/WorkerScripts";
 import { Replacer } from "../utils/GenericReviver";
+import { projectPlayerForView, projectServersForView, projectStockMarketForView } from "./public/projection";
 import { sanitizeHtml } from "../mirror/sanitizeHtml";
 import {
   formatExp,
@@ -412,16 +412,16 @@ function collectDangerouslySetHtml(node: unknown, out: string[], depth: number):
 export function captureViewSnapshot(version: number): ViewSnapshot {
   // saveAllServers() honors Settings.ExcludeRunningScriptsFromSave; capture
   // with the current setting untouched so this mirrors official saves.
-  const serversModule = safeJsonClone(JSON.parse(saveAllServers()), {}, "servers");
+  const serversModule = projectServersForView();
 
   const modules: Record<string, unknown> = {
-    player: safeJsonClone(Player, {}, "player"),
+    player: projectPlayerForView(),
     servers: serversModule,
     companies: safeJsonClone(getCompaniesSave(), {}, "companies"),
     factions: safeJsonClone(getFactionsSave(), {}, "factions"),
     aliases: Object.fromEntries(Aliases.entries()),
     globalAliases: Object.fromEntries(GlobalAliases.entries()),
-    stockMarket: safeJsonClone(StockMarket, {}, "stockMarket"),
+    stockMarket: projectStockMarketForView(),
     settings: safeJsonClone(Settings, {}, "settings"),
     gangs: Player.gang ? safeJsonClone(AllGangs, {}, "gangs") : null,
     staneksGift: safeJsonClone(staneksGift, {}, "staneksGift"),

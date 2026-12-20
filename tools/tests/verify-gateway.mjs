@@ -4,12 +4,12 @@
  *
  * Starts the REAL gateway (source/server/index.mjs) on temp ports with a temp data
  * dir and exercises it end to end:
- *   HTTP  version / status / state / command(sync) / export / import /
- *         restore / snapshots / 404 / 405 / CORS / traversal
+ *   HTTP  version / status / state / command(sync) / query / files / file /
+ *         definitions / domains / export / import / restore / snapshots /
+ *         404 / 405 / CORS / traversal
  *   WS    snapshot on connect / ping-pong / resync / invalid command ack /
  *         patch broadcast to two clients / ordered command acks
- *   RFA   Remote API on the dedicated port and on /remote-api
- *         (getFileNames / pushFile / getFile / error envelope)
+ *   public projection  no darknet password / contract state / hidden stock fields
  *   static  / (built client or 503 hint), SPA fallback rules
  *   daemon  engine SIGKILL → auto restart → new session snapshot broadcast;
  *           SIGTERM shutdown leaves no orphan engine processes
@@ -19,7 +19,7 @@
  * the gateway can be tested independently. Re-run after the real engine host
  * lands — the report notes which host was used.
  *
- * Usage: node tools/tests/verify-gateway.mjs [--port 18080] [--remote-port 12526]
+ * Usage: node tools/tests/verify-gateway.mjs [--port 18080]
  */
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
@@ -35,9 +35,7 @@ const require = createRequire(path.join(root, "source", "package.json"));
 const WebSocket = require("ws").WebSocket;
 
 const argPort = Number(process.argv[process.argv.indexOf("--port") + 1] ?? 18080);
-const argRemotePort = Number(process.argv[process.argv.indexOf("--remote-port") + 1] ?? 12526);
 const PORT = Number.isFinite(argPort) ? argPort : 18080;
-const RPORT = Number.isFinite(argRemotePort) ? argRemotePort : 12526;
 const BASE = `http://127.0.0.1:${PORT}`;
 
 const engineHostReal = path.join(root, "source", "server", "engine-host.mjs");
@@ -273,19 +271,31 @@ function mockEngineHostSource() {
     `      }`,
     `      case "listSnapshots":`,
     `        return reply(true, { snapshots: [1, 2, 3].map((i) => ({ index: i, exists: true, size: 100 * i })) });`,
+    `      case "query": {`,
+    `        const name = params?.name;`,
+    `        const p = params?.params ?? {};`,
+    `        let result = null;`,
+    `        if (name === "file.list") result = { hostname: p.hostname, files: [...files.keys()].map((filename) => ({ filename, kind: "script", size: 8 })) };`,
+    `        else if (name === "file.read") {`,
+    `          if (!files.has(p.filename)) return reply(false, undefined, "File does not exist: " + p.filename);`,
+    `          result = { filename: p.filename, kind: "script", size: files.get(p.filename).length, metadata: {}, content: files.get(p.filename) };`,
+    `        } else if (name === "file.stat") {`,
+    `          if (!files.has(p.filename)) return reply(false, undefined, "File does not exist: " + p.filename);`,
+    `          result = { filename: p.filename, kind: "script", size: files.get(p.filename).length, metadata: {} };`,
+    `        } else if (name === "script.calculateRam") result = { hostname: p.hostname, filename: p.filename, ramUsage: 1.6 };`,
+    `        else if (name === "definitions.get") result = { definitions: "// mock definitions" };`,
+    `        else if (name === "contract.inspect") result = { hostname: p.hostname, filename: p.filename, type: "Mock", data: {}, description: "mock", difficulty: 1, tries: 0, maxTries: 10 };`,
+    `        else if (name === "darknet.serverDetails") result = { hostname: p.hostname, modelId: "Mock", passwordLength: 4, passwordFormat: "numeric" };`,
+    `        return reply(true, { name, result, version, session });`,
+    `      }`,
     `      case "command": {`,
     `        const { cmdId, type, payload, includeSnapshot } = params ?? {};`,
-    `        if (type === "remoteApi.request") {`,
-    `          const { method: m, params: p, requestId } = payload ?? {};`,
-    `          let result;`,
-    `          if (m === "getFileNames") result = [...files.keys()];`,
-    `          else if (m === "pushFile") { files.set(p.filename, p.content); result = "OK"; }`,
-    `          else if (m === "getFile") {`,
-    `            if (!files.has(p.filename)) return reply(false, undefined, "File does not exist. Filename: " + p.filename);`,
-    `            result = files.get(p.filename);`,
-    `          } else result = "mock-rfa:" + m;`,
+    `        if (type === "file.write") {`,
+    `          files.set(payload?.filename ?? "mock.js", String(payload?.content ?? ""));`,
     `          version += 1;`,
-    `          return reply(true, { cmdId, ok: true, version, session, result });`,
+    `          const result = { cmdId, ok: true, version, session, result: { written: true } };`,
+    `          if (includeSnapshot) result.snapshot = buildSnapshot();`,
+    `          return reply(true, result);`,
     `        }`,
     `        version += 1; money += 1;`,
     `        const result = { cmdId, ok: true, version, session };`,
@@ -314,7 +324,6 @@ async function main() {
     ...process.env,
     PORT: String(PORT),
     HOST: "127.0.0.1",
-    REMOTE_API_PORT: String(RPORT),
     BITBURNER_DATA_DIR: dataDir,
     BITBURNER_ENGINE_HOST: engineHostPath,
     BITBURNER_LEGACY_SAVE: LEGACY_SAVE,
@@ -543,37 +552,128 @@ async function main() {
     assert("WS got snapshot for post-import session", snapSession3.session === session3);
 
     // ------------------------------------------------------------------
-    sectionStart("5. Remote API (dedicated port + /remote-api)");
+    sectionStart("5. public query/file/domain APIs + projection");
     // ------------------------------------------------------------------
-    const rfa = await new TestWS(`ws://127.0.0.1:${RPORT}`).connect({ timeoutMs: 10_000 });
-    rfa.send({ id: 1, method: "getFileNames", params: { server: "home" } });
-    const rfaRes1 = await rfa.waitFor((m) => m.id === 1, { timeoutMs: usingMock ? 10_000 : 60_000, label: "getFileNames response" });
+    const qList = await httpJson("POST", "/api/query", { name: "file.list", params: { hostname: "home" } });
     assert(
-      "RFA getFileNames envelope",
-      rfaRes1.jsonrpc === "2.0" && rfaRes1.id === 1 && (Array.isArray(rfaRes1.result) || typeof rfaRes1.result === "string"),
-      JSON.stringify(rfaRes1).slice(0, 160),
+      "/api/query file.list",
+      qList.json?.ok === true && Array.isArray(qList.json?.result?.files),
+      JSON.stringify(qList.json).slice(0, 160),
     );
 
-    const rfa2 = await new TestWS(`ws://127.0.0.1:${PORT}/remote-api`).connect({ timeoutMs: 10_000 });
     const fileContent = `/** @param {NS} ns */\nexport async function main(ns) { ns.print("gateway-verify-ok"); }`;
-    rfa2.send({ id: 7, method: "pushFile", params: { filename: "gateway-verify.js", content: fileContent, server: "home" } });
-    const pushRes = await rfa2.waitFor((m) => m.id === 7, { timeoutMs: usingMock ? 10_000 : 60_000, label: "pushFile response" });
-    assert("RFA pushFile OK", pushRes.jsonrpc === "2.0" && (pushRes.result === "OK" || pushRes.result != null), JSON.stringify(pushRes).slice(0, 160));
+    const writeCmd = await httpJson("POST", "/api/command", {
+      type: "file.write",
+      payload: { hostname: "home", filename: "gateway-verify.js", content: fileContent },
+    });
+    assert("file.write command for public API test", writeCmd.json?.ok === true, JSON.stringify(writeCmd.json).slice(0, 160));
 
-    rfa2.send({ id: 8, method: "getFile", params: { filename: "gateway-verify.js", server: "home" } });
-    const getRes = await rfa2.waitFor((m) => m.id === 8, { timeoutMs: usingMock ? 10_000 : 60_000, label: "getFile response" });
-    assert("RFA getFile roundtrip", getRes.jsonrpc === "2.0" && getRes.result === fileContent, JSON.stringify(getRes).slice(0, 120));
+    const readRes = await httpJson("GET", `/api/file?hostname=home&filename=${encodeURIComponent("gateway-verify.js")}`);
+    assert(
+      "/api/file read roundtrip",
+      readRes.json?.ok === true && readRes.json?.result?.content === fileContent,
+      JSON.stringify(readRes.json).slice(0, 160),
+    );
 
-    rfa2.send({ id: 9, method: "getFile", params: { filename: "definitely-missing.js", server: "home" } });
-    const errRes = await rfa2.waitFor((m) => m.id === 9, { timeoutMs: usingMock ? 10_000 : 60_000, label: "getFile error response" });
-    assert("RFA error envelope", errRes.jsonrpc === "2.0" && errRes.id === 9 && typeof errRes.error === "string", JSON.stringify(errRes).slice(0, 160));
+    const filesRes = await httpJson("GET", "/api/files?hostname=home");
+    assert(
+      "/api/files lists written file",
+      filesRes.json?.ok === true && filesRes.json?.result?.files?.some((f) => f.filename === "gateway-verify.js"),
+      JSON.stringify(filesRes.json).slice(0, 160),
+    );
 
-    rfa2.send("this is not json");
-    const rfaErr = await rfa2.waitFor((m) => typeof m.error === "string", { timeoutMs: 5000, label: "RFA invalid JSON error" });
-    assert("RFA invalid JSON → error envelope", rfaErr.jsonrpc === "2.0", JSON.stringify(rfaErr).slice(0, 120));
+    const ramRes = await httpJson("POST", "/api/query", {
+      name: "script.calculateRam",
+      params: { hostname: "home", filename: "gateway-verify.js" },
+    });
+    assert(
+      "/api/query script.calculateRam",
+      ramRes.json?.ok === true && typeof ramRes.json?.result?.ramUsage === "number",
+      JSON.stringify(ramRes.json).slice(0, 160),
+    );
 
-    rfa.close();
-    rfa2.close();
+    const missQuery = await httpJson("POST", "/api/query", {
+      name: "file.read",
+      params: { hostname: "home", filename: "definitely-missing.js" },
+    });
+    assert("/api/query missing file error", missQuery.json?.ok === false && typeof missQuery.json?.error === "string");
+
+    const unknownQuery = await httpJson("POST", "/api/query", { name: "no.such.query", params: {} });
+    assert("/api/query unknown query error", unknownQuery.json?.ok === false);
+
+    const defs = await fetch(`${BASE}/api/definitions`);
+    const defsText = await defs.text();
+    assert(
+      "/api/definitions returns public definition text",
+      defs.status === 200 && defsText.length > 10 && (defs.headers.get("content-type") ?? "").includes("text/plain"),
+      `${defsText.length} bytes`,
+    );
+
+    const core = await httpJson("GET", "/api/domains/core");
+    assert(
+      "/api/domains/core",
+      core.json?.ok === true && core.json?.domain?.name === "core" && core.json?.domain?.data?.meta != null,
+      JSON.stringify(core.json).slice(0, 120),
+    );
+    const unknownDomain = await httpJson("GET", "/api/domains/nope", undefined, { expect: 404 });
+    assert("/api/domains unknown -> 404", unknownDomain.json?.ok === false);
+
+    // Projection privacy checks against the sanitized snapshot.
+    const projectionState = await httpJson("GET", "/api/state");
+    assert("/api/state remains available with sanitized snapshot", projectionState.json?.ok === true && projectionState.json?.snapshot != null);
+    const projectedModules = projectionState.json?.snapshot?.modules ?? {};
+    const projectedServers = projectedModules.servers ?? {};
+    let darknetCount = 0;
+    let darknetPasswordLeak = false;
+    let contractsWithState = 0;
+    for (const entry of Object.values(projectedServers)) {
+      if (!entry || typeof entry !== "object" || !entry.data) continue;
+      const data = entry.data;
+      if (entry.ctor === "DarknetServer") {
+        darknetCount++;
+        if (Object.hasOwn(data, "password")) darknetPasswordLeak = true;
+      }
+      if (Array.isArray(data.contracts)) {
+        for (const contract of data.contracts) {
+          if (contract?.data && contract.data.state != null) contractsWithState++;
+        }
+      }
+    }
+    assert(
+      "snapshot projection: no raw darknet password",
+      !darknetPasswordLeak,
+      `darknetServers=${darknetCount}`,
+    );
+    assert("snapshot projection: contract state absent", contractsWithState === 0);
+
+    const stockPublicKeys = new Set([
+      "b", "cap", "lastPrice", "maxShares", "mv", "name", "otlkMag",
+      "playerAvgPx", "playerAvgShortPx", "playerShares", "playerShortShares",
+      "price", "priceHistory", "shareTxForMovement", "shareTxUntilMovement",
+      "spreadPerc", "symbol", "totalShares",
+    ]);
+    let stockUnexpectedKey = null;
+    for (const [key, value] of Object.entries(projectedModules.stockMarket ?? {})) {
+      if (["lastUpdate", "Orders", "storedCycles", "ticksUntilCycle"].includes(key)) continue;
+      if (!value || typeof value !== "object" || !value.data) continue;
+      for (const field of Object.keys(value.data)) {
+        if (!stockPublicKeys.has(field)) stockUnexpectedKey = field;
+      }
+    }
+    assert("snapshot projection: stock fields whitelist only", stockUnexpectedKey === null, String(stockUnexpectedKey ?? ""));
+
+    assert(
+      "removed Remote API endpoint no longer speaks WebSocket",
+      await (async () => {
+        try {
+          const ws = await new TestWS(`ws://127.0.0.1:${PORT}/remote-api`).connect({ timeoutMs: 3000 });
+          ws.close();
+          return false;
+        } catch {
+          return true;
+        }
+      })(),
+    );
 
     // ------------------------------------------------------------------
     sectionStart("6. static pages");

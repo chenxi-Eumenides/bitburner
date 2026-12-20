@@ -100,7 +100,6 @@ export const StockMarketSchema = {
         "mv",
         "name",
         "otlkMag",
-        "otlkMagForecast",
         "playerAvgPx",
         "playerAvgShortPx",
         "playerShares",

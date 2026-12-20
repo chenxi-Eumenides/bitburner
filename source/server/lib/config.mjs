@@ -10,7 +10,6 @@ export const DEFAULT_CONFIG = {
   port: 8000,
   host: "0.0.0.0",
   dataDir: "runtime",
-  remoteApiPort: 0,
   legacySavePath: "runtime/legacy-import/bitburner-save-v3.0.2.json.gz",
   noLegacyImport: false,
   bodyLimitBytes: 50 * 1024 * 1024,
@@ -86,7 +85,6 @@ export function loadConfig(env = process.env) {
   const filePort = parseIntStrict(raw.port, "port", DEFAULT_CONFIG.port);
   const fileHost = readString(raw.host, "host", DEFAULT_CONFIG.host);
   const fileDataDir = readString(raw.dataDir, "dataDir", DEFAULT_CONFIG.dataDir);
-  const fileRemoteApiPort = parseIntStrict(raw.remoteApiPort, "remoteApiPort", DEFAULT_CONFIG.remoteApiPort);
   const fileLegacySavePath = readString(raw.legacySavePath, "legacySavePath", DEFAULT_CONFIG.legacySavePath);
   const fileNoLegacyImport = parseBool(raw.noLegacyImport ?? DEFAULT_CONFIG.noLegacyImport, "noLegacyImport");
   const fileBodyLimit = parseIntStrict(raw.bodyLimitBytes, "bodyLimitBytes", DEFAULT_CONFIG.bodyLimitBytes);
@@ -111,8 +109,6 @@ export function loadConfig(env = process.env) {
   const host = env.HOST?.trim() || fileHost;
   const dataDirInput = env.BITBURNER_DATA_DIR?.trim() || fileDataDir;
   const dataDir = path.resolve(root, dataDirInput);
-  const remoteApiPort = parseIntStrict(env.REMOTE_API_PORT, "REMOTE_API_PORT", fileRemoteApiPort);
-  if (remoteApiPort < 0 || remoteApiPort > 65535) throw new Error("remoteApiPort must be between 0 and 65535");
   const engineHostPath = path.resolve(
     env.BITBURNER_ENGINE_HOST?.trim() || path.join(root, "source", "server", "engine-host.mjs"),
   );
@@ -139,7 +135,6 @@ export function loadConfig(env = process.env) {
     port,
     host,
     dataDir,
-    remoteApiPort,
     engineHostPath,
     webClientDir,
     zhDir,

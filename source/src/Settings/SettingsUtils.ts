@@ -1,4 +1,3 @@
-import type { Result } from "@nsdefs";
 import { toggleSuppressErrorModals } from "../ErrorHandling/ErrorState";
 import {
   assertAndSanitizeEditorTheme,
@@ -10,78 +9,6 @@ import { mergePlayerDefinedKeyBindings } from "../utils/KeyBindingUtils";
 import { assertObject } from "../utils/TypeAssertion";
 import { Settings } from "./Settings";
 import { Reviver } from "../utils/GenericReviver";
-
-/**
- * This function won't be able to catch **all** invalid hostnames. In order to validate a hostname properly, we need to
- * import a good validation library or write one by ourselves. Considering that we only need to catch common mistakes,
- * it's not worth the effort.
- *
- * Some invalid hostnames that we don't catch:
- * - Invalid/missing TLD: "abc".
- * - Use space character: "a a.com"
- * - Use non-http schemes in the hostname: "ftp://a.com"
- * - etc.
- */
-export function isValidConnectionHostname(hostname: string): Result {
-  // Return a user-friendly error message.
-  if (hostname === "") {
-    return {
-      success: false,
-      message: "主机名不能为空",
-    };
-  }
-  /**
-   * We expect a hostname, but the player may mistakenly put other unexpected things. We will try to catch common mistakes:
-   * - Specify a scheme: http or https.
-   * - Specify a port.
-   * - Specify a pathname or search params.
-   */
-  try {
-    // Check scheme.
-    if (hostname.startsWith("http://") || hostname.startsWith("https://")) {
-      return {
-        success: false,
-        message: "不要指定协议（例如 http、https）",
-      };
-    }
-    // Parse to a URL with a default scheme.
-    const url = new URL(`http://${hostname}`);
-    // Check port, pathname, and search params.
-    if (url.port !== "" || url.pathname !== "/" || url.search !== "") {
-      return {
-        success: false,
-        message: "不要指定端口、路径或查询参数",
-      };
-    }
-  } catch (error) {
-    console.error(error);
-    return {
-      success: false,
-      message: `无效的主机名：${hostname}`,
-    };
-  }
-  return { success: true };
-}
-
-/**
- * Checks whether the input is a valid RFA port configuration value.
- *
- * Port 0 is normally invalid, but it is used to disable RFA, so this function treats 0 as valid.
- */
-export function isValidRFAConnectionPortSetting(port: number): Result {
-  // 0 is not a valid port, but it is a valid configuration value that disables RFA.
-  if (!Number.isFinite(port) || port < 0 || port > 65535) {
-    return { success: false, message: "无效的端口" };
-  }
-  return { success: true };
-}
-
-/**
- * Checks whether the input is a valid RFA port before starting a new connection.
- */
-export function isValidConnectionPort(port: number): boolean {
-  return isValidRFAConnectionPortSetting(port).success && port !== 0;
-}
 
 export function loadSettings(saveString: string) {
   const save: unknown = JSON.parse(saveString, Reviver);
@@ -130,17 +57,16 @@ export function loadSettings(saveString: string) {
     styles: Settings.styles,
     KeyBindings: Settings.KeyBindings,
   });
-  /**
-   * The hostname and port of RFA have not been validated properly, so the save data may contain invalid data. In that
-   * case, we set them to the default value.
-   */
-  if (!isValidConnectionHostname(Settings.RemoteFileApiAddress).success) {
-    Settings.RemoteFileApiAddress = "localhost";
+  // Legacy client-side Remote API settings were removed; drop them from old saves.
+  const legacySettings = Settings as unknown as Record<string, unknown>;
+  for (const legacyKey of [
+    "RemoteFileApiAddress",
+    "RemoteFileApiPort",
+    "RemoteFileApiReconnectionDelay",
+    "UseWssForRemoteFileApi",
+  ]) {
+    Reflect.deleteProperty(legacySettings, legacyKey);
   }
-  if (!isValidRFAConnectionPortSetting(Settings.RemoteFileApiPort).success) {
-    Settings.RemoteFileApiPort = 0;
-  }
-
   // Merge Settings.KeyBindings with DefaultKeyBindings.
   mergePlayerDefinedKeyBindings(Settings.KeyBindings);
 

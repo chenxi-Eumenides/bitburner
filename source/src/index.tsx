@@ -33,9 +33,9 @@ styleElement.textContent = `#color-popover {
 document.head.appendChild(styleElement);
 
 /**
- * Mirror client: the in-game Remote File API client is not started here. The
- * server exposes the Remote API itself (PROTOCOL.md section 6), so connecting
- * out to external RFA servers from the page is neither needed nor wanted.
+ * Mirror client: the browser page does not start any legacy Remote File API
+ * client. Server-side public queries are exposed through /api/query and files
+ * through /api/files and /api/file instead.
  */
 
 function rerender(): void {

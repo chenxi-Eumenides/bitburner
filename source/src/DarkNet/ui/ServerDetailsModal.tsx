@@ -75,7 +75,7 @@ export const ServerDetailsModal = ({
           <br />
           {server.hasAdminRights ? (
             <>
-              <Typography>密码："{server.password}"</Typography>
+              <Typography color="secondary">已取得管理员权限</Typography>
               <br />
               <Typography color="secondary">IP：{server.ip}</Typography>
               <Typography color="secondary">所需魅力：{server.requiredCharismaSkill}</Typography>

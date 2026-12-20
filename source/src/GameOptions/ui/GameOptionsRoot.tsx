@@ -5,7 +5,6 @@ import { GameplayPage } from "./GameplayPage";
 import { InterfacePage } from "./InterfacePage";
 import { MiscPage } from "./MiscPage";
 import { NumericDisplayPage } from "./NumericDisplayOptions";
-import { RemoteAPIPage } from "./RemoteAPIPage";
 import { SystemPage } from "./SystemPage";
 import { KeyBindingPage } from "./KeyBindingPage";
 import { EventEmitter } from "../../utils/EventEmitter";
@@ -16,7 +15,6 @@ export type OptionsTabName =
   | "Numeric Display"
   | "Gameplay"
   | "Misc"
-  | "Remote API"
   | "Key Binding";
 
 interface IProps {
@@ -38,7 +36,6 @@ const tabs: Record<OptionsTabName, React.ComponentType> = {
   "Numeric Display": NumericDisplayPage,
   Gameplay: GameplayPage,
   Misc: MiscPage,
-  "Remote API": RemoteAPIPage,
   "Key Binding": KeyBindingPage,
 };
 

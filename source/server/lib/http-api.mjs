@@ -153,6 +153,118 @@ export function createApiHandler({ engine, config, log, startedAt }) {
     }
   }
 
+  async function apiDomain(req, res, domainName) {
+    try {
+      const snap = await withTimeout(engine.request("getSnapshot"), 60_000, "getSnapshot");
+      const snapshot = snap?.snapshot;
+      const data = extractPublicDomain(snapshot, domainName);
+      if (data === undefined) {
+        writeJson(res, 404, { ok: false, error: `unknown domain: ${domainName}` });
+        return;
+      }
+      writeJson(res, 200, {
+        ok: true,
+        session: snap?.session ?? engine.session,
+        version: snap?.version ?? engine.version,
+        domain: { name: domainName, data },
+      });
+    } catch (err) {
+      if (isEngineError(err)) writeJson(res, 503, { ok: false, error: err.message });
+      else writeJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  async function engineQuery(name, params) {
+    return withTimeout(engine.request("query", { name, params }), 60_000, `query:${name}`);
+  }
+
+  async function apiQuery(req, res) {
+    let body;
+    try {
+      body = await parseJsonBody(req, 1024 * 1024);
+    } catch (err) {
+      if (err instanceof BodyTooLargeError) return writeJson(res, 413, { ok: false, error: err.message });
+      return writeJson(res, 400, { ok: false, error: err.message });
+    }
+    if (!body || typeof body !== "object" || typeof body.name !== "string" || !body.name.trim()) {
+      return writeJson(res, 400, { ok: false, error: "missing or invalid query name (string required)" });
+    }
+    try {
+      const result = await engineQuery(body.name, body.params ?? {});
+      writeJson(res, 200, {
+        ok: true,
+        query: body.name,
+        result: result?.result,
+        session: result?.session ?? engine.session,
+        version: result?.version ?? engine.version,
+      });
+    } catch (err) {
+      if (err instanceof CommandError) writeJson(res, 200, { ok: false, error: err.message });
+      else if (isEngineError(err)) writeJson(res, 503, { ok: false, error: err.message });
+      else writeJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  async function apiFiles(req, res, query) {
+    const hostname = query.get("hostname") ?? query.get("server") ?? "";
+    if (!hostname) return writeJson(res, 400, { ok: false, error: "missing hostname query parameter" });
+    try {
+      const result = await engineQuery("file.list", { hostname });
+      writeJson(res, 200, {
+        ok: true,
+        session: result?.session ?? engine.session,
+        version: result?.version ?? engine.version,
+        result: result?.result,
+      });
+    } catch (err) {
+      if (err instanceof CommandError) writeJson(res, 200, { ok: false, error: err.message });
+      else if (isEngineError(err)) writeJson(res, 503, { ok: false, error: err.message });
+      else writeJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  async function apiFile(req, res, query) {
+    const hostname = query.get("hostname") ?? query.get("server") ?? "";
+    const filename = query.get("filename") ?? query.get("file") ?? "";
+    if (!hostname || !filename) {
+      return writeJson(res, 400, { ok: false, error: "hostname and filename query parameters are required" });
+    }
+    try {
+      const result = await engineQuery("file.read", { hostname, filename });
+      writeJson(res, 200, {
+        ok: true,
+        session: result?.session ?? engine.session,
+        version: result?.version ?? engine.version,
+        result: result?.result,
+      });
+    } catch (err) {
+      if (err instanceof CommandError) writeJson(res, 200, { ok: false, error: err.message });
+      else if (isEngineError(err)) writeJson(res, 503, { ok: false, error: err.message });
+      else writeJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  async function apiDefinitions(req, res) {
+    try {
+      const result = await engineQuery("definitions.get", {});
+      const definitions = result?.result?.definitions;
+      if (typeof definitions !== "string") {
+        writeJson(res, 500, { ok: false, error: "definitions unavailable" });
+        return;
+      }
+      res.writeHead(200, {
+        ...corsHeaders(),
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache",
+      });
+      res.end(definitions);
+    } catch (err) {
+      if (err instanceof CommandError) writeJson(res, 200, { ok: false, error: err.message });
+      else if (isEngineError(err)) writeJson(res, 503, { ok: false, error: err.message });
+      else writeJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
   async function apiExportSave(req, res, query) {
     const asBase64 = query.get("base64") === "1";
     try {
@@ -284,6 +396,27 @@ export function createApiHandler({ engine, config, log, startedAt }) {
         if (req.method !== "POST") return methodNotAllowed(res, "POST");
         return await apiCommand(req, res);
       }
+      if (pathname === "/api/query") {
+        if (req.method !== "POST") return methodNotAllowed(res, "POST");
+        return await apiQuery(req, res);
+      }
+      if (pathname === "/api/files") {
+        if (req.method !== "GET" && req.method !== "HEAD") return methodNotAllowed(res);
+        return await apiFiles(req, res, query);
+      }
+      if (pathname === "/api/file") {
+        if (req.method !== "GET" && req.method !== "HEAD") return methodNotAllowed(res);
+        return await apiFile(req, res, query);
+      }
+      if (pathname === "/api/definitions") {
+        if (req.method !== "GET" && req.method !== "HEAD") return methodNotAllowed(res);
+        return await apiDefinitions(req, res);
+      }
+      if (pathname.startsWith("/api/domains/")) {
+        if (req.method !== "GET" && req.method !== "HEAD") return methodNotAllowed(res);
+        const domainName = decodeURIComponent(pathname.slice("/api/domains/".length));
+        return await apiDomain(req, res, domainName);
+      }
       if (pathname === "/api/save/export") {
         if (req.method !== "GET" && req.method !== "HEAD") return methodNotAllowed(res);
         return await apiExportSave(req, res, query);
@@ -307,4 +440,49 @@ export function createApiHandler({ engine, config, log, startedAt }) {
     res.writeHead(405, { ...corsHeaders(), "Content-Type": "application/json; charset=utf-8", Allow: allow });
     res.end(JSON.stringify({ ok: false, error: "method not allowed" }));
   }
+}
+
+/** Public domain name -> snapshot field mapping for GET /api/domains/:name. */
+const DOMAIN_FIELDS = {
+  player: ["modules", "player"],
+  servers: ["modules", "servers"],
+  companies: ["modules", "companies"],
+  factions: ["modules", "factions"],
+  aliases: ["modules", "aliases"],
+  globalAliases: ["modules", "globalAliases"],
+  stockMarket: ["modules", "stockMarket"],
+  market: ["modules", "stockMarket"],
+  settings: ["modules", "settings"],
+  gangs: ["modules", "gangs"],
+  staneksGift: ["modules", "staneksGift"],
+  go: ["modules", "go"],
+  darknet: ["modules", "darknet"],
+  infiltrations: ["modules", "infiltrations"],
+  terminal: ["terminal"],
+  tutorial: ["tutorial"],
+  activeScripts: ["activeScripts"],
+  scripts: ["activeScripts"],
+  runtime: ["runtime"],
+  meta: ["meta"],
+};
+
+function extractPublicDomain(snapshot, domainName) {
+  if (!snapshot || typeof snapshot !== "object") return undefined;
+  if (domainName === "core") {
+    return {
+      protocol: snapshot.protocol,
+      gameVersion: snapshot.gameVersion,
+      serverTime: snapshot.serverTime,
+      meta: snapshot.meta,
+      runtime: snapshot.runtime,
+      tutorial: snapshot.tutorial,
+    };
+  }
+  if (!Object.hasOwn(DOMAIN_FIELDS, domainName)) return undefined;
+  let value = snapshot;
+  for (const part of DOMAIN_FIELDS[domainName]) {
+    if (!value || typeof value !== "object") return undefined;
+    value = value[part];
+  }
+  return value;
 }

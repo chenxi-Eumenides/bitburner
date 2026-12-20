@@ -114,7 +114,6 @@ const gw = spawn("node", [path.join(ROOT, "source", "server", "index.mjs")], {
     ...process.env,
     PORT: String(PORT),
     HOST: "127.0.0.1",
-    REMOTE_API_PORT: "0",
     BITBURNER_CONFIG: configPath,
     BITBURNER_DATA_DIR: dataDir,
     BITBURNER_WORKSPACE_DIR: workspaceDir,

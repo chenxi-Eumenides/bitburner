@@ -49,7 +49,6 @@ const TAB_LABELS: Record<OptionsTabName, string> = {
   Interface: "界面",
   "Numeric Display": "数字显示",
   Misc: "杂项",
-  "Remote API": "远程 API",
   "Key Binding": "按键绑定",
 };
 
@@ -134,7 +133,6 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
           <SideBarTab sideBarProps={props} tabName="Interface" />
           <SideBarTab sideBarProps={props} tabName="Numeric Display" />
           <SideBarTab sideBarProps={props} tabName="Misc" />
-          <SideBarTab sideBarProps={props} tabName="Remote API" />
           <SideBarTab sideBarProps={props} tabName="Key Binding" />
         </List>
       </Paper>

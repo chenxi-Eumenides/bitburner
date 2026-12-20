@@ -2,7 +2,7 @@
 /**
  * Bitburner gateway/daemon entry (PROTOCOL.md section 1).
  *
- * - Loads config from env (PORT/HOST/BITBURNER_DATA_DIR/REMOTE_API_PORT/...).
+ * - Loads config from env (PORT/HOST/BITBURNER_DATA_DIR/...).
  * - Seeds the initial save from the configured legacy save on first boot.
  * - Starts the HTTP/WS gateway, then forks the engine (auto-restart w/ backoff).
  * - SIGINT/SIGTERM: close the port first, then stop the engine (SIGTERM,
@@ -68,8 +68,7 @@ process.on("unhandledRejection", (reason) => {
 });
 
 log.info(
-  `bitburner gateway up: http://${config.host}:${config.port} dataDir=${config.dataDir} ` +
-    `remoteApiPort=${config.remoteApiPort} engineHost=${config.engineHostPath}`,
+  `bitburner gateway up: http://${config.host}:${config.port} dataDir=${config.dataDir} engineHost=${config.engineHostPath}`,
 );
 if (!existsSync(path.join(config.webClientDir, "index.html"))) {
   log.info("build/web-client/index.html not found yet; static pages will return 503 until the client is built");

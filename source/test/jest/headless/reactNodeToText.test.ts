@@ -53,7 +53,8 @@ describe("reactNodeToText", () => {
   test("formats nested Typography as block elements and empty Typography as empty string", () => {
     const nested = React.createElement(
       Typography,
-      { component: "div" },
+      // MUI's polymorphic `component` prop is not reflected in this overload; tests only render the element.
+      { component: "div" } as never,
       React.createElement(Typography, null, "第一行"),
       React.createElement(Typography, null, "第二行"),
     );

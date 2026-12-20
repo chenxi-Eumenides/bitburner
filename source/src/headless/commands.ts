@@ -10,8 +10,8 @@
 import { Player } from "@player";
 import { GetServer } from "../Server/AllServers";
 import { resolveFilePath } from "../Paths/FilePath";
-import { hasScriptExtension, resolveScriptFilePath } from "../Paths/ScriptFilePath";
-import { hasTextExtension, resolveTextFilePath } from "../Paths/TextFilePath";
+import { hasScriptExtension } from "../Paths/ScriptFilePath";
+import { hasTextExtension } from "../Paths/TextFilePath";
 import type { ContentFilePath } from "../Paths/ContentFile";
 import type { BaseServer } from "../Server/BaseServer";
 import { Terminal } from "../Terminal";
@@ -19,10 +19,13 @@ import { AlertEvents } from "../ui/React/AlertManager";
 import { Settings } from "../Settings/Settings";
 import { saveGame, getSaveData, getSaveFileName } from "../SaveObject";
 import { encodeJsonSaveString } from "../utils/SaveDataUtils";
-import { RFARequestHandler } from "../RemoteFileAPI/MessageHandlers";
-import { RFARequest as RFARequestClass, RFAErrorResponse } from "../RemoteFileAPI/MessageDefinitions";
 import type { SaveData } from "../types";
 import type { ScriptArg } from "@nsdefs";
+import { DarknetServer } from "../Server/DarknetServer";
+import { hasDarknetAccess } from "../DarkNet/utils/darknetAuthUtils";
+import { getSharedChars } from "../DarkNet/utils/darknetAuthUtils";
+import { getAuthResult } from "../DarkNet/effects/authentication";
+import { GenericResponseMessage, ModelIds, ResponseCodeEnum } from "../DarkNet/Enums";
 
 import { readSnapshot, resetForRestart, saveForRestart, SNAPSHOT_COUNT } from "./db";
 import { validateSaveDataComplete } from "./save-validation";
@@ -476,46 +479,43 @@ async function exportSavePayload(): Promise<{
   const save = await getSaveData();
   const fileName = getSaveFileName();
   const binary = save instanceof Uint8Array;
-  const saveBase64 = binary ? Buffer.from(save).toString("base64") : (save as string);
+  const saveBase64 = binary ? Buffer.from(save).toString("base64") : save;
   return { binary, saveBase64, fileName, playerIdentifier: Player.identifier };
 }
 
 // ---------------------------------------------------------------------------
-// remoteApi.request
+// darknet.authenticate
 // ---------------------------------------------------------------------------
 
-async function remoteApiRequest(deps: CommandDeps, payload: Record<string, unknown>): Promise<unknown> {
-  const method = payload.method;
-  if (typeof method !== "string" || method.length === 0) {
-    throw new Error("payload.method must be a string");
+/**
+ * Authenticate against a darknet server from the UI prompt. The raw server
+ * password never leaves the engine; only the public auth result and the
+ * derived response timing are returned. The FIFO guarantees a single writer.
+ */
+function darknetAuthenticate(payload: Record<string, unknown>): {
+  result: {
+    success: boolean;
+    code: number;
+    message: string;
+  };
+  responseTime: number;
+} {
+  const hostname = requireString(payload, "hostname");
+  const passwordAttempted = typeof payload.password === "string" ? payload.password : "";
+  if (!hasDarknetAccess()) throw new Error("Darknet access is required");
+  const server = GetServer(hostname);
+  if (!server || !(server instanceof DarknetServer)) throw new Error(`Not a darknet server: ${hostname}`);
+  if (server.hasAdminRights) {
+    return {
+      result: { success: true, code: ResponseCodeEnum.Success, message: GenericResponseMessage.Success },
+      responseTime: 0,
+    };
   }
-  const rawId = Number(payload.requestId);
-  const id = Number.isFinite(rawId) && Number.isInteger(rawId) ? rawId : 0;
-  const params = isPlainObject(payload.params) ? payload.params : {};
-
-  let responseJson: unknown;
-  if (!RFARequestHandler[method]) {
-    responseJson = JSON.parse(JSON.stringify(new RFAErrorResponse({ error: `Invalid method: ${method}`, id })));
-  } else {
-    const message = new RFARequestClass({ id, method, params: params as never });
-    const response = await RFARequestHandler[method](message);
-    responseJson = JSON.parse(JSON.stringify(response));
-    // Bridge file mutations into the sync event stream.
-    if (responseJson && typeof responseJson === "object" && "result" in responseJson) {
-      if (method === "pushFile" && typeof params.filename === "string" && typeof params.server === "string") {
-        deps.enqueueEvent({ type: "fileChanged", action: "write", hostname: params.server, filename: params.filename });
-      }
-      if (method === "deleteFile" && typeof params.filename === "string" && typeof params.server === "string") {
-        deps.enqueueEvent({
-          type: "fileChanged",
-          action: "delete",
-          hostname: params.server,
-          filename: params.filename,
-        });
-      }
-    }
-  }
-  return responseJson;
+  const sharedChars =
+    server.modelId === ModelIds.TimingAttack ? getSharedChars(server.password, passwordAttempted) : 0;
+  const responseTime = 500 + sharedChars * 150;
+  const auth = getAuthResult(server, passwordAttempted, 2, responseTime);
+  return { result: auth.result, responseTime };
 }
 
 // ---------------------------------------------------------------------------
@@ -568,8 +568,8 @@ function dispatchCommand(deps: CommandDeps, command: CommandRequest): Promise<Co
         result: { ...result, restarting: true },
         restart: true,
       }));
-    case "remoteApi.request":
-      return remoteApiRequest(deps, command.payload).then((result) => ({ ok: true, result }));
+    case "darknet.authenticate":
+      return Promise.resolve({ ok: true, result: darknetAuthenticate(command.payload) });
     case "script.respond": {
       const requestId = requireString(command.payload, "requestId");
       const responded = deps.respondInteraction?.(requestId, command.payload.response) === true;
