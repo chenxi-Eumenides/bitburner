@@ -25,6 +25,7 @@ import { loadCompanies } from "../Company/Companies";
 import { loadFactions } from "../Faction/Factions";
 import { loadGo } from "../Go/SaveLoad";
 import { loadDarkNet } from "../DarkNet/effects/SaveLoad";
+import { rebuildDarknetNetworkFromServers } from "../DarkNet/utils/darknetNetworkUtils";
 import { loadInfiltrations } from "../Infiltration/SaveLoadInfiltration";
 import { loadAliases, loadGlobalAliases } from "../Alias";
 import { loadStaneksGift } from "../CotMG/Helper";
@@ -88,6 +89,7 @@ export function hydrateFromSnapshot(snapshot: ViewSnapshot): void {
     loadFactions(JSON.stringify(modules.factions ?? {}), Player);
     loadGo(JSON.stringify(modules.go ?? {}));
     loadDarkNet(JSON.stringify(modules.darknet ?? {}));
+    rebuildDarknetNetworkFromServers();
     loadInfiltrations(JSON.stringify(modules.infiltrations ?? {}));
 
     try {

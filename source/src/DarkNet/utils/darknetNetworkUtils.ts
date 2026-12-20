@@ -1,8 +1,9 @@
 import { DarknetState } from "../models/DarknetState";
 import { DarknetServer } from "../../Server/DarknetServer";
-import { AIR_GAP_DEPTH, MS_PER_MUTATION_PER_ROW, NET_WIDTH } from "../Enums";
+import { AIR_GAP_DEPTH, MAX_NET_DEPTH, MS_PER_MUTATION_PER_ROW, NET_WIDTH } from "../Enums";
 import { GetAllServers } from "../../Server/AllServers";
-import { getNetDepth } from "../effects/labyrinth";
+import { SpecialServers } from "../../Server/data/SpecialServers";
+import { getNetDepth, isLabyrinthServer } from "../effects/labyrinth";
 import { CONSTANTS } from "../../Constants";
 import { Player } from "@player";
 
@@ -64,6 +65,26 @@ export const getServersOnRowAbove = (x: number, close = false): DarknetServer[] 
 
 export const getAllDarknetServers = (): DarknetServer[] => {
   return GetAllServers(true).filter((server) => server instanceof DarknetServer);
+};
+
+/**
+ * Restore the client-side DarknetState.Network grid from the coordinates already stored on loaded darknet servers.
+ * The mirror client never calls populateDarknet()/loadDarknet() because those also rewire server connections and use
+ * randomness; this only rebuilds the grid layout so the Darknet UI can render the network without mutating servers.
+ */
+export const rebuildDarknetNetworkFromServers = (): void => {
+  const network = Array.from({ length: MAX_NET_DEPTH }, () => new Array<DarknetServer | null>(NET_WIDTH).fill(null));
+  for (const server of getAllDarknetServers()) {
+    if (server.hostname === SpecialServers.DarkWeb || isLabyrinthServer(server.hostname)) continue;
+    const { depth, leftOffset } = server;
+    if (!Number.isInteger(depth) || !Number.isInteger(leftOffset)) continue;
+    if (depth < 0 || depth >= MAX_NET_DEPTH || leftOffset < 0 || leftOffset >= NET_WIDTH) continue;
+    network[depth][leftOffset] = server;
+  }
+  DarknetState.Network = network;
+  DarknetState.labyrinth = null;
+  DarknetState.labEndpoint = null;
+  DarknetState.openServer = null;
 };
 
 export const getAllMovableDarknetServers = (): DarknetServer[] => {
