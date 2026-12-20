@@ -67,7 +67,20 @@ function fileKindTag(entry: DirectoryEntry): React.ReactElement | null {
 export function ServerFileTree({ server, expandedFolders, onToggleFolder }: ServerFileTreeProps): React.ReactElement {
   const renderEntries = (directoryPath: string, depth: number): React.ReactNode => {
     const { folders, files } = listDirectory(server, directoryPath);
-    const indent = depth * 2;
+    const indentStep = 16;
+    const indent = depth * indentStep;
+    const guideSx: Record<string, string> =
+      depth > 0
+        ? {
+            backgroundImage: Array.from(
+              { length: depth },
+              () => `linear-gradient(${Settings.theme.welllight}, ${Settings.theme.welllight})`,
+            ).join(", "),
+            backgroundSize: Array.from({ length: depth }, () => "1px 100%").join(", "),
+            backgroundPosition: Array.from({ length: depth }, (_, index) => `${index * indentStep + 7}px 0`).join(", "),
+            backgroundRepeat: "no-repeat",
+          }
+        : {};
 
     return (
       <>
@@ -81,10 +94,13 @@ export function ServerFileTree({ server, expandedFolders, onToggleFolder }: Serv
                 onClick={() => onToggleFolder(folder.fullPath)}
                 aria-expanded={expanded}
                 sx={{
+                  ...guideSx,
                   display: "flex",
                   alignItems: "center",
                   gap: 0.75,
                   width: "100%",
+                  minWidth: 0,
+                  boxSizing: "border-box",
                   pl: `${indent}px`,
                   pr: 1,
                   py: 0.5,
@@ -117,12 +133,12 @@ export function ServerFileTree({ server, expandedFolders, onToggleFolder }: Serv
                   component="span"
                   noWrap
                   title={folder.name}
-                  sx={{ fontSize: "0.85rem", color: Settings.theme.primary, minWidth: 0 }}
+                  sx={{ flex: 1, minWidth: 0, fontSize: "0.85rem", color: Settings.theme.primary }}
                 >
                   {folder.name}
                 </Typography>
               </Box>
-              {expanded && <Box>{renderEntries(folder.fullPath, depth + 1)}</Box>}
+              {expanded && <Box sx={{ minWidth: 0 }}>{renderEntries(folder.fullPath, depth + 1)}</Box>}
             </Box>
           );
         })}
@@ -130,10 +146,12 @@ export function ServerFileTree({ server, expandedFolders, onToggleFolder }: Serv
           <Box
             key={`file:${file.fullPath}`}
             sx={{
+              ...guideSx,
               display: "flex",
               alignItems: "center",
               gap: 0.75,
-              pl: `${indent + 2.25}px`,
+              // 26px = chevron (20px) + gap (6px), so file icons line up with folder icons.
+              pl: `${indent + 26}px`,
               pr: 1,
               py: 0.5,
               minWidth: 0,

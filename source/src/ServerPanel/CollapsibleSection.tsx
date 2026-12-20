@@ -23,6 +23,8 @@ export function CollapsibleSection({
   return (
     <Box
       sx={{
+        flexShrink: 0,
+        minWidth: 0,
         border: `1px solid ${Settings.theme.welllight}`,
         borderRadius: 2,
         backgroundColor: Settings.theme.backgroundsecondary,
@@ -39,6 +41,7 @@ export function CollapsibleSection({
           alignItems: "center",
           gap: 1,
           width: "100%",
+          minWidth: 0,
           px: 1.5,
           py: 1,
           border: 0,
@@ -62,7 +65,10 @@ export function CollapsibleSection({
             transition: "transform 120ms ease",
           }}
         />
-        <Typography component="span" sx={{ fontWeight: 700, fontSize: "0.875rem", color: Settings.theme.primary }}>
+        <Typography
+          component="span"
+          sx={{ flex: 1, minWidth: 0, fontWeight: 700, fontSize: "0.875rem", color: Settings.theme.primary }}
+        >
           {title}（{count}）
         </Typography>
       </Box>

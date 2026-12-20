@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 
 import { GetServer } from "../Server/AllServers";
+import type { BaseServer } from "../Server/BaseServer";
 import { Settings } from "../Settings/Settings";
 import { listServerFiles } from "../FileManager/fileManagerUtils";
 import { useRerender } from "../ui/React/hooks";
+import { logBoxBaseZIndex } from "../ui/React/Constants";
+import { LogBoxEvents } from "../ui/React/LogBoxManager";
 import { formatRam } from "../ui/formatNumber";
 import { CollapsibleSection } from "./CollapsibleSection";
 import { ServerFileTree } from "./ServerFileTree";
@@ -55,6 +60,7 @@ export function ServerDetailDialog({ hostname, onClose }: ServerDetailDialogProp
   useRerender(400);
   const [scriptsOpen, setScriptsOpen] = useState(false);
   const [filesOpen, setFilesOpen] = useState(false);
+  const [networkOpen, setNetworkOpen] = useState(false);
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(() => new Set());
 
   const server = GetServer(hostname);
@@ -67,6 +73,10 @@ export function ServerDetailDialog({ hostname, onClose }: ServerDetailDialogProp
 
   const runningScripts = getRunningScripts(server);
   const files = listServerFiles(server);
+  const networkServers = Array.from(new Set(server.serversOnNetwork))
+    .map((neighborHostname) => GetServer(neighborHostname))
+    .filter((neighbor): neighbor is BaseServer => neighbor !== null)
+    .sort((a, b) => a.hostname.localeCompare(b.hostname));
   const ramPercent = getRamPercent(server);
   const typeLabel = getServerTypeLabel(server);
   const organization = server.organizationName?.trim();
@@ -84,6 +94,7 @@ export function ServerDetailDialog({ hostname, onClose }: ServerDetailDialogProp
     <Dialog
       open
       onClose={onClose}
+      sx={{ zIndex: logBoxBaseZIndex - 1 }}
       PaperProps={{
         sx: {
           width: "fit-content",
@@ -198,29 +209,66 @@ export function ServerDetailDialog({ hostname, onClose }: ServerDetailDialogProp
                       border: `1px solid ${Settings.theme.welllight}`,
                       backgroundColor: Settings.theme.backgroundsecondary,
                       minWidth: 0,
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: 1,
                     }}
                   >
-                    <Typography
-                      component="div"
+                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                      <Typography
+                        component="div"
+                        sx={{
+                          fontSize: "0.85rem",
+                          color: Settings.theme.primary,
+                          wordBreak: "break-all",
+                        }}
+                      >
+                        {script.filename} · PID {script.pid} · 线程 {script.threads}
+                      </Typography>
+                      <Typography
+                        component="div"
+                        sx={{
+                          mt: 0.25,
+                          fontSize: "0.8rem",
+                          color: Settings.theme.secondary,
+                          wordBreak: "break-all",
+                        }}
+                      >
+                        参数：{argsText} · 占用 {formatRam(script.ramUsage * script.threads)}
+                      </Typography>
+                    </Box>
+                    <Button
+                      size="small"
+                      onClick={() => LogBoxEvents.emit(script)}
+                      aria-label={`查看 ${script.filename} 的日志`}
+                      title="查看日志"
+                      startIcon={<ArticleOutlinedIcon fontSize="small" />}
                       sx={{
-                        fontSize: "0.85rem",
+                        flexShrink: 0,
+                        minWidth: 0,
+                        px: 1,
+                        py: 0.25,
+                        borderRadius: 1,
+                        border: `1px solid ${Settings.theme.welllight}`,
+                        backgroundColor: Settings.theme.well,
                         color: Settings.theme.primary,
-                        wordBreak: "break-all",
+                        fontSize: "0.75rem",
+                        lineHeight: 1.5,
+                        textTransform: "none",
+                        whiteSpace: "nowrap",
+                        "& .MuiButton-startIcon": { mr: 0.5, ml: 0 },
+                        "&:hover": {
+                          borderColor: Settings.theme.primary,
+                          backgroundColor: Settings.theme.button,
+                        },
+                        "&:focus-visible": {
+                          outline: `2px solid ${Settings.theme.primary}`,
+                          outlineOffset: "2px",
+                        },
                       }}
                     >
-                      {script.filename} · PID {script.pid} · 线程 {script.threads}
-                    </Typography>
-                    <Typography
-                      component="div"
-                      sx={{
-                        mt: 0.25,
-                        fontSize: "0.8rem",
-                        color: Settings.theme.secondary,
-                        wordBreak: "break-all",
-                      }}
-                    >
-                      参数：{argsText} · 占用 {formatRam(script.ramUsage * script.threads)}
-                    </Typography>
+                      日志
+                    </Button>
                   </Box>
                 );
               })}
@@ -235,6 +283,68 @@ export function ServerDetailDialog({ hostname, onClose }: ServerDetailDialogProp
           onToggle={() => setFilesOpen((open) => !open)}
         >
           <ServerFileTree server={server} expandedFolders={expandedFolders} onToggleFolder={toggleFolder} />
+        </CollapsibleSection>
+
+        <CollapsibleSection
+          title="可连接到的服务器"
+          count={networkServers.length}
+          open={networkOpen}
+          onToggle={() => setNetworkOpen((open) => !open)}
+        >
+          {networkServers.length === 0 ? (
+            <Typography variant="body2" sx={{ color: Settings.theme.secondary }}>
+              没有可连接的服务器
+            </Typography>
+          ) : (
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+              {networkServers.map((neighbor) => (
+                <Box
+                  key={neighbor.hostname}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1,
+                    p: 1,
+                    borderRadius: 1,
+                    border: `1px solid ${Settings.theme.welllight}`,
+                    backgroundColor: Settings.theme.backgroundsecondary,
+                    minWidth: 0,
+                  }}
+                >
+                  <Box sx={{ flex: 1, minWidth: 0 }}>
+                    <Typography
+                      component="div"
+                      title={neighbor.hostname}
+                      sx={{
+                        fontSize: "0.85rem",
+                        color: Settings.theme.primary,
+                        wordBreak: "break-all",
+                      }}
+                    >
+                      {neighbor.hostname}
+                    </Typography>
+                    {neighbor.ip && (
+                      <Typography
+                        component="div"
+                        sx={{ mt: 0.25, fontSize: "0.8rem", color: Settings.theme.secondary }}
+                      >
+                        IP {neighbor.ip}
+                      </Typography>
+                    )}
+                  </Box>
+                  <Box
+                    component="span"
+                    sx={{
+                      ...tagSx(neighbor.hasAdminRights ? Settings.theme.success : Settings.theme.warning),
+                      flexShrink: 0,
+                    }}
+                  >
+                    {neighbor.hasAdminRights ? "已 root" : "未 root"}
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+          )}
         </CollapsibleSection>
       </Box>
     </Dialog>
