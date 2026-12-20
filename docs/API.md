@@ -1,13 +1,11 @@
 # Bitburner 服务端 API 使用说明
 
-本项目默认只监听一个对外端口 **`8000`**（`0.0.0.0:8000`），页面、主同步 WebSocket、HTTP API 与 Remote API 兼容路径都在这个端口上；无账号/Token，所有接口直接操作同一服务端实例。完整字段契约见 [`PROTOCOL.md`](./PROTOCOL.md)。
+本项目默认只监听一个对外端口 **`8000`**（`0.0.0.0:8000`），页面、主同步 WebSocket 与 HTTP API 都在这个端口上；无账号/Token，所有接口直接操作同一服务端实例。完整字段契约见 [`PROTOCOL.md`](./PROTOCOL.md)。
 
-> 安全边界：本服务按可信局域网共享单实例设计；`/api`、`/ws`、`/remote-api` 无鉴权，Netscript 在服务端宿主进程中执行，文件服务器可选令牌只保护 `/dav` 与 `/files`。不要直接暴露到公网。
+> 安全边界：本服务按可信局域网共享单实例设计；`/api`、`/ws` 无鉴权，Netscript 在服务端宿主进程中执行，文件服务器可选令牌只保护 `/dav` 与 `/files`。不要直接暴露到公网。公开快照与只读查询经服务端白名单投影/可见性校验，隐藏状态不出引擎；存档导出/导入/备份保留为玩家能力，导出官方整档会包含完整游戏状态。
 
 - 基础地址：`http://127.0.0.1:8000`
 - 主同步 WS：`ws://127.0.0.1:8000/ws`
-- Remote API 兼容 WS：`ws://127.0.0.1:8000/remote-api`
-- 独立 Remote API 端口默认关闭（`REMOTE_API_PORT=0`）；若需要单独端口可自行设置（不能与 `PORT` 相同）。
 
 ## 0. 配置文件 `config.json`（推荐）
 
@@ -19,27 +17,25 @@
 {
   "port": 8000,
   "host": "0.0.0.0",
-  "dataDir": "data/runtime",
-  "remoteApiPort": 0,
-  "legacySavePath": "data/legacy-import/bitburner-save-v3.0.2.json.gz",
+  "dataDir": "runtime",
+  "legacySavePath": "runtime/legacy-import/bitburner-save-v3.0.2.json.gz",
   "noLegacyImport": false,
   "bodyLimitBytes": 52428800,
   "fileServer": {
     "enabled": false,
     "token": "",
-    "workspaceDir": "data/workspace"
+    "workspaceDir": "runtime/workspace"
   }
 }
 ```
 
 - `port`/`host`：页面 + WS + HTTP API 主端口，默认 `8000` / `0.0.0.0`。
 - `dataDir`：服务端存档、3 份快照、日志、pid；相对项目根目录。
-- `remoteApiPort`：独立 Remote API 端口，默认 `0` 关闭（`/remote-api` 在主端口可用）。
-- `legacySavePath`/`noLegacyImport`：首次启动无当前档时是否导入旧档；当前干净新档运行目录以 `.legacy-seed-done` 标记决定只播种一次。
+- `legacySavePath`/`noLegacyImport`：首次启动无当前档时是否导入旧档（`runtime/legacy-import/` 目录仓库未内置，测试夹具在 `tools/tests/fixtures/bitburner-save-v3.0.2.json.gz`）；当前干净新档运行目录以 `.legacy-seed-done` 标记决定只播种一次。
 - `fileServer.enabled`：是否启用可选文件服务器（`/dav` + `/files`）；默认 `false`。
 - `fileServer.token`：可选令牌；空为无令牌（与游戏无账号设计一致）。
-- `fileServer.workspaceDir`：非服务器工作区目录，默认 `data/workspace`；启用文件服务器时自动创建。
-- 环境变量仍可覆盖同名配置：`PORT`、`HOST`、`BITBURNER_DATA_DIR`、`REMOTE_API_PORT`、`BITBURNER_FILE_SERVER=1|0`、`BITBURNER_FILE_TOKEN`、`BITBURNER_WORKSPACE_DIR`、`BITBURNER_NO_LEGACY_IMPORT`、`BITBURNER_BODY_LIMIT`、`BITBURNER_WS_MAX_BUFFERED_BYTES`（WS 慢客户端发送积压阈值，默认 8MB）。
+- `fileServer.workspaceDir`：非服务器工作区目录，默认 `runtime/workspace`；启用文件服务器时自动创建。
+- 环境变量仍可覆盖同名配置：`PORT`、`HOST`、`BITBURNER_DATA_DIR`、`BITBURNER_FILE_SERVER=1|0`、`BITBURNER_FILE_TOKEN`、`BITBURNER_WORKSPACE_DIR`、`BITBURNER_NO_LEGACY_IMPORT`、`BITBURNER_BODY_LIMIT`、`BITBURNER_WS_MAX_BUFFERED_BYTES`（WS 慢客户端发送积压阈值，默认 8MB）。
 - `config.json` 为本地运行配置（可能包含令牌），已加入 `.gitignore`，提交仓库时只保留上面示例作为默认值参考。
 
 ## 1. 读取状态（只读）
@@ -47,11 +43,11 @@
 ```bash
 curl http://127.0.0.1:8000/api/version      # 协议/游戏版本、session、version、engineAlive
 curl http://127.0.0.1:8000/api/status       # 玩家摘要、服务器摘要、运行脚本、存档信息
-curl http://127.0.0.1:8000/api/state        # { ok, session, version, snapshot } 全量镜像状态
+curl http://127.0.0.1:8000/api/state        # { ok, session, version, snapshot } 公开投影后的视图状态
 curl http://127.0.0.1:8000/api/snapshots    # 最近 3 份快照是否存在/大小/时间
 ```
 
-`snapshot` 是独立视图 DTO（不是官方存档 JSON），字段结构见 `PROTOCOL.md` 第 2 节。代理只需要读状态时用 `/api/state`，不需要自己运行引擎。
+`snapshot` 是独立视图 DTO（不是官方存档 JSON），字段结构见 `PROTOCOL.md` 第 2 节；`/api/state`、`/ws` 快照/补丁与 `/api/command` 的 `sync` 快照均经过服务端公开投影（见第 6 节）。代理只需要读状态时用 `/api/state`，不需要自己运行引擎；需要文件内容、合约题目详情等按需数据时用第 6 节的只读查询接口。
 
 ## 2. 提交写命令
 
@@ -94,7 +90,6 @@ curl -X POST http://127.0.0.1:8000/api/command \
 | `game.restoreSnapshot` | `{index:1\|2\|3}` | 回退到历史快照并重启引擎 |
 | `game.reset` | `{}` | 归档当前档并重启新游戏 |
 | `script.respond` | `{requestId, response}` | 应答服务端脚本交互请求（`ns.prompt` / 命令行确认） |
-| `remoteApi.request` | `{method, params, requestId}` | 在引擎内执行原版 Remote API 请求 |
 | `action` | `{name, args:[...]}` | 白名单领域操作（阶段 2 UI 迁移用，见第 5 节） |
 
 ### 示例：写文件并运行脚本
@@ -129,7 +124,7 @@ curl -X POST http://127.0.0.1:8000/api/save/restore \
   -H 'Content-Type: application/json' -d '{"index":1}'
 ```
 
-服务端当前档与 3 份快照在 `data/runtime/bitburnerSave.json.gz` 与 `data/runtime/snapshots/bitburnerSave.{1,2,3}.json.gz`。导出文件是官方 `BitburnerSaveObject`，不改变存档格式。
+服务端当前档与 3 份快照在 `runtime/bitburnerSave.json.gz` 与 `runtime/snapshots/bitburnerSave.{1,2,3}.json.gz`。导出文件是官方 `BitburnerSaveObject`，不改变存档格式。
 
 ## 4. WebSocket 主同步
 
@@ -184,7 +179,7 @@ curl -X POST http://127.0.0.1:8000/api/command \
 
 ### world（购买/旅行/工作/程序等）
 
-`world.purchaseServer`, `world.purchaseHomeRam`, `world.purchaseHomeCores`, `world.upgradeCloudServer`, `world.renameCloudServer`, `world.purchaseTor`, `world.buyDarkwebItem`, `world.buyAllDarkwebItems`, `world.buyDarkscapeNavigator`, `world.gotoLocation`, `world.travel`, `world.hospitalHeal`, `world.initInfiltration`, `world.applyForJob`, `world.quitJob`, `world.finishWork`, `world.startFocusing`, `world.stopFocusing`, `world.startGymWork`, `world.startUniversityWork`, `world.startCompanyWork`, `world.startProgramWork`, `world.commitCrime`, `world.startGraftingWork`, `world.acceptStaneksGift`, `world.eatNoodles`, `world.giveAchievement`, `world.giveExploit`
+`world.purchaseServer`, `world.purchaseHomeRam`, `world.purchaseHomeCores`, `world.upgradeCloudServer`, `world.renameCloudServer`, `world.purchaseTor`, `world.buyDarkwebItem`, `world.buyAllDarkwebItems`, `world.buyDarkscapeNavigator`, `world.gotoLocation`, `world.travel`, `world.hospitalHeal`, `world.initInfiltration`, `world.applyForJob`, `world.quitJob`, `world.finishWork`, `world.startFocusing`, `world.stopFocusing`, `world.startGymWork`, `world.startUniversityWork`, `world.startCompanyWork`, `world.startProgramWork`, `world.commitCrime`, `world.startGraftingWork`, `world.acceptStaneksGift`, `world.eatNoodles`
 
 ### faction / augmentation
 
@@ -209,18 +204,61 @@ curl -X POST http://127.0.0.1:8000/api/command \
 - Stanek：`stanek.placeFragment`, `stanek.removeFragment`, `stanek.clearGift`
 
 
-## 6. Remote API 兼容（原版消息语义）
+## 6. 公开快照投影与按需只读接口
 
-连接 `ws://127.0.0.1:8000/remote-api`（或按需开启的独立端口），发送原版 JSON：
+Remote API 兼容层已移除（`/remote-api`、独立端口、`remoteApi.request` 与 Options 远程 API 页面均不再存在）。外部集成改用同一端口上的 HTTP 公开接口；所有读取仍遵循游戏内可见性，写操作仍走 `/api/command` 的 FIFO 队列。
+
+### 6.1 快照公开投影
+
+`GET /api/state`、`/ws` 的 `snapshot`/`patch` 以及 `/api/command` 的 `sync:true` 响应中的 `snapshot` 均经过服务端白名单投影：
+
+- 暗网服务器对象永不包含原始 `password`；只提供派生的 `passwordLength`/`passwordFormat`。不可见暗网节点被中和隐藏，未取得管理员权限的暗网节点不暴露文件/缓存/合约/消息/程序列表。
+- 股票市场对象不包含隐藏的二阶预测字段；玩家未拥有 4S data 时 `b`/`mv`/`otlkMag` 以中性值（`false`/`0`/`0`）广播。
+- 编程合约只保留 `fn` 与占位的 `state: null`，题目内部状态不进入广播快照。
+- 官方存档的导出/导入/回退/快照接口（`/api/save/export`、`game.export`、`/api/save/import`、`/api/save/restore`、`/api/snapshots`）及对应 UI 保持不变；整档导出是玩家备份能力，会包含完整游戏状态（含隐藏字段）。
+
+需要快照之外、但游戏内可合法获取的数据时，使用下列按需查询接口；它们只读、不进入命令队列、不改变状态。
+
+### 6.2 `POST /api/query`
+
+请求体 `{ "name": "查询名", "params": { ... } }`，响应：
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"getFileNames","params":{"server":"home"}}
-{"jsonrpc":"2.0","id":2,"method":"pushFile","params":{"server":"home","filename":"a.js","content":"// code"}}
-{"jsonrpc":"2.0","id":3,"method":"getFile","params":{"server":"home","filename":"a.js"}}
-{"jsonrpc":"2.0","id":4,"method":"deleteFile","params":{"server":"home","filename":"a.js"}}
+{"ok":true,"query":"file.stat","result":{"filename":"a.js","kind":"script","size":42,"metadata":{}},"session":"e-...","version":12}
 ```
 
-返回原版 `RFASuccessResponse`/`RFAErrorResponse`：`{"jsonrpc":"2.0","id":1,"result":...}` 或 `{"jsonrpc":"2.0","id":1,"error":"..."}`。支持方法：`pushFile`、`getFile`、`getFileMetadata`、`deleteFile`、`getFileNames`、`getAllFiles`、`getAllFileMetadata`、`calculateRam`、`getDefinitionFile`、`getSaveFile`、`getAllServers`。Remote API 写操作也会进入同一 FIFO 命令队列并广播状态变化。
+失败时返回 `{"ok":false,"error":"原因"}`（查询校验/未找到等为 `ok:false`）。
+
+| name | params | result |
+|---|---|---|
+| `file.list` | `{hostname}` | `{hostname, files:[{filename, kind, size?, metadata?}]}`；`kind` 为 `script`/`text`/`contract`/`message`/`program`/`cache` |
+| `file.read` | `{hostname, filename}` | `{filename, kind, size, metadata, content}` |
+| `file.stat` | `{hostname, filename}` | `{filename, kind, size?, metadata?}` |
+| `script.calculateRam` | `{hostname, filename}` | `{hostname, filename, ramUsage}` |
+| `contract.inspect` | `{hostname, filename}` | `{hostname, filename, type, data, description, difficulty, tries, maxTries}` |
+| `darknet.serverDetails` | `{hostname}` | 可见暗网节点的公开详情（`modelId`、`staticPasswordHint`、`passwordHintData`、`passwordLength`、`passwordFormat`、`requiredCharismaSkill`、`difficulty`、`depth`、`blockedRam`、`logTrafficInterval`、`isStationary`、`hasAdminRights`），不含原始密码 |
+| `definitions.get` | `{}` | `{definitions}`（`NetscriptDefinitions.d.ts` 文本） |
+
+### 6.3 文件与定义接口
+
+```bash
+# 列出服务器文件
+curl 'http://127.0.0.1:8000/api/files?hostname=home'
+# 读取单个脚本/文本文件（含元数据与内容）
+curl 'http://127.0.0.1:8000/api/file?hostname=home&filename=a.js'
+# 下载 Netscript 定义文件（纯文本）
+curl 'http://127.0.0.1:8000/api/definitions'
+```
+
+- `GET /api/files?hostname=<host>` → `{ok, result:{hostname, files:[{filename, kind, size?, metadata?}]}, session, version}`
+- `GET /api/file?hostname=<host>&filename=<path>` → `{ok, result:{filename, kind, size, metadata, content}, session, version}`（仅脚本/文本内容文件；合约/程序/消息等列出但不返回内容）
+- `GET /api/definitions` → `Content-Type: text/plain; charset=utf-8` 的 `NetscriptDefinitions.d.ts` 原文
+
+### 6.4 域快照接口
+
+`GET /api/domains/<domain>` → `{ok, session, version, domain:{name, data}}`，返回公开投影后快照的指定分段；未知域返回 404 `{ok:false, error:"unknown domain: ..."}`。
+
+支持 domain：`core`（`protocol`/`gameVersion`/`serverTime`/`meta`/`runtime`/`tutorial`）、`player`、`servers`、`companies`、`factions`、`aliases`、`globalAliases`、`stockMarket`（别名 `market`）、`settings`、`gangs`、`staneksGift`、`go`、`darknet`、`infiltrations`、`terminal`、`tutorial`、`activeScripts`（别名 `scripts`）、`runtime`、`meta`。
 
 ## 7. 脚本交互（`ns.prompt` / 确认框）
 
@@ -242,11 +280,11 @@ curl -X POST http://127.0.0.1:8000/api/command \
 
 ## 8. 代理接入建议
 
-1. 先 `GET /api/state` 读当前 `version/session/player/servers/activeScripts`。
+1. 先 `GET /api/state`（或 `GET /api/domains/<domain>` 取分段）读当前 `version/session/player/servers/activeScripts`。
 2. 写操作用 `/api/command` 或维持 `/ws`；读取镜像用本地缓存 + WS patch，不要轮询导出存档当状态源。
 3. 导入/回退/重置会使引擎进程重启并改变 `session`，重连后先拉 `/api/state`。
-4. 若只做文件自动化（外部编辑器/脚本），直接用 Remote API `/remote-api`，避免模拟界面点击。
-5. 当前服务端无鉴权，同一实例状态对所有连接共享；不要同时导入/回退存档，除非明确要中断当前进度。仅在可信局域网使用，不要将 8000 端口直接暴露公网；如需隔离外部文件访问，可启用文件服务器令牌，但它不保护 `/api`、`/ws` 与游戏脚本执行。
+4. 若只做文件只读自动化（外部编辑器/脚本），用 `GET /api/files`、`GET /api/file` 或 `POST /api/query`（`file.list`/`file.read`/`script.calculateRam` 等）；写文件仍用 `file.write`/`file.copy`/`file.move`/`file.delete` 命令或 `/api/save/*` 存档接口。
+5. 当前服务端无鉴权，同一实例状态对所有连接共享；不要同时导入/回退存档，除非明确要中断当前进度。仅在可信局域网使用，不要将 8000 端口直接暴露公网；公开投影只防止隐藏状态从同步/查询接口泄露，不替代访问控制；如需隔离外部文件访问，可启用文件服务器令牌，但它不保护 `/api`、`/ws` 与游戏脚本执行。官方整档导出包含完整游戏状态，请妥善保管导出文件。
 
 ## 9. 可选文件服务器（WebDAV 挂载 + REST）
 
@@ -279,11 +317,11 @@ BITBURNER_FILE_SERVER=1 tools/bitburner.sh restart
 ├── n00dles/               # 取得 root 后自动出现、可写；映射 n00dles 文件系统
 ├── joesguns/              # 同上
 ├── <cloud-server>/        # 购买的云服务器出现后自动出现、可写
-└── workspace/             # 非服务器：映射宿主目录 data/workspace；可自由建目录/文件
+└── workspace/             # 非服务器：映射宿主目录 runtime/workspace；可自由建目录/文件
 ```
 
 - **`home/` 已经会跨重置保留**：官方规则下，安装 Aug 只清除非 home 服务器上的脚本；击破 BitNode 也会保留 home 脚本（以及 Source File/Intelligence）。所以放在 `home/` 的脚本会一直在游戏里；但它仍是游戏服务器文件：只能是游戏支持的文件类型（`.js/.jsx/.ts/.tsx`、文本类等），会出现在游戏终端 `ls`/存档中，并且会随导入其它存档/清空存档目录而变化。
-- **`workspace/` 是额外提供的非服务器文件夹**：真实落在 `data/workspace/`，保存任意类型文件、子目录，适合草稿/资料/外部整理；**不随软重置、击破 BitNode、导入存档或替换游戏存档而清除**，也不会出现在游戏终端里，游戏不能直接运行其中文件；要运行时把文件复制到 `home/`（或某个已 root 服务器文件夹）后调用 `script.run`/终端 `run`。
+- **`workspace/` 是额外提供的非服务器文件夹**：真实落在 `runtime/workspace/`，保存任意类型文件、子目录，适合草稿/资料/外部整理；**不随软重置、击破 BitNode、导入存档或替换游戏存档而清除**，也不会出现在游戏终端里，游戏不能直接运行其中文件；要运行时把文件复制到 `home/`（或某个已 root 服务器文件夹）后调用 `script.run`/终端 `run`。
 - `workspace/` 是真实文件系统目录：支持 `MKCOL`、`MOVE/COPY`、删除目录递归删除；`workspace` 与游戏服务器文件夹之间不支持服务端 MOVE/COPY（可在客户端/本地复制文件）。只读根目录和服务器目录仍按上面的动态规则。
 
 - 服务器文件夹出现/消失随游戏状态变化：`NUKE.exe` 拿 root 后出现；软重置/失去 root 后自动消失。
@@ -307,7 +345,7 @@ curl -X POST http://127.0.0.1:8000/api/command \
   -d '{"type":"script.run","payload":{"hostname":"home","filename":"scripts/my-script.js","threads":1}}'
 ```
 
-- macOS Finder：`前往 → 连接服务器` 填 `http://<host>:8000/dav/`；Windows：映射网络驱动器指向该 WebDAV URL。未安装/不支持 WebDAV 的环境可改用下面的 REST `/files` 或原版 Remote API `/remote-api`。
+- macOS Finder：`前往 → 连接服务器` 填 `http://<host>:8000/dav/`；Windows：映射网络驱动器指向该 WebDAV URL。未安装/不支持 WebDAV 的环境可改用下面的 REST `/files`，或使用只读文件接口 `GET /api/files`、`GET /api/file` 与 `POST /api/query`。
 - 修改扩展名需使用原版支持的类型（脚本 `.js/.jsx/.ts/.tsx`，文本 `.txt/.json/.css` 等）；不支持的路径游戏命令会返回 400 错误。
 - 同时有多个客户端/代理写入同一文件时：按命令队列到达顺序执行，后写覆盖（与设计一致，不提供锁合并）；WebDAV `LOCK` 仅做最小应答，不做跨客户端强制锁，服务端仅按超时清理锁记录。
 - MOVE/COPY 保护：游戏文件与 `workspace/` 均拒绝源与目标相同的请求（返回错误且不删除源），也拒绝把目录复制/移动到自身子路径；overwrite 默认 `T`，`F` 在目标存在时返回 412。游戏路径会预检源可读/目标合法并在写入失败时尽量回滚目标；`workspace/` 复制/移动先写临时路径再交换提交，失败恢复旧目标与源。
@@ -336,4 +374,4 @@ node tools/game-files.mjs put scripts/my-script.js home ./local-script.js
 node tools/game-files.mjs rm old.js home
 ```
 
-> 现有原版 Remote API `/remote-api` 仍然保留，适合已有 Remote API 工具/外部编辑器；它与 WebDAV/REST 读写的是同一份游戏状态。若环境有令牌，WebDAV 支持 `Authorization: Bearer <token>`、HTTP Basic（密码为令牌值）或 `X-Bitburner-File-Token`。
+> 文件服务器与公开只读文件接口（`/api/files`、`/api/file`、`POST /api/query`）读取的是同一份服务端游戏状态；写入仍统一进入引擎 FIFO 命令队列。Remote API 兼容层已移除，文件读写自动化请使用本节的 WebDAV/REST、`/api/command` 或第 6 节的只读查询接口。若环境有令牌，WebDAV 支持 `Authorization: Bearer <token>`、HTTP Basic（密码为令牌值）或 `X-Bitburner-File-Token`。

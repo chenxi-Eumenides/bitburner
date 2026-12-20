@@ -1,42 +1,66 @@
-# 开发目标与约束
+# 构建与开发
 
-设计方案见 [`DESIGN.md`](./DESIGN.md)，代码审计与修复记录见 [`AUDIT.md`](./AUDIT.md)。
+## 安装依赖与构建
 
-## 目标
+依赖仅安装在 `source/node_modules/`（不全局安装）：
 
-把 Bitburner 做成服务端持有的持续运行游戏：
+```bash
+cd source && npm ci && cd ..
+tools/build-server.sh   # 构建 Node 引擎 -> build/server/server.js
+tools/build-client.sh   # 构建浏览器客户端 -> build/web-client/
+```
 
-- 服务端单个引擎实例运行游戏循环与 Netscript，绑定唯一服务端存档；实例、存档、进度都在服务端。
-- 浏览器打开原生原版页面直接游玩；代理直接连服务端引擎；无账号、房间、权限。
-- 多客户端同时连接：状态共享读取；写操作经服务端命令队列顺序执行并广播；不严格、不加锁。
-- 游戏行为保持原版：界面、玩法、数值、脚本 API、存档格式、中文显示。
+隔离构建客户端（不覆盖当前 `build/web-client/`）：
 
-## 约束
+```bash
+BITBURNER_WEB_CLIENT_OUT=/tmp/bb-client tools/build-client.sh
+```
 
-- 源码与开发依赖只在项目内：源码 `source/`（v3.0.2，上游基线 `5b36fe2`），依赖在 `source/node_modules`（忽略，不提交）。
-- 项目内不使用全局安装；构建与运行均限制在项目目录内。
-- 设计变更先更新 `docs/DESIGN.md`，再实施。
-- 存档格式沿用官方 JSON，保留最近 3 份快照。
-- 不再使用旧的无头 Chromium 画面流方案作为访问入口。
-- 简体中文为源码原生翻译：UI 文案、运行消息与游戏内文档直接写在 `source/` 中，入口不加载动态注入脚本（规范见 `docs/LOCALIZATION.md`）；旧 `zh/` 资源保留在磁盘但不再加载。
-- 单根 Git 仓库统一跟踪 `source/` 修改与项目文件；上游基线 `5b36fe2` 记录在文档与 `artifacts/source-v3.0.2-changes.patch`，`source/.git` 不再保留。
+前台运行网关：
 
-## 开发环境
+```bash
+node source/server/index.mjs
+```
 
-- Node v26.13.1、npm 12.2.2、git 2.56.1。
-- 项目根目录构建（推荐）：
-  - `tools/build-server.sh` — webpack Node 引擎 bundle → `source/server-build/server.js`（约 4 秒）
-  - `tools/build-client.sh` — webpack 生产客户端 → `web-client/`（约 80 秒；复制后清理 webpack 生成的 bundle/worker/assets 与 `source/index.html`，保留 `source/dist` 上游静态资源）
-  - `BITBURNER_WEB_CLIENT_OUT=/tmp/bb-client tools/build-client.sh` — 输出到临时目录，供隔离验证而不覆盖当前 `web-client/`
-  - 服务端/浏览器测试分别用 `tools/tests/verify-*.mjs`；临时实例请用独立端口、临时 `BITBURNER_CONFIG`/`BITBURNER_DATA_DIR`，不要影响运行中的 8000 服务与 `data/runtime`。
-- `source/` 内仍可使用上游工具：`npm run typecheck` / `npm test` / `npm run lint`；类型检查 `./node_modules/.bin/tsc --noEmit`。
-- 级别与结构：
-  - `docs/`：全部项目文档（除根 `README.md`）。
-  - `server/`：网关与引擎子进程；`server/lib/webdav/` 按路由、游戏树、宿主工作区、共享 DTO 拆分。
-  - `tools/`：构建/服务/CLI 与 `lib/cdp.mjs`；`tools/tests/` 验收与审计回归脚本，`tools/tests/lib/` 测试用 mock。
-  - `source/src/headless/`：服务端引擎适配（存档写入/校验/屏障分别在 `db.ts`、`save-validation.ts`、`save-gate.ts`；action 注册表在 `actions/` 按领域分文件）。
-  - `source/src/mirror/`：客户端镜像（hydration、事件、HTML 净化）。
+## 验证与检查
 
-## 忽略项（不提交）
+在 `source/` 下可执行上游检查：
 
-见根 `.gitignore`：`source/node_modules/`、`source/server-build/`、`source/index.html`、`web-client/`、`config.json`、`data/runtime/`、`data/workspace/`、`*.log`/`*.pid`/`*.tmp`/`*.bak`、`artifacts/test-results/` 与编辑器/OS 元数据。`source/dist/` 里上游跟踪的静态资源（favicon/icons/manifest）仍提交，构建生成的 bundle/worker/assets 由 `source/.gitignore` 忽略并在 `tools/build-client.sh` 复制后清理。
+```bash
+npm run typecheck   # TypeScript 类型检查
+npm test            # Jest 单元测试
+npm run lint        # ESLint 检查与修复
+```
+
+端到端脚本位于 `tools/tests/`（隔离测试请使用独立端口和临时 `BITBURNER_CONFIG` / `BITBURNER_DATA_DIR`）：
+
+```bash
+node tools/tests/verify-gateway.mjs        # HTTP / WS / 快照 / 查询 / 投影白名单
+node tools/tests/verify-client-static.mjs  # 客户端构建产物静态检查
+node tools/tests/verify-webdav.mjs         # WebDAV / 文件鉴权 / 静态边界 / 慢 WS
+node tools/tests/verify-browser.mjs        # 真实 Chromium 双页验收（需运行中服务）
+```
+
+## 目录结构
+
+| 路径 | 说明 |
+| --- | --- |
+| `source/server/` | 网关（HTTP/WS/静态资源）、引擎宿主子进程与 WebDAV 模块 |
+| `source/src/headless/` | 服务端引擎适配（存档写入/校验/屏障、快照投影、命令与 action 注册表） |
+| `source/src/mirror/` | 浏览器客户端镜像（hydration、事件桥接、HTML 净化） |
+| `tools/` | 启停/构建脚本、`game-files.mjs` CLI、`lib/cdp.mjs` 与 `tests/` |
+| `build/` | 构建产物（`server/`、`web-client/`），不提交 |
+| `runtime/` | 运行数据（存档、快照、日志、PID、工作区），不提交 |
+
+## 开发约束
+
+- 上游基线：Bitburner v3.0.2（commit `5b36fe2`），单根 Git 仓库统一跟踪。
+- 存档沿用官方 JSON 格式，自动保留最近 3 份快照。
+- 简体中文为源码原生翻译，不加载动态注入脚本，翻译规范见 [`LOCALIZATION.md`](./LOCALIZATION.md)。
+- 忽略规则以根 `.gitignore` 为准；`source/dist/` 中上游跟踪的静态资源（图标、manifest）保留提交。
+
+## 相关文档
+
+- 协议契约：[`PROTOCOL.md`](./PROTOCOL.md)
+- HTTP/WS API 与配置项：[`API.md`](./API.md)
+- 中文翻译规范：[`LOCALIZATION.md`](./LOCALIZATION.md)
