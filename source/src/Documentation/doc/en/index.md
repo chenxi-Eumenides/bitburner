@@ -44,6 +44,7 @@
 - [Stanek 的礼物](advanced/stanek.md)
 - [IPvGO](programming/go_algorithms.md)
 - [暗网](programming/darknet.md)
+- [浏览器 UI 脚本与 TUI（.bui）](programming/bui.md)
 
 ## 参考资源
 
