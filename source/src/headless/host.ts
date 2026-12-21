@@ -355,6 +355,9 @@ export class EngineHost {
       case "navigate":
         this.enqueueEvent({ ...event, origin: this.currentOrigin });
         break;
+      case "buiOpen":
+        this.enqueueEvent({ ...event, origin: this.currentOrigin });
+        break;
       case "terminalOutput":
       case "autosaveDisabled":
         // Terminal history travels inside the ViewSnapshot; autosave warnings

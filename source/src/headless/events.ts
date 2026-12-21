@@ -1,4 +1,5 @@
 import { EventEmitter } from "../utils/EventEmitter";
+import type { BuiOpenPayload } from "../ui/BrowserUi/protocol";
 
 /**
  * Structured events produced by the engine after the headless/server
@@ -68,6 +69,10 @@ export type ServerEvent =
       type: "navigate";
       page: string;
       context?: Record<string, unknown>;
-    };
+    }
+  | ({
+      /** Open a .bui browser UI window on the originating browser page. */
+      type: "buiOpen";
+    } & BuiOpenPayload);
 
 export const ServerEvents = new EventEmitter<[ServerEvent]>();

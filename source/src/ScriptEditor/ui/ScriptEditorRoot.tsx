@@ -36,6 +36,7 @@ import { useCallback } from "react";
 import { type AST, getFileType, getModuleScript, parseAST } from "../../utils/ScriptTransformer";
 import { RamCalculationErrorCode } from "../../Script/RamCalculationErrorCodes";
 import { hasScriptExtension, isLegacyScript, type ScriptFilePath } from "../../Paths/ScriptFilePath";
+import { hasBuiExtension } from "../../Paths/BuiFilePath";
 import type { BaseServer } from "../../Server/BaseServer";
 import {
   convertKeyboardEventToKeyCombination,
@@ -246,8 +247,9 @@ function Root(props: IProps): React.ReactElement {
     if (currentScript === null) {
       return;
     }
-    // Check if "currentScript" is a script. It may be a text file.
-    if (!hasScriptExtension(currentScript.path)) {
+    // Check if "currentScript" is a script or a browser UI script. It may be a text file.
+    const isBui = hasBuiExtension(currentScript.path);
+    if (!hasScriptExtension(currentScript.path) && !isBui) {
       dialogBoxCreate(`无法运行 ${currentScript.path}，它不是脚本。`);
       return;
     }
@@ -268,6 +270,17 @@ function Root(props: IProps): React.ReactElement {
     }
 
     if (IS_CLIENT) {
+      if (isBui) {
+        const result = rpcCommand("bui.open", {
+          hostname: currentScript.hostname,
+          filename: currentScript.path,
+          args: [],
+        });
+        if (!result.ok) {
+          dialogBoxCreate(result.error ?? `无法打开 UI 脚本 ${currentScript.path}`);
+        }
+        return;
+      }
       /**
        * Mirror client: RAM validation + startup happen on the server
        * (`script.run` command mirrors the original createRunningScriptInstance /
@@ -286,6 +299,11 @@ function Root(props: IProps): React.ReactElement {
       if (!result.ok) {
         dialogBoxCreate(result.error ?? `无法运行 ${currentScript.path}`);
       }
+      return;
+    }
+
+    if (isBui || !hasScriptExtension(currentScript.path)) {
+      dialogBoxCreate("浏览器 UI 脚本只能在浏览器页面中打开。");
       return;
     }
 

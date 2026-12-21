@@ -36,6 +36,7 @@ export function getFileType(filename: string): FileType {
     case "json":
       return FileType.JSON;
     case "js":
+    case "bui":
       return FileType.JS;
     case "jsx":
       return FileType.JSX;

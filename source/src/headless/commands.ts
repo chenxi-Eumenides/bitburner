@@ -32,6 +32,8 @@ import { validateSaveDataComplete } from "./save-validation";
 import { isRestartPending } from "./save-gate";
 import type { HeadlessServer, RunScriptOptions } from "./Server";
 import { actions as serverActions } from "./actions/index";
+import { resolveBuiFile, runBuiRnsCall } from "./bui";
+import { isBuiArg, type BuiArg } from "../ui/BrowserUi/protocol";
 
 /** Protocol events (PROTOCOL.md section 5). */
 export type ProtocolEvent =
@@ -49,6 +51,7 @@ export type ProtocolEvent =
   | { type: "scriptLog"; pid: number; filename: string; server: string; message: string }
   | { type: "scriptFinished"; pid: number }
   | { type: "navigate"; page: string; context?: Record<string, unknown>; origin?: string }
+  | { type: "buiOpen"; hostname: string; filename: string; args?: BuiArg[]; origin?: string }
   | {
       type: "interaction";
       requestId: string;
@@ -153,6 +156,32 @@ function scriptKill(deps: CommandDeps, payload: Record<string, unknown>): { kill
   }
   const killed = deps.server.killScript(pid);
   return { killed };
+}
+
+function buiOpen(
+  deps: CommandDeps,
+  payload: Record<string, unknown>,
+  origin?: string,
+): { opened: true } {
+  const hostname = requireString(payload, "hostname");
+  const filename = requireString(payload, "filename");
+  const binding = resolveBuiFile(hostname, filename);
+  const rawArgs = payload.args ?? [];
+  if (!Array.isArray(rawArgs) || rawArgs.length > 32 || !rawArgs.every(isBuiArg)) {
+    throw new Error("payload.args must contain at most 32 strings, numbers or booleans");
+  }
+  deps.enqueueEvent({
+    type: "buiOpen",
+    hostname: binding.server.hostname,
+    filename: binding.filename,
+    args: rawArgs,
+    origin,
+  });
+  return { opened: true };
+}
+
+function buiRns(payload: Record<string, unknown>): Promise<unknown> {
+  return runBuiRnsCall(payload);
 }
 
 function fileWrite(deps: CommandDeps, payload: Record<string, unknown>): Promise<{ overwritten: boolean }> {
@@ -534,6 +563,10 @@ function dispatchCommand(deps: CommandDeps, command: CommandRequest): Promise<Co
       return Promise.resolve({ ok: true, result: scriptRun(deps, command.payload) });
     case "script.kill":
       return Promise.resolve({ ok: true, result: scriptKill(deps, command.payload) });
+    case "bui.open":
+      return Promise.resolve({ ok: true, result: buiOpen(deps, command.payload, command.origin) });
+    case "bui.rns":
+      return buiRns(command.payload).then((result) => ({ ok: true, result }));
     case "file.write":
       return fileWrite(deps, command.payload).then((result) => ({ ok: true, result }));
     case "file.copy":

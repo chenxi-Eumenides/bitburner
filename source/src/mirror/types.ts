@@ -21,7 +21,7 @@ export interface ViewSnapshot {
     globalAliases: Record<string, string>;
     stockMarket: unknown;
     settings: unknown;
-    gangs: unknown | null;
+    gangs: unknown;
     staneksGift: unknown;
     go: unknown;
     darknet: unknown;
@@ -80,6 +80,7 @@ export type FileChangeAction = "write" | "delete";
 /** One-shot UI side effects broadcast to every client (PROTOCOL.md section 5). */
 export type SyncEvent =
   | { type: "toast"; message: string; variant?: string; duration?: number | null }
+  | { type: "buiOpen"; hostname: string; filename: string; args?: (string | number | boolean)[] }
   | { type: "alert"; message: string }
   | { type: "dialog"; message: string }
   | {

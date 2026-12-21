@@ -5,7 +5,7 @@ import { FilePath, resolveFilePath } from "./FilePath";
 type WithTextExtension = string & { __fileType: "Text" };
 export type TextFilePath = FilePath & WithTextExtension;
 
-export const validTextExtensions = [".txt", ".json", ".css"];
+export const validTextExtensions = [".txt", ".json", ".css", ".bui"];
 
 /** Check extension only */
 export function hasTextExtension(path: string): path is WithTextExtension {

@@ -16,6 +16,7 @@ import { formatMoney, formatReputation } from "../ui/formatNumber";
 import { Page, Router } from "../ui/Router";
 import { Factions } from "../Faction/Factions";
 import { PromptEvent } from "../ui/React/PromptManager";
+import { BuiOpenEvents } from "../ui/BrowserUi/BuiEvents";
 import { tryCommand } from "./actions";
 
 import type { ContentFilePath } from "../Paths/ContentFile";
@@ -66,6 +67,18 @@ export function handleSyncEvent(event: SyncEvent): void {
     }
     case "navigate": {
       handleNavigate(event.page, event.context);
+      return;
+    }
+    case "buiOpen": {
+      if (typeof event.hostname === "string" && event.hostname && typeof event.filename === "string" && event.filename) {
+        const args = Array.isArray(event.args)
+          ? event.args.filter(
+              (arg): arg is string | number | boolean =>
+                typeof arg === "string" || typeof arg === "number" || typeof arg === "boolean",
+            )
+          : [];
+        BuiOpenEvents.emit({ hostname: event.hostname, filename: event.filename, args });
+      }
       return;
     }
     case "interaction": {

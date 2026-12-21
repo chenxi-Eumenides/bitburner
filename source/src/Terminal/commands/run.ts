@@ -12,6 +12,9 @@ import { hasProgramExtension } from "../../Paths/ProgramFilePath";
 import { hasCacheExtension } from "../../Paths/CacheFilePath";
 import { DarknetServer } from "../../Server/DarknetServer";
 import { getRewardFromCache } from "../../DarkNet/effects/cacheFiles";
+import { hasBuiExtension } from "../../Paths/BuiFilePath";
+import type { TextFilePath } from "../../Paths/TextFilePath";
+import { ServerEvents } from "../../headless/events";
 
 export function run(args: (string | number | boolean)[], server: BaseServer): undefined | TerminalAction {
   // Run a program or a script
@@ -23,6 +26,20 @@ export function run(args: (string | number | boolean)[], server: BaseServer): un
 
   const path = Terminal.getFilepath(String(arg));
   if (!path) return Terminal.error(`${arg} 不是有效的文件路径。`);
+  if (hasBuiExtension(path)) {
+    const buiPath = path as TextFilePath;
+    if (!server.getContentFile(buiPath)) {
+      Terminal.error(`在服务器 ${server.hostname} 上找不到 UI 脚本：${buiPath}`);
+      return;
+    }
+    const buiArgs = args.filter(
+      (value): value is string | number | boolean =>
+        typeof value === "string" || typeof value === "number" || typeof value === "boolean",
+    );
+    ServerEvents.emit({ type: "buiOpen", hostname: server.hostname, filename: buiPath, args: buiArgs });
+    Terminal.print(`正在浏览器中打开 UI 脚本 '${buiPath}'。`);
+    return;
+  }
   if (hasScriptExtension(path)) {
     runScript(path, args, server);
     return;
@@ -114,5 +131,5 @@ export function run(args: (string | number | boolean)[], server: BaseServer): un
       Terminal.print(result.message);
     });
   }
-  Terminal.error(`无效的文件扩展名。只能运行 .js、.jsx、.ts、.tsx、.cct、.cache 和 .exe 文件。`);
+  Terminal.error(`无效的文件扩展名。只能运行 .js、.jsx、.ts、.tsx、.cct、.cache、.exe 和 .bui 文件。`);
 }

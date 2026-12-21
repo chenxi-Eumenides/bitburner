@@ -156,7 +156,7 @@ export function CreateFileDialog({
             error={!!error}
             helperText={
               error ||
-              "以 / 开头从服务器根目录解析，否则相对当前目录；可用 / 分隔子目录；仅支持脚本（.js/.jsx/.ts/.tsx/.script）与文本（.txt/.json/.css）文件"
+              "以 / 开头从服务器根目录解析，否则相对当前目录；可用 / 分隔子目录；仅支持脚本（.js/.jsx/.ts/.tsx/.script）与文本（.txt/.json/.css/.bui）文件"
             }
             sx={{
               "& .MuiInputBase-root": {

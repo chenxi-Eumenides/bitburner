@@ -57,6 +57,7 @@ import { BladeburnerCinematic } from "../Bladeburner/ui/BladeburnerCinematic";
 import { Unclickable } from "../Exploits/Unclickable";
 import { Snackbar, SnackbarProvider } from "./React/Snackbar";
 import { LogBoxClearEvents, LogBoxManager } from "./React/LogBoxManager";
+import { BuiManager } from "../ui/BrowserUi/BuiManager";
 import { AlertManager } from "./React/AlertManager";
 import { PromptManager } from "./React/PromptManager";
 import { FactionInvitationManager } from "../Faction/ui/FactionInvitationManager";
@@ -562,6 +563,7 @@ export function GameRoot(): React.ReactElement {
               )}
               <Unclickable />
               <LogBoxManager hidden={hidePopups} />
+              <BuiManager hidden={hidePopups} />
               <AlertManager hidden={hidePopups} />
               <ErrorModal />
               <PromptManager hidden={hidePopups} />

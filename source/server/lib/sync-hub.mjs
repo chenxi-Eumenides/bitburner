@@ -121,7 +121,7 @@ export class SyncHub {
         // Modal events are strictly point-to-point: only the page that owns
         // the command (or work) is allowed to display them. Events without an
         // origin (e.g. from external APIs or game ticks) reach nobody.
-        if (event.type === "alert" || event.type === "dialog") {
+        if (event.type === "alert" || event.type === "dialog" || event.type === "buiOpen") {
           return event.origin === client.id;
         }
         return !event.origin || event.origin === client.id;
