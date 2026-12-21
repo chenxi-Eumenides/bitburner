@@ -224,6 +224,11 @@ export const BUI_RNS_ALLOWED_PATHS: readonly string[] = [
   "go.getCurrentPlayer",
   "go.getGameState",
   "go.getOpponent",
+  "go.analysis.getValidMoves",
+  "go.analysis.getChains",
+  "go.analysis.getLiberties",
+  "go.analysis.getControlledEmptyNodes",
+  "go.analysis.getStats",
   // Stanek reads
   "stanek.giftWidth",
   "stanek.giftHeight",
