@@ -307,7 +307,9 @@ export function TerminalInput(): React.ReactElement {
       const currentText = extractCurrentText(value);
       const replacePattern = currentText.startsWith('"') ? /"[^"]*$/ : /[^ ]*$/;
       if (possibilities.length === 1) {
-        saveValue(value.replace(replacePattern, possibilities[0]) + " ");
+        const completion = possibilities[0];
+        // Directories keep the trailing slash and don't add a space, so Tab can continue into them.
+        saveValue(value.replace(replacePattern, completion) + (completion.endsWith("/") ? "" : " "));
         return;
       }
       // More than one possibility, check to see if there is a longer common string than currentText.
@@ -514,12 +516,17 @@ export function TerminalInput(): React.ReactElement {
         placement={"top"}
         sx={{ maxWidth: "75%" }}
       >
-        <Paper sx={{ m: 1, p: 2 }}>
+        <Paper sx={{ m: 1, p: 2, maxHeight: "50vh", overflowY: "auto" }}>
           <Typography classes={{ root: classes.preformatted }} color={"primary"} paragraph={false}>
             可能的自动补全候选：
           </Typography>
-          <Typography classes={{ root: classes.preformatted }} color={"primary"} paragraph={false}>
-            {possibilities.join(" ")}
+          <Typography
+            classes={{ root: classes.preformatted }}
+            color={"primary"}
+            paragraph={false}
+            sx={{ whiteSpace: "pre" }}
+          >
+            {possibilities.join("\n")}
           </Typography>
         </Paper>
       </Popper>

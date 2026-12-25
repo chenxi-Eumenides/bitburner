@@ -88,8 +88,8 @@ describe("getTabCompletionPossibilities", function () {
 
   it("completes the scp command", async () => {
     writeFiles();
+    const filesToMatch = [...rootDirectories, ...rootScriptFilePaths, ...rootTextFilePaths, LiteratureName.AGreenTomorrow];
     let options = await getTabCompletionPossibilities("scp ", root);
-    const filesToMatch = [...textFilePaths, ...scriptFilePaths, LiteratureName.AGreenTomorrow];
     expect(options.sort()).toEqual(filesToMatch.sort());
     // Test the second command argument (server name)
     options = await getTabCompletionPossibilities("scp note.txt ", root);
@@ -100,20 +100,14 @@ describe("getTabCompletionPossibilities", function () {
     writeFiles();
     for (const command of ["kill", "tail", "mem", "check"]) {
       let options = await getTabCompletionPossibilities(`${command} `, root);
-      expect(options.sort()).toEqual(scriptFilePaths);
+      expect(options.sort()).toEqual([...rootDirectories, ...rootScriptFilePaths].sort());
       // From a directory, show only the options in that directory
       options = await getTabCompletionPossibilities(`${command} `, asDirectory("folder1/"));
       expect(options.sort()).toEqual(["test.js"]);
-      // From a directory but with relative path .., show stuff in the resolved directory with the relative pathing included
+      // From a directory but with relative path .., show direct children of the resolved directory with relative pathing
       options = await getTabCompletionPossibilities(`${command} ../`, asDirectory("folder1/"));
       expect(options.sort()).toEqual(
-        [
-          ...scriptFilePaths.map((path) => "../" + path),
-          "../folder1/",
-          "../anotherFolder/",
-          "../hack/",
-          "../hack/utils/",
-        ].sort(),
+        [...rootDirectories.map((dir) => "../" + dir), ...rootScriptFilePaths.map((path) => "../" + path)].sort(),
       );
       options = await getTabCompletionPossibilities(`${command} ../folder1/../anotherFolder/`, asDirectory("folder1/"));
       expect(options.sort()).toEqual(["../folder1/../anotherFolder/win.js"]);
@@ -122,7 +116,7 @@ describe("getTabCompletionPossibilities", function () {
 
   it("completes the nano commands", async () => {
     writeFiles();
-    const contentFilePaths = [...scriptFilePaths, ...textFilePaths].sort();
+    const contentFilePaths = [...rootDirectories, ...rootScriptFilePaths, ...rootTextFilePaths].sort();
     const options = await getTabCompletionPossibilities("nano ", root);
     expect(options.sort()).toEqual(contentFilePaths);
   });
@@ -130,8 +124,9 @@ describe("getTabCompletionPossibilities", function () {
   it("completes the rm command", async () => {
     writeFiles();
     const removableFilePaths = [
-      ...scriptFilePaths,
-      ...textFilePaths,
+      ...rootDirectories,
+      ...rootScriptFilePaths,
+      ...rootTextFilePaths,
       ...contractFilePaths,
       LiteratureName.AGreenTomorrow,
       "NUKE.exe",
@@ -142,20 +137,34 @@ describe("getTabCompletionPossibilities", function () {
 
   it("completes the run command", async () => {
     writeFiles();
-    const runnableFilePaths = [...scriptFilePaths, ...contractFilePaths, "NUKE.exe"].sort();
+    const runnableFilePaths = [
+      ...rootDirectories,
+      ...rootScriptFilePaths,
+      ...contractFilePaths,
+      "NUKE.exe",
+    ].sort();
     let options = await getTabCompletionPossibilities("run ", root);
     expect(options.sort()).toEqual(runnableFilePaths);
     // Also check the same files
     options = await getTabCompletionPossibilities("./", root);
-    expect(options.sort()).toEqual(
-      [
-        ...runnableFilePaths.map((path) => "./" + path),
-        "./folder1/",
-        "./anotherFolder/",
-        "./hack/",
-        "./hack/utils/",
-      ].sort(),
-    );
+    expect(options.sort()).toEqual(runnableFilePaths.map((path) => "./" + path));
+  });
+
+  it("completes bui files and directory levels for run", async () => {
+    writeFiles();
+    // Without a slash, direct subdirectories of the current directory are suggested
+    expect(await getTabCompletionPossibilities("run scripts", root)).toEqual(["scripts/"]);
+    // Only direct children of the entered directory are listed
+    expect((await getTabCompletionPossibilities("run scripts/", root)).sort()).toEqual(["scripts/agent/"]);
+    expect((await getTabCompletionPossibilities("run scripts/agent/", root)).sort()).toEqual([
+      "scripts/agent/manager-ui.bui",
+    ]);
+    expect(await getTabCompletionPossibilities("run scripts/agent/man", root)).toEqual([
+      "scripts/agent/manager-ui.bui",
+    ]);
+    expect(await getTabCompletionPossibilities("run /scripts/agent/", root)).toEqual(["/scripts/agent/manager-ui.bui"]);
+    // Entering a subdirectory lists its direct files and subdirectories
+    expect((await getTabCompletionPossibilities("run hack/", root)).sort()).toEqual(["hack/script.js", "hack/utils/"]);
   });
 
   it("completes programs as the first command", async () => {
@@ -178,8 +187,8 @@ describe("getTabCompletionPossibilities", function () {
     expect(tempAutocomplete).toHaveBeenCalledTimes(1);
     tempAutocomplete.mockClear();
 
-    // Only suggest directories
-    expect(await getTabCompletionPossibilities("run temp.js ./hac", root)).toStrictEqual(["./hack/", "./hack/utils/"]);
+    // Only suggest direct child directories
+    expect(await getTabCompletionPossibilities("run temp.js ./hac", root)).toStrictEqual(["./hack/"]);
     expect(tempAutocomplete).toHaveBeenCalledTimes(1);
     tempAutocomplete.mockClear();
 
@@ -230,8 +239,9 @@ describe("getTabCompletionPossibilities", function () {
   it("completes the cat command", async () => {
     writeFiles();
     const cattableFilePaths = [
-      ...scriptFilePaths,
-      ...textFilePaths,
+      ...rootDirectories,
+      ...rootScriptFilePaths,
+      ...rootTextFilePaths,
       MessageFilename.TruthGazer,
       LiteratureName.AGreenTomorrow,
     ].sort();
@@ -242,7 +252,7 @@ describe("getTabCompletionPossibilities", function () {
   it("completes the download and mv commands", async () => {
     writeFiles();
     writeFiles();
-    const contentFilePaths = [...scriptFilePaths, ...textFilePaths].sort();
+    const contentFilePaths = [...rootDirectories, ...rootScriptFilePaths, ...rootTextFilePaths].sort();
     for (const command of ["download", "mv"]) {
       const options = await getTabCompletionPossibilities(`${command} `, root);
       expect(options.sort()).toEqual(contentFilePaths);
@@ -253,7 +263,7 @@ describe("getTabCompletionPossibilities", function () {
     writeFiles();
     for (const command of ["ls", "cd", "upload"]) {
       const options = await getTabCompletionPossibilities(`${command} `, root);
-      expect(options.sort()).toEqual(["folder1/", "anotherFolder/", "hack/", "hack/utils/"].sort());
+      expect(options.sort()).toEqual([...rootDirectories].sort());
     }
   });
 });
@@ -283,7 +293,7 @@ function asDirectory(dir: string): Directory {
   if (!isAbsolutePath(dir) || !isDirectoryPath(dir)) throw new Error(`Directory ${dir} failed typechecking`);
   return dir;
 }
-const textFilePaths = ["note.txt", "folder1/text.txt", "folder1/text2.txt"];
+const textFilePaths = ["note.txt", "folder1/text.txt", "folder1/text2.txt", "scripts/agent/manager-ui.bui"];
 const scriptFilePaths = [
   "hack.js",
   "weaken.js",
@@ -296,6 +306,9 @@ const scriptFilePaths = [
   "hack/utils/listServers.js",
 ].sort();
 const contractFilePaths = ["testContract.cct", "anothercontract.cct"];
+const rootDirectories = ["folder1/", "anotherFolder/", "hack/", "scripts/"];
+const rootScriptFilePaths = scriptFilePaths.filter((path) => !path.includes("/"));
+const rootTextFilePaths = textFilePaths.filter((path) => !path.includes("/"));
 function writeFiles() {
   const home = Player.getHomeComputer();
   for (const filename of textFilePaths) {

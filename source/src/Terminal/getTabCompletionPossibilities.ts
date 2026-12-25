@@ -10,6 +10,7 @@ import type { AutocompleteData } from "@nsdefs";
 import libarg from "arg";
 import { getAllDirectories, resolveDirectory, root } from "../Paths/Directory";
 import { isLegacyScript, resolveScriptFilePath } from "../Paths/ScriptFilePath";
+import { hasBuiExtension } from "../Paths/BuiFilePath";
 import { enums } from "../NetscriptFunctions";
 import { supportedCommands } from "./Terminal";
 import { Terminal } from "../Terminal";
@@ -47,12 +48,11 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
   // To prevent needing to convert currentArg to lowercase for every comparison
   const requiredMatch = currentText.toLowerCase();
 
-  // If a relative directory is included in the path, this will store what the absolute path needs to start with to be valid
-  let pathingRequiredMatch = currentText.toLowerCase();
-
   /** The directory portion of the current input */
   let relativeDir = "";
   let absoluteDir = baseDir;
+  /** The part of the current input after the last slash (the name being matched) */
+  let typedPathMatch = currentText;
   const slashIndex = currentText.lastIndexOf("/");
 
   if (slashIndex !== -1) {
@@ -61,16 +61,21 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
     // No valid terminal inputs contain a / that does not indicate a path
     if (path === null) return [];
     absoluteDir = path;
-    pathingRequiredMatch = currentText.replace(/^.*\//, path).toLowerCase();
-  } else if (baseDir !== root) {
-    pathingRequiredMatch = (baseDir + currentText).toLowerCase();
+    typedPathMatch = currentText.substring(slashIndex + 1);
   }
 
   const possibilities: string[] = [];
+  const addedPossibilities = new Set<string>();
   const currServ = Player.getCurrentServer();
   const homeComputer = Player.getHomeComputer();
 
   // --- Functions for adding different types of data ---
+
+  function addPossibility(possibility: string) {
+    if (addedPossibilities.has(possibility)) return;
+    addedPossibilities.add(possibility);
+    possibilities.push(possibility);
+  }
 
   interface AddAllGenericOptions {
     // The iterable to iterate through the data
@@ -81,12 +86,27 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
     ignoreCurrent?: boolean;
   }
   function addGeneric({ iterable, usePathing, ignoreCurrent }: AddAllGenericOptions) {
-    const requiredStart = usePathing ? pathingRequiredMatch : requiredMatch;
-    for (const member of iterable) {
-      if (ignoreCurrent && member.length <= requiredStart.length) continue;
-      if (member.toLowerCase().startsWith(requiredStart)) {
-        possibilities.push(usePathing ? relativeDir + member.substring(absoluteDir.length) : member);
+    if (usePathing) {
+      const absoluteDirLower = absoluteDir.toLowerCase();
+      const typedPathMatchLower = typedPathMatch.toLowerCase();
+      for (const member of iterable) {
+        const memberLower = member.toLowerCase();
+        if (!memberLower.startsWith(absoluteDirLower)) continue;
+        const child = member.substring(absoluteDir.length);
+        if (!child) continue;
+        if (!child.toLowerCase().startsWith(typedPathMatchLower)) continue;
+        // Only direct children of absoluteDir: a file (no slash) or a subdirectory (single trailing slash)
+        const slashIndexInChild = child.indexOf("/");
+        const isFile = slashIndexInChild === -1;
+        const isDirectSubdirectory = slashIndexInChild === child.length - 1;
+        if (!isFile && !isDirectSubdirectory) continue;
+        addPossibility(relativeDir + child);
       }
+      return;
+    }
+    for (const member of iterable) {
+      if (ignoreCurrent && member.length <= requiredMatch.length) continue;
+      if (member.toLowerCase().startsWith(requiredMatch)) addPossibility(member);
     }
   }
 
@@ -102,6 +122,8 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
     });
   const addScripts = () => addGeneric({ iterable: currServ.scripts.keys(), usePathing: true });
   const addTextFiles = () => addGeneric({ iterable: currServ.textFiles.keys(), usePathing: true });
+  const addBuiFiles = () =>
+    addGeneric({ iterable: [...currServ.textFiles.keys()].filter(hasBuiExtension), usePathing: true });
   const addCodingContracts = () => {
     addGeneric({ iterable: currServ.contracts.map((contract) => contract.fn), usePathing: true });
   };
@@ -178,6 +200,7 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
       return possibilities;
 
     case "cat":
+      addDirectories();
       addScripts();
       addTextFiles();
       addMessages();
@@ -187,11 +210,14 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
     case "cd":
     case "ls":
     case "upload":
-      if (onFirstCommandArg && !relativeDir) addDirectories();
+      if (onFirstCommandArg) addDirectories();
       return possibilities;
 
     case "mem":
-      if (onFirstCommandArg) addScripts();
+      if (onFirstCommandArg) {
+        addDirectories();
+        addScripts();
+      }
       return possibilities;
 
     case "connect":
@@ -201,6 +227,7 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
     case "cp":
       if (onFirstCommandArg) {
         // We're autocompleting a source content file
+        addDirectories();
         addScripts();
         addTextFiles();
       }
@@ -210,6 +237,7 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
     case "mv":
       // download only takes one arg, and for mv we only want to autocomplete the first one
       if (onFirstCommandArg) {
+        addDirectories();
         addScripts();
         addTextFiles();
       }
@@ -223,6 +251,7 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
 
     case "nano":
     case "vim":
+      addDirectories();
       addScripts();
       addTextFiles();
       return possibilities;
@@ -231,12 +260,14 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
       if (!onFirstCommandArg) {
         addServerNames();
       }
+      addDirectories();
       addScripts();
       addTextFiles();
       addLiterature();
       return possibilities;
 
     case "rm":
+      addDirectories();
       addScripts();
       addPrograms();
       addLiterature();
@@ -246,12 +277,14 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
 
     case "run":
       if (onFirstCommandArg) {
+        addDirectories();
         addPrograms();
         addCodingContracts();
         if (currServ instanceof DarknetServer) {
           addGeneric({ iterable: currServ.caches, usePathing: true });
         }
         addScripts();
+        addBuiFiles();
       } else if (commandArray[1] === CompletedProgramName.serverProfiler) {
         addServerNames();
       } else {
@@ -263,8 +296,10 @@ export async function getTabCompletionPossibilities(terminalText: string, baseDi
     case "check":
     case "tail":
     case "kill":
-      if (onFirstCommandArg) addScripts();
-      else {
+      if (onFirstCommandArg) {
+        addDirectories();
+        addScripts();
+      } else {
         const options = await scriptAutocomplete();
         if (options) addGeneric({ iterable: options, usePathing: false });
       }
