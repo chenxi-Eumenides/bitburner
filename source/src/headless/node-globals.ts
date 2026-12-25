@@ -1,6 +1,6 @@
 /**
  * Minimal browser globals for running the original game engine in Node
- * without a DOM (DESIGN.md section 4, phase 0). This module must be imported
+ * without a DOM (see docs/PROTOCOL.md). This module must be imported
  * BEFORE any game module so that import-time browser access keeps working.
  *
  * Only defines globals that are missing; Node built-ins (performance,

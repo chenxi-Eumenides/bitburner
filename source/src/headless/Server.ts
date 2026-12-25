@@ -1,5 +1,5 @@
 /**
- * Headless engine boundary (DESIGN.md section 4, phase 0).
+ * Headless engine boundary (see docs/PROTOCOL.md).
  *
  * Wraps the original Engine / SaveObject / Netscript stack behind a small
  * API surface so the phase-1 IPC gateway (and CLI tools) can drive the game

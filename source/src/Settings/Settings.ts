@@ -160,8 +160,8 @@ const rawSettings = {
 };
 
 /**
- * Universal client write-path for Settings (DESIGN.md section 6, PROTOCOL.md
- * section 7): on the browser client, every top-level UI assignment
+ * Universal client write-path for Settings (see docs/PROTOCOL.md section 7):
+ * on the browser client, every top-level UI assignment
  * (`Settings.X = ...`) is forwarded to the server as a `settings.update`
  * command instead of being applied locally; the server broadcasts the change
  * back and the mirror applies it. During snapshot hydration (and patch

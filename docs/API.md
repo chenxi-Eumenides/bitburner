@@ -7,11 +7,11 @@
 - 基础地址：`http://127.0.0.1:8000`
 - 主同步 WS：`ws://127.0.0.1:8000/ws`
 
-## 0. 配置文件 `config.json`（推荐）
+## 0. 配置文件 `runtime/config.json`（推荐）
 
-网关启动时读取项目根目录 `config.json`（可用 `BITBURNER_CONFIG` 指定其他路径）；文件不存在会自动生成默认配置。优先级：内置默认值 < `config.json` < 环境变量（环境变量用于临时覆盖）。修改配置后重启 `tools/bitburner.sh restart` 生效（`tools/bitburner.sh` 也会读取其中的 `port` 与 `dataDir`）。
+网关启动时读取项目根目录下的 `runtime/config.json`（可用 `BITBURNER_CONFIG` 指定其他路径）；文件不存在会自动生成默认配置。优先级：内置默认值 < `runtime/config.json` < 环境变量（环境变量用于临时覆盖）。修改配置后重启 `tools/bitburner.sh restart` 生效（`tools/bitburner.sh` 也会读取其中的 `port` 与 `dataDir`）。
 
-默认生成的 `config.json`：
+默认生成的 `runtime/config.json`：
 
 ```json
 {
@@ -36,7 +36,7 @@
 - `fileServer.token`：可选令牌；空为无令牌（与游戏无账号设计一致）。
 - `fileServer.workspaceDir`：非服务器工作区目录，默认 `runtime/workspace`；启用文件服务器时自动创建。
 - 环境变量仍可覆盖同名配置：`PORT`、`HOST`、`BITBURNER_DATA_DIR`、`BITBURNER_FILE_SERVER=1|0`、`BITBURNER_FILE_TOKEN`、`BITBURNER_WORKSPACE_DIR`、`BITBURNER_NO_LEGACY_IMPORT`、`BITBURNER_BODY_LIMIT`、`BITBURNER_WS_MAX_BUFFERED_BYTES`（WS 慢客户端发送积压阈值，默认 8MB）。
-- `config.json` 为本地运行配置（可能包含令牌），已加入 `.gitignore`，提交仓库时只保留上面示例作为默认值参考。
+- `runtime/config.json` 为本地运行配置（可能包含令牌），随 `/runtime/` 一起被 `.gitignore` 忽略，提交仓库时只保留上面示例作为默认值参考。
 
 ## 1. 读取状态（只读）
 

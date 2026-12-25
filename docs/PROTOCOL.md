@@ -4,8 +4,8 @@
 
 ## 1. 进程模型
 
-- **网关/守护** `source/server/index.mjs`：Node 进程；提供 HTTP + WebSocket + 静态页面；持有当前视图版本缓存；监听子进程退出并自动重启。
-- **引擎子进程** `source/server/engine-host.mjs`：由网关 fork；加载 `build/server/server.js`（`BITBURNER_HEADLESS_LIBRARY=1`）并运行原版引擎/Netscript/存档。网关通过 Node IPC（`process.send` / `message` 事件）与其通信。
+- **网关/守护** `source/src/gateway/index.mjs`：Node 进程；提供 HTTP + WebSocket + 静态页面；持有当前视图版本缓存；监听子进程退出并自动重启。
+- **引擎子进程** `source/src/gateway/engine-host.mjs`：由网关 fork；加载 `dist/dev/engine/server.js`（`BITBURNER_HEADLESS_LIBRARY=1`）并运行原版引擎/Netscript/存档。网关通过 Node IPC（`process.send` / `message` 事件）与其通信。
 - 所有游戏写操作只进入引擎子进程内的单一 FIFO 命令队列；网关只转发，不直接改游戏状态。读取使用视图快照/镜像，可不经队列。
 - 引擎崩溃或被杀：网关自动重新 fork，引擎从最后成功写入的服务端存档加载并结算离线收益。导入/回退存档命令会让引擎在回复后主动退出，由网关重新拉起，从而完整重新加载原版模块。
 - 运行数据目录由环境变量 `BITBURNER_DATA_DIR` 指定（默认 `<项目>/runtime`，由启动脚本传入）。当前档 `bitburnerSave.json.gz`（官方 SaveData；读取时按 gzip 魔数或文本格式自动兼容 `.json`），`snapshots/bitburnerSave.{1,2,3}.json.gz` 为最近 3 份历史快照（1 最新）。不得修改 `runtime/legacy-import/`（该目录仓库未内置，测试夹具在 `tools/tests/fixtures/bitburner-save-v3.0.2.json.gz`）。
@@ -75,7 +75,7 @@
 - 客户端 hydration 不得调用 `Engine.load`、`Engine.start`、`loadGame`、`importGame`、`loadAllRunningScripts` 或任何真实启动脚本的路径；只调用纯 loader 并显式设置 `Terminal` 等运行态、还原 `server.runningScriptMap`/`ramUsed`。所有 reads 来自镜像。
 - 对外发送的 `snapshot`（`/api/state`、`/ws` snapshot/patch、`/api/command` 的 `sync` 响应）均经过服务端公开投影；隐藏状态不出引擎，规则见 6.3。
 
-## 3. 引擎 IPC（网关 ↔ `source/server/engine-host.mjs`）
+## 3. 引擎 IPC（网关 ↔ `source/src/gateway/engine-host.mjs`）
 
 网关 → 引擎（`child.send`）：
 ```jsonc
@@ -150,7 +150,7 @@
 - 客户端可发 `{ "type": "resync" }` 请求全量快照；`{ "type": "ping" }` → `{ "type":"pong" }`。
 - 断线重连：客户端重连后重新收 snapshot；服务端不保留每客户端状态。心跳可选。
 - 慢客户端保护：`wsSend` 在发送前检查 `ws.bufferedAmount`，超过阈值（默认 8MB，可用 `BITBURNER_WS_MAX_BUFFERED_BYTES` 覆盖）则主动终止/关闭该连接并跳过本条发送，避免广播使网关内存无限增长。
-- 静态资源边界：对路径安全解码（拒绝非法 URI 编码、NUL、`..` 段），在 `build/web-client/` 内做词法 + realpath containment 校验，拒绝符号链接逃逸；`/api`、`/ws` 始终优先于 SPA fallback。
+- 静态资源边界：对路径安全解码（拒绝非法 URI 编码、NUL、`..` 段），在 `dist/dev/web-client/` 内做词法 + realpath containment 校验，拒绝符号链接逃逸；`/api`、`/ws` 始终优先于 SPA fallback。
 
 ### 6.2 HTTP API
 - `GET /api/version` → `{ ok:true, protocol:1, gameVersion:"3.0.2", session, version }`
@@ -166,7 +166,7 @@
 - `GET /api/file?hostname=<host>&filename=<path>` → `{ok, result:{filename, kind, size, metadata, content}, session, version}`
 - `GET /api/definitions` → 纯文本 `NetscriptDefinitions.d.ts`
 - `GET /api/domains/<domain>` → `{ok, session, version, domain:{name, data}}`（未知域 404）
-- 静态资源：`/` → `build/web-client/index.html`；`/dist/...` → `build/web-client/dist/...`；spa 回退到 index.html（不得吞掉 `/api`、`/ws`）。
+- 静态资源：`/` → `dist/dev/web-client/index.html`；`/dist/...` → `dist/dev/web-client/dist/...`；spa 回退到 index.html（不得吞掉 `/api`、`/ws`）。
 
 ### 6.3 公开投影与按需查询
 

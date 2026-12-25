@@ -354,7 +354,7 @@ const Engine = {
       Engine.start(); // Run main game loop and Scripts loop
       if (IS_HEADLESS) {
         // Headless/server mode: report offline progress as a structured event
-        // (DESIGN.md section 4). The client keeps the original popup below.
+        // (see docs/PROTOCOL.md). The client keeps the original popup below.
         ServerEvents.emit({
           type: "offlineProgress",
           timeOfflineMs: time,

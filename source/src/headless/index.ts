@@ -1,8 +1,8 @@
 /**
- * Phase-0 CLI entry for the headless Bitburner engine (DESIGN.md section 11).
+ * CLI entry for the headless Bitburner engine (see docs/DEVELOPMENT.md).
  *
  * Build:  see webpack.server.config.js / tools/build-server.sh
- * Run:    node build/server/server.js [options]
+ * Run:    node dist/dev/engine/server.js [options]
  *
  * Options:
  *   --data-dir <dir>        Save directory (default: ./server-data, or BITBURNER_DATA_DIR)

@@ -1,8 +1,7 @@
 /**
  * Server-side replacement for src/db.ts (IndexedDB) used by the headless
  * Node bundle. The client build keeps using the original IndexedDB module;
- * webpack.server.config.js aliases src/db.ts to this file (DESIGN.md
- * sections 4 and 8).
+ * webpack.server.config.js aliases src/db.ts to this file (see docs/PROTOCOL.md).
  *
  * Guarantees:
  * - Official SaveData is stored unchanged (gzip bytes or base64 string),

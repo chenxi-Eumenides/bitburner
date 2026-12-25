@@ -4,7 +4,7 @@ Recommended tool: https://inkscape.org
 
 Steps:
 
-- Clone `$PROJECT_DIR/assets/Steam/achievements/template.svg`.
+- Clone `$PROJECT_DIR/steam-assets/Steam/achievements/template.svg`.
 - Edit the text. If you use non-ascii characters (e.g., emojis), you should convert them to path data: Path -> Object to Path.
 - Object -> Align and Distribute ...
   - Relative to: Choose "Page".
@@ -22,7 +22,7 @@ Tips for checking new svg files: Check "sodipodi:docname" in the new svg file. I
 
 These steps are mandatory:
 
-- Add the new icon (.svg file) to `$PROJECT_DIR/assets/Steam/achievements/icons`.
+- Add the new icon (.svg file) to `$PROJECT_DIR/steam-assets/Steam/achievements/icons`.
 - Add an entry to `$PROJECT_DIR/src/Achievements/AchievementData.json`.
   - It should match the information of the Steam achievement, if applicable.
   - Order the new achievement entry thematically.
@@ -30,7 +30,7 @@ These steps are mandatory:
   - Match the order of achievements in `AchievementData.json`.
   - `Icon` must be the name of the .svg file.
   - `NotInSteam` must be true.
-- Run `pack-for-web.sh` in `$PROJECT_DIR/assets/Steam/achievements`.
-- When committing, remember to commit the changes in `$PROJECT_DIR/dist/icons/achievements`.
+- Run `pack-for-web.sh` in `$PROJECT_DIR/steam-assets/Steam/achievements`.
+- When committing, remember to commit the changes in `$PROJECT_DIR/static/icons/achievements`.
 
 Note: If you add a new SFx.1 achievement, you must add its ID to `SFAchievementIds` in `$PROJECT_DIR/src/Achievements/Types.ts`.

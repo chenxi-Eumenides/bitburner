@@ -19,6 +19,8 @@ module.exports = {
     "^monaco-editor$": "<rootDir>/test/__mocks__/NullMock.js",
     "^monaco-vim$": "<rootDir>/test/__mocks__/NullMock.js",
     "/utils/Protections$": "<rootDir>/test/__mocks__/NullMock.js",
+    // Jest keeps using native @swc/core for test speed; the release engine
+    // bundle uses the pure-WASM @swc/wasm-web so it works cross-platform.
     "@swc/wasm-web": "@swc/core",
   },
   restoreMocks: true,

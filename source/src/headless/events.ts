@@ -3,7 +3,7 @@ import type { BuiOpenPayload } from "../ui/BrowserUi/protocol";
 
 /**
  * Structured events produced by the engine after the headless/server
- * decoupling (DESIGN.md section 4). All payloads are plain data so they can be
+ * decoupling (see docs/PROTOCOL.md). All payloads are plain data so they can be
  * serialized to log files, IPC gateways or clients. Client-only code may
  * import this module: it is a plain event bus with no Node or DOM dependency.
  *
