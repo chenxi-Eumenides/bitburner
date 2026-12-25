@@ -1,0 +1,16 @@
+services:
+  bitburner:
+    build:
+      context: ../..
+      dockerfile: tools/docker/Dockerfile
+    image: bitburner-server:local
+    container_name: bitburner
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      # Persist saves, snapshots, workspace, logs and runtime config on the host.
+      - ../../runtime:/app/runtime
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8000"
+    restart: unless-stopped

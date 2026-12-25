@@ -1,0 +1,29 @@
+# BuildKit Dockerfile-specific ignore list (paths relative to the build context,
+# which is the repository root: ../.. from tools/docker).
+.git
+.gitignore
+.github
+
+# Local dependencies / generated outputs (rebuilt inside the image)
+node_modules
+**/node_modules
+source/node_modules
+dist
+runtime
+artifacts
+
+# Local runtime config / logs (auto-generated in the container)
+config.json
+*.log
+*.pid
+*.tmp
+*.bak
+
+# Docs not needed for the release package
+docs/experience
+
+# OS / editor metadata
+.DS_Store
+.idea
+.vscode
+*.swp
