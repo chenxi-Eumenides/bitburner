@@ -3,7 +3,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(here, "..", "..", "..");
+// Packaged layout: <release>/server/lib/config.mjs with <release>/server/index.mjs
+// and <release>/engine/server.js. Development layout:
+// <repo>/source/src/gateway/lib/config.mjs (root detected four levels up).
+const packagedRoot = path.resolve(here, "..", "..");
+const PACKAGED =
+  fs.existsSync(path.join(packagedRoot, "server", "index.mjs")) &&
+  fs.existsSync(path.join(packagedRoot, "engine", "server.js"));
+const ROOT = PACKAGED ? packagedRoot : path.resolve(here, "..", "..", "..", "..");
 
 /** Default values written to config.json on first run. */
 export const DEFAULT_CONFIG = {
@@ -71,12 +78,13 @@ function envBool(env, key, fallback) {
  * Load gateway configuration: defaults < config.json < environment variables.
  *
  * Config path: BITBURNER_CONFIG (resolved relative to project root) or
- * <root>/config.json. The file is generated with defaults if missing.
- * Relative paths in config.json are resolved relative to the project root.
+ * <root>/runtime/config.json (both development and packaged layouts). The file
+ * is generated with defaults if missing. Relative paths in config.json are
+ * resolved relative to the project root.
  */
 export function loadConfig(env = process.env) {
   const root = ROOT;
-  const configPath = path.resolve(root, env.BITBURNER_CONFIG?.trim() || "config.json");
+  const configPath = path.resolve(root, env.BITBURNER_CONFIG?.trim() || "runtime/config.json");
   const { raw, created } = loadConfigFile(configPath);
 
   const rawFileServer = raw.fileServer ?? {};
@@ -109,13 +117,14 @@ export function loadConfig(env = process.env) {
   const host = env.HOST?.trim() || fileHost;
   const dataDirInput = env.BITBURNER_DATA_DIR?.trim() || fileDataDir;
   const dataDir = path.resolve(root, dataDirInput);
-  const engineHostPath = path.resolve(
-    env.BITBURNER_ENGINE_HOST?.trim() || path.join(root, "source", "server", "engine-host.mjs"),
-  );
-  const webClientDir = path.resolve(
-    env.BITBURNER_WEB_CLIENT_DIR?.trim() || path.join(root, "build", "web-client"),
-  );
-  const zhDir = path.resolve(env.BITBURNER_ZH_DIR?.trim() || path.join(root, "zh"));
+  const defaultEngineHostPath = PACKAGED
+    ? path.join(root, "server", "engine-host.mjs")
+    : path.join(root, "source", "src", "gateway", "engine-host.mjs");
+  const defaultWebClientDir = PACKAGED
+    ? path.join(root, "web")
+    : path.join(root, "dist", "dev", "web-client");
+  const engineHostPath = path.resolve(env.BITBURNER_ENGINE_HOST?.trim() || defaultEngineHostPath);
+  const webClientDir = path.resolve(env.BITBURNER_WEB_CLIENT_DIR?.trim() || defaultWebClientDir);
   const legacySavePath = path.resolve(
     root,
     env.BITBURNER_LEGACY_SAVE?.trim() || fileLegacySavePath,
@@ -130,6 +139,7 @@ export function loadConfig(env = process.env) {
 
   return {
     root,
+    packaged: PACKAGED,
     configPath,
     configCreated: created,
     port,
@@ -137,7 +147,6 @@ export function loadConfig(env = process.env) {
     dataDir,
     engineHostPath,
     webClientDir,
-    zhDir,
     legacySavePath,
     noLegacyImport,
     bodyLimitBytes,

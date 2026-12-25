@@ -71,5 +71,5 @@ log.info(
   `bitburner gateway up: http://${config.host}:${config.port} dataDir=${config.dataDir} engineHost=${config.engineHostPath}`,
 );
 if (!existsSync(path.join(config.webClientDir, "index.html"))) {
-  log.info("build/web-client/index.html not found yet; static pages will return 503 until the client is built");
+  log.info("dist/dev/web-client/index.html not found yet; static pages will return 503 until the client is built");
 }

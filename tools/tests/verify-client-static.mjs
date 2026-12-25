@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const source = join(root, "source");
 const webClient = process.env.BITBURNER_WEB_CLIENT_DIR
   ? resolve(process.env.BITBURNER_WEB_CLIENT_DIR)
-  : join(root, "build", "web-client");
+  : join(root, "dist", "dev", "web-client");
 
 const failures = [];
 const checks = [];
@@ -35,14 +35,14 @@ function stripComments(code) {
 // 1. Build artifacts exist
 const indexPath = join(webClient, "index.html");
 const indexHtml = readIfExists(indexPath);
-check("build/web-client/index.html exists", indexHtml !== null);
+check("dist/dev/web-client/index.html exists", indexHtml !== null);
 const distDir = join(webClient, "dist");
-check("build/web-client/dist exists", existsSync(distDir) && statSync(distDir).isDirectory());
+check("dist/dev/web-client/dist exists", existsSync(distDir) && statSync(distDir).isDirectory());
 if (existsSync(distDir)) {
   const bundles = readdirSync(distDir).filter((f) => f.endsWith(".bundle.js"));
   check("dist contains bundle files", bundles.length > 0, bundles.join(", "));
 }
-check("build/web-client/favicon.ico exists", existsSync(join(webClient, "favicon.ico")));
+check("dist/dev/web-client/favicon.ico exists", existsSync(join(webClient, "favicon.ico")));
 
 // 2. index.html: native localization (no dynamic userscript injection) + lang + bundle reference
 if (indexHtml) {

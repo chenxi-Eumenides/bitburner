@@ -2,7 +2,7 @@
 /**
  * Phase-1 gateway verification (PROTOCOL.md sections 3/6).
  *
- * Starts the REAL gateway (source/server/index.mjs) on temp ports with a temp data
+ * Starts the REAL gateway (source/src/gateway/index.mjs) on temp ports with a temp data
  * dir and exercises it end to end:
  *   HTTP  version / status / state / command(sync) / query / files / file /
  *         definitions / domains / export / import / restore / snapshots /
@@ -14,7 +14,7 @@
  *   daemon  engine SIGKILL → auto restart → new session snapshot broadcast;
  *           SIGTERM shutdown leaves no orphan engine processes
  *
- * If source/server/engine-host.mjs does not exist yet, a protocol-compatible mock
+ * If source/src/gateway/engine-host.mjs does not exist yet, a protocol-compatible mock
  * engine host is generated into the temp dir (via BITBURNER_ENGINE_HOST) so
  * the gateway can be tested independently. Re-run after the real engine host
  * lands — the report notes which host was used.
@@ -38,7 +38,7 @@ const argPort = Number(process.argv[process.argv.indexOf("--port") + 1] ?? 18080
 const PORT = Number.isFinite(argPort) ? argPort : 18080;
 const BASE = `http://127.0.0.1:${PORT}`;
 
-const engineHostReal = path.join(root, "source", "server", "engine-host.mjs");
+const engineHostReal = path.join(root, "source", "src", "gateway", "engine-host.mjs");
 const LEGACY_SAVE = path.join(root, "tools", "tests", "fixtures", "bitburner-save-v3.0.2.json.gz");
 const usingMock = !existsSync(engineHostReal);
 
@@ -233,7 +233,7 @@ function allProcessPids(dataDir) {
 function mockEngineHostSource() {
   return [
     `// Minimal PROTOCOL.md section-3 engine host used only by verify-gateway.mjs`,
-    `// when source/server/engine-host.mjs is not built yet. Not part of the product.`,
+    `// when source/src/gateway/engine-host.mjs is not built yet. Not part of the product.`,
     `import { gzipSync } from "node:zlib";`,
     `const session = "mock-" + Math.random().toString(36).slice(2, 10);`,
     `let version = 1;`,
@@ -314,7 +314,7 @@ function mockEngineHostSource() {
 }
 
 async function main() {
-  console.log(`verify-gateway: engine host = ${usingMock ? "MOCK (source/server/engine-host.mjs missing)" : "REAL (source/server/engine-host.mjs)"}`);
+  console.log(`verify-gateway: engine host = ${usingMock ? "MOCK (source/src/gateway/engine-host.mjs missing)" : "REAL (source/src/gateway/engine-host.mjs)"}`);
   const workDir = await mkdtemp(path.join(os.tmpdir(), "bb-gateway-verify-"));
   const dataDir = path.join(workDir, "data");
   const engineHostPath = usingMock ? path.join(workDir, "engine-host-mock.mjs") : engineHostReal;
@@ -329,7 +329,7 @@ async function main() {
     BITBURNER_LEGACY_SAVE: LEGACY_SAVE,
   };
   const gwOut = [];
-  const gw = spawn("node", [path.join(root, "source", "server", "index.mjs")], {
+  const gw = spawn("node", [path.join(root, "source", "src", "gateway", "index.mjs")], {
     env: gwEnv,
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -686,7 +686,7 @@ async function main() {
     } else {
       assert("GET / → 503 hint when client missing", home.status === 503 && homeText.includes("web client"), `HTTP ${home.status}`);
     }
-    const traversal = await fetch(`${BASE}/zh/..%2f..%2fsource%2fpackage.json`);
+    const traversal = await fetch(`${BASE}/dist/..%2f..%2fsource%2fpackage.json`);
     const traversalText = await traversal.text();
     assert(
       "path traversal blocked",

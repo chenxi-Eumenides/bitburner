@@ -1,26 +1,36 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 /**
- * Phase-0 headless server bundle (DESIGN.md sections 4 and 11).
+ * Headless server engine bundle (see docs/DEVELOPMENT.md and docs/PROTOCOL.md).
  *
  * Bundles the ORIGINAL game engine + Netscript + all game modules for Node
  * (target: node). Differences from webpack.config.js (client build):
  * - entry is src/headless/index.ts (installs browser shims, boots the engine)
  * - src/db.ts is aliased to src/headless/db.ts (filesystem save, atomic write)
- * - @swc/wasm-web is aliased to @swc/core (native transformSync, no wasm init)
- * - output goes to <repo>/build/server/server.js (client build is untouched)
+ * - @swc/wasm-web stays external so the engine-host can initialize the pure
+ *   WASM SWC module once before loading the bundle (no native .node addon,
+ *   cross-platform release folder)
+ * - output goes to <repo>/dist/dev/engine/server.js (client build is untouched)
  *
  * Usage: from source/ run
  *   node node_modules/webpack/bin/webpack.js --config webpack.server.config.js
- * or use source/tools/build-server.sh at the project root.
+ * or use tools/build-server.sh at the project root (gateway source lives in
+ * source/src/gateway/).
  */
 const path = require("path");
 const webpack = require("webpack");
 
 const isDevelopment = process.env.NODE_ENV === "development";
-const outputDir = path.resolve(__dirname, "..", "build", "server");
-// The bundle lives outside source/, so a bare "@swc/core" require would not
-// find source/node_modules. Point the external at that package relatively.
-const swcCoreExternal = `commonjs ${path.relative(outputDir, require.resolve("@swc/core"))}`;
+const isReleaseBuild = process.env.BITBURNER_RELEASE_BUILD === "1";
+const outputDir = process.env.BITBURNER_ENGINE_OUT_DIR
+  ? path.resolve(process.env.BITBURNER_ENGINE_OUT_DIR)
+  : path.resolve(__dirname, "..", "dist", "dev", "engine");
+// Development: the bundle lives outside source/, so a bare "@swc/wasm-web"
+// require would not find source/node_modules. Point the external at that
+// package relatively. Release: the bundle sits next to the release
+// node_modules, so a bare package name resolves from there.
+const swcWasmExternal = isReleaseBuild
+  ? "commonjs @swc/wasm-web"
+  : `commonjs ${path.relative(outputDir, require.resolve("@swc/wasm-web"))}`;
 
 let commitHash = "DEV";
 try {
@@ -41,7 +51,7 @@ module.exports = {
     globalObject: "globalThis",
     devtoolModuleFilenameTemplate: "../[resource-path]",
   },
-  devtool: isDevelopment ? "eval-source-map" : "source-map",
+  devtool: isReleaseBuild ? false : isDevelopment ? "eval-source-map" : "source-map",
   module: {
     rules: [
       {
@@ -56,7 +66,7 @@ module.exports = {
         },
       },
       // Theme screenshots/fonts/etc. are only data on the server: inline them
-      // so build/server/ contains just the bundle (client dist/ untouched).
+      // so dist/dev/engine/ contains just the bundle (client dist/ untouched).
       { test: /\.(ttf|woff2|png|jpe?g|gif|jp2|webp|svg|mp3)$/, type: "asset/inline" },
       // Documentation markdown is imported with a ?raw query (client parity).
       { resourceQuery: /raw/, type: "asset/source" },
@@ -83,9 +93,9 @@ module.exports = {
     concatenateModules: false,
   },
   performance: { hints: false },
-  // Native SWC: serve "@swc/wasm-web" imports from the native @swc/core
-  // package at runtime (transformSync works in Node without initSwc()).
-  externals: { "@swc/wasm-web": swcCoreExternal },
+  // Serve "@swc/wasm-web" imports from the external pure-WASM package at
+  // runtime; engine-host.mjs initializes it before requiring the bundle.
+  externals: { "@swc/wasm-web": swcWasmExternal },
   plugins: [
     new webpack.DefinePlugin({
       "process.env.NODE_ENV": isDevelopment ? '"development"' : '"production"',

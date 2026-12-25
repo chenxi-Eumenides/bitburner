@@ -12,10 +12,14 @@ module.exports = (env, argv) => {
   const runInContainer = (env || {}).runInContainer === true;
   const isDevelopment = argv.mode === "development";
   const enableReactRefresh = (env || {}).enableReactRefresh === true;
-  const outputDirectory = "dist";
+  const noSourcemap = process.env.BITBURNER_NO_SOURCEMAP === "1";
   // Optional override for the whole client output dir (index.html + dist/).
+  // Default output: <repo>/dist/dev/web-client/dist, with index.html emitted at
+  // ../index.html -> <repo>/dist/dev/web-client/index.html.
   const clientOut = process.env.BITBURNER_WEB_CLIENT_OUT ? path.resolve(process.env.BITBURNER_WEB_CLIENT_OUT) : null;
-  const outputPath = clientOut ? path.join(clientOut, "dist") : path.resolve(__dirname, outputDirectory);
+  const outputPath = clientOut
+    ? path.join(clientOut, "dist")
+    : path.resolve(__dirname, "..", "dist", "dev", "web-client", "dist");
   const entry = "./src/index.tsx";
 
   /** @type {webpack.StatsOptions} */
@@ -63,7 +67,7 @@ module.exports = (env, argv) => {
     title: "Bitburner",
     template: "src/index.html",
     filename: isDevServer ? "index.html" : "../index.html",
-    favicon: "favicon.ico",
+    favicon: "static/favicon.ico",
     meta: {},
     minify: isDevelopment
       ? false
@@ -136,6 +140,7 @@ module.exports = (env, argv) => {
           module: true,
         }),
       !isDevServer &&
+        !noSourcemap &&
         new webpack.SourceMapDevToolPlugin({
           filename: "[file].map",
           columns: true,

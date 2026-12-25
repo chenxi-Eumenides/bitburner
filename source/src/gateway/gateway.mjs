@@ -3,7 +3,6 @@
  * flows through the EngineManager IPC requests.
  */
 import http from "node:http";
-import path from "node:path";
 import { createRequire } from "node:module";
 import { corsHeaders } from "./lib/util.mjs";
 import { createApiHandler } from "./lib/http-api.mjs";
@@ -12,8 +11,10 @@ import { SyncHub } from "./lib/sync-hub.mjs";
 import { createFileServerHandler } from "./lib/file-server.mjs";
 import { createWebdavHandler } from "./lib/webdav/index.mjs";
 
-function loadWs(root) {
-  const require = createRequire(path.join(root, "source", "package.json"));
+function loadWs() {
+  // Resolves from the gateway's own layout: source/node_modules in development,
+  // <release>/node_modules in the packaged release.
+  const require = createRequire(import.meta.url);
   const ws = require("ws");
   return ws.WebSocketServer ?? ws.Server;
 }
@@ -33,7 +34,7 @@ export class Gateway {
     this.startedAt = Date.now();
     this.closing = false;
 
-    const WSServer = loadWs(config.root);
+    const WSServer = loadWs();
     this.WSServer = WSServer;
 
     this.syncHub = new SyncHub({ engine, log });

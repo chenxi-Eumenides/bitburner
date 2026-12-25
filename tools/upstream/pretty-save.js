@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 const fs = require("fs").promises;
 const path = require("path");
-const { decodeBase64BytesToBytes, isBinaryFormat, isSteamCloudFormat } = require("../electron/saveDataBinaryFormat");
+const { decodeBase64BytesToBytes, isBinaryFormat, isSteamCloudFormat } = require("../../source/src/utils/saveDataBinaryFormat");
 
 async function decompress(data) {
   const decompressedReadableStream = new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"));

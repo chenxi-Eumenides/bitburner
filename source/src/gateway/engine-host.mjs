@@ -2,32 +2,65 @@
 /**
  * Phase-1 engine host child process (PROTOCOL.md sections 1 and 3).
  *
- * Forked by the gateway (source/server/index.mjs) with Node IPC. Loads the headless
- * bundle (build/server/server.js) in library mode and bridges the
- * engine to the gateway:
+ * Forked by the gateway (source/src/gateway/index.mjs) with Node IPC. Loads the headless
+ * bundle in library mode and bridges the engine to the gateway. Bundle lookup
+ * order (first existing wins): BITBURNER_ENGINE_BUNDLE, <here>/../engine/server.js
+ * (packaged layout), <here>/../../../dist/dev/engine/server.js (development layout):
  *
  *   gateway -> engine:  { kind: "request", id, method, params }
  *   engine -> gateway:  { kind: "ready" | "response" | "sync", ... }
  *
- * Data directory comes from BITBURNER_DATA_DIR (default: <project>/runtime).
+ * Data directory comes from BITBURNER_DATA_DIR (default: <root>/runtime).
  * The session id is regenerated on every start; clients must reset their
  * mirror when it changes.
  */
 import { createRequire } from "node:module";
 import { randomBytes } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const bundlePath = path.resolve(here, "../../build/server/server.js");
+const packagedRoot = path.resolve(here, ".."); // packaged: <release>
+const devRoot = path.resolve(here, "..", "..", ".."); // dev: <repo>
+const packagedBundlePath = path.resolve(packagedRoot, "engine", "server.js");
+const devBundlePath = path.resolve(devRoot, "dist", "dev", "engine", "server.js");
+const candidates = [
+  process.env.BITBURNER_ENGINE_BUNDLE?.trim(),
+  packagedBundlePath,
+  devBundlePath,
+].filter(Boolean);
+const bundlePath = candidates.find((candidate) => existsSync(candidate));
+if (!bundlePath) {
+  console.error(
+    `[engine-host] engine bundle not found; looked in:\n${candidates.map((c) => `  - ${c}`).join("\n")}`,
+  );
+  process.exit(1);
+}
+const isPackagedLayout =
+  existsSync(path.join(packagedRoot, "server", "index.mjs")) &&
+  existsSync(path.join(packagedRoot, "engine", "server.js"));
 
 // Must be set before the bundle is required (library mode skips the CLI main).
 process.env.BITBURNER_HEADLESS_LIBRARY = "1";
 if (!process.env.BITBURNER_DATA_DIR) {
-  process.env.BITBURNER_DATA_DIR = path.resolve(here, "../../runtime");
+  process.env.BITBURNER_DATA_DIR = path.resolve(isPackagedLayout ? packagedRoot : devRoot, "runtime");
 }
 
 const require = createRequire(import.meta.url);
+
+// Pure WASM SWC: no platform-specific native .node addon is needed, so the
+// same release folder works on Windows/Linux/macOS. Initialize it before the
+// engine bundle is loaded; the bundle's external `@swc/wasm-web` resolves to
+// the same module instance and uses this initialized WASM state.
+try {
+  const swc = require("@swc/wasm-web");
+  const swcPackageDir = path.dirname(require.resolve("@swc/wasm-web/package.json"));
+  swc.initSync({ module: readFileSync(path.join(swcPackageDir, "wasm_bg.wasm")) });
+} catch (error) {
+  console.error("[engine-host] failed to initialize @swc/wasm-web:", error);
+  process.exit(1);
+}
 
 let bundle;
 try {

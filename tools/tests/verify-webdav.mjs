@@ -20,23 +20,19 @@ const TOKEN = "secret123";
 const dataDir = path.join(WORK, "data");
 const workspaceDir = path.join(WORK, "workspace");
 const webClientDir = path.join(WORK, "web-client");
-const zhDir = path.join(WORK, "zh");
 const outsideDir = path.join(WORK, "outside");
 const configPath = path.join(WORK, "config.json");
 fs.mkdirSync(workspaceDir, { recursive: true });
 fs.mkdirSync(outsideDir, { recursive: true });
 fs.mkdirSync(path.join(webClientDir, "dist"), { recursive: true });
-fs.mkdirSync(zhDir, { recursive: true });
 fs.writeFileSync(configPath, "{}\n");
 fs.writeFileSync(path.join(webClientDir, "index.html"), "<html><body>index</body></html>");
 fs.writeFileSync(path.join(webClientDir, "dist", "app.js"), "console.log('app');");
-fs.writeFileSync(path.join(zhDir, "zh.js"), "// zh");
 fs.writeFileSync(path.join(outsideDir, "secret.txt"), "TOP_SECRET_OUTSIDE\n");
 fs.symlinkSync(path.join(outsideDir, "secret.txt"), path.join(workspaceDir, "link-file"));
 fs.symlinkSync(outsideDir, path.join(workspaceDir, "link-dir"));
 fs.symlinkSync(path.join(outsideDir, "secret.txt"), path.join(webClientDir, "evil.txt"));
 fs.symlinkSync(path.join(outsideDir, "secret.txt"), path.join(webClientDir, "dist", "evil-dist.txt"));
-fs.symlinkSync(path.join(outsideDir, "secret.txt"), path.join(zhDir, "evil.txt"));
 fs.writeFileSync(path.join(workspaceDir, "hello.txt"), "hello workspace\n");
 fs.mkdirSync(path.join(workspaceDir, "dir1"), { recursive: true });
 fs.writeFileSync(path.join(workspaceDir, "dir1", "a.txt"), "alpha");
@@ -109,7 +105,7 @@ async function waitFor(desc, fn, timeoutMs = 20000) {
 }
 
 const gwOut = [];
-const gw = spawn("node", [path.join(ROOT, "source", "server", "index.mjs")], {
+const gw = spawn("node", [path.join(ROOT, "source", "src", "gateway", "index.mjs")], {
   env: {
     ...process.env,
     PORT: String(PORT),
@@ -118,7 +114,6 @@ const gw = spawn("node", [path.join(ROOT, "source", "server", "index.mjs")], {
     BITBURNER_DATA_DIR: dataDir,
     BITBURNER_WORKSPACE_DIR: workspaceDir,
     BITBURNER_WEB_CLIENT_DIR: webClientDir,
-    BITBURNER_ZH_DIR: zhDir,
     BITBURNER_FILE_SERVER: "1",
     BITBURNER_FILE_TOKEN: TOKEN,
     BITBURNER_NO_LEGACY_IMPORT: "1",
@@ -495,22 +490,16 @@ try {
     assert("GET / serves index", idx.status === 200 && idx.text.includes("index"));
     const dist = await rawReq("GET", "/dist/app.js");
     assert("GET /dist/app.js works", dist.status === 200 && dist.text.includes("console.log"));
-    const zh = await rawReq("GET", "/zh/zh.js");
-    assert("GET /zh/zh.js works", zh.status === 200 && zh.text === "// zh");
-    const trav1 = await rawReq("GET", "/zh/..%2f..%2foutside%2fsecret.txt");
-    assert("static traversal /zh blocked", trav1.status !== 200 || !trav1.text.includes("TOP_SECRET"));
-    const trav2 = await rawReq("GET", "/dist/..%2f..%2foutside%2fsecret.txt");
-    assert("static traversal /dist blocked", trav2.status !== 200 || !trav2.text.includes("TOP_SECRET"));
-    const nul = await rawReq("GET", "/zh/zh.js%00.txt");
+    const trav1 = await rawReq("GET", "/dist/..%2f..%2foutside%2fsecret.txt");
+    assert("static traversal /dist blocked", trav1.status !== 200 || !trav1.text.includes("TOP_SECRET"));
+    const nul = await rawReq("GET", "/dist/app.js%00.txt");
     assert("static NUL byte rejected 400", nul.status === 400, `HTTP ${nul.status}`);
-    const badEnc = await rawReq("GET", "/zh/%E0%A4%A");
+    const badEnc = await rawReq("GET", "/dist/%E0%A4%A");
     assert("static malformed encoding rejected 400", badEnc.status === 400, `HTTP ${badEnc.status}`);
     const symWeb = await rawReq("GET", "/evil.txt");
     assert("static symlink in web-client blocked", symWeb.status !== 200 || !symWeb.text.includes("TOP_SECRET"), `HTTP ${symWeb.status}`);
     const symDist = await rawReq("GET", "/dist/evil-dist.txt", { headers: { "Accept-Encoding": "gzip" } });
     assert("static symlink in dist blocked", symDist.status !== 200 || !symDist.text.includes("TOP_SECRET"), `HTTP ${symDist.status}`);
-    const symZh = await rawReq("GET", "/zh/evil.txt");
-    assert("static symlink in zh blocked", symZh.status !== 200 || !symZh.text.includes("TOP_SECRET"), `HTTP ${symZh.status}`);
     const spa = await rawReq("GET", "/scripts/page", { headers: { Accept: "text/html" } });
     assert("SPA fallback works", spa.status === 200 && spa.text.includes("index"));
     const missing = await rawReq("GET", "/dist/nope.js");

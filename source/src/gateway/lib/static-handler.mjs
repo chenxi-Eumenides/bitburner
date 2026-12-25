@@ -1,15 +1,13 @@
 /**
- * Static file serving for the web client (built by another agent into
- * build/web-client/) plus the project zh/ localization assets.
+ * Static file serving for the web client (built into dist/dev/web-client/).
  *
  * Routes:
- *   /            → build/web-client/index.html
- *   /index.html  → build/web-client/index.html
- *   /dist/*      → build/web-client/dist/*
- *   /zh/*        → project zh/*
- *   anything else → build/web-client/<path> if present, else SPA fallback to index.html
+ *   /            → dist/dev/web-client/index.html
+ *   /index.html  → dist/dev/web-client/index.html
+ *   /dist/*      → dist/dev/web-client/dist/*
+ *   anything else → dist/dev/web-client/<path> if present, else SPA fallback to index.html
  *                   (404 instead when the path looks like a file with an extension)
- * If build/web-client/index.html is missing (client not built yet) → 503 hint text.
+ * If dist/dev/web-client/index.html is missing (client not built yet) → 503 hint text.
  * Path traversal is blocked by rejecting malformed/escaping paths and by
  * checking realpath containment so symlinks cannot escape the asset roots.
  */
@@ -91,7 +89,7 @@ function realPathInside(filePath, baseDir) {
   return realFile;
 }
 
-export function createStaticHandler({ webClientDir, zhDir, log }) {
+export function createStaticHandler({ webClientDir, log }) {
   const notBuilt = (res) => {
     res.writeHead(503, {
       ...corsHeaders(),
@@ -99,12 +97,11 @@ export function createStaticHandler({ webClientDir, zhDir, log }) {
     });
     res.end(
       "web client is not built yet.\n" +
-        "Build the client into build/web-client/ (see project docs) and restart the gateway; the engine APIs under /api and /ws are unaffected.\n",
+        "Build the client into dist/dev/web-client/ (see project docs) and restart the gateway; the engine APIs under /api and /ws are unaffected.\n",
     );
   };
 
   const webRoot = path.resolve(webClientDir);
-  const zhRoot = path.resolve(zhDir);
   const distRoot = path.join(webRoot, "dist");
   const indexHtml = path.join(webRoot, "index.html");
 
@@ -157,20 +154,7 @@ export function createStaticHandler({ webClientDir, zhDir, log }) {
       return true;
     }
 
-    // zh/ assets live in the project directory and are independent of the
-    // build/web-client build; serve them even before the client exists.
-    if (pathname.startsWith("/zh/")) {
-      const file = safeJoin(zhRoot, pathname.slice("/zh/".length));
-      if (!file) {
-        sendBadPath(res);
-        return true;
-      }
-      if (sendFile(res, file, zhRoot, { cacheControl: "max-age=300" })) return true;
-      sendNotFound(res);
-      return true;
-    }
-
-    // Everything below serves from the (possibly not yet built) build/web-client.
+    // Everything below serves from the (possibly not yet built) dist/dev/web-client.
     if (!existsSync(indexHtml)) {
       log?.warn?.(`static request ${pathname} but ${indexHtml} missing`);
       notBuilt(res);
@@ -209,7 +193,7 @@ export function createStaticHandler({ webClientDir, zhDir, log }) {
       return true;
     }
 
-    // Generic: try to serve build/web-client/<path> directly.
+    // Generic: try to serve dist/dev/web-client/<path> directly.
     const direct = safeJoin(webRoot, pathname);
     if (direct && sendFile(res, direct, webRoot, { cacheControl: "no-cache" })) return true;
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build the phase-0 headless server bundle (DESIGN.md section 11, phase 0).
+# Build the headless server engine bundle (see docs/DEVELOPMENT.md).
 # Uses only dependencies already present in source/node_modules (webpack/babel).
-# Output: build/server/server.js (+ .map). Client dist/ is untouched.
+# Output: dist/dev/engine/server.js (+ .map for development; release builds omit maps). Client dist/ is untouched.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT/source"

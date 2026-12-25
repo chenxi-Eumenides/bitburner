@@ -10,7 +10,7 @@ import { SoftResetButton } from "./SoftResetButton";
 
 import DirectionsRunIcon from "@mui/icons-material/DirectionsRun";
 import GitHubIcon from "@mui/icons-material/GitHub";
-import { isBinaryFormat } from "../../../electron/saveDataBinaryFormat";
+import { isBinaryFormat } from "../../utils/saveDataBinaryFormat";
 import { InvalidSaveData, UnsupportedSaveData } from "../../utils/SaveDataUtils";
 import { downloadContentAsFile } from "../../utils/FileUtils";
 import { debounce } from "lodash";

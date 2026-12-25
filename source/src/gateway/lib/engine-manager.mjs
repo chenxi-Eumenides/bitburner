@@ -1,5 +1,5 @@
 /**
- * EngineManager: forks source/server/engine-host.mjs (PROTOCOL.md sections 1/3),
+ * EngineManager: forks source/src/gateway/engine-host.mjs (PROTOCOL.md sections 1/3),
  * owns the request id → Promise map, tracks session/version/ready state,
  * streams engine logs, and restarts the engine with backoff when it dies.
  *
@@ -77,6 +77,7 @@ export class EngineManager extends EventEmitter {
       child = fork(this.engineHostPath, [], {
         env: { ...process.env, BITBURNER_DATA_DIR: this.dataDir },
         stdio: ["ignore", "pipe", "pipe", "ipc"],
+        windowsHide: true,
       });
     } catch (err) {
       this.log.error(`fork engine failed: ${err.message}; retrying in 2s`);
@@ -392,9 +393,13 @@ export function ensureInitialSave(config, dataDirExisted, log) {
     return false;
   }
   if (!existsSync(config.legacySavePath)) {
-    log.warn(
-      `legacy save not found at ${config.legacySavePath}; starting with a fresh game (set BITBURNER_NO_LEGACY_IMPORT=1 to silence)`,
-    );
+    if (config.packaged) {
+      log.info(`legacy save not found at ${config.legacySavePath}; starting with a fresh game`);
+    } else {
+      log.warn(
+        `legacy save not found at ${config.legacySavePath}; starting with a fresh game (set BITBURNER_NO_LEGACY_IMPORT=1 to silence)`,
+      );
+    }
     markDone();
     return false;
   }

@@ -41,7 +41,7 @@ import { SaveData } from "../../types";
 import { handleGetSaveDataInfoError } from "../../utils/ErrorHandler";
 import { OptionSwitch } from "./OptionSwitch";
 import { IS_CLIENT } from "../../mirror/bypass";
-import { decodeBase64BytesToBytes } from "../../../electron/saveDataBinaryFormat";
+import { decodeBase64BytesToBytes } from "../../utils/saveDataBinaryFormat";
 
 async function fetchCurrentSaveData(): Promise<SaveData> {
   const response = await fetch("/api/save/export?base64=1");
